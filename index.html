@@ -7026,14 +7026,27 @@ function leisSites(pl){const K=PLACE_KINDS.find(k=>k[0]===pl);if(!K)return [];co
 function leisAssign(){if(!LEIS.q){LEIS.q=LEIS_TASKS.filter(T=>T.k!==LEIS.last).sort(()=>Math.random()-.5);LEIS.c=[];}
   const T=LEIS.q.pop();if(T){let b=null,bd=1e9;for(const s of leisSites(T.pl)){const d=Math.hypot(s.x-P.x,s.z-P.z);if(d<bd){bd=d;b=s;}}if(b&&bd<9000&&bd>60)LEIS.c.push([T,b,bd]);if(LEIS.q.length&&LEIS.c.length<5)return false;}
   const C=LEIS.c;LEIS.q=null;LEIS.c=null;if(!C||!C.length)return false;const [T2,s,d]=C[(Math.random()*C.length)|0],pay=Math.round((150+Math.min(350,d/40))/5)*5;
-  LEIS.cur={T:T2,s,pay,t:0,tx:T2.tx(s.name),routed:false};LEIS.n++;toast('Guild orders: take a break · '+LEIS.cur.tx+' · bonus '+money(pay));try{clawBeep([[523,0,.1],[659,.11,.1],[784,.22,.16]],'triangle',.05);}catch(e){}return true;}
+  const tip=!!(LEIS.offerNow&&GAME.lastTo&&Math.random()<.55);LEIS.offerNow=0;LEIS.cur={T:T2,s,pay:tip?Math.round(pay*1.2/5)*5:pay,t:0,tx:T2.tx(s.name),routed:false,tip,from:tip?GAME.lastTo:''};LEIS.n++;try{leisCard();}catch(e){toast('Guild orders: take a break · '+LEIS.cur.tx+' · bonus '+money(pay));}try{clawBeep([[523,0,.1],[659,.11,.1],[784,.22,.16]],'triangle',.05);}catch(e){}return true;}
+const LCARD={el:null};
+function leisCard(){const c=LEIS.cur;if(!c)return;if(document.getElementById('misCard')||(typeof PIN!=='undefined'&&PIN.open)){setTimeout(leisCard,4000);return;}leisCardClose(true);
+  const d=document.createElement('div');d.id='leisCard';d.style.cssText='position:fixed;top:18%;right:-440px;width:372px;z-index:70;background:linear-gradient(#14213d,#0c1426);border:2px solid #ffd23a;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);color:#f3e6c8;font:15px/1.45 Georgia,serif;transition:right .6s cubic-bezier(.2,.9,.2,1.1);overflow:hidden';
+  const dist=fmtD(Math.hypot(c.s.x-P.x,c.s.z-P.z)),img=PLACE_SHOTS[c.T.pl]||'',hd=c.tip?'A TIP FROM THE THEATRE':'R & R · A CHANCE FOR EXTRA CASH';
+  const body=c.tip?'<b>'+esc(c.from)+'</b> was so pleased with the delivery, the manager sends a tip. Spend it well: <b>'+esc(c.tx)+'</b>.':'The Guild says you’ve earned a break, and there’s cash in it: <b>'+esc(c.tx)+'</b>.';
+  d.innerHTML='<div style="background:#ffd23a;color:#14213d;font:900 13px/1 ui-monospace,monospace;letter-spacing:.16em;padding:8px 14px">'+hd+'</div>'+(img?'<img src="'+img+'" style="display:block;width:372px;height:180px;object-fit:cover">':'')
+   +'<div style="padding:12px 16px 4px"><div style="font:900 21px/1.15 Georgia,serif;color:#ffd77a">'+(c.tip?'Tip: ':'Bonus: ')+money(c.pay)+'</div><div style="margin-top:6px">'+body+'</div><div style="margin-top:6px;color:#c9b88f;font-size:13px">'+esc(c.s.name)+' · '+dist+' away · paid when you’ve done it</div></div>'
+   +'<div style="display:flex;gap:10px;padding:12px 16px 16px"><button id="lcY" style="flex:1;padding:10px;border:0;border-radius:8px;background:#ffd23a;color:#14213d;font:800 15px Georgia,serif;cursor:pointer">Let’s go · Y</button><button id="lcN" style="flex:1;padding:10px;border:1px solid #4a5a7a;border-radius:8px;background:transparent;color:#c9b88f;font:700 15px Georgia,serif;cursor:pointer">Later · N</button></div>';
+  document.body.appendChild(d);LCARD.el=d;d.querySelector('#lcY').onclick=()=>leisCardClose(false,true);d.querySelector('#lcN').onclick=()=>leisCardClose(false,false);
+  requestAnimationFrame(()=>{d.style.right='24px';});try{clawBeep([[523,0,.1],[659,.11,.1],[784,.22,.16]],'triangle',.05);}catch(e){}LCARD.auto=setTimeout(()=>leisCardClose(false,false),30000);leisChip();}
+function leisCardClose(quiet,go){clearTimeout(LCARD.auto);const d=LCARD.el;LCARD.el=null;if(d){d.style.right='-440px';setTimeout(()=>d.remove(),700);}if(quiet)return;const c=LEIS.cur;if(!c)return;
+  if(go){c.routed=true;try{setDestination(c.s.x,c.s.z,c.s.name);}catch(e){}toast('R & R · '+c.tx+' · route set');}else toast('Saved for later · it’s on your list, top left');}
+addEventListener('keydown',e=>{if(!LCARD.el||e.repeat)return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName))return;if(e.code==='KeyY'||e.code==='KeyN'){e.preventDefault();e.stopImmediatePropagation();leisCardClose(false,e.code==='KeyY');}},true);
 function leisDone(){const c=LEIS.cur;if(!c)return;LEIS.cur=null;LEIS.last=c.T.k;LEIS.since=0;LEIS.at=3+((Math.random()*3)|0);GAME.money+=c.pay;GAME.leis=(GAME.leis|0)+1;try{sfxTill();}catch(e){}
   toast('R & R done · '+c.tx+' · bonus +'+money(c.pay));if(c.routed&&NAV.dest&&!GAME.job)clearRoute();try{gameSave();}catch(e){}leisChip();}
 function leisEvent(ev){try{punchEvent(ev);}catch(e){}const c=LEIS.cur;if(!c||c.T.ev!==ev)return;if(Math.hypot((c.s.lx??c.s.x)-P.x,(c.s.lz??c.s.z)-P.z)>900)return;leisDone();}
 function leisChip(){let el=LEIS.el;if(!el){const st=document.createElement('style');st.textContent='#leisChip{position:fixed;left:12px;top:84px;z-index:19;max-width:min(430px,60vw);background:rgba(20,33,61,.86);border:1px solid #ffd23a;border-radius:8px;padding:6px 11px;color:#f6ecd8;font:600 14px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.04em;pointer-events:none}#leisChip b{color:#ffd23a;letter-spacing:.12em;margin-right:6px}#leisChip[hidden]{display:none}';document.head.appendChild(st);el=LEIS.el=document.createElement('div');el.id='leisChip';el.hidden=true;document.body.appendChild(el);}
   const c=LEIS.cur;if(!c||!started){el.hidden=true;return;}const d=Math.hypot(c.s.x-P.x,c.s.z-P.z),tx='<b>R &amp; R</b>'+esc(c.tx)+' · '+fmtD(d)+' · +'+money(c.pay)+(c.T.dw&&c.t>0?' · '+Math.round(c.t/c.T.dw[1]*100)+'%':'');if(el._t!==tx){el._t=tx;el.innerHTML=tx;}el.hidden=false;}
-function leisTick(dt){if(!started)return;const dn=GAME.done|0;if(LEIS.prev<0||dn<LEIS.prev){LEIS.prev=dn;if(dn===0){LEIS.cur=null;LEIS.since=0;}}if(dn>LEIS.prev){LEIS.since+=dn-LEIS.prev;LEIS.prev=dn;}
-  if(!LEIS.cur&&LEIS.since>=LEIS.at&&(LEIS.ct-=dt)<=0){LEIS.ct=LEIS.q?.5:1.5;leisAssign();if(!LEIS.cur&&!LEIS.q)LEIS.ct=30;}
+function leisTick(dt){if(!started)return;const dn=GAME.done|0;if(LEIS.prev<0||dn<LEIS.prev){LEIS.prev=dn;if(dn===0){LEIS.cur=null;LEIS.since=0;}}if(dn>LEIS.prev){LEIS.since+=dn-LEIS.prev;LEIS.prev=dn;if(!LEIS.cur&&Math.random()<.55){LEIS.offerNow=1;LEIS.ct=Math.min(LEIS.ct,3.5);}}
+  if(!LEIS.cur&&(LEIS.since>=LEIS.at||LEIS.offerNow)&&(LEIS.ct-=dt)<=0){LEIS.ct=LEIS.q?.5:1.5;leisAssign();if(!LEIS.cur&&!LEIS.q)LEIS.ct=30;}
   /* what you have been up to */
   if(MM.ride){LEIS.rk=MM.ride.kind||'x';LEIS.rt+=dt;}else if(LEIS.rk){if(LEIS.rt>6)leisEvent('ride:'+LEIS.rk);LEIS.rk=null;LEIS.rt=0;}
   const gc=GOLF.card?GOLF.card.length:0;if(gc>LEIS.gc)leisEvent('golf');LEIS.gc=gc;const tk=GAME.tickets|0;if(tk>LEIS.tk)leisEvent('tickets');LEIS.tk=tk;
@@ -17572,7 +17585,7 @@ function jobTick(dt){const j=GAME.job;xfTick();if(!j){if(PAD.g)PAD.g.visible=fal
     else if(mode==='drive'&&d<70&&Math.abs(Bg.v)<4&&(!j.hintT||GAME.clock-j.hintT>15)){j.hintT=GAME.clock;toast('Park and walk in (V) · the reels wait on the dispatch counter inside the lab');}return;}}
   if(d<R&&slow){if(j.stage===0){j.stage=1;setDestination(j.to.x,j.to.z,j.to.name);toast(j.kind==='premiere'?'Premiere print loaded · '+j.film+' → '+j.to.name:j.kind==='reels'?'Reels loaded · '+j.film+' → '+j.to.name:'Prints loaded · back to '+j.to.name);}
     else{if(mode==='drive'){const k=j.kind==='reels'?2:1;carCanDrop(k);}let pay=j.pay;const late=j.deadline!==null&&GAME.clock>j.deadline;if(late)pay=Math.round(pay*.5);else if(j.deadline!==null)pay=Math.round(pay*1.25);if(j.undercut)pay=Math.round(pay*.7);if(j.pdmg){pay=Math.round(pay*(1-j.pdmg/100));const pd=Math.round(j.pdmg);setTimeout(()=>toast('Scratched print · the audience noticed · '+pd+'% less'),1800);}
-      GAME.money+=pay;GAME.done++;if(j.to.key)GAME.rep[j.to.key]=(GAME.rep[j.to.key]||0)+1;GAME.job=null;clearRoute();gameSave();
+      GAME.lastTo=j.to.name;GAME.money+=pay;GAME.done++;if(j.to.key)GAME.rep[j.to.key]=(GAME.rep[j.to.key]||0)+1;GAME.job=null;clearRoute();gameSave();
       toast((late?'Late · the crowd waited · ':j.deadline!==null?'Right on time · ':'Delivered · ')+'+'+money(pay));}}}
 /* ---- deliveries done for real: the print is picked up on foot from a glowing spot, carried back and loaded in the back of the buggy,
    driven over, lifted out of the back again and marched to the glowing delivery spot ---- */
@@ -17615,7 +17628,7 @@ function jobLiteral(j,dt){padBuild();if(!j.pad)j.pad=jobPadAt(j);const pd=j.pad,
   if(j.hand==='car'&&dR>=1.7&&dP<12)hint('The print is still in the back of the buggy · go back and lift it out');
   if(j.hand==='hands'&&dP<1.2&&Math.abs(P.y-pd.y)<2.2){const spot=new THREE.Vector3(pd.x,pd.y+.02,pd.z);j.xfIn=true;xfStart(handsAt(),()=>spot,n,null,5);
     let pay=j.pay;const late=j.deadline!==null&&GAME.clock>j.deadline;if(late)pay=Math.round(pay*.5);else if(j.deadline!==null)pay=Math.round(pay*1.25);if(j.undercut)pay=Math.round(pay*.7);if(j.pdmg){pay=Math.round(pay*(1-j.pdmg/100));const pd=Math.round(j.pdmg);setTimeout(()=>toast('Scratched print · the audience noticed · '+pd+'% less'),1800);}
-    GAME.money+=pay;GAME.done++;if(j.to.key)GAME.rep[j.to.key]=(GAME.rep[j.to.key]||0)+1;GAME.job=null;clearRoute();gameSave();PAD.g.visible=false;try{sfxTill();}catch(e){}
+    GAME.lastTo=j.to.name;GAME.money+=pay;GAME.done++;if(j.to.key)GAME.rep[j.to.key]=(GAME.rep[j.to.key]||0)+1;GAME.job=null;clearRoute();gameSave();PAD.g.visible=false;try{sfxTill();}catch(e){}
     toast((late?'Late · the crowd waited · ':j.deadline!==null?'Right on time · ':'Delivered · ')+j.film+' · +'+money(pay));}}
 /* ---- the first job, offered as you set off: a card slides in, a print flies out of the destination at you; take it (Y) or let it go (N) ---- */
 const MIS={el:null,o:null,t0:0,img:null,shown:false,tries:0};
