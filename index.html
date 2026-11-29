@@ -7609,8 +7609,8 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
     const t0=K.T[K.ix],n2=(K.ix+1)%K.N,gr=(K.P[n2].y-K.P[K.ix].y)/K.SL[K.ix]*(fx*t0[0]+fz*t0[1]);
     const sa=K.wheel*.45/(1+Math.abs(vf)*.03),yr=vf*Math.tan(sa)/1.15,lat=Math.abs(yr*vf),grip=9.5,slide=lat>grip?1-grip/lat:0;
     K.a+=yr*(1-slide*.6)*dt+(K.kick||0)*dt;K.kick=(K.kick||0)*Math.exp(-5*dt);
-    K.bst=(K.bst||0)-dt;const vmax=17.5+(K.bst>0?4:0);
-    vf+=((gas&&vf<vmax?7.4*(1-Math.max(0,vf)/(vmax*1.1)):0)-(brk?(vf>.3?17*brk:vf>-3.5?2.5*brk:0):0)-9.8*gr*.85)*dt;vf*=Math.exp(-(gas?.08:.45)*dt);if(K.bst>0)vf+=7*dt;
+    K.bst=(K.bst||0)-dt;const vmax=19+(K.bst>0?4:0);
+    vf+=((gas&&vf<vmax?8.2*(1-Math.max(0,vf)/(vmax*1.1)):0)-(brk?(vf>.3?17*brk:vf>-3.5?2.5*brk:0):0)-9.8*gr*.85)*dt;vf*=Math.exp(-(gas?.08:.45)*dt);if(K.bst>0)vf+=7*dt;
     vl*=Math.exp(-(slide>0?2.4:11)*dt);if(slide>0)vl+=-Math.sign(yr)*slide*Math.abs(vf)*.9*dt;vf=clamp(vf,-4,vmax+1.5);
     K.slip=Math.max(slide*1.4,Math.abs(vl)/5,brk&&vf>8?.35:0);
     K.vx=fx*vf+fz*vl;K.vz=fz*vf-fx*vl;K.x+=K.vx*dt;K.z+=K.vz*dt;
@@ -7626,7 +7626,7 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
       let blocked=false;for(const h of [...A.filter(q=>q!==g),{d:pd,o:off,v:vf}]){const dd=h.d-g.d;if(dd>0&&dd<6&&Math.abs(h.o-g.o)<1.5&&h.v<g.v+.5){blocked=true;break;}}
       if(blocked&&!g.sw){g.lane=g.o>0?-1.4:1.4;g.sw=2.5;}g.sw=Math.max(0,(g.sw||0)-dt);if(!g.sw&&g.lane!==g.l0&&Math.random()<dt*.3)g.lane=g.l0;
       g.o+=clamp((g.lane??g.l0)-g.o,-1.6*dt,1.6*dt);g.o=clamp(g.o,-K.W+.7,K.W-.7);
-      const s=K.i0+g.d/K.ds;g.ix=((s%K.N)+K.N)%K.N;const p=kartAt(K,s,g.o);g.x=p.x;g.y=p.y;g.z=p.z;g.a=p.a+Math.sin(performance.now()/90)*g.wob;g.g.position.set(g.x,g.y,g.z);g.g.rotation.set(0,g.a,0);
+      const s=K.i0+g.d/K.ds;g.ix=((s%K.N)+K.N)%K.N;const p=kartAt(K,s,g.o);g.x=p.x;g.y=p.y;g.z=p.z;g.a=p.a+Math.sin(performance.now()/90)*g.wob;g.g.position.set(g.x,g.y,g.z);g.g.rotation.set(0,g.a,0);g.g.rotateZ(Math.atan(p.bk));
       if(race&&!g.fin&&g.d>=K.L){g.fin=K.tot;}});
     /* bumping: the runners take most of it, you take a little */
     const all=[{p:1,x:K.x,y:K.y,z:K.z},...A.map(g=>({g,x:g.x,y:g.y,z:g.z}))];
@@ -8862,7 +8862,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 16:37',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 17:06',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
