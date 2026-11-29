@@ -7423,10 +7423,24 @@ function thrBuild(v,group,X0,Z0,blds,addStaff){for(let i=BIGSOL.length-1;i>=0;i-
     /* boost pads */
     const pads=[[-44,7,60.4],[-40,24,21],[-62,0.1,11],[-6,19.4,58.8]].map(([x,y,z])=>{let b=0,bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(P[i].x-x,P[i].z-z)+Math.abs(P[i].y-y)*2;if(d<bd){bd=d;b=i;}}return b;});
     for(const pi of pads){const p=P[pi],t=T[pi],ry=Math.atan2(t[0],t[1]);for(let q=0;q<4;q++){const a=(q-1.5)*.7;Mg.put('b',2.6,.02,.3,p.x+t[0]*a,p.y+.11,p.z+t[1]*a,YW,ry,0,Math.atan(BK[pi]));}Mg.put('b',3.2,.012,3,p.x,p.y+.095,p.z,0x22a0ff,ry,0,Math.atan(BK[pi]));}
-    B(2.2,.03,1.8,-34,.06,2.6,YEL);plane(2.6,.5,prqSign(['KARTS · STAND HERE'],256,50,'#ffd23a','#15171b',{edge:0}),-34,2.4,1.6,Math.PI);B(.1,2.4,.1,-34,0,1.6,DK);
+    /* the way in: off the main path under a checkered arch, along a railed queue beside the waiting karts, to the loading pad */
+    {const RL=0xc8a050,PO=0xc8321f,rail=(x0,z0,x1,z1)=>{const L2=Math.hypot(x1-x0,z1-z0),ry=Math.atan2(x1-x0,z1-z0),n=Math.max(1,Math.round(L2/1.5));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,z=z0+(z1-z0)*k/n;C(.06,1,x,0,z,PO);C(.09,.06,x,1,z,RL);}
+        for(const y of [.95,.55])Mg.put('b',.06,.06,L2,(x0+x1)/2,y,(z0+z1)/2,RL,ry);sol(Math.min(x0,x1)-.05,Math.max(x0,x1)+.05,Math.min(z0,z1)-.05,Math.max(z0,z1)+.05,1.05);};
+      rail(-28.8,3,-28.8,7.9);rail(-27.2,3,-27.2,6.3);rail(-27.2,6.3,-20.6,6.3);rail(-28.8,7.9,-17.8,7.9);rail(-17.8,7.9,-17.8,5.2);rail(-20.6,6.3,-20.6,5.2);
+      for(let k=0;k<4;k++){const z=3.6+k*.9;Mg.put('b',.5,.012,.12,-28,.07,z,WHT,Math.PI/4);Mg.put('b',.5,.012,.12,-28,.07,z,WHT,-Math.PI/4);}// chevrons up the first leg
+      for(let k=0;k<4;k++){const x=-26.2+k*1.5;Mg.put('b',.5,.012,.12,x,.07,7.1,WHT,Math.PI/4+Math.PI/2);Mg.put('b',.5,.012,.12,x,.07,7.1,WHT,-Math.PI/4+Math.PI/2);}
+      B(2.6,.03,2.4,-19.2,.05,6.6,YEL);for(let q=0;q<5;q++)for(let r=0;r<2;r++)Mg.put('b',.5,.014,.5,-20.2+q*.5,.08,7.6+r*.5-.5,(q+r)%2?WHT:DK);
+      plane(2.4,.55,prqSign(['STAND HERE TO RACE'],512,110,'#ffd23a','#15171b',{edge:0}),-19.2,2.5,7.95,Math.PI);B(.12,2.3,.12,-18.2,0,8,DK);B(.12,2.3,.12,-20.2,0,8,DK);
+      /* the arch over the queue's mouth, facing the path */
+      for(const x of [-29.4,-26.6]){B(.5,4.6,.5,x,0,2.7,YEL);sol(x-.25,x+.25,2.45,2.95,4.6);}B(3.8,1.1,.6,-28,4.2,2.7,DK);
+      for(const [zz,ry] of [[2.38,Math.PI],[3.02,0]])plane(3.6,.9,prqSign(['SPROCKET SPEEDWAY','RACE HERE ▸'],512,128,'#15171b','#ffd23a',{edge:'#ff6a10'}),-28,4.75,zz,ry);
+      for(let k=0;k<8;k++)mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:k%2?0xffe08a:0xff6a10}),-29.7+k*.49,5.4,2.38);
+      /* a tall pylon you can see from down the path */
+      B(.7,7.5,.7,-31,0,1.2,OR);B(1.3,.5,1.3,-31,7.5,1.2,YW);for(const ry of [Math.PI/2,-Math.PI/2])plane(5.6,1.1,prqSign(['GO-KARTS'],512,100,'#ff6a10','#15171b',{edge:0}),-31+Math.sin(ry)*.37,5.2,1.2,ry);sol(-31.35,-30.65,.85,1.55,7.5);
+      for(let k=0;k<6;k++)for(let r=0;r<2;r++)Mg.put('b',.25,.25,.72,-31,6.2+k*.25,1.2+(r-.5)*.25,(k+r)%2?WHT:DK);}
     const kart=thrMini(2,ORG,1,.42);kart.visible=false;G.add(kart);
     const ghosts=[['THE KID',15.4,0xffe08a],['LEADFOOT LOU',16.1,0xff9ac0],["'FLAT-OUT' FRAN",16.8,0x5fd0ff]].map(([nm,vm,cl],i)=>{const g=thrMini(i%5,cl,i,.42);g.visible=false;G.add(g);return {g,nm,vm,d:0,o:0,v:0,ix:0};});
-    const idle=[];for(let q=0;q<4;q++){const g=thrMini((q*2)%5,[RED,BLU,YEL,0x2f8a4a][q],q+2,.42);g.position.set(-28+q*2.2,.06,2.4);g.rotation.y=Math.PI;G.add(g);idle.push(g);}
+    const idle=[];for(let q=0;q<5;q++){const g=thrMini((q*2)%5,[RED,BLU,YEL,0x2f8a4a,0xff6a10][q],q+2,.42);g.position.set(-25.6+q*1.75,.06,4.4);g.rotation.y=Math.PI/2;G.add(g);idle.push(g);}/* the karts waiting their turn, lined up beside the queue */
     S.kt={pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,best:+(()=>{try{return localStorage.getItem('wf_kart2')||0;}catch(e){return 0;}})()};}
   /* ============ BUMP CITY ============ */
   {const cx=12,cz=24,hw=10.5,hd=8.5;B(hw*2+1,.12,hd*2+1,cx,0,cz,0x2b2e33);B(hw*2-.4,.02,hd*2-.4,cx,.12,cz,0x6a6e74);for(const [w,d,x,z] of [[hw*2+1,.5,cx,cz-hd-.25],[hw*2+1,.5,cx,cz+hd+.25],[.5,hd*2+1,cx-hw-.25,cz],[.5,hd*2+1,cx+hw+.25,cz]]){B(w,.7,d,x,.12,z,RED);B(w+.04,.14,d+.04,x,.5,z,YEL);sol(x-w/2,x+w/2,z-d/2,z+d/2,.9);}
@@ -7464,14 +7478,14 @@ function thrFace(S,dx,dz){const c=Math.cos(S.v.ry),sn=Math.sin(S.v.ry);P.yaw=Mat
 function thrStart(S,kind){THR.on=kind;THR.S=S;THR.k={};THR.hold=false;THR.ly=0;THR.lp=0;THR.ca=null;THR.cu=null;for(const k in keys)keys[k]=false;try{sfxBell();}catch(e){}
   if(kind==='coaster'){const C=S.co;C.ph='go';C.v=0;C.d=0;C.said={};C.tk=0;rideSay('THE REEL THRILLER · keep your arms, legs and opinions inside the car');}
   if(kind==='bump'){const Bp=S.bp;Bp.ph='go';Bp.t=75;Bp.hits=0;Bp.got=0;Bp.bonus=0;Bp.gold=1+((Math.random()*7)|0);const c=Bp.cars[0];c.x=Bp.cx;c.z=Bp.cz+Bp.hd-1;c.a=Math.PI;c.vx=c.vz=0;rideSay('BUMP CITY · seventy-five seconds, no insurance. Hit everyone');}
-  if(kind==='kart'){const K=S.kt;const pl=kartAt(K,K.i0-4.5/K.ds,1.4);Object.assign(K,{x:pl.x,y:pl.y,z:pl.z,a:pl.a,vx:0,vz:0,ix:Math.round(K.i0-4.5/K.ds+K.N)%K.N,wheel:0,ph:'count',t:3.4,tot:0,cp:0,lapd:null,pp:0,bst:0,kick:0,rmb:false});kartNear(K,K);K.y=K.ty;K.kart.visible=true;THR.cy=null;
+  if(kind==='kart'){const K=S.kt;const pl=kartAt(K,K.i0-4.5/K.ds,1.4);Object.assign(K,{x:pl.x,y:pl.y,z:pl.z,a:pl.a,vx:0,vz:0,ix:Math.round(K.i0-4.5/K.ds+K.N)%K.N,wheel:0,ph:'count',t:3.4,tot:0,cp:0,lapd:null,pp:0,bst:0,kick:0,rmb:false,turbo:3,lc:0});kartNear(K,K);K.y=K.ty;K.kart.visible=true;THR.cy=null;
     K.ghosts.forEach((g,i)=>{g.d=i<2?0:-4.5;g.l0=g.lane=g.o=i===0?-1.4:i===1?1.4:-1.4;g.v=0;g.fin=0;g.wob=0;g.sw=0;g.g.visible=true;const p=kartAt(K,K.i0+g.d/K.ds,g.o);g.x=p.x;g.y=p.y;g.z=p.z;g.a=p.a;g.ix=K.i0;g.g.position.set(p.x,p.y,p.z);g.g.rotation.set(0,p.a,0);});
-    rideSay('SPROCKET SPEEDWAY · one long lap, three levels, against The Kid, Leadfoot Lou and Flat-Out Fran. Mouse to steer, left click go, right click stop');}
+    rideSay('SPROCKET SPEEDWAY · one long lap, three levels, against The Kid, Leadfoot Lou and Flat-Out Fran. Mouse to steer, left click go, right click stop, double-click for a turbo');}
   if(kind==='bowl'){const W=S.bw;W.rolls=[];W.f=0;W.b=0;bowlRack(S);W.ph='aim';W.st=0;W.aim=0;W.spin=0;W.pw=0;bowlBoard(S);rideSay('GUTTER PRESS LANES · ten frames. The pins have been warned');}}
 function thrExit(quiet){const S=THR.S,kind=THR.on;if(!kind)return;if(XR_K[kind]){xrExit(quiet);return;}THR.on=null;THR.quitT=performance.now();THR.endT=performance.now();thrHud(null);camera.up.set(0,1,0);thrFov();try{rbxTint('#000',0);}catch(e){}if(S&&S.bw)S.bw.cos=false;if(S&&S.bp){S.bp.goose.visible=false;}
   if(S){if(kind==='coaster'){const C=S.co;C.ph='idle';C.s=C.s0;C.v=0;thrPut(S,-15.5,-3.6,.05);thrFace(S,0,1);}
     if(kind==='bump'){S.bp.ph='idle';thrPut(S,S.bp.px,S.bp.pz+1.9,.05);thrFace(S,0,-1);}
-    if(kind==='kart'){const K=S.kt;K.ph='idle';K.kart.visible=false;K.ghosts.forEach(g=>g.g.visible=false);kartSnd(false,0,0,0);thrPut(S,-34,1,.05);thrFace(S,0,1);}
+    if(kind==='kart'){const K=S.kt;K.ph='idle';K.kart.visible=false;K.ghosts.forEach(g=>g.g.visible=false);kartSnd(false,0,0,0);thrPut(S,-23.5,7.1,.05);thrFace(S,-1,0);}
     if(kind==='bowl'){const W=S.bw;W.ph='idle';W.line.visible=false;W.ball.visible=false;thrPut(S,46,0,.1);thrFace(S,1,0);}}
   if(!quiet)toast('Back on your feet · click to look around');}
 /* ---------- bowling ---------- */
@@ -7570,7 +7584,7 @@ function kartSnd(on,v,thr,slip){try{const a=audio();if(!a)return;if(!KSND.g){con
     KSND.g.gain.setTargetAtTime(on?.028+(thr?.016:0):0,t,.12);KSND.sg.gain.setTargetAtTime(on?Math.min(.045,slip*.05):0,t,.05);KSND.bp.frequency.setTargetAtTime(1150+Math.random()*450,t,.04);}catch(e){}}
 function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghosts,fmt=thrFmt;
   const prog=o=>(((o.ix+(o.f||0)-K.i0)%K.N+K.N)%K.N)*K.ds;
-  if(K.ph==='count'){K.t-=dt;const n=Math.ceil(K.t);thrHud('<div class="big">'+(n>3?'READY':n>0?n:'GO')+'</div><div class="k">MOVE THE MOUSE to steer · LEFT CLICK gas · RIGHT CLICK brake · one long lap · X or ESC to pull in</div>');if(n!==K.cn){K.cn=n;try{n>0?sfxTick():sfxBell();}catch(e){}}
+  if(K.ph==='count'){K.t-=dt;const n=Math.ceil(K.t);thrHud('<div class="big">'+(n>3?'READY':n>0?n:'GO')+'</div><div class="k">MOVE THE MOUSE to steer · LEFT CLICK gas · RIGHT CLICK brake · DOUBLE-CLICK for a turbo (three) · one long lap · X or ESC to pull in</div>');if(n!==K.cn){K.cn=n;try{n>0?sfxTick():sfxBell();}catch(e){}}
     kartSnd(true,0,(THR.hold||k.KeyW)?1:0,0);if(K.t<=0){K.ph='race';K.tot=0;K.cp=0;}}
   else if(K.ph==='race'||K.ph==='done'){const race=K.ph==='race';K.tot+=race?dt:0;
     let gas=race&&(THR.hold||k.KeyW||k.ArrowUp)?1:0,brk=race?((K.rmb||k.KeyS||k.ArrowDown)?1:0):.5;const ks=((k.KeyA||k.ArrowLeft)?1:0)-((k.KeyD||k.ArrowRight)?1:0);
@@ -7615,11 +7629,13 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
         rideSay(pl===1?"FIRST! Flat-Out Fran demands a recount. $60 purse":pl===2?'Second. Fran sends her regards, from ahead. $20':pl===3?'Third. You beat The Kid. He is nine':'Fourth of four. The Kid is doing a little dance');try{leisEvent('kart');thrSlam(S,'kart');}catch(e){}}}
     const myD=K.ph==='done'?K.L+1:pd+(K.cp===2&&pr<.1?K.L:0),pos=1+A.filter(g=>(g.fin&&K.ph==='race')||g.d>myD).length;
     if(race){K.pt=(K.pt||0)-dt;if(K.pp&&pos!==K.pp&&K.tot>3&&K.pt<=0){K.pt=2.5;rideSay(pos<K.pp?R0(['Up to P'+pos+'. Check your mirrors. Forever','P'+pos+'. They will remember this']):R0(['Down to P'+pos+'. Somebody did not signal','P'+pos+'. That was not a friendly wave']));}K.pp=pos;
-      thrHud('<div>P<b>'+pos+'</b>/4 · <b>'+fmt(K.tot)+'</b> · '+Math.round(pr*100)+'% · '+Math.round(Math.abs(vf)*3.6)+' km/h'+(K.best?' · BEST '+fmt(K.best):'')+'</div><div class="k">MOUSE steers · LEFT gas · RIGHT brake · '+A.map(g=>g.nm.replace(/'/g,'')+(g.fin?' ✓':'')).join(' · ')+' · X or ESC to pull in</div>');}
+      thrHud('<div>P<b>'+pos+'</b>/4 · <b>'+fmt(K.tot)+'</b> · '+Math.round(pr*100)+'% · '+Math.round(Math.abs(vf)*3.6)+' km/h · TURBO '+('⚡'.repeat(K.turbo||0)||'—')+(K.best?' · BEST '+fmt(K.best):'')+'</div><div class="k">MOUSE steers · LEFT gas · RIGHT brake · DOUBLE-CLICK turbo · '+A.map(g=>g.nm.replace(/'/g,'')+(g.fin?' ✓':'')).join(' · ')+' · X or ESC to pull in</div>');}
     else{K.t-=dt;thrHud('<div class="big">P'+K.pl+' · '+fmt(K.tot)+'</div><div class="k">BEST '+fmt(K.best)+' · one lap, '+Math.round(K.L)+' m of orange plastic</div>');if(K.t<=0){kartSnd(false,0,0,0);thrExit(true);rideSay('Kart returned, mostly as issued');return;}}
     kartSnd(true,vf,gas,K.slip);}
   K.kart.position.set(K.x,K.y,K.z);K.kart.rotation.set(0,K.a,0);{const bk=K.BK[K.ix]||0;K.kart.rotateZ(Math.atan(bk));}const w=ffW(S.v,K.x,K.z);P.x=w[0];P.z=w[1];P.y=S.v.g+K.y+.3;P.vy=0;}
-addEventListener('mousedown',e=>{if(THR.on==='kart'&&THR.S&&e.button===2){THR.S.kt.rmb=true;e.preventDefault();}},true);
+addEventListener('mousedown',e=>{if(THR.on==='kart'&&THR.S&&e.button===2){THR.S.kt.rmb=true;e.preventDefault();}
+  /* double-click: a turbo, three a race */
+  if(THR.on==='kart'&&THR.S&&e.button===0){const K=THR.S.kt,now=performance.now();if(K.ph==='race'&&now-(K.lc||0)<330&&(K.turbo||0)>0){K.turbo--;K.bst=Math.max(K.bst||0,1.7);K.lc=0;try{sfxWhoosh();}catch(er){}rideSay(K.turbo?'TURBO! '+K.turbo+' left':'TURBO! That was the last one');}else K.lc=now;}},true);
 addEventListener('mouseup',e=>{if(e.button===2&&THR.S&&THR.S.kt)THR.S.kt.rmb=false;},true);
 addEventListener('contextmenu',e=>{if(THR.on==='kart')e.preventDefault();},true);
 /* ---------- the lot's tick, camera, mouse and keys ---------- */
@@ -7627,7 +7643,7 @@ function thrTick(dt){THR.v3=THR.v3||new THREE.Vector3();for(const [key,S] of THR
     const [lx,lz]=ffL(S.v,P.x,P.z),near=Math.abs(lx)<140&&Math.abs(lz)<120,mine=THR.on&&THR.S===S;if(!near&&!mine)continue;
     coTick(S,dt);bumpTick(S,dt,near);if(lx>40&&lx<82&&Math.abs(lz)<14)louTick(S,dt);if(mine){if(THR.on==='kart')kartTick(S,dt);else if(THR.on==='bowl')bowlTick(S,dt);}
     else if(!THR.on&&mode==='walk'&&performance.now()-(THR.endT||0)>3500&&!POOL.on&&!FTR.on){const at=(x,z,rx,rz)=>Math.abs(lx-x)<rx&&Math.abs(lz-z)<rz;
-      if(at(-20,-4.9,1.1,.85))thrStart(S,'coaster');else if(at(S.bp.px,S.bp.pz,1.1,.9))thrStart(S,'bump');else if(at(-34,2.6,1.1,.9))thrStart(S,'kart');else if(at(47.5,0,.9,.7))thrStart(S,'bowl');}}}
+      if(at(-20,-4.9,1.1,.85))thrStart(S,'coaster');else if(at(S.bp.px,S.bp.pz,1.1,.9))thrStart(S,'bump');else if(at(-19.2,6.6,1.1,1))thrStart(S,'kart');else if(at(47.5,0,.9,.7))thrStart(S,'bowl');}}}
 function thrCam(){if(XR_K[THR.on]){xrCam();return;}const S=THR.S;if(!S||!THR.on)return;const G=S.G,v=THR.v3,v2=THR.v4||(THR.v4=new THREE.Vector3());G.updateWorldMatrix(true,true);MAN.visible=false;
   if(THR.on==='coaster'){const car=S.co.train[0],cl=Math.cos(THR.lp);camera.position.copy(car.localToWorld(v.set(0,1.22,-.2)));car.localToWorld(v2.set(Math.sin(THR.ly)*cl*5,1.22+Math.sin(THR.lp)*5,-.2+Math.cos(THR.ly)*cl*5));THR.q=THR.q||new THREE.Quaternion();car.getWorldQuaternion(THR.q);camera.up.set(0,1,0).applyQuaternion(THR.q);camera.lookAt(v2);return;}
   camera.up.set(0,1,0);
@@ -8830,7 +8846,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 16:15',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 16:28',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
