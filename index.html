@@ -8862,7 +8862,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 17:22',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 17:28',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -18483,12 +18483,12 @@ function sefTick(dt){const now=performance.now()/1000;sefTargets.dt=dt;try{sefFi
     if(d.goal.job&&jobTarget()&&Math.hypot(jobTarget().x-d.x,jobTarget().z-d.z)<35&&GAME.job&&!GAME.job.undercut){GAME.job.undercut=true;sfxAlarm();toast('SpeedEFilm got to '+(jobTarget().name||'the drop')+' first · this job now pays 30% less');d.leave=true;}
     if(Math.hypot(d.x-P.x,d.z-P.z)>1400){scene.remove(d.g);SEF.list.splice(i,1);}}
   // guns
-  {const e=GUN.ext,es=e*e*(3-2*e);TURRET.T.rotation.y=GUN.yaw*es;TURRET.P2.rotation.x=GUN.pitch*es-(1-es)*.5;TURRET.T.position.y=.95+.8*es;TURRET.T.scale.set(1,Math.max(.05,es),1);TURRET.T.visible=e>.01&&(mode==='drive'||!!Bg.park);
+  {const e=GUN.ext,es=e*e*(3-2*e);TURRET.T.rotation.y=GUN.yaw*es;TURRET.P2.rotation.x=GUN.pitch*es-(1-es)*.5;TURRET.T.position.y=.95+.8*es;TURRET.T.scale.set(1,Math.max(.05,es),1);TURRET.T.visible=e>.01&&(mode==='drive'||!!Bg.park);GUN.fpk=(GUN.fpk||0)+(((GUN.armed&&e>.6&&mode==='drive'&&started)?1:0)-(GUN.fpk||0))*Math.min(1,dt*4);if(GUN.fpk<.002)GUN.fpk=0;
    if(GUN.armed&&!GUN.wasArmed)sfxTick();GUN.wasArmed=GUN.armed;}
   if(!GUN.firing){GUN.yaw*=Math.max(0,1-dt*1.5);for(const f of TURRET.fl)f.visible=false;}
-  if(GUN.firing)GUN.cd-=dt;else GUN.cd=Math.max(0,GUN.cd-dt);for(let shots=0;GUN.firing&&GUN.cd<=0&&shots<8;shots++){GUN.cd+=.075;GUN.side^=1;const f=TURRET.fl[GUN.side];f.visible=true;TURRET.fl[1-GUN.side].visible=false;f.scale.set(.2+Math.random()*.1,.2+Math.random()*.1,.4+Math.random()*.3);sfxGun();
+  if(GUN.firing)GUN.cd-=dt;else GUN.cd=Math.max(0,GUN.cd-dt);for(let shots=0;GUN.firing&&GUN.cd<=0&&shots<8;shots++){GUN.cd+=.075;GUN.side^=1;const f=TURRET.fl[GUN.side];f.visible=true;TURRET.fl[1-GUN.side].visible=false;{const q=1-.55*(GUN.fpk||0);f.scale.set((.2+Math.random()*.1)*q,(.2+Math.random()*.1)*q,(.4+Math.random()*.3)*q);}sfxGun();
     const yw=P.yaw+GUN.yaw,cp=Math.cos(GUN.pitch),dir=new THREE.Vector3(-Math.sin(yw)*cp,Math.sin(GUN.pitch),-Math.cos(yw)*cp).add(new THREE.Vector3((Math.random()-.5)*.02,(Math.random()-.5)*.02,(Math.random()-.5)*.02)).normalize();
-    const o=new THREE.Vector3();f.getWorldPosition(o);let best=null,bt=650;for(const d of SEF.list){if(d.dead)continue;const rx=d.x-o.x,ry=d.y-1-o.y,rz=d.z-o.z,t=rx*dir.x+ry*dir.y+rz*dir.z;if(t<0||t>bt)continue;
+    const o=new THREE.Vector3();f.getWorldPosition(o);{const c0=new THREE.Vector3();TURRET.P2.getWorldPosition(c0);c0.addScaledVector(dir,70);dir.copy(c0.sub(o).normalize());}let best=null,bt=650;for(const d of SEF.list){if(d.dead)continue;const rx=d.x-o.x,ry=d.y-1-o.y,rz=d.z-o.z,t=rx*dir.x+ry*dir.y+rz*dir.z;if(t<0||t>bt)continue;
       const px=rx-dir.x*t,py=ry-dir.y*t,pz=rz-dir.z*t;if(px*px+py*py+pz*pz<3.4*3.4){bt=t;best=d;}}
     const tr=new THREE.Mesh(unitBox,SEF_TR_M);tr.scale.set(.07,.07,6);tr.position.copy(o);tr.lookAt(o.clone().add(dir));SEF.tr.push({m:tr,o:o.clone(),dir,t:0,end:best?bt:400});scene.add(tr);
     if(best){best.hp--;best.hit=.06;best.everHit=true;if(best.hp<=0)sefKill(best);}}
@@ -19657,7 +19657,9 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
   {const on=mode==='drive'&&(night>.2||GA_ug===1||GA_ceil<Infinity);headL.intensity=on?Math.max(night,.6)*4:0;
    if(on){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);headL.position.set(P.x+fx*2.2,P.y+1.2,P.z+fz*2.2);headL.target.position.set(P.x+fx*26,P.y-1.5+Math.sin(Bg.pitch)*-20,P.z+fz*26);headL.target.updateMatrixWorld();}}
   if(mode==='drive'){if(!Bg.cam){buggy.position.set(P.x,P.y,P.z);buggy.rotation.set(0,P.yaw,0);camera.position.set(P.x+Math.sin(P.yaw)*9,P.y+3.5,P.z+Math.cos(P.yaw)*9);}else camera.position.copy(Bg.cam);
-    camera.lookAt(P.x,P.y+1.6,P.z);}
+    camera.lookAt(P.x,P.y+1.6,P.z);
+    if(GUN.fpk>0){const k=GUN.fpk,s=k*k*(3-2*k);buggy.updateMatrixWorld(true);const a=TURRET.P2.localToWorld(new THREE.Vector3(0,.66,-.1)),t=TURRET.P2.localToWorld(new THREE.Vector3(0,.5,-40)),lt=new THREE.Vector3(P.x,P.y+1.6,P.z).lerp(t,s);camera.position.lerp(a,s);camera.lookAt(lt);}
+    {const fp=GUN.fpk>.6;if(fp!==GUN.fpHid){GUN.fpHid=fp;for(const c of buggy.children)if(c!==TURRET.T){if(fp){c.userData.fpv=c.visible;c.visible=false;}else if(c.userData.fpv!==undefined){c.visible=c.userData.fpv;delete c.userData.fpv;}}}if(fp)MAN.visible=false;}}
   if(mode==='drive'){/* placed after the buggy's final pose for the frame, so he rides it exactly */MAN.visible=buggy.visible&&!MINE_NOW;// you, sat at the wheel of the buggy: head and shoulders showing over the cowl
     if(MAN.visible){buggy.updateMatrixWorld(true);/* the whole buggy, so the seat is where the buggy is this frame, not last frame */const v=new THREE.Vector3(-.35,1.44-.9*MAN_SC,.12);bBody.localToWorld(v);MAN.position.copy(v);bBody.getWorldQuaternion(MAN.quaternion);
       const U=MAN.userData;if(U.legs){U.hips.position.y=.9;U.hips.rotation.set(0,0,0);U.waist.rotation.set(.06,0,0);U.cans.visible=false;U.head.rotation.set(-.05,-(Bg.steer||0)*.3,0);
