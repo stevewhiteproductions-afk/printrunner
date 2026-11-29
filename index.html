@@ -8862,7 +8862,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 17:28',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 17:59',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -18483,7 +18483,7 @@ function sefTick(dt){const now=performance.now()/1000;sefTargets.dt=dt;try{sefFi
     if(d.goal.job&&jobTarget()&&Math.hypot(jobTarget().x-d.x,jobTarget().z-d.z)<35&&GAME.job&&!GAME.job.undercut){GAME.job.undercut=true;sfxAlarm();toast('SpeedEFilm got to '+(jobTarget().name||'the drop')+' first · this job now pays 30% less');d.leave=true;}
     if(Math.hypot(d.x-P.x,d.z-P.z)>1400){scene.remove(d.g);SEF.list.splice(i,1);}}
   // guns
-  {const e=GUN.ext,es=e*e*(3-2*e);TURRET.T.rotation.y=GUN.yaw*es;TURRET.P2.rotation.x=GUN.pitch*es-(1-es)*.5;TURRET.T.position.y=.95+.8*es;TURRET.T.scale.set(1,Math.max(.05,es),1);TURRET.T.visible=e>.01&&(mode==='drive'||!!Bg.park);GUN.fpk=(GUN.fpk||0)+(((GUN.armed&&e>.6&&mode==='drive'&&started)?1:0)-(GUN.fpk||0))*Math.min(1,dt*4);if(GUN.fpk<.002)GUN.fpk=0;
+  {const e=GUN.ext,es=e*e*(3-2*e);TURRET.T.rotation.y=GUN.yaw*es;TURRET.P2.rotation.x=GUN.pitch*es-(1-es)*.5;TURRET.T.position.y=.95+.8*es;TURRET.T.scale.set(1,Math.max(.05,es),1);TURRET.T.visible=e>.01&&(mode==='drive'||!!Bg.park);GUN.fpk=(GUN.fpk||0)+(((GUN.firing&&mode==='drive'&&started)?1:0)-(GUN.fpk||0))*Math.min(1,dt*(GUN.firing?5:3));if(GUN.fpk<.002)GUN.fpk=0;
    if(GUN.armed&&!GUN.wasArmed)sfxTick();GUN.wasArmed=GUN.armed;}
   if(!GUN.firing){GUN.yaw*=Math.max(0,1-dt*1.5);for(const f of TURRET.fl)f.visible=false;}
   if(GUN.firing)GUN.cd-=dt;else GUN.cd=Math.max(0,GUN.cd-dt);for(let shots=0;GUN.firing&&GUN.cd<=0&&shots<8;shots++){GUN.cd+=.075;GUN.side^=1;const f=TURRET.fl[GUN.side];f.visible=true;TURRET.fl[1-GUN.side].visible=false;{const q=1-.55*(GUN.fpk||0);f.scale.set((.2+Math.random()*.1)*q,(.2+Math.random()*.1)*q,(.4+Math.random()*.3)*q);}sfxGun();
