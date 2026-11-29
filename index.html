@@ -7400,7 +7400,8 @@ function thrBuild(v,group,X0,Z0,blds,addStaff){for(let i=BIGSOL.length-1;i>=0;i-
     /* the track itself: one strip, a cross-section swept along the line: outer wall, yellow-capped walls, yellow edge lines, orange deck */
     {const prof=[[-W-.25,-.3,ORD],[-W-.25,.55,YW],[-W,.55,OR],[-W,0,YW],[-W+.3,0,OR],[W-.3,0,YW],[W,0,OR],[W,.55,YW],[W+.25,.55,ORD],[W+.25,-.3,BLD],[-W-.25,-.3,0]],pos=[],col=[];
       const at=(i,o,h)=>{const p=P[i],t=T[i];return [p.x+t[1]*o,p.y+.08+o*BK[i]+h,p.z-t[0]*o];};
-      for(let i=0;i<N;i++){const j=(i+1)%N,sh=(i%10<5)?1:.93;for(let e=0;e<prof.length-1;e++){const [o0,h0,c0]=prof[e],[o1,h1]=prof[e+1],a=at(i,o0,h0),b=at(i,o1,h1),c=at(j,o1,h1),d=at(j,o0,h0);
+      const gap=i=>{const p=P[i];return p.x>-59.6&&p.x<-50.4&&p.z<16&&p.y<1;};
+      for(let i=0;i<N;i++){const j=(i+1)%N,sh=(i%10<5)?1:.93,gp=gap(i)&&gap(j);for(let e=0;e<prof.length-1;e++){if(gp&&e<3)continue;const [o0,h0,c0]=prof[e],[o1,h1]=prof[e+1],a=at(i,o0,h0),b=at(i,o1,h1),c=at(j,o1,h1),d=at(j,o0,h0);
           const cc=new THREE.Color(c0);const k=c0===OR?sh:1;for(const q of [a,b,c,a,c,d]){pos.push(q[0],q[1],q[2]);col.push(cc.r*k,cc.g*k,cc.b*k);}}}
       const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));tg.computeVertexNormals();
       const tm=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));tm.frustumCulled=false;G.add(tm);}
@@ -7423,25 +7424,38 @@ function thrBuild(v,group,X0,Z0,blds,addStaff){for(let i=BIGSOL.length-1;i>=0;i-
     /* boost pads */
     const pads=[[-44,7,60.4],[-40,24,21],[-62,0.1,11],[-6,19.4,58.8]].map(([x,y,z])=>{let b=0,bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(P[i].x-x,P[i].z-z)+Math.abs(P[i].y-y)*2;if(d<bd){bd=d;b=i;}}return b;});
     for(const pi of pads){const p=P[pi],t=T[pi],ry=Math.atan2(t[0],t[1]);for(let q=0;q<4;q++){const a=(q-1.5)*.7;Mg.put('b',2.6,.02,.3,p.x+t[0]*a,p.y+.11,p.z+t[1]*a,YW,ry,0,Math.atan(BK[pi]));}Mg.put('b',3.2,.012,3,p.x,p.y+.095,p.z,0x22a0ff,ry,0,Math.atan(BK[pi]));}
-    /* the way in: off the main path under a checkered arch, along a railed queue beside the waiting karts, to the loading pad */
-    {const RL=0xc8a050,PO=0xc8321f,rail=(x0,z0,x1,z1)=>{const L2=Math.hypot(x1-x0,z1-z0),ry=Math.atan2(x1-x0,z1-z0),n=Math.max(1,Math.round(L2/1.5));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,z=z0+(z1-z0)*k/n;C(.06,1,x,0,z,PO);C(.09,.06,x,1,z,RL);}
-        for(const y of [.95,.55])Mg.put('b',.06,.06,L2,(x0+x1)/2,y,(z0+z1)/2,RL,ry);sol(Math.min(x0,x1)-.05,Math.max(x0,x1)+.05,Math.min(z0,z1)-.05,Math.max(z0,z1)+.05,1.05);};
-      rail(-28.8,3,-28.8,7.9);rail(-27.2,3,-27.2,6.3);rail(-27.2,6.3,-20.6,6.3);rail(-28.8,7.9,-17.8,7.9);rail(-17.8,7.9,-17.8,5.2);rail(-20.6,6.3,-20.6,5.2);
-      for(let k=0;k<4;k++){const z=3.6+k*.9;Mg.put('b',.5,.012,.12,-28,.07,z,WHT,Math.PI/4);Mg.put('b',.5,.012,.12,-28,.07,z,WHT,-Math.PI/4);}// chevrons up the first leg
-      for(let k=0;k<4;k++){const x=-26.2+k*1.5;Mg.put('b',.5,.012,.12,x,.07,7.1,WHT,Math.PI/4+Math.PI/2);Mg.put('b',.5,.012,.12,x,.07,7.1,WHT,-Math.PI/4+Math.PI/2);}
-      B(2.6,.03,2.4,-19.2,.05,6.6,YEL);for(let q=0;q<5;q++)for(let r=0;r<2;r++)Mg.put('b',.5,.014,.5,-20.2+q*.5,.08,7.6+r*.5-.5,(q+r)%2?WHT:DK);
-      plane(2.4,.55,prqSign(['STAND HERE TO RACE'],512,110,'#ffd23a','#15171b',{edge:0}),-19.2,2.5,7.95,Math.PI);B(.12,2.3,.12,-18.2,0,8,DK);B(.12,2.3,.12,-20.2,0,8,DK);
-      /* the arch over the queue's mouth, facing the path */
-      for(const x of [-29.4,-26.6]){B(.5,4.6,.5,x,0,2.7,YEL);sol(x-.25,x+.25,2.45,2.95,4.6);}B(3.8,1.1,.6,-28,4.2,2.7,DK);
-      for(const [zz,ry] of [[2.38,Math.PI],[3.02,0]])plane(3.6,.9,prqSign(['SPROCKET SPEEDWAY','RACE HERE ▸'],512,128,'#15171b','#ffd23a',{edge:'#ff6a10'}),-28,4.75,zz,ry);
-      for(let k=0;k<8;k++)mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:k%2?0xffe08a:0xff6a10}),-29.7+k*.49,5.4,2.38);
-      /* a tall pylon you can see from down the path */
-      B(.7,7.5,.7,-31,0,1.2,OR);B(1.3,.5,1.3,-31,7.5,1.2,YW);for(const ry of [Math.PI/2,-Math.PI/2])plane(5.6,1.1,prqSign(['GO-KARTS'],512,100,'#ff6a10','#15171b',{edge:0}),-31+Math.sin(ry)*.37,5.2,1.2,ry);sol(-31.35,-30.65,.85,1.55,7.5);
-      for(let k=0;k<6;k++)for(let r=0;r<2;r++)Mg.put('b',.25,.25,.72,-31,6.2+k*.25,1.2+(r-.5)*.25,(k+r)%2?WHT:DK);}
+    /* the way in: a pylon by the path, an arch over the steps, and a raised loading platform right up against the start straight,
+       the flagman at its corner on the start line; beside it the pit bay, open to the track, where the karts wait their turn */
+    {const RL=0xc8a050,PO=0xc8321f,DECK=0x5a4a3c,rail=(x0,z0,x1,z1,y0=0)=>{const L2=Math.hypot(x1-x0,z1-z0),ry=Math.atan2(x1-x0,z1-z0),n=Math.max(1,Math.round(L2/1.4));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,z=z0+(z1-z0)*k/n;C(.06,1,x,y0,z,PO);C(.09,.06,x,y0+1,z,RL);}
+        for(const y of [.95,.55])Mg.put('b',.06,.06,L2,(x0+x1)/2,y0+y,(z0+z1)/2,RL,ry);sol(Math.min(x0,x1)-.05,Math.max(x0,x1)+.05,Math.min(z0,z1)-.05,Math.max(z0,z1)+.05,y0+1.05);};
+      /* the platform: 0.9 m up, its north rail a hand's width from the track wall */
+      B(11,.9,4.2,-43.5,0,6.5,DECK);B(11.1,.05,4.3,-43.5,.88,6.5,0x8a6a4a);sol(-49,-38,4.4,8.6,.9);for(let k=0;k<11;k++)B(.04,.012,4.2,-48.5+k,.93,6.5,0x3a2e24);
+      for(let k=0;k<3;k++){B(3,.3*(k+1),.6,-43.5,0,2.9+k*.6,DECK);B(3.02,.03,.62,-43.5,.3*(k+1)-.02,2.9+k*.6,YW);sol(-45,-42,2.6+k*.6,3.2+k*.6,.3*(k+1));}
+      rail(-49,8.5,-38.1,8.5,.9);rail(-49,4.45,-49,8.5,.9);rail(-38.1,4.45,-38.1,8.5,.9);rail(-49,4.45,-45.1,4.45,.9);rail(-41.9,4.45,-38.1,4.45,.9);rail(-45.1,2.6,-45.1,4.45,0);rail(-41.9,2.6,-41.9,4.45,0);
+      /* the loading pad at the platform's far end */
+      B(2.4,.03,2.4,-40.2,.9,6.4,YEL);for(let q=0;q<4;q++)for(let r=0;r<2;r++)Mg.put('b',.5,.014,.5,-41+q*.5+.25,.95,7.35+r*.5-.5,(q+r)%2?WHT:DK);
+      plane(2.6,.55,prqSign(['STAND HERE TO RACE'],512,110,'#ffd23a','#15171b',{edge:0}),-40.2,3.4,4.5,Math.PI);B(.12,2.7,.12,-41.4,.9,4.5,DK);B(.12,2.7,.12,-39,.9,4.5,DK);
+      /* the arch over the steps, facing the path */
+      for(const x of [-45.6,-41.4]){B(.5,4.6,.5,x,0,2.7,YEL);sol(x-.25,x+.25,2.45,2.95,4.6);}B(4.7,1.1,.6,-43.5,4.2,2.7,DK);
+      for(const [zz,ry] of [[2.38,Math.PI],[3.02,0]])plane(4.4,.9,prqSign(['SPROCKET SPEEDWAY','RACE HERE · UP THE STEPS'],512,128,'#15171b','#ffd23a',{edge:'#ff6a10'}),-43.5,4.75,zz,ry);
+      for(let k=0;k<9;k++)mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:k%2?0xffe08a:0xff6a10}),-45.5+k*.5,5.4,2.38);
+      /* the pylon, seen from down the path */
+      B(.7,7.5,.7,-37,0,1.9,OR);B(1.3,.5,1.3,-37,7.5,1.9,YW);for(const ry of [Math.PI/2,-Math.PI/2])plane(5.6,1.1,prqSign(['GO-KARTS'],512,100,'#ff6a10','#15171b',{edge:0}),-37+Math.sin(ry)*.37,5.2,1.9,ry);sol(-37.35,-36.65,1.55,2.25,7.5);
+      for(let k=0;k<6;k++)for(let r=0;r<2;r++)Mg.put('b',.25,.25,.72,-37,6.2+k*.25,1.9+(r-.5)*.25,(k+r)%2?WHT:DK);
+      /* the pit bay: tarmac with painted bays, open to the track through a gap in the wall */
+      B(10,.04,4.6,-55,0,5.6,0x2a2c30);for(let k=0;k<5;k++)Mg.put('b',.1,.012,3.6,-59.5+k*2.4,.06,5.6,WHT,-.45);rail(-60,3.2,-49.2,3.2);rail(-60,3.2,-60,7.4);
+      plane(3.4,.5,prqSign(['PIT · KARTS WAITING'],512,76,'#15171b','#ffd23a',{edge:0}),-55,2.2,3.15,Math.PI);B(.1,2.2,.1,-56.6,0,3.2,DK);B(.1,2.2,.1,-53.4,0,3.2,DK);
+      /* the flagman, on a little box at the platform's corner, square on the start line */
+      {const g=new THREE.Group();buildFigure(g,{jack:0xf2efe6,shirt:0xf2efe6,jean:0x15171b,cap:0x15171b,boot:0x15171b});const p0=P[i0],t0=T[i0];g.position.set(p0.x-t0[1]*(W+1.1)+t0[0]*.4,.9,p0.z+t0[0]*(W+1.1)+t0[1]*.4);if(g.position.x<-48.6)g.position.x=-48.4;g.position.z=Math.min(g.position.z,8.1);g.rotation.y=Math.PI*.85;G.add(g);
+        const U=g.userData,arm=U.arms&&U.arms[1],mk=(c)=>{const f=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.2,6),new THREE.MeshLambertMaterial({color:0xd8d0b0}));pole.position.y=-.95;f.add(pole);
+          const cl=new THREE.Mesh(new THREE.PlaneGeometry(.75,.5),c);cl.position.set(0,-1.3,.38);cl.rotation.y=Math.PI/2;f.add(cl);return f;};
+        const ck=document.createElement('canvas');ck.width=ck.height=64;{const x=ck.getContext('2d');for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#111':'#f4f4f4';x.fillRect(i*16,j*16,16,16);}}
+        const fg=mk(new THREE.MeshLambertMaterial({color:0x1fb84a,side:THREE.DoubleSide})),fc=mk(new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(ck),side:THREE.DoubleSide}));fc.visible=false;
+        const hold=arm&&(arm.el||arm.sh);if(hold){hold.add(fg);hold.add(fc);}else{g.add(fg);g.add(fc);}g.traverse(o=>o.frustumCulled=false);var FLAG={g,arm,fg,fc};}}
     const kart=thrMini(2,ORG,1,.42);kart.visible=false;G.add(kart);
     const ghosts=[['THE KID',15.4,0xffe08a],['LEADFOOT LOU',16.1,0xff9ac0],["'FLAT-OUT' FRAN",16.8,0x5fd0ff]].map(([nm,vm,cl],i)=>{const g=thrMini(i%5,cl,i,.42);g.visible=false;G.add(g);return {g,nm,vm,d:0,o:0,v:0,ix:0};});
-    const idle=[];for(let q=0;q<5;q++){const g=thrMini((q*2)%5,[RED,BLU,YEL,0x2f8a4a,0xff6a10][q],q+2,.42);g.position.set(-25.6+q*1.75,.06,4.4);g.rotation.y=Math.PI/2;G.add(g);idle.push(g);}/* the karts waiting their turn, lined up beside the queue */
-    S.kt={pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,best:+(()=>{try{return localStorage.getItem('wf_kart2')||0;}catch(e){return 0;}})()};}
+    const idle=[];for(let q=0;q<4;q++){const g=thrMini((q*2)%5,[RED,BLU,YEL,0x2f8a4a][q],q+2,.42);g.position.set(-58.3+q*2.4,.06,5.8);g.rotation.y=-.45;G.add(g);idle.push(g);}/* the karts waiting their turn, lined up beside the queue */
+    S.kt={flag:FLAG,pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,best:+(()=>{try{return localStorage.getItem('wf_kart2')||0;}catch(e){return 0;}})()};}
   /* ============ BUMP CITY ============ */
   {const cx=12,cz=24,hw=10.5,hd=8.5;B(hw*2+1,.12,hd*2+1,cx,0,cz,0x2b2e33);B(hw*2-.4,.02,hd*2-.4,cx,.12,cz,0x6a6e74);for(const [w,d,x,z] of [[hw*2+1,.5,cx,cz-hd-.25],[hw*2+1,.5,cx,cz+hd+.25],[.5,hd*2+1,cx-hw-.25,cz],[.5,hd*2+1,cx+hw+.25,cz]]){B(w,.7,d,x,.12,z,RED);B(w+.04,.14,d+.04,x,.5,z,YEL);sol(x-w/2,x+w/2,z-d/2,z+d/2,.9);}
     for(const sx of [-1,1])for(const sz of [-1,1])B(.4,5.4,.4,cx+sx*(hw+.25),0,cz+sz*(hd+.25),OLD);B(hw*2+2.6,.3,hd*2+2.6,cx,5.4,cz,BLU);for(let q=0;q<9;q++)B(hw*2+2.4,.06,.06,cx,5.36,cz-hd+q*hd/4,0x999999);
@@ -7485,7 +7499,7 @@ function thrStart(S,kind){THR.on=kind;THR.S=S;THR.k={};THR.hold=false;THR.ly=0;T
 function thrExit(quiet){const S=THR.S,kind=THR.on;if(!kind)return;if(XR_K[kind]){xrExit(quiet);return;}THR.on=null;THR.quitT=performance.now();THR.endT=performance.now();thrHud(null);camera.up.set(0,1,0);thrFov();try{rbxTint('#000',0);}catch(e){}if(S&&S.bw)S.bw.cos=false;if(S&&S.bp){S.bp.goose.visible=false;}
   if(S){if(kind==='coaster'){const C=S.co;C.ph='idle';C.s=C.s0;C.v=0;thrPut(S,-15.5,-3.6,.05);thrFace(S,0,1);}
     if(kind==='bump'){S.bp.ph='idle';thrPut(S,S.bp.px,S.bp.pz+1.9,.05);thrFace(S,0,-1);}
-    if(kind==='kart'){const K=S.kt;K.ph='idle';K.kart.visible=false;K.ghosts.forEach(g=>g.g.visible=false);kartSnd(false,0,0,0);thrPut(S,-23.5,7.1,.05);thrFace(S,-1,0);}
+    if(kind==='kart'){const K=S.kt;K.ph='idle';K.kart.visible=false;K.ghosts.forEach(g=>g.g.visible=false);kartSnd(false,0,0,0);try{const F=K.flag;if(F&&F.arm&&F.arm.sh){F.arm.sh.rotation.set(-.2,0,0);F.fg.visible=true;F.fc.visible=false;}}catch(e){}thrPut(S,-43.5,6.2,.9);thrFace(S,-1,0);}
     if(kind==='bowl'){const W=S.bw;W.ph='idle';W.line.visible=false;W.ball.visible=false;thrPut(S,46,0,.1);thrFace(S,1,0);}}
   if(!quiet)toast('Back on your feet · click to look around');}
 /* ---------- bowling ---------- */
@@ -7583,6 +7597,8 @@ function kartSnd(on,v,thr,slip){try{const a=audio();if(!a)return;if(!KSND.g){con
     const t=a.currentTime,f=46+Math.abs(v)*6.2+(thr?12:0);KSND.o1.frequency.setTargetAtTime(f,t,.07);KSND.o2.frequency.setTargetAtTime(f*.5+1.3,t,.07);KSND.lp.frequency.setTargetAtTime(420+Math.abs(v)*55+(thr?350:0),t,.1);
     KSND.g.gain.setTargetAtTime(on?.028+(thr?.016:0):0,t,.12);KSND.sg.gain.setTargetAtTime(on?Math.min(.045,slip*.05):0,t,.05);KSND.bp.frequency.setTargetAtTime(1150+Math.random()*450,t,.04);}catch(e){}}
 function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghosts,fmt=thrFmt;
+  {const F=K.flag;if(F&&F.arm&&F.arm.sh){const t=performance.now()/1000,AR=F.arm.sh;let sx=-.2,sz=0;if(K.ph==='count'){sx=-2.8+Math.sin(t*4)*.15;sz=Math.sin(t*2.5)*.15;}else if((K.ph==='race'&&K.tot<2.5)||K.ph==='done'){sx=-2.7+Math.sin(t*13)*.5;sz=Math.sin(t*8)*.45;}
+    AR.rotation.x+=(sx-AR.rotation.x)*Math.min(1,dt*12);AR.rotation.z+=(sz-AR.rotation.z)*Math.min(1,dt*12);F.fg.visible=K.ph!=='done';F.fc.visible=K.ph==='done';}}
   const prog=o=>(((o.ix+(o.f||0)-K.i0)%K.N+K.N)%K.N)*K.ds;
   if(K.ph==='count'){K.t-=dt;const n=Math.ceil(K.t);thrHud('<div class="big">'+(n>3?'READY':n>0?n:'GO')+'</div><div class="k">MOVE THE MOUSE to steer · LEFT CLICK gas · RIGHT CLICK brake · DOUBLE-CLICK for a turbo (three) · one long lap · X or ESC to pull in</div>');if(n!==K.cn){K.cn=n;try{n>0?sfxTick():sfxBell();}catch(e){}}
     kartSnd(true,0,(THR.hold||k.KeyW)?1:0,0);if(K.t<=0){K.ph='race';K.tot=0;K.cp=0;}}
@@ -7643,7 +7659,7 @@ function thrTick(dt){THR.v3=THR.v3||new THREE.Vector3();for(const [key,S] of THR
     const [lx,lz]=ffL(S.v,P.x,P.z),near=Math.abs(lx)<140&&Math.abs(lz)<120,mine=THR.on&&THR.S===S;if(!near&&!mine)continue;
     coTick(S,dt);bumpTick(S,dt,near);if(lx>40&&lx<82&&Math.abs(lz)<14)louTick(S,dt);if(mine){if(THR.on==='kart')kartTick(S,dt);else if(THR.on==='bowl')bowlTick(S,dt);}
     else if(!THR.on&&mode==='walk'&&performance.now()-(THR.endT||0)>3500&&!POOL.on&&!FTR.on){const at=(x,z,rx,rz)=>Math.abs(lx-x)<rx&&Math.abs(lz-z)<rz;
-      if(at(-20,-4.9,1.1,.85))thrStart(S,'coaster');else if(at(S.bp.px,S.bp.pz,1.1,.9))thrStart(S,'bump');else if(at(-19.2,6.6,1.1,1))thrStart(S,'kart');else if(at(47.5,0,.9,.7))thrStart(S,'bowl');}}}
+      if(at(-20,-4.9,1.1,.85))thrStart(S,'coaster');else if(at(S.bp.px,S.bp.pz,1.1,.9))thrStart(S,'bump');else if(at(-40.2,6.4,1.1,1)&&P.y>S.v.g+.6)thrStart(S,'kart');else if(at(47.5,0,.9,.7))thrStart(S,'bowl');}}}
 function thrCam(){if(XR_K[THR.on]){xrCam();return;}const S=THR.S;if(!S||!THR.on)return;const G=S.G,v=THR.v3,v2=THR.v4||(THR.v4=new THREE.Vector3());G.updateWorldMatrix(true,true);MAN.visible=false;
   if(THR.on==='coaster'){const car=S.co.train[0],cl=Math.cos(THR.lp);camera.position.copy(car.localToWorld(v.set(0,1.22,-.2)));car.localToWorld(v2.set(Math.sin(THR.ly)*cl*5,1.22+Math.sin(THR.lp)*5,-.2+Math.cos(THR.ly)*cl*5));THR.q=THR.q||new THREE.Quaternion();car.getWorldQuaternion(THR.q);camera.up.set(0,1,0).applyQuaternion(THR.q);camera.lookAt(v2);return;}
   camera.up.set(0,1,0);
@@ -8846,7 +8862,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 16:28',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 16:32',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
