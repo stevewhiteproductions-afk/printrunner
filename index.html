@@ -17639,7 +17639,7 @@ function jobLiteral(j,dt){padBuild();if(!j.pad)j.pad=jobPadAt(j);const pd=j.pad,
   const show=dP<600;PAD.g.visible=show;if(show){PAD.g.position.set(pd.x,pd.y,pd.z);const k=.85+Math.sin(now*4)*.15;PAD.ring.scale.set(k,k,k);PAD.col.material.opacity=(.07+Math.sin(now*2.2)*.03)*Math.min(1,.35+dP/12);/* fainter up close so it doesn't white out the view */PAD.disc.material.opacity=.2+Math.sin(now*4)*.08;if(PAD.rack){PAD.rack.rotation.y=Math.atan2(P.x-pd.x,P.z-pd.z);PAD.arrow.position.y=2.1+Math.sin(now*3.2)*.14;PAD.arrow.rotation.y=now*2.2;const want=j.stage===0?0:1;if(PAD.signK!==want){PAD.signK=want;PAD.sign.material.map=PAD.signT[want];PAD.sign.material.needsUpdate=true;}}}
   const busy=XF.some(x=>!x.end),slow=mode==='drive'&&Math.abs(Bg.v)<4&&!Bg.fly,hint=m=>{if(!j.hintT||GAME.clock-j.hintT>14){j.hintT=GAME.clock;toast(m);}};
   if(j.stage===0){if(mode==='drive'&&dP<90&&slow)hint('Park, hop out (V) and walk to the glowing spot to pick up '+j.film);
-    if(mode==='walk'&&!busy&&dP<((jobTarget()||{}).key==='studio'?2.1:1.2)&&Math.abs(P.y-pd.y)<2.2){j.stage=1;j.hand='hands';j.xfIn=true;j.pad=null;setDestination(j.to.x,j.to.z,j.to.name);try{sfxBell();}catch(e){}
+    if(mode==='walk'&&!busy&&dP<((jobTarget()||{}).key==='studio'?2.1:1.6)&&Math.abs(P.y-pd.y)<2.2){j.stage=1;j.hand='hands';j.xfIn=true;j.pad=null;setDestination(j.to.x,j.to.z,j.to.name);try{sfxBell();}catch(e){}
       xfStart(new THREE.Vector3(pd.x,pd.y+.9,pd.z),handsAt,n,()=>{j.xfIn=false;});toast('Got '+j.film+' · carry '+(n>1?'them':'it')+' back to the buggy and load '+(n>1?'them':'it')+' in the back');}
     return;}
   // stage 1: in your hands, or riding in the back
@@ -17649,7 +17649,8 @@ function jobLiteral(j,dt){padBuild();if(!j.pad)j.pad=jobPadAt(j);const pd=j.pad,
   if(j.hand==='hands'&&dR<1.7&&dP>45){j.xfIn=true;xfStart(handsAt(),()=>rear,n,()=>{j.hand='car';j.xfIn=false;toast('Loaded in the back · drive it to '+j.to.name);});return;}
   if(j.hand==='car'&&dR<1.7&&dP<=200){j.hand='hands';j.xfIn=true;xfStart(rear,handsAt,n,()=>{j.xfIn=false;});toast('Print in hand · walk it to the glowing spot');return;}
   if(j.hand==='car'&&dR>=1.7&&dP<12)hint('The print is still in the back of the buggy · go back and lift it out');
-  if(j.hand==='hands'&&dP<1.2&&Math.abs(P.y-pd.y)<2.2){const spot=new THREE.Vector3(pd.x,pd.y+.6,pd.z);j.xfIn=true;xfStart(handsAt(),()=>spot,n,null,5);
+  if(j.hand==='hands'&&dP<12&&dP>=1.6)hint('Walk right up to the PRINT RETURN rack · the print sets down by itself');
+  if(j.hand==='hands'&&dP<1.6&&Math.abs(P.y-pd.y)<2.2){const spot=new THREE.Vector3(pd.x,pd.y+.6,pd.z);j.xfIn=true;xfStart(handsAt(),()=>spot,n,null,5);
     let pay=j.pay;const late=j.deadline!==null&&GAME.clock>j.deadline;if(late)pay=Math.round(pay*.5);else if(j.deadline!==null)pay=Math.round(pay*1.25);if(j.undercut)pay=Math.round(pay*.7);if(j.pdmg){pay=Math.round(pay*(1-j.pdmg/100));const pd=Math.round(j.pdmg);setTimeout(()=>toast('Scratched print · the audience noticed · '+pd+'% less'),1800);}
     GAME.lastTo=j.to.name;GAME.money+=pay;GAME.done++;if(j.to.key)GAME.rep[j.to.key]=(GAME.rep[j.to.key]||0)+1;GAME.job=null;clearRoute();gameSave();PAD.g.visible=false;try{sfxTill();}catch(e){}
     toast((late?'Late · the crowd waited · ':j.deadline!==null?'Right on time · ':'Delivered · ')+j.film+' · +'+money(pay));}}
@@ -17848,8 +17849,8 @@ function exfTick(dt){if(EXF.neg){EXF.neg.map.offset.y-=dt*1.7;EXF.pos.map.offset
 // prints: collected on foot from a theater's projection booth, paid for at any film exchange
 function printTick(dt){if(!started)return;const now=performance.now()/1000;
   for(const d of [...thBuilt.values(),...dibBuilt.values()]){const av=thAvail(d.t);for(const m of d.cans)m.visible=av;if(!av)continue;d.cans[3].scale.set(1+Math.sin(now*3)*.12,1,1+Math.sin(now*3)*.12);
-    if(mode==='walk'&&Math.hypot(P.x-d.cx,P.z-d.cz)<1.4&&Math.abs(P.y-d.cy)<1.6){GAME.thDone[d.t.key]=GAME.clock;GAME.carry.push({film:d.t.film,from:d.t.name+' · '+d.t.city});GAME.carryHand=true;sfxBell();
-      toast('Prints collected · '+d.t.film+' · take them to any film exchange');}}
+    if(mode==='walk'&&Math.hypot(P.x-d.cx,P.z-d.cz)<1.4&&Math.abs(P.y-d.cy)<1.6){GAME.thDone[d.t.key]=GAME.clock;GAME.carry.push({film:d.t.film,from:d.t.name+' · '+d.t.city});sfxBell();
+      toast('Booth prints collected · '+d.t.film+' · they ride in the back of the rig until you stop at any film exchange');}}
   exaTick(dt);
   if(GAME.carry.length&&!EXA.run&&(mode==='walk'||(!Bg.fly&&!Bg.air&&Math.abs(Bg.v)<6))){if((GAME.exT=(GAME.exT||0)-dt)<=0){GAME.exT=.4;
     // near an exchange (its own building, or the corner where there is none): the cans go across to the loading dock by themselves
@@ -17866,7 +17867,7 @@ function sfxTill(){const a=audio();if(!a)return;const t=a.currentTime;for(const 
   v.gain.setValueAtTime(.0001,t+d);v.gain.exponentialRampToValueAtTime(g,t+d+.01);v.gain.exponentialRampToValueAtTime(.0001,t+d+.6);o.connect(v).connect(a.destination);o.start(t+d);o.stop(t+d+.7);}
   const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.12,a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3);n.buffer=b;const v=a.createGain();v.gain.value=.15;n.connect(v).connect(a.destination);n.start(t);}
 const CARCANS={g:null,m:[],drops:[]};
-function carryShow(){if(!GAME.carry.length)return false;if(mode==='drive'){GAME.carryHand=false;return false;}if(GAME.carryHand)return true;const now=performance.now();if(!carryShow.t||now-carryShow.t>500){carryShow.t=now;try{carryShow.near=exchList(P.x,P.z,90).length>0;}catch(e){carryShow.near=false;}}return carryShow.near;}
+function carryShow(){const J=GAME.job;if(J&&J.hand==='hands'&&mode==='walk')return true;if(!GAME.carry.length)return false;if(mode==='drive'){GAME.carryHand=false;return false;}if(GAME.carryHand)return true;const now=performance.now();if(!carryShow.t||now-carryShow.t>500){carryShow.t=now;try{carryShow.near=exchList(P.x,P.z,90).length>0;}catch(e){carryShow.near=false;}}return carryShow.near;}
 function carCanCount(){const j=GAME.job;return Math.min(6,(GAME.carryHand?0:GAME.carry.length)+(j&&j.stage===1&&j.hand!=='hands'&&!j.xfIn?(j.kind==='reels'?2:1):0));}
 function carCanSlot(i){return [(i%2?.62:-.62),.925,1.12+Math.floor(i/2)*.23];}// left, right, then back along the deck
 function carCansTick(dt){if(!CARCANS.g){CARCANS.g=new THREE.Group();bBody.add(CARCANS.g);for(let i=0;i<6;i++){const c=filmCase(false);c.scale.setScalar(.9);c.position.set(...carCanSlot(i));CARCANS.g.add(c);CARCANS.m.push(c);}}
