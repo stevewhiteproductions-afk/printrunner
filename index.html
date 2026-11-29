@@ -2104,9 +2104,12 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     lb(-4.05,-3.85,.4,1.9,0,3.4,[.7,.75,.8],0);lb(3.85,4.05,.4,1.9,0,3.4,[.7,.75,.8],0);
     // lobby: long concession counter on the left, the booth stair along the back wall, the hallway door in the middle
     lb(-10.25,-8.75,4.72,5.38,0,.98,ACC,1);lb(-6.65,-5.15,4.72,5.38,0,.98,ACC,1);lb(-8.75,-6.65,5.1,5.38,0,.98,ACC,1);/* solid either side; the candy case sits in the middle */{const cs=concBuild({L:5.5,back:1.55,ends:true,star:true,ch:HT-.2,R:2.1,seed:t.i&7}),[x,z]=thW(t,-7.7,5.05);cs.position.set(x-X0,g,z-Z0);cs.rotation.y=ryw;group.add(cs);}{const [x,z]=thW(t,-6.8,6.25);addStaff({jack:0xb3202a,shirt:0xf2efe6,jean:0x23262b,cap:0xb3202a},'counter',x,g,z,ryw+Math.PI);}mesh(new THREE.PlaneGeometry(5,1.3),menuTexMat,-7.7,3.1,4.38,ryw);lb(-10.2,-5.2,4.42,4.5,2.4,3.8,DARK,0);
-    {const RS=4.6/22,SC=[.36,.37,.4],RL=[.75,.78,.82];for(let k=0;k<10;k++){const w0=3+k*.54,h=RS*(k+1);lb(9.4,11,w0,w0+.56,0,h,SC,1);lb(9.32,9.4,w0,w0+.08,h,h+1,RL,0);}
-      lb(9.4,11,8.4,10,0,RS*11,SC,1);lb(9.32,9.4,8.32,8.4,RS*11,RS*11+1,RL,0);
-      for(let k=0;k<11;k++){const u1=9.4-k*6.4/11,h=RS*(12+k);lb(u1-6.4/11-.02,u1,8.4,10,0,h,SC,1);lb(u1-.08,u1,8.32,8.4,h,h+1,RL,0);}}
+    {const RS=4.6/22,SC=[.36,.37,.4],RL=[.75,.78,.82],NOS=[.9,.62,.2],sol=(u0,u1,w0,w1,top)=>{const [ax,az]=thW(t,u0,w0),[bx2,bz2]=thW(t,u1,w1);blds.push({x0:Math.min(ax,bx2),x1:Math.max(ax,bx2),z0:Math.min(az,bz2),z1:Math.max(az,bz2),top:g+top});};
+      for(let k=0;k<10;k++){const w0=3+k*.54,h=RS*(k+1);lb(9.4,11,w0,w0+.56,0,h,SC,0);lb(9.4,11,w0-.02,w0+.04,h-.03,h+.01,NOS,0);lb(9.32,9.4,w0,w0+.08,h,h+1,RL,0);}
+      lb(9.4,11,8.4,10,0,RS*11,SC,0);lb(9.32,9.4,8.32,8.4,RS*11,RS*11+1,RL,0);
+      for(let k=0;k<11;k++){const u1=9.4-k*6.4/11,h=RS*(12+k);lb(u1-6.4/11-.02,u1,8.4,10,0,h,SC,0);lb(u1-.04,u1+.02,8.4,10,h-.03,h+.01,NOS,0);lb(u1-.08,u1,8.32,8.4,h,h+1,RL,0);}
+      const N1=40;for(let i=0;i<N1;i++){const a=3+i*5.4/N1;sol(9.4,11,a,a+5.4/N1+.01,RS*10*(i+1)/N1);}sol(9.4,11,8.4,10,RS*11);
+      const N2=44;for(let i=0;i<N2;i++){const a=9.4-i*6.4/N2;sol(a-6.4/N2-.01,a,8.4,10,RS*11+(4.6-RS*11)*(i+1)/N2);}}
     mesh(new THREE.PlaneGeometry(2.6,.8),boothSignMat[0],7.6,3.3,2.7,ryw);{const [x,z]=thW(t,-6.6,LW-.1),tv=arcTv(0,1);tv.position.set(x-X0,g+3.1,z-Z0);tv.rotation.y=ryw;tv.scale.setScalar(1.15);group.add(tv);}// a lobby TV running the town's adslb(-7.3,-4.7,7.92,8,3.6,3.7,DARK,0);
     // booth: a long slab over the hallway (and a landing over the lobby's back), walls with a port toward each screen
     lb(-3,3,8.4,D-.4,4.4,4.6,SLAB,1,4.4);lb(-3,3,8.4,D-.4,4.6,4.62,[.24,.26,.32],0);
@@ -2164,9 +2167,27 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     // floors at the building's own level (solid, so steps and ramps never catch you), and the pavement out front
     lb(-11,11,.4,LW,-1,.05,CARP,1);lb(-11,11,LW,D-.4,-1,.05,[.2,.05,.06],1);lb(-11.4,11.4,-3,.4,-1,.05,[.62,.6,.56],1);
     // marquee over the doors, lit underneath, with the bill on three sides; the blade sign above
+    const pion=!t.grand;
+    if(pion){const WH=new THREE.MeshLambertMaterial({color:0xf4f2ec}),BK=new THREE.MeshLambertMaterial({color:0x141416}),R=1.05,cyl=(r,h,m,u,y,w)=>mesh(new THREE.CylinderGeometry(r,r,h,24),m,u,y,w,ryw);
+      lb(-5.2,5.2,-4.2,0,4.3,6.6,[.96,.95,.92],0);for(const sd of [-1,1]){cyl(R,2.3,WH,sd*5.2,5.45,-3.15);lb(sd>0?5.2:-6.25,sd>0?6.25:-5.2,-3.15,0,4.3,6.6,[.96,.95,.92],0);}
+      for(const y of [4.62,5.98,6.42]){lb(-5.2,5.2,-4.24,-4.2,y-.1,y+.1,[.08,.08,.09],0);for(const sd of [-1,1]){cyl(R+.03,.2,BK,sd*5.2,y,-3.15);lb(sd>0?6.25:-6.29,sd>0?6.29:-6.25,-3.15,0,y-.1,y+.1,[.08,.08,.09],0);}}
+      lb(-5.4,5.4,-4.3,0,6.6,6.75,[.08,.08,.09],0);
+      {const mm=marqueeTex(t);mesh(new THREE.PlaneGeometry(10.2,1.1),mm,0,5.3,-4.27,ryw);mesh(new THREE.PlaneGeometry(10.2,1.1),mm,0,5.3,-4.17,ryw+Math.PI);mesh(new THREE.PlaneGeometry(3,1.1),mm,-6.31,5.3,-1.6,ryw+Math.PI/2);mesh(new THREE.PlaneGeometry(3,1.1),mm,6.31,5.3,-1.6,ryw-Math.PI/2);}
+      {if(!window.__pionBulb){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#3a2a10';x.fillRect(0,0,512,256);for(let i=0;i<32;i++)for(let j=0;j<16;j++){const gx=8+i*16,gy=8+j*16,gr=x.createRadialGradient(gx,gy,0,gx,gy,7);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.4,'#ffd56a');gr.addColorStop(1,'rgba(255,170,40,0)');x.fillStyle=gr;x.fillRect(gx-8,gy-8,16,16);}
+          const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2,1);window.__pionBulb=new THREE.MeshBasicMaterial({map:tx,fog:false,side:THREE.DoubleSide});}
+        const ub=mesh(new THREE.PlaneGeometry(12.4,4.15),window.__pionBulb,0,4.28,-2.1,ryw);ub.rotation.x=0;ub.rotateX(Math.PI/2);}
+      {if(!window.__pionBooth){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#0e0e10';x.fillRect(0,0,512,256);x.fillStyle='#f4f2ec';
+          for(let k=0;k<8;k++){const cx=32+k*64;if(k%2===0){x.fillRect(cx-18,18,36,100);x.fillStyle='#9aa6b0';x.fillRect(cx-14,22,28,92);x.fillStyle='#f4f2ec';}
+            for(let r=0;r<3;r++)for(let s=0;s<2;s++){const sx=cx-14+s*28,sy=150+r*34;x.beginPath();for(let p=0;p<10;p++){const a=-Math.PI/2+p*Math.PI/5,rr=p%2?4:9;x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr);}x.fill();}}
+          window.__pionBooth=new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)});}
+        const tb=mesh(new THREE.CylinderGeometry(.78,.78,2.5,8),window.__pionBooth,1.9,1.25,-1.2,ryw);mesh(new THREE.CylinderGeometry(.86,.86,.14,8),BK,1.9,2.55,-1.2,ryw);mesh(new THREE.CylinderGeometry(.86,.86,.1,8),BK,1.9,.05,-1.2,ryw);
+        const [bx2,bz2]=thW(t,1.9,-1.2);blds.push({x0:bx2-.6,x1:bx2+.6,z0:bz2-.6,z1:bz2+.6,top:g+2.6});}
+      {const sg=document.createElement('canvas');sg.width=256;sg.height=64;const x=sg.getContext('2d');x.fillStyle='#141416';x.fillRect(0,0,256,64);x.fillStyle='#ffd56a';x.font='700 40px Georgia,serif';x.textAlign='center';x.fillText(String(1914+(t.i*7+t.j*3&15)),128,46);
+        mesh(new THREE.PlaneGeometry(1.6,.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sg),fog:false}),-1.8,3.9,-.05,ryw);}}
+    else{
     lb(-6,6,-4.2,0,4.3,6.3,DARK,0);lb(-6.2,6.2,-4.4,0,6.3,6.6,GOLD,0);mesh(unitBox,lampHeadMat,0,4.25,-2.1,ryw,11.8,.04,4);
     {const mm=marqueeTex(t);mesh(new THREE.PlaneGeometry(11.6,1.9),mm,0,5.3,-4.17,ryw+Math.PI);mesh(new THREE.PlaneGeometry(11.6,1.9),mm,0,5.3,-4.27,ryw);
-      mesh(new THREE.PlaneGeometry(4,1.9),mm,-6.02,5.3,-2.1,ryw+Math.PI/2);mesh(new THREE.PlaneGeometry(4,1.9),mm,6.02,5.3,-2.1,ryw-Math.PI/2);}
+      mesh(new THREE.PlaneGeometry(4,1.9),mm,-6.02,5.3,-2.1,ryw+Math.PI/2);mesh(new THREE.PlaneGeometry(4,1.9),mm,6.02,5.3,-2.1,ryw-Math.PI/2);}}
     lb(-.35,.35,-2.2,0,6.6,16.5,[.5,.08,.1],0);{const bm=bladeTex(t);bm.side=THREE.FrontSide;mesh(new THREE.PlaneGeometry(1.9,9.4),bm,-.37,11.6,-1.15,Math.atan2(-t.ux,-t.uz));mesh(new THREE.PlaneGeometry(1.9,9.4),bm,.37,11.6,-1.15,Math.atan2(t.ux,t.uz));}
     mesh(ballGeo,tubeMat('#ffd23f'),0,17,-1.1,ryw,.45,.45,.45);
     {let k=Math.floor(hash2(t.i*5+1,t.j*3+2)*POSTERS.length);for(const [u,sc] of (t.grand?[[-4.3,1],[4.3,1]]:[[-8.4,1.3],[-4.3,1],[4.3,1],[8.4,1.3]])){const [x,z]=thW(t,u,-.08);posterCase(x,z,g+.8,ryw,k++,sc);}
@@ -2211,17 +2232,37 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
       if(g+36>maxH)maxH=g+36;}
     lb(-3.05,-2.85,.4,1.9,0,3.4,GOLD,0);lb(2.85,3.05,.4,1.9,0,3.4,GOLD,0);// doors swung open (not solid)
     // open staircase up the right-hand side as you come in, with a railing; a sign points the way from the doors
-    {const RS=5/22,SC=[.34,.2,.14];for(let k=0;k<10;k++){const u1=-3.6-k*.49,h=RS*(k+1);lb(u1-.51,u1,.4,2,0,h,SC,1);lb(u1-.08,u1,2,2.08,h,h+1,GOLD,0);}
-      lb(-10.7,-8.5,.4,2,0,RS*11,SC,1);lb(-8.52,-8.42,2,2.08,RS*11,RS*11+1,GOLD,0);
-      for(let k=0;k<11;k++){const w0=2+k*5/11,h=RS*(12+k);lb(-10.7,-8.5,w0,w0+5/11+.02,0,h,SC,1);lb(-8.52,-8.42,w0,w0+.08,h,h+1,GOLD,0);}}
-    {const [ax,az]=thW(t,-8.47,2),[bx2,bz2]=thW(t,-8.47,7),L2=Math.hypot(bx2-ax,bz2-az),m=new THREE.Mesh(unitBox,new THREE.MeshLambertMaterial({color:0xc79a42}));
-      m.position.set((ax+bx2)/2-X0,g+(5*12/22+5)/2+1,(az+bz2)/2-Z0);m.scale.set(.1,.1,Math.hypot(L2,5*10/22));m.lookAt(bx2-X0,g+5+1,bz2-Z0);m.frustumCulled=false;group.add(m);}
+    /* the booth stair: stone treads with a red runner and brass stair rods, brass balusters and rails, newel posts with globe lamps, sconces up
+       the wall. Underfoot it is a smooth climb: the solid part is fine slices, so you walk straight up instead of catching on each step */
+    {const RS=5/22,SC=[.34,.2,.14],RUN=[.62,.08,.1],BR=[.85,.66,.3],NOS=[.86,.82,.74],sol=(u0,u1,w0,w1,top)=>{const [ax,az]=thW(t,u0,w0),[bx2,bz2]=thW(t,u1,w1);blds.push({x0:Math.min(ax,bx2),x1:Math.max(ax,bx2),z0:Math.min(az,bz2),z1:Math.max(az,bz2),top:g+top});};
+      for(let k=0;k<10;k++){const u1=-3.6-k*.49,h=RS*(k+1);lb(u1-.51,u1,.4,2,0,h,SC,0);lb(u1-.51,u1+.02,.4,2,h-.04,h+.01,NOS,0);lb(u1-.51,u1,.72,1.68,h+.01,h+.025,RUN,0);lb(u1-.06,u1-.03,.72,1.68,h+.025,h+.055,BR,0);lb(u1-.28,u1-.23,1.93,1.99,h,h+.95,BR,0);}
+      lb(-10.7,-8.5,.4,2,0,RS*11,SC,0);lb(-10.7,-8.5,.4,2,RS*11-.04,RS*11+.01,NOS,0);lb(-10.4,-8.8,.72,1.68,RS*11+.01,RS*11+.025,RUN,0);
+      for(let k=0;k<11;k++){const w0=2+k*5/11,h=RS*(12+k);lb(-10.7,-8.5,w0,w0+5/11+.02,0,h,SC,0);lb(-10.7,-8.5,w0-.02,w0+.03,h-.04,h+.01,NOS,0);lb(-10.25,-8.95,w0,w0+5/11,h+.01,h+.025,RUN,0);lb(-10.25,-8.95,w0+.02,w0+.05,h+.025,h+.055,BR,0);lb(-8.55,-8.49,w0+.2,w0+.26,h,h+.95,BR,0);}
+      const N1=40;for(let i=0;i<N1;i++){const a=-3.6-i*4.9/N1;sol(a-4.9/N1-.01,a,.4,2,RS*10*(i+1)/N1);}sol(-10.7,-8.5,.4,2,RS*11);
+      const N2=44;for(let i=0;i<N2;i++){const a=2+i*5/N2;sol(-10.7,-8.5,a,a+5/N2+.01,RS*11+(5-RS*11)*(i+1)/N2);}
+      {const [ax,az]=thW(t,-3.6,1.96),[bx2,bz2]=thW(t,-8.5,1.96),L2=Math.hypot(bx2-ax,bz2-az),m=new THREE.Mesh(unitBox,new THREE.MeshLambertMaterial({color:0xc79a42}));
+        m.position.set((ax+bx2)/2-X0,g+(RS+RS*10)/2+.95,(az+bz2)/2-Z0);m.scale.set(.1,.1,Math.hypot(L2,RS*9));m.lookAt(bx2-X0,g+RS*10+.95,bz2-Z0);m.frustumCulled=false;group.add(m);}
+      for(const [u,w,y] of [[-3.5,1.96,0],[-8.5,1.96,RS*11]]){lb(u-.11,u+.11,w-.11,w+.11,y,y+1.2,BR,0);lb(u-.15,u+.15,w-.15,w+.15,y+1.15,y+1.25,BR,0);mesh(ballGeo,tubeMat('#ffe6a0'),u,y+1.45,w,ryw,.2,.2,.2);}
+      for(const [u,w,y] of [[-5.2,.47,2.7],[-7.6,.47,3.4]])mesh(unitBox,lampHeadMat,u,y,w,ryw,.3,.4,.1);for(const [w,y] of [[3.4,4.6],[5.8,5.6]])mesh(unitBox,lampHeadMat,-10.95,y,w,ryw,.1,.4,.3);}
     mesh(new THREE.PlaneGeometry(2.6,.8),boothSignMat[0],-5,3.3,2.18,ryw);mesh(new THREE.PlaneGeometry(2.6,.8),boothSignMat[1],-5,3.3,2.22,ryw+Math.PI);lb(-6.3,-3.7,2.16,2.24,3.7,3.8,DARK,0);
     // the booth floor: a slab 5 m up over the back of the lobby, on one column; the concession stand stands underneath
     lb(-11,1.6,7,LW,4.7,5,SLAB,1,4.7);lb(-11,1.6,7,LW,5,5.02,CARP,0);{const [cx,cz]=thW(t,1.3,7.2);put(IC,cx,g,cz,.28,4.7,.28,GOLD);cols.t.push(cx,cz,.3,g+4.7,0);}
     for(const [u,w] of [[-7,8.5],[-3,8.5],[-7,12.5],[-3,12.5]])mesh(unitBox,lampHeadMat,u,4.66,w,ryw,1.6,.04,.6);
     lb(-7.85,-6.15,9.77,10.43,0,.98,[.36,.16,.1],1);lb(-3.85,-2.15,9.77,10.43,0,.98,[.36,.16,.1],1);lb(-6.15,-3.85,10.15,10.43,0,.98,[.36,.16,.1],1);{const cs=concBuild({L:6.1,back:1.5,ends:true,star:true,ch:4.7,R:1.5,seed:(t.j&7)+2}),[x,z]=thW(t,-5,10.1);cs.position.set(x-X0,g,z-Z0);cs.rotation.y=ryw;group.add(cs);}{const [x,z]=thW(t,-4.2,11.25);addStaff({jack:0x7a1420,shirt:0xf2efe6,jean:0x1d1d1d,hair:0x3a2618},'counter',x,g,z,ryw+Math.PI);}
     mesh(new THREE.PlaneGeometry(6,1.5),menuTexMat,-5,3.4,11.95,ryw);
+    /* the lobby dressed up: a crystal chandelier, gilt pilasters with sconces and mirrors down the right-hand wall, crown moulding, a gold border
+       in the carpet, red velvet settees, potted palms by the auditorium doors and velvet ropes for the queue */
+    {const BR=[.85,.66,.3],CRM=[.9,.86,.78],VEL=[.55,.06,.1],gm=new THREE.MeshLambertMaterial({color:0xc9a23a});
+      lb(5.47,5.53,5.47,5.53,9.9,12.5,BR,0);mesh(new THREE.CylinderGeometry(1.15,.55,.4,18,1,true),gm,5.5,9.7,5.5,ryw);mesh(new THREE.CylinderGeometry(.7,.3,.3,14,1,true),gm,5.5,10.2,5.5,ryw);
+      mesh(ballGeo,tubeMat('#fff3c8'),5.5,9.25,5.5,ryw,.42,.5,.42);for(let k=0;k<12;k++){const a=k/12*Math.PI*2;mesh(ballGeo,tubeMat(k%2?'#fff3c8':'#ffe08a'),5.5+Math.cos(a)*1.12,9.35,5.5+Math.sin(a)*1.12,ryw,.12,.2,.12);}
+      for(let k=0;k<8;k++){const a=k/8*Math.PI*2+.2;mesh(ballGeo,tubeMat('#dff4ff'),5.5+Math.cos(a)*.6,9.0,5.5+Math.sin(a)*.6,ryw,.07,.16,.07);}
+      for(const w of [1.8,5,8.2,11.4]){lb(10.55,11,w-.35,w+.35,0,11.4,CRM,0);lb(10.45,11,w-.45,w+.45,11.1,11.5,BR,0);lb(10.45,11,w-.45,w+.45,0,.4,BR,0);mesh(unitBox,lampHeadMat,10.45,3.6,w,ryw,.1,.45,.3);}
+      for(const w of [3.4,6.6,9.8]){lb(10.9,10.97,w-1.05,w+1.05,1.1,4.6,BR,0);lb(10.84,10.9,w-.95,w+.95,1.2,4.5,[.72,.8,.86],0);}
+      lb(-11,11,.4,.75,11.5,12,BR,0);lb(10.6,11,.4,LW,11.5,12,BR,0);lb(1.6,11,LW-.35,LW,11.5,12,BR,0);
+      lb(2.2,10.2,1,1.16,.05,.066,BR,0);lb(2.2,10.2,LW-1.4,LW-1.24,.05,.066,BR,0);lb(2.2,2.36,1,LW-1.24,.05,.066,BR,0);lb(10.04,10.2,1,LW-1.24,.05,.066,BR,0);
+      for(const w of [3.4,9.8]){lb(9.5,10.4,w-1,w+1,0,.45,VEL,1);lb(10.2,10.42,w-1,w+1,.45,1.15,VEL,0);lb(9.5,10.42,w-1.12,w-1,0,.75,BR,0);lb(9.5,10.42,w+1,w+1.12,0,.75,BR,0);}
+      for(const u of [3.2,8.8]){const w=LW-.7;lb(u-.32,u+.32,w-.32,w+.32,0,.62,[.62,.36,.22],1);lb(u-.05,u+.05,w-.05,w+.05,.6,1.7,[.42,.3,.18],0);mesh(ballGeo,new THREE.MeshLambertMaterial({color:0x3f7a3a}),u,2.05,w,ryw,.95,.45,.95);}
+      for(const u of [4.1,7.9]){for(const w of [10.6,12,13.4]){lb(u-.05,u+.05,w-.05,w+.05,0,.95,BR,0);mesh(ballGeo,gm,u,1,w,ryw,.09,.09,.09);}lb(u-.025,u+.025,10.6,13.4,.82,.88,VEL,0);}}
     // booth walls (above the slab only), the projector at the port, the print cans
     lb(-8.5,1.6,7,7.3,5,8.4,WALL,1,5);lb(1.3,1.6,7,LW,5,8.4,WALL,1,5);lb(-11,1.6,7,LW,8.4,8.6,SLAB,0);
     mesh(unitBox,lampHeadMat,-4.5,8.36,10.5,ryw,.8,.04,.8);
