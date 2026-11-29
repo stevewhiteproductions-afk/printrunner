@@ -4210,7 +4210,7 @@ const HINTS=[['v','V hops you out of the rig to walk around. Press V again to cl
  ['food','Hungry? H points you to the nearest Bun Voyage.',()=>true],
  ['esc','Esc frees the mouse and opens the menu. Click the game to grab the mouse again.',()=>true],
  ['repair','Damaged? K jets you to the HQ motor pool. Park on the glowing bay and the crew fixes you up.',()=>{const D=sefDmg();return D.glass+D.hood+D.wheels>0;}],
- ['snap','P takes a snapshot. N moves the clock on, from day to night and back.',()=>true]];
+ ['snap','P takes a snapshot. N moves the clock on, from day to night and back.',()=>true],['F2','Found a bug or have an idea? Press F2 any time to send a note to the developer.',()=>true]];
 function hintTick(dt){if(!started)return;if(HINT.t===null){let t=0;try{t=+(localStorage.getItem('wf_tipT')||0);}catch(e){}HINT.t=t;}if(!HINT.seen){let s={};try{s=JSON.parse(localStorage.getItem('wf_tips')||'{}');}catch(e){}HINT.seen=s;}
   if(HINT.t>300)return;if(!mapOpen&&!document.hidden)HINT.t+=dt;if((HINT.save+=dt)>5){HINT.save=0;try{localStorage.setItem('wf_tipT',String(HINT.t|0));}catch(e){}}
   if(HINT.show>0){HINT.show-=dt;if(HINT.show<=0&&HINT.el)HINT.el.classList.remove('on');return;}if(mapOpen||(PKT&&PKT.on))return;if((HINT.gap-=dt)>0)return;
@@ -8675,6 +8675,33 @@ function fcAmb(on,dt){const a=audio();if(!a)return;let B=MALL.fbed;
     else if(r<.9){try{gufLaugh(false);}catch(e){}}/* a table laughing */
     else{const os=a.createOscillator(),g=a.createGain();os.type='sine';os.frequency.setValueAtTime(220+Math.random()*80,t);os.frequency.linearRampToValueAtTime(180,t+.4);g.gain.setValueAtTime(.02,t);g.gain.linearRampToValueAtTime(0,t+.45);os.connect(g);g.connect(B.o);os.start(t);os.stop(t+.5);}/* someone calling an order */}}
 function fcAmbOff(){const B=MALL.fbed;if(!B)return;MALL.fbed=null;try{const a=audio();B.o.gain.setTargetAtTime(0,a.currentTime,.4);setTimeout(()=>{for(const L of B.L){try{L.s.stop();}catch(e){}}try{B.o.disconnect();}catch(e){}},2500);}catch(e){}}
+
+/* FEEDBACK NOTES: F2 opens a note box; Enter sends it (with build, nearest place, position, mode) to Steve's Google Doc */
+const FB={url:'https://script.google.com/macros/s/AKfycbzVY7up0GTfoRaF57xPoHuBjGj007wWraeLMD2nMzf245tKb5fPyNorQ6XPLkagba5y/exec',el:null,on:false,E:null};
+function fbWhere(){try{if(!MS.idx||!MS.at||Math.hypot(MS.at[0]-P.x,MS.at[1]-P.z)>400)msBuild();FB.E=MS.idx||[];let b=null,bd=1e9;for(const o of FB.E){if(o.x==null)continue;const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<bd){bd=d;b=o;}}return b?(b.n+(bd>60?' ('+Math.round(bd)+' m away)':'')):'';}catch(e){return '';}}
+function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textContent=`#fbBox{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}#fbBox.on{display:flex}
+#fbBox .c{width:min(520px,92vw);background:#16130e;border:2px solid #ffc65c;border-radius:12px;padding:16px 18px;font:500 14px/1.4 var(--mono,"IBM Plex Mono",monospace);color:#eef2ea;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#fbBox h3{margin:0 0 4px;font:800 18px/1 var(--display,"Barlow Condensed",sans-serif);letter-spacing:.12em;color:#ffc65c}#fbBox .w{opacity:.7;font-size:12px;margin-bottom:10px}
+#fbBox input,#fbBox textarea{width:100%;box-sizing:border-box;background:#0c0a07;color:#eef2ea;border:1px solid #6b5a33;border-radius:6px;padding:8px;font:inherit;margin-bottom:8px}#fbBox textarea{height:120px;resize:vertical}
+#fbBox .h{font-size:12px;opacity:.75}#fbBox .h.ok{color:#9fe39a;opacity:1}`;document.head.appendChild(st);
+  const d=document.createElement('div');d.id='fbBox';d.innerHTML='<div class="c"><h3>NOTE TO THE DEVELOPER</h3><div class="w"></div><input id="fbName" maxlength="40" placeholder="Your name (optional)"><textarea id="fbNote" maxlength="4000" placeholder="Bug, idea, critique… what happened?"></textarea><div class="h">Enter sends · Shift+Enter new line · Esc cancels</div></div>';document.body.appendChild(d);FB.el=d;
+  d.addEventListener('mousedown',e=>{if(e.target===d)fbClose();});}
+  for(const k in keys)keys[k]=false;try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}
+  FB.where=fbWhere();FB.el.querySelector('.w').textContent=(FB.where?FB.where+' · ':'')+Math.round(P.x)+', '+Math.round(P.z)+' · '+mode;
+  const n=FB.el.querySelector('#fbName');try{n.value=localStorage.getItem('pr_fbname')||'';}catch(e){}
+  const h=FB.el.querySelector('.h');h.className='h';h.textContent='Enter sends · Shift+Enter new line · Esc cancels';
+  FB.el.classList.add('on');FB.on=true;setTimeout(()=>FB.el.querySelector('#fbNote').focus(),0);}
+function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
+function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
+  try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 11:17',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  h.className='h';h.textContent='Sending…';
+  fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
+    .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
+addEventListener('keydown',e=>{
+  if(FB.on){e.stopPropagation();if(e.code==='Escape'){e.preventDefault();fbClose();}else if(e.code==='Enter'&&!e.shiftKey&&document.activeElement&&document.activeElement.id==='fbNote'){e.preventDefault();fbSend();}return;}
+  if(e.code==='F2'&&!e.repeat){e.preventDefault();e.stopPropagation();fbOpen();}},true);
+addEventListener('keyup',e=>{if(FB.on)e.stopPropagation();},true);
 
 addEventListener('keydown',e=>{if(!(e.code==='BracketRight'||e.code==='F8'||e.key===']')||e.repeat||!started)return;{const t=document.activeElement&&document.activeElement.tagName;if(t==='INPUT'||t==='TEXTAREA')return;}e.preventDefault();e.stopImmediatePropagation();
   try{if(mode!=='walk')setMode('walk',true);if(PKT.on!=='mall'){if(PKT.on)pktSwap('mall',PKT.back);else{const s={x:P.x,z:P.z,ry:0,g:P.y};pktEnter('mall',s,[P.x,P.z,P.y+.15]);}}
