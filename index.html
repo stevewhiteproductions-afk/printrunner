@@ -8694,7 +8694,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 11:17',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 11:24',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -16656,7 +16656,7 @@ function unstick(){Bg.hinted=false;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg
   for(let r=2;r<60;r+=2)for(let a=0;a<6.28;a+=.8){const x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r,g=groundAt(x,z,P.y+2),p={x,z};collide(p,g,1.2,false);
     if(Math.hypot(p.x-x,p.z-z)<.01&&Math.abs(g-P.y)<4&&g>FLOAT-1){P.x=x;P.z=z;P.y=g;P.yaw=Math.atan2(-(x-P.x)||-Math.cos(a),-(z-P.z)||-Math.sin(a));toast('Unstuck');return;}}}
 function toggleFly(){if(Bg.fly&&!Bg.landing){Bg.landing=true;toast('Landing');return;}if(GAME.broken){toast('Grounded · '+PARTS[GAME.broken.k].n);return;}if(GAME.fuelOn&&GAME.fuel<=0){toast('No fuel to fly');return;}
-  Bg.fly=true;Bg.hop=null;Bg.landing=false;Bg.air=true;Bg.vy=Math.max(Bg.vy,7);mouseClimb=0;Bg.alt=46;// lift off to about 150 ft and hold it
+  Bg.fly=true;Bg.hop=null;Bg.landing=false;Bg.air=true;CL.yaw=Math.atan2(Math.sin(CL.yaw),Math.cos(CL.yaw));CL.ret=true;CL.t=0;Bg.vy=Math.max(Bg.vy,7);mouseClimb=0;Bg.alt=46;// lift off to about 150 ft and hold it
   toast('Flying car · Space to land');}
 // flying: look ahead for buildings taller than us and bend around them, then settle back on the heading you chose
 function flyAvoid(dt,inp){Bg.avClear=Bg.avClear||1e9;if(Bg.course===undefined||inp>.15||Bg.v<4||Bg.landing){Bg.avClear=1e9;Bg.course=P.yaw;Bg.avOff=0;Bg.avT=0;if(inp>.15||Bg.v<4)return;}
@@ -16700,6 +16700,7 @@ function flyUpdate(dt){
   Bg.pitch+=(clamp(-Bg.thr*.16+Bg.vy*.004+(Bg.landing?0:climbIn*.22),-.28,.28)-Bg.pitch)*Math.min(1,dt*3);/* mouse forward noses up into a climb, back noses down into a dive, held to about 16 degrees */Bg.roll+=(Bg.yr*.18*Math.min(1,Math.abs(Bg.v)/20)-Bg.roll)*Math.min(1,dt*3);
   buggy.position.set(P.x,P.y+Math.sin(performance.now()*.003)*.08,P.z);buggy.rotation.set(Bg.pitch,P.yaw,Bg.roll);bBody.position.y=0;
   // chase camera, pulled back a little for flight
+  if(CL.ret){const k=1-Math.pow(.03,dt);CL.yaw-=CL.yaw*k;CL.pitch+=(-.12-CL.pitch)*k;if(Math.abs(CL.yaw)<.01&&Math.abs(CL.pitch+.12)<.01){CL.yaw=0;CL.pitch=-.12;CL.ret=false;}}
   const dist=11,cyaw=P.yaw+CL.yaw,cp=CL.pitch-.08;camT.set(P.x+Math.sin(cyaw)*dist*Math.cos(cp),P.y+3.4-Math.sin(cp)*dist,P.z+Math.cos(cyaw)*dist*Math.cos(cp));
   const cg=groundAt(camT.x,camT.z,P.y+1);camT.y=Math.max(camT.y,cg+1.2,FLOAT+1.4);if(!Bg.cam)Bg.cam=camT.clone();else Bg.cam.lerp(camT,Math.min(1,dt*4));
   {const lit=night>.2;tailMat.color.setRGB(lit?.85:.35,lit?.08:.04,lit?.06:.03);tailGlow.intensity=lit?.9:0;}}
