@@ -8694,7 +8694,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 11:24',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 15:12',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -20038,7 +20038,7 @@ function radioSave(){const cur=RADIO.busy&&RADIO.cur?[RADIO.cur]:[];RADIO.saved=
 function radioResume(){const q=RADIO.saved||[];RADIO.saved=null;return q;}
 function radioSpeak(it){RADIO.cur=it;const el=radioEl();el.querySelector('.tx').textContent=it.t;RADIO.busy=true;clearTimeout(RADIO.tm);const done=()=>{clearTimeout(RADIO.tm);RADIO.busy=false;RADIO.gap=.28;};
   const read=it.t.length*62+1300;let spoke=false;
-  if(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){if(!RADIO.cast)radioVoices();const c=RADIO.cast&&(RADIO.cast[it.r]||RADIO.cast.a1);if(c&&c.v){try{const u=new SpeechSynthesisUtterance(it.t.replace(/W N D R/g,'W, N, D, R').replace(/G[eu]rn\b/g,'Gurn').replace(/Blanston/g,'Blanstun').replace(/\bdurn\b/g,'dern'));u.voice=c.v;u.lang=c.v.lang;u.rate=c.rate*(it.f?1.4:1);u.pitch=c.pitch*(it.f?.92:1);u.volume=it.f?.8:1;u.onend=done;u.onerror=done;speechSynthesis.speak(u);spoke=true;RADIO.spoke=true;}catch(e){}}}
+  if(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){if(!RADIO.cast)radioVoices();const c=RADIO.cast&&(RADIO.cast[it.r]||RADIO.cast.a1);if(c&&c.v){try{const u=new SpeechSynthesisUtterance(it.t.replace(/W N D R/g,'W, N, D, R').replace(/G[eu]rn\b/g,'Gurn').replace(/Blanston/g,'Blanstun').replace(/\bcomptroller\b/gi,'comp troller').replace(/\bdurn\b/g,'dern'));u.voice=c.v;u.lang=c.v.lang;u.rate=c.rate*(it.f?1.4:1);u.pitch=c.pitch*(it.f?.92:1);u.volume=it.f?.8:1;u.onend=done;u.onerror=done;speechSynthesis.speak(u);spoke=true;RADIO.spoke=true;}catch(e){}}}
   RADIO.tm=setTimeout(done,spoke?read*2.2+4000:read);/* with no voice the line stays up long enough to read; with one, this is only a backstop */}
 function radioQuiet(){clearTimeout(RADIO.tm);RADIO.busy=false;radioBedKill();try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();}catch(e){}}
 /* the transistor: cream and teal, chrome grille, a dial and a telescopic aerial, in his left hand */
