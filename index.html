@@ -4050,7 +4050,7 @@ addEventListener('wheel',e=>{if(started&&mode==='walk'&&!mapOpen){e.preventDefau
   WFOV=clamp(WFOV*Math.exp(clamp(d/100,-1,1)*.08),14,110);lensFov();try{localStorage.setItem('wf-lens',WFOV.toFixed(1));}catch(e2){}
   toast('Lens '+Math.round(12/Math.tan(WFOV*Math.PI/360))+' mm');return;}
   if(!started||mode!=='drive'||mapOpen)return;e.preventDefault();
-  const d=e.deltaMode===1?e.deltaY*33:e.deltaY;if(steerMode==='easy'){bumpSpeed(-Math.sign(d));return;}wheelSteer=clamp(wheelSteer+clamp(d/100,-1,1)*.2,-1,1);lastWheel=performance.now();},{passive:false});
+  const d=e.deltaMode===1?e.deltaY*33:e.deltaY;if(steerMode==='easy'&&!Bg.fly&&!Bg.air&&Math.abs(Bg.v)<.8&&!(keys.KeyW||keys.ArrowUp||keys.KeyS||keys.ArrowDown)){CL.z=clamp((CL.z||1)*Math.exp(clamp(d/100,-1,1)*.12),.4,2.8);CL.t=performance.now();return;}if(steerMode==='easy'){bumpSpeed(-Math.sign(d));return;}wheelSteer=clamp(wheelSteer+clamp(d/100,-1,1)*.2,-1,1);lastWheel=performance.now();},{passive:false});
 // top speed setting in m/s: small steps when slow, bigger steps when fast
 function bumpSpeed(dir){const v=Bg.vset;Bg.vset=clamp(v+dir*Math.max(2.5,v*.09),5,Bg.hyper?417:167);Bg.vsetT=performance.now();}
 // second stage: hold the dial at 600 and the car at full speed for a couple of seconds and the dial opens up to 1,500 km/h (parts wear much faster up there)
@@ -7931,6 +7931,7 @@ function cineFilm(K,scr){cineFilmStop();const S={on:false,v:null,k:0,list:[],fi:
 function cineFilmTick(S,dt,vol){if(!S)return;if(S.on&&S.silent===null&&!S.v.muted){const v=S.v;if(v.currentTime>2+(S.unmT||0)){let has=null;
     if(typeof v.webkitAudioDecodedByteCount==='number')has=v.webkitAudioDecodedByteCount>0;else if(typeof v.mozHasAudio==='boolean')has=v.mozHasAudio;else if(v.audioTracks)has=v.audioTracks.length>0;
     S.silent=has!==true;if(S.silent)cinePiano(S);}}
+  if(S.silent&&S.on&&S.v&&!S.v.muted&&vidHasAudio(S.v)===true){S.silent=false;if(CINE_PIANO.S===S)cinePianoStop();}
   if(S.v)S.v.volume=vol;const PN=CINE_PIANO;if(PN.g&&PN.S===S){try{PN.g.gain.setTargetAtTime(vol*.22,PN.a.currentTime,.3);}catch(e){}cinePianoRun();}}
 /* ---- the house pianist, take two: old public-domain pieces played softly and correctly, one after another, with a pause between ----
    Bach's C major Prelude, Satie's first Gymnopédie, Beethoven's Für Elise, Pachelbel's Canon, Brahms' Lullaby. Events are [beat, midi, beats, velocity]. */
@@ -8514,10 +8515,12 @@ function townHwClear(x,z){const sv=[H_d,H_e,H_px,H_pz,H_s,H_tx,H_tz];let k=1;try
 
 /* the house pianist plays in every cinema: when the film on the shared screen turns out to be silent, the soft piano accompanies it,
    at the same level the film's sound would have (loud in the auditorium, faint outside, nothing from far away) */
+function vidHasAudio(v){if(typeof v.webkitAudioDecodedByteCount==='number')return v.webkitAudioDecodedByteCount>0;if(typeof v.mozHasAudio==='boolean')return v.mozHasAudio;if(v.audioTracks)return v.audioTracks.length>0;return null;}
 function cbmPianoTick(lv){const PN=CINE_PIANO,v=movie.video,mine=CBM.po&&PN.S===CBM.po;
   if(!v||PKT.on||!started){if(mine)cinePianoStop();return;}
-  if(CBM.pv!==v){CBM.pv=v;CBM.silent=null;if(mine)cinePianoStop();CBM.po={};}
+  if(CBM.pv!==v||CBM.src!==v.currentSrc){CBM.pv=v;CBM.src=v.currentSrc;CBM.silent=null;if(mine)cinePianoStop();CBM.po={};}
   if(CBM.silent===null&&v.currentTime>2.5&&!v.paused){let has=null;if(typeof v.webkitAudioDecodedByteCount==='number')has=v.webkitAudioDecodedByteCount>0;else if(typeof v.mozHasAudio==='boolean')has=v.mozHasAudio;else if(v.audioTracks)has=v.audioTracks.length>0;CBM.silent=has!==true;}
+  if(CBM.silent&&vidHasAudio(v)===true)CBM.silent=false;
   if(CBM.silent&&lv>.002&&!v.paused){if(PN.S!==CBM.po)cinePiano(CBM.po);if(PN.g&&PN.S===CBM.po){try{PN.g.gain.setTargetAtTime(lv*.22,PN.a.currentTime,.3);}catch(e){}cinePianoRun();}}
   else if(PN.S===CBM.po&&PN.g)cinePianoStop();}
 
@@ -8694,7 +8697,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 15:12',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 15:21',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -16656,7 +16659,7 @@ function unstick(){Bg.hinted=false;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg
   for(let r=2;r<60;r+=2)for(let a=0;a<6.28;a+=.8){const x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r,g=groundAt(x,z,P.y+2),p={x,z};collide(p,g,1.2,false);
     if(Math.hypot(p.x-x,p.z-z)<.01&&Math.abs(g-P.y)<4&&g>FLOAT-1){P.x=x;P.z=z;P.y=g;P.yaw=Math.atan2(-(x-P.x)||-Math.cos(a),-(z-P.z)||-Math.sin(a));toast('Unstuck');return;}}}
 function toggleFly(){if(Bg.fly&&!Bg.landing){Bg.landing=true;toast('Landing');return;}if(GAME.broken){toast('Grounded · '+PARTS[GAME.broken.k].n);return;}if(GAME.fuelOn&&GAME.fuel<=0){toast('No fuel to fly');return;}
-  Bg.fly=true;Bg.hop=null;Bg.landing=false;Bg.air=true;CL.yaw=Math.atan2(Math.sin(CL.yaw),Math.cos(CL.yaw));CL.ret=true;CL.t=0;Bg.vy=Math.max(Bg.vy,7);mouseClimb=0;Bg.alt=46;// lift off to about 150 ft and hold it
+  Bg.fly=true;Bg.hop=null;Bg.landing=false;Bg.air=true;CL.yaw=Math.atan2(Math.sin(CL.yaw),Math.cos(CL.yaw));CL.ret=true;CL.t=0;CL.z=1;Bg.vy=Math.max(Bg.vy,7);mouseClimb=0;Bg.alt=46;// lift off to about 150 ft and hold it
   toast('Flying car · Space to land');}
 // flying: look ahead for buildings taller than us and bend around them, then settle back on the heading you chose
 function flyAvoid(dt,inp){Bg.avClear=Bg.avClear||1e9;if(Bg.course===undefined||inp>.15||Bg.v<4||Bg.landing){Bg.avClear=1e9;Bg.course=P.yaw;Bg.avOff=0;Bg.avT=0;if(inp>.15||Bg.v<4)return;}
@@ -16839,8 +16842,8 @@ function driveUpdate(dt){if(Bg.fly){flyUpdate(dt);vehicleLook(dt);Bg.city=false;
   bBody.position.y=Bg.air?0:Math.sin(performance.now()*.03)*.02*Math.min(1,Math.abs(Bg.v)/10);
   Bg.spin-=Bg.v*dt/.55;for(const w of wheels){w.w.rotation.x=Bg.spin;if(w.front)w.piv.rotation.y=-Bg.steer*.5;}
   // chase camera
-  if(performance.now()-CL.t>1500){CL.yaw*=Math.pow(.15,dt);}
-  groundAt(P.x,P.z,P.y);const ugB=GA_ug===1;const inT=GA_ceil<Infinity,dist=ugB?6:inT?5.5:9,cyaw=P.yaw+CL.yaw,cp=CL.pitch;
+  if(performance.now()-CL.t>1500){CL.yaw*=Math.pow(.15,dt);}if(CL.z&&CL.z!==1&&Math.abs(Bg.v)>.8){CL.z+=(1-CL.z)*(1-Math.pow(.2,dt));if(Math.abs(CL.z-1)<.01)CL.z=1;}
+  groundAt(P.x,P.z,P.y);const ugB=GA_ug===1;const inT=GA_ceil<Infinity,dist=(ugB?6:inT?5.5:9)*(CL.z||1),cyaw=P.yaw+CL.yaw,cp=CL.pitch;
   camT.set(P.x+Math.sin(cyaw)*dist*Math.cos(cp),P.y+2.6-Math.sin(cp)*dist,P.z+Math.cos(cyaw)*dist*Math.cos(cp));
   if(ugB)camT.y=clamp(camT.y,P.y+1,P.y+UGH-.7);
   else{const cg=groundAt(camT.x,camT.z,P.y+1);camT.y=Math.max(camT.y,cg+1.2,FLOAT+1.4);if(GA_ceil<Infinity)camT.y=Math.min(camT.y,GA_ceil-.6);}
