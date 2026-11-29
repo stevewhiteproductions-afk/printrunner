@@ -8697,7 +8697,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 15:21',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 15:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -17775,7 +17775,7 @@ function reserveTank(){if(!GAME.fuelOn||GAME.fuel>.5)return false;const L=gasLis
   toast('Landed on reserve · '+need.toFixed(1)+' L · '+(st?fmtD(d)+' to '+gasName(st):'find a station'));gameSave();return true;}
 /* ---- the tow: a supersonic lifter drone screams in, hooks the buggy, hauls it up and goes like a bullet for the nearest gas station ---- */
 const TOW={on:false,ph:'',t:0,dr:null,st:null};
-function towDrone(){if(TOW.dr)return TOW.dr;const G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c}),add=(geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);G.add(o);return o;};
+function towDrone(){if(TOW.dr&&TOW.dr===TOW.deco){TOW.dr.G.visible=false;TOW.dr=TOW.dr0||null;if(TOW.ph==='leave')TOW.ph='';}if(TOW.dr)return TOW.dr;const G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c}),add=(geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);G.add(o);return o;};
   const BODY=new THREE.MeshPhongMaterial({color:0x2b2f36,shininess:90,specular:0x8899aa}),RED=L(0xd8261c),WHT=L(0xeeeeee),GLOW=new THREE.MeshBasicMaterial({color:0xffa040});
   {const f=new THREE.CylinderGeometry(.55,.75,6,12);f.rotateX(Math.PI/2);add(f,BODY,0,0,0);const n=new THREE.ConeGeometry(.55,3.2,12);n.rotateX(-Math.PI/2);add(n,BODY,0,0,-4.6);}
   {const s=new THREE.Shape();s.moveTo(0,-2.4);s.lineTo(4.6,2.6);s.lineTo(-4.6,2.6);s.closePath();const w=new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:false});w.rotateX(Math.PI/2);w.translate(0,.06,0);add(w,BODY,0,-.1,.3);}// delta wing
@@ -17810,12 +17810,13 @@ function towTick(dt){const D=TOW.dr;TOW.t+=dt;const t=TOW.t,car=new THREE.Vector
     if(u>=1){teleport(TOW.to.x,TOW.to.z,TOW.to.yaw);TOW.g=P.y;P.y=TOW.g+55;TOW.ph='drop';TOW.t=0;TOW.dir=new THREE.Vector3(-Math.sin(P.yaw),0,-Math.cos(P.yaw));towJet(1);}}
   else if(TOW.ph==='drop'){const u=clamp(t/2.2,0,1),e=u*u*(3-2*u);P.y=TOW.g+55*(1-e);dpos=hover(P.y);dyaw=P.yaw;camAt(14,5);
     if(u>=1){P.y=TOW.g;TOW.on=false;Bg.cam=null;TOW.ph='leave';TOW.t=0;TOW.lv=dpos.clone();D.cables.forEach(c=>c.scale.y=.01);sfxBoom();towJet(2);setTimeout(()=>towJet(0),1600);
-      if(!GAME.job)setDestination(TOW.st.x,TOW.st.z,gasName(TOW.st));toast('Dropped at '+gasName(TOW.st)+' · roll onto a pump to fill up');}}
+      if(TOW.mp){TOW.mp=null;MPB.st={ph:'snap',t:0,x0:P.x,z0:P.z,y0:P.yaw};toast('Set down on the repair bay · the crew is coming');}
+      else{if(!GAME.job)setDestination(TOW.st.x,TOW.st.z,gasName(TOW.st));toast('Dropped at '+gasName(TOW.st)+' · roll onto a pump to fill up');}}}
   if(dpos){D.G.position.copy(dpos);D.G.rotation.set(0,dyaw,0);}
   D.flame.scale.set(1,1,TOW.ph==='fly'||TOW.ph==='in'?1.6+Math.random()*.5:.6+Math.random()*.2);
   buggy.position.set(P.x,P.y,P.z);buggy.rotation.set(0,P.yaw,0);}
 function towAfter(dt){if(!TOW.dr||TOW.ph!=='leave')return;TOW.t+=dt;const D=TOW.dr,u=TOW.t;D.G.position.set(TOW.lv.x-Math.sin(D.G.rotation.y)*u*u*260,TOW.lv.y+u*u*120,TOW.lv.z-Math.cos(D.G.rotation.y)*u*u*260);D.cone.visible=u>.5;
-  if(u>3.5){D.G.visible=false;TOW.ph='';try{towJet(0);}catch(e){}}}
+  if(u>3.5){D.G.visible=false;TOW.ph='';try{towJet(0);}catch(e){}if(TOW.deco&&TOW.dr===TOW.deco){TOW.dr=TOW.dr0||null;}}}
 addEventListener('keydown',e=>{if(e.code==='KeyT'&&started&&!e.repeat&&document.activeElement.tagName!=='INPUT')tow();});
 // light shafts over wilderness stations, and over the place your job wants you next
 const beamColGeo=(()=>{const g=new THREE.CylinderGeometry(1,1,1,12,8,true);g.translate(0,.5,0);const p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const a=Math.pow(1-p.getY(i),1.4);c.push(a,a,a);}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g;})();
@@ -18168,20 +18169,46 @@ function mpWalk(H,c,lx,lz,dt,sp){const w=ffW(H,lx,lz),dx=w[0]-c.g.position.x,dz=
   const st=Math.min(d,sp*dt);c.g.position.x+=dx/d*st;c.g.position.z+=dz/d*st;c.g.rotation.y=Math.atan2(-dx,-dz);try{manPose(sp,dt,false,c.g);}catch(e){}return false;}
 function mpTick(dt,H,any){if(!H)return;mpBayBuild(H);const pulse=any?.65+.35*Math.sin(performance.now()/260):.35;for(const [m,o] of MPB.mats)m.opacity=o*pulse;if(MPB.col)MPB.col.visible=Math.hypot(camera.position.x-MPB.g.position.x,camera.position.z-MPB.g.position.z)>5;
   const S=MPB.st,F=mpFrame(H);
-  if(!S){if(any&&started&&mode==='drive'&&!Bg.fly&&Math.abs(Bg.v)<10&&Math.hypot(P.x-F.x,P.z-F.z)<6.5&&Math.abs(P.y-H.g)<3)MPB.st={ph:'snap',t:0,x0:P.x,z0:P.z,y0:P.yaw};return;}
+  if(!S){if(any&&started&&mode==='drive'&&!Bg.fly&&!TOW.on&&Math.abs(Bg.v)<10&&Math.hypot(P.x-F.x,P.z-F.z)<6.5&&Math.abs(P.y-H.g)<3)MPB.st={ph:'snap',t:0,x0:P.x,z0:P.z,y0:P.yaw};return;}
   S.t+=dt;const lock=()=>{P.x=F.x;P.z=F.z;Bg.v=0;let e=F.yaw-P.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));P.yaw+=e*Math.min(1,dt*6);};
   if(S.ph==='snap'){const u=Math.min(1,S.t/.9),k=u*u*(3-2*u);P.x=S.x0+(F.x-S.x0)*k;P.z=S.z0+(F.z-S.z0)*k;let e=F.yaw-S.y0;e=Math.atan2(Math.sin(e),Math.cos(e));P.yaw=S.y0+e*k;Bg.v=0;
-    if(u>=1){S.ph='in';S.t=0;MPB.crew=[[61.5,9.5,0,-2.7],[61.5,23.5,0,2.7],[60.5,12,3.1,-1.2],[44,24.8,-3.1,1.2]].map(([sx,sz,tx,tz])=>{const c=mpCrew(H,sx,sz);c.to=[MP_PAD[0]+tx,MP_PAD[1]+tz];return c;});toast('Repair bay · the crew is on its way');}return;}
+    if(u>=1){S.ph='in';S.t=0;MPB.crew=[[61.5,9.5,0,-2.7],[61.5,23.5,0,2.7],[60.5,12,3.1,-1.2],[44,24.8,-3.1,1.2]].map(([sx,sz,tx,tz])=>{const c=mpCrew(H,sx,sz);c.to=[MP_PAD[0]+tx*(Math.abs(tx)>2?(tx>0?1.24:1.05):1),MP_PAD[1]+(Math.abs(tz)>2?tz*.92:tz*.75)];return c;});toast('Repair bay · the crew is on its way');}return;}
   if(S.ph==='in'){lock();let all=true;for(const c of MPB.crew)if(!mpWalk(H,c,c.to[0],c.to[1],dt,3.2))all=false;if(all||S.t>9){S.ph='work';S.t=0;}return;}
   if(S.ph==='work'){lock();MPB.crew.forEach((c,i)=>{const w=ffW(H,MP_PAD[0],MP_PAD[1]),dx=w[0]-c.g.position.x,dz=w[1]-c.g.position.z;c.g.rotation.y=Math.atan2(-dx,-dz);try{manPose(0,dt,false,c.g);}catch(e){}
-      const U=c.g.userData,ph=S.t*9+i*2;if(U.arms)U.arms.forEach((A,k)=>{if(A.sh)A.sh.rotation.x=-1.1+Math.sin(ph+k*1.7)*.45;if(A.el)A.el.rotation.x=-.6+Math.sin(ph*1.3+k)*.3;});if(U.chest)U.chest.rotation.x=.25;
+      const U=c.g.userData,ph=S.t*9+i*2;if(U.arms)U.arms.forEach((A,k)=>{if(A.sh)A.sh.rotation.x=.95+Math.sin(ph+k*1.7)*.35;if(A.el)A.el.rotation.x=.55+Math.sin(ph*1.3+k)*.3;});if(U.chest)U.chest.rotation.x=.25;
       const on=Math.random()<.5;c.sp.visible=on;if(on){c.sp.position.set(c.g.position.x+dx*.3,H.g+.7+Math.random()*.5,c.g.position.z+dz*.3);c.sp.scale.setScalar(.6+Math.random()*1.4);}});
     if(Math.random()<dt*7){try{ttyTick(false);}catch(e){}}
     if(S.t>8.5){MPB.crew.forEach(c=>{c.sp.visible=false;const U=c.g.userData;if(U.chest)U.chest.rotation.x=0;});dmgRepair();S.ph='out';S.t=0;}return;}
   if(S.ph==='out'){let done=true;for(const c of MPB.crew){if(!mpWalk(H,c,c.home[0],c.home[1],dt,2.6))done=false;}if(done||S.t>10){for(const c of MPB.crew){scene.remove(c.g);scene.remove(c.sp);}MPB.crew=[];MPB.st=null;}}}
 /* K: when the rig is damaged, jet straight to the HQ motor pool and onto the repair bay */
+function decoDrone(){if(TOW.deco)return TOW.deco;const G=new THREE.Group(),add=(geo,m,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);G.add(o);return o;};
+  const CRM=new THREE.MeshPhongMaterial({color:0xeee3c8,shininess:70,specular:0x887766}),MAR=new THREE.MeshPhongMaterial({color:0x7a1622,shininess:60,specular:0x553333}),CHR=new THREE.MeshPhongMaterial({color:0xd8dde2,shininess:140,specular:0xffffff}),
+    GLS=new THREE.MeshPhongMaterial({color:0x1c2a38,shininess:120,specular:0x99bbdd}),GLOW=new THREE.MeshBasicMaterial({color:0xffc870}),sph=new THREE.SphereGeometry(1,24,16),cyl=new THREE.CylinderGeometry(1,1,1,20);
+  add(sph,CRM,0,0,0,0,0,0,1.25,1.05,5.2);add(sph,MAR,0,-.32,.2,0,0,0,1.18,.72,4.9);// teardrop fuselage, maroon belly
+  add(sph,GLS,0,.62,-2.4,0,0,0,.72,.42,1.5);add(sph,CHR,0,0,-5.05,0,0,0,.42,.42,.5);// cockpit canopy, chrome nose bullet
+  for(const y of [.18,.34,.5])for(const sd of [-1,1])add(new THREE.BoxGeometry(.03,.05,4.2),CHR,sd*1.14*Math.sqrt(1-y*y/1.1),y-.1,-.6);// speed lines
+  for(let k=0;k<4;k++)for(const sd of [-1,1])add(new THREE.CylinderGeometry(.16,.16,.05,14),GLOW,sd*1.17,.05,-1.6+k*.85,0,0,Math.PI/2);// portholes
+  {const s=new THREE.Shape();s.moveTo(0,0);s.quadraticCurveTo(5.4,.6,5.9,1.6);s.lineTo(5.6,1.9);s.quadraticCurveTo(3,1.3,0,1.9);s.closePath();
+    for(const sd of [-1,1]){const w=new THREE.ExtrudeGeometry(s,{depth:.14,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1});w.rotateX(Math.PI/2);if(sd<0)w.scale(-1,1,1);const m=add(w,CRM,0,-.2,-.4);
+      add(new THREE.BoxGeometry(5.2,.03,.16),MAR,sd*3.1,-.12,.7);// wing stripe
+      const pod=add(cyl,CHR,sd*3.4,-.42,.6,Math.PI/2,0,0,.42,2.6,.42);add(sph,CHR,sd*3.4,-.42,-.7,0,0,0,.42,.42,.6);add(new THREE.TorusGeometry(.38,.07,8,18),GLOW,sd*3.4,-.42,1.92);}}
+  {const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(2.2,0);s.quadraticCurveTo(2.6,1.8,3.4,3.1);s.lineTo(2.7,3.1);s.quadraticCurveTo(1.2,1.3,0,.8);s.closePath();
+    const f=new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:false});f.rotateY(-Math.PI/2);f.translate(.06,0,2.2);add(f,MAR,0,.5,0);
+    for(let k=0;k<5;k++){const a=-.2+k*.22;add(new THREE.BoxGeometry(.14,.04,1.3),CHR,0,1.4+Math.sin(a)*.6,3.1+Math.cos(a)*.5,a,0,0);}}// tail fin with a chrome sunburst
+  {const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='#7a1622';x.fillRect(0,0,128,64);x.strokeStyle='#e9d9a6';x.lineWidth=4;x.strokeRect(4,4,120,56);x.fillStyle='#f3e6bd';x.font='italic 800 40px Georgia,serif';x.textAlign='center';x.fillText('PR',64,46);
+    const m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)});for(const sd of [-1,1])add(new THREE.PlaneGeometry(1.2,.6),m,sd*1.24,.1,.9,0,sd*Math.PI/2);}
+  const flame=new THREE.Mesh(new THREE.ConeGeometry(.6,4.4,14,1,true),new THREE.MeshBasicMaterial({color:0xffb860,transparent:true,opacity:.65,blending:THREE.AdditiveBlending,depthWrite:false}));flame.geometry.rotateX(Math.PI/2);flame.geometry.translate(0,0,7.4);G.add(flame);
+  for(const sd of [-1,1]){const f2=new THREE.Mesh(new THREE.ConeGeometry(.32,2.6,10,1,true),flame.material);f2.geometry.rotateX(Math.PI/2);f2.geometry.translate(sd*3.4,-.42,3.3);flame.add(f2);f2.position.z=-7.4;f2.position.z=0;}
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(9,26,24,1,true),new THREE.MeshBasicMaterial({color:0xfff2d8,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));cone.geometry.rotateX(-Math.PI/2);cone.geometry.translate(0,0,8);G.add(cone);
+  const cables=[];for(const [x,z] of [[-.9,-1.2],[.9,-1.2],[-.9,1.2],[.9,1.2]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,5),CHR);c.geometry.translate(0,-.5,0);c.position.set(x,-.9,z);G.add(c);cables.push(c);}
+  G.traverse(o=>o.frustumCulled=false);G.visible=false;scene.add(G);return TOW.deco={G,flame,cone,cables};}
 function mpJet(){const D=sefDmg();if(D.glass+D.hood+D.wheels<=0){toast('No damage · nothing for the motor pool to fix');return;}const H=prqSite();if(!H){toast('The motor pool is not answering. Try again in a moment');return;}
-  if(MPB.st)return;loadShow('JETTING TO THE MOTOR POOL');setTimeout(()=>{try{if(mode!=='drive')setMode('drive',false);}catch(e){}Bg.fly=false;Bg.v=0;const F=mpFrame(H);teleport(F.x,F.z,F.yaw);MPB.st={ph:'snap',t:.85,x0:F.x,z0:F.z,y0:F.yaw};},60);}
+  if(MPB.st||TOW.on||(typeof REC!=='undefined'&&REC.on))return;try{if(mode!=='drive')setMode('drive',false);}catch(e){}if(mode!=='drive'){toast('Get in your rig first (V) · then K');return;}
+  const F=mpFrame(H),d=Math.hypot(F.x-P.x,F.z-P.z);if(d<12){Bg.fly=false;Bg.v=0;MPB.st={ph:'snap',t:0,x0:P.x,z0:P.z,y0:P.yaw};return;}
+  if(TOW.dr&&TOW.dr!==TOW.deco){TOW.dr.G.visible=false;TOW.dr0=TOW.dr;}if(TOW.ph==='leave'&&TOW.dr)TOW.dr.G.visible=false;TOW.ph='';
+  const Dd=decoDrone();TOW.dr=Dd;TOW.mp=H;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg.v=0;const dir=new THREE.Vector3(F.x-P.x,0,F.z-P.z).normalize();
+  Object.assign(TOW,{on:true,ph:'in',t:0,st:null,fee:0,to:{x:F.x,z:F.z,yaw:F.yaw},a:new THREE.Vector3(P.x,P.y,P.z),dir,d,yaw0:P.yaw,from:new THREE.Vector3(P.x-dir.x*1400,P.y+420,P.z-dir.z*1400)});
+  Dd.G.visible=true;Dd.cone.visible=true;Dd.cables.forEach(c=>c.scale.y=.01);try{towJet(2);}catch(e){}toast('Motor pool transport · on its way');}
 addEventListener('keydown',e=>{if(e.code!=='KeyK'||e.repeat||!started||mapOpen)return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName))return;if(typeof hdMenuOpen==='function'&&hdMenuOpen())return;e.preventDefault();mpJet();});
 function dmgTick(dt){const D=sefDmg(),any=D.glass+D.hood+D.wheels>0,el=dmgChip();try{mpTick(dt,prqSite(),any);}catch(e){if(!MPB.err){MPB.err=1;console.warn('motor pool',e);}}if((SEFF.chT=(SEFF.chT||0)-dt)<=0){SEFF.chT=.4;el.style.display=started&&mode==='drive'&&any?'block':'none';if(any)el.textContent='DAMAGE · '+[['WINDSCREEN',D.glass],['HOOD',D.hood],['WHEELS',D.wheels]].filter(q=>q[1]>0).map(q=>q[0]+' '+Math.round(q[1])+'%').join(' · ')+(D.glass>0?' · 0 = ROCKET GLASS $25':'')+' · K jets you to the motor pool';}
   const H=prqSite();if(!H||!any||!started){SEFF.mpT=0;return;}const [lx,lz]=ffL(H,P.x,P.z),inPool=lx>43&&lx<65.5&&lz>2.6&&lz<25.4&&Math.abs(P.y-H.g)<3;
