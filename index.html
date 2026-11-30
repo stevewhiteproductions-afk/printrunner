@@ -8914,11 +8914,11 @@ function mgtSpawn(kind,x,z){const W=mgtWall(x,z);if(!W)return false;const G=new 
     const wt=new THREE.Mesh(new THREE.CircleGeometry(.18,12),new THREE.MeshLambertMaterial({color:0x7ac0e8}));wt.rotation.x=-Math.PI/2;wt.position.set(bk.position.x,W.y+.33,bk.position.z);G.add(wt);
     S.suds=[];const sm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8});for(let i=0;i<14;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.05+Math.random()*.06,6,4),sm);p.position.set(W.fx+W.nx*.1+tx*(Math.random()-.5)*4,W.y+1+Math.random()*1.4,W.fz+W.nz*.1+tz*(Math.random()-.5)*4);G.add(p);S.suds.push(p);}}
   G.traverse(o=>{o.frustumCulled=false;});MGT[kind]=S;return true;}
-function mgtRoll(x,z){MGT.rolls=(MGT.rolls||0)+1;if(!started||mode!=='walk'||PKT.on)return;const r=Math.random(),k=r<1/100?'tag':r<2/100?'clean':null;if(!k||MGT[k])return;
+function mgtRoll(x,z){MGT.rolls=(MGT.rolls||0)+1;if(!started||!(mode==='walk'||(mode==='drive'&&!Bg.fly&&!Bg.air))||PKT.on)return;const r=Math.random(),k=r<1/8?'tag':r<2/8?'clean':null;if(!k||MGT[k])return;
   /* put it where you are about to look: a wall a little way ahead, else by the passer-by who tipped it */
   const f=camera.getWorldDirection(new THREE.Vector3()),fl=Math.hypot(f.x,f.z)||1;for(const d of [22,30,16,38]){if(mgtSpawn(k,P.x+f.x/fl*d,P.z+f.z/fl*d))return;}mgtSpawn(k,x,z);}
 /* every passer-by who comes within 25 m counts as someone you met */
-function mgtMeet(){if(typeof CITYW==='undefined'||!CITYW.on||mode!=='walk'||PKT.on)return;for(const p of CITYW.list){if(p.off||p.met)continue;if(Math.hypot(p.x-P.x,p.z-P.z)<25){p.met=1;mgtRoll(p.x,p.z);}}}
+function mgtMeet(){if(typeof CITYW==='undefined'||!CITYW.on||!(mode==='walk'||(mode==='drive'&&!Bg.fly&&!Bg.air))||PKT.on)return;for(const p of CITYW.list){if(p.off||p.met)continue;if(Math.hypot(p.x-P.x,p.z-P.z)<25){p.met=1;mgtRoll(p.x,p.z);}}}
 function mgtTick(dt){if((MGT.mt=(MGT.mt||0)-dt)<=0){MGT.mt=.5;try{mgtMeet();}catch(e){}}for(const k of ['tag','clean']){const S=MGT[k];if(!S)continue;const W=S.W;
     if(Math.hypot(P.x-W.fx,P.z-W.fz)>170||PKT.on){scene.remove(S.G);MGT[k]=null;continue;}
     S.t+=dt;const t=S.t;
