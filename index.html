@@ -19788,9 +19788,60 @@ function khintTick(dt){if((KHINT.t-=dt)>0)return;KHINT.t=.25;if(!KHINT.el){const
     add('F2','send a note');}
   const key=L.map(x=>x.join()).join('|');if(key!==KHINT.last){KHINT.last=key;KHINT.el.innerHTML=L.slice(0,6).map(([k,t,h])=>'<span'+(h?' class="hot"':'')+'><b>'+k+'</b>'+t+'</span>').join('');}
   KHINT.el.style.display=L.length?'flex':'none';if(L.length){let top=innerHeight-12;for(const id of ['speedo','hunger']){const e=document.getElementById(id);if(e&&!e.hidden&&getComputedStyle(e).display!=='none'){const r=e.getBoundingClientRect();if(r.height>0&&r.top>innerHeight*.4)top=Math.min(top,r.top);}}KHINT.el.style.bottom=(innerHeight-top+6)+'px';}}
+/* ---------- FOOTBRIDGES: here and there, where a river runs past a town, a walking path leads down to a pedestrian bridge over the water
+   and on to a path on the far bank. Erector-set steel: perforated girders in one bright primary colour per bridge, twin arches over the
+   deck tied down with hangers, braced overhead where they're tall enough, solid railings, bollards at each end so no car gets on. ---------- */
+const FBR={cells:new Map(),mats:{},t:0};
+const FBR_COL=[[0xd42a20,'THE RED BRIDGE'],[0x1f4fd0,'THE BLUE BRIDGE'],[0xf2c21b,'THE YELLOW BRIDGE']];
+function fbrMat(col){if(FBR.mats[col])return FBR.mats[col];if(!FBR.tex){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='rgba(0,0,0,0)';g.globalCompositeOperation='destination-out';g.beginPath();g.arc(32,32,12,0,7);g.fill();
+    g.globalCompositeOperation='source-over';g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=3;g.beginPath();g.arc(32,32,13.5,0,7);g.stroke();FBR.tex=new THREE.CanvasTexture(c);FBR.tex.wrapS=FBR.tex.wrapT=THREE.RepeatWrapping;}
+  return FBR.mats[col]=new THREE.MeshLambertMaterial({color:col,map:FBR.tex,alphaTest:.5,side:THREE.DoubleSide});}
+/* one perforated girder from a to b (holes every half metre along it) */
+function fbrBeam(G,a,b,w,h,col){const L=a.distanceTo(b);if(L<.05)return;const geo=new THREE.BoxGeometry(w,h,L),uv=geo.attributes.uv,n=L/.5;for(let i=0;i<8;i++)uv.setX(i,uv.getX(i)*n);for(let i=8;i<16;i++)uv.setY(i,uv.getY(i)*n);for(let i=0;i<16;i++){if(i<8)uv.setY(i,uv.getY(i)*Math.max(1,h/.3));else uv.setX(i,uv.getX(i)*Math.max(1,w/.3));}
+  const m=new THREE.Mesh(geo,fbrMat(col));m.position.copy(a).add(b).multiplyScalar(.5);m.lookAt(b);m.frustumCulled=false;G.add(m);}
+function fbrSite(ci,cj){const C=1000;for(let q=0;q<14;q++){const x=ci*C+120+hash2(ci*7+q,cj*13-q)*(C-240),z=cj*C+120+hash2(cj*11-q,ci*5+q*3)*(C-240);sample(x,z);if(!(S_rv>.5&&S_h<WATER-.3))continue;
+    const F=riverFrame(x,z),ax=F[0],az=F[1],ux=az,uz=-ax,cx=x+ux*F[2],cz=z+uz*F[2];/* the channel's middle */let c2x=cx,c2z=cz;{sample(cx,cz);if(!(S_rv>.5&&S_h<WATER-.3)){c2x=x-ux*F[2];c2z=z-uz*F[2];sample(c2x,c2z);if(!(S_rv>.5&&S_h<WATER-.3))continue;}}
+    const bank=sg=>{for(let d=1;d<70;d+=.5){const px=c2x+ux*d*sg,pz=c2z+uz*d*sg;sample(px,pz);if(S_h>WATER+.25&&!(S_rv>.5&&S_h<WATER)){const e=d+2.5,ex=c2x+ux*e*sg,ez=c2z+uz*e*sg;sample(ex,ez);return {d:e,g:S_h,x:ex,z:ez};}}return null;};
+    const A=bank(-1),B=bank(1);if(!A||!B||A.d+B.d>95||A.d+B.d<14||Math.abs(A.g-B.g)>5)continue;
+    let town=false;for(const E of [A,B])for(const r of [25,60,110]){sample(E.x+(E.x-c2x)/Math.hypot(E.x-c2x,E.z-c2z)*r,E.z+(E.z-c2z)/Math.hypot(E.x-c2x,E.z-c2z)*r);if(S_t>.35||S_c>.25)town=true;}if(!town)continue;
+    let road=false;for(let s=-180;s<=180&&!road;s+=5){sample(c2x+ax*s,c2z+az*s);if(S_br>-1e8||T_d<26)road=true;}for(const E of [A,B]){sample(E.x,E.z);if(T_d<7)road=true;}if(road)continue;/* nowhere near a road bridge */
+    if(hash2(ci*3+1,cj*3+2)>.7)continue;return {cx:c2x,cz:c2z,ux,uz,A,B,k:(hash2(ci,cj)*3)|0,key:ci+':'+cj};}return null;}
+function fbrBuild(S){const G=new THREE.Group(),src='fbr'+S.key,[col,name]=FBR_COL[S.k],Mg=prqMerger();G.position.set(S.cx,0,S.cz);G.rotation.y=Math.atan2(-S.uz,S.ux);scene.add(G);
+  const LA=S.A.d,LB=S.B.d,SP=LA+LB,yA=S.A.g+.18,yB=S.B.g+.18,rise=clamp(SP*.05,1.2,3.2),HW=1.55,AR=clamp(SP*.2,4.2,10);
+  const dy=x=>{const t=(x+LA)/SP;return yA+(yB-yA)*t+rise*Math.sin(Math.PI*clamp(t,0,1));},ay=x=>{const t=(x+LA)/SP;return dy(x)+AR*Math.sin(Math.PI*clamp(t,0,1));},V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const W=(x,z)=>{const c=Math.cos(G.rotation.y),s=Math.sin(G.rotation.y);return [S.cx+x*c+z*s,S.cz-x*s+z*c];};
+  const sol=(x,z,hx,top,bot)=>{const [wx,wz]=W(x,z);bigSolid({x0:wx-hx,x1:wx+hx,z0:wz-hx,z1:wz+hx,top,bot,src});};
+  /* deck planks and stringers */
+  for(let x=-LA;x<LB;x+=1){const x2=Math.min(LB,x+1),y0=dy(x),y1=dy(x2),m=(x+x2)/2;Mg.put('b',x2-x+.02,.16,HW*2,m,(y0+y1)/2-.08,0,((x+LA)|0)%2?0x8a7a66:0x7a6a58,0,0,Math.atan2(y1-y0,x2-x));}
+  for(const z of [-HW-.05,HW+.05])for(let x=-LA;x<LB;x+=2){const x2=Math.min(LB,x+2);fbrBeam(G,V(x,dy(x)-.26,z),V(x2,dy(x2)-.26,z),.16,.34,col);}
+  /* twin arches: an outer chord and an inner chord laced with zigzags, hangers down to the deck */
+  const NS=Math.max(16,Math.round(SP/2.2));for(const z of [-HW-.25,HW+.25]){for(let i=0;i<NS;i++){const xa=-LA+SP*i/NS,xb=-LA+SP*(i+1)/NS;fbrBeam(G,V(xa,ay(xa),z),V(xb,ay(xb),z),.22,.3,col);const ia=Math.max(dy(xa),ay(xa)-.75),ib=Math.max(dy(xb),ay(xb)-.75);fbrBeam(G,V(xa,ia,z),V(xb,ib,z),.16,.2,col);fbrBeam(G,V(xa,ay(xa),z),V(xb,ib,z),.1,.1,col);}
+    for(let x=-LA+2;x<LB-1.5;x+=2){if(ay(x)-dy(x)<.9)continue;fbrBeam(G,V(x,dy(x)-.1,z),V(x,ay(x)-.75,z),.1,.12,col);}}
+  for(let x=-LA+3;x<LB-2;x+=3){const h=ay(x)-dy(x);if(h<3.3)continue;const y=ay(x)-.4;fbrBeam(G,V(x,y,-HW-.25),V(x,y,HW+.25),.16,.18,col);fbrBeam(G,V(x-1.5,y+.1,-HW-.25),V(x+1.5,y+.1,HW+.25),.08,.08,col);fbrBeam(G,V(x+1.5,y+.1,-HW-.25),V(x-1.5,y+.1,HW+.25),.08,.08,col);}
+  /* railings: posts every metre, a top rail in the bridge's colour, a mid rail, and a toe board */
+  for(const z of [-HW+.05,HW-.05]){for(let x=-LA;x<=LB;x+=1)Mg.put('b',.06,1.1,.06,x,dy(x)+.55,z,0x3a3d42);for(let x=-LA;x<LB;x+=1){const x2=Math.min(LB,x+1),y0=dy(x),y1=dy(x2),m=(x+x2)/2,r=Math.atan2(y1-y0,x2-x),l=Math.hypot(x2-x,y1-y0);
+      Mg.put('c',.07,l+.02,.07,m,(y0+y1)/2+1.1,z,col,0,0,r-Math.PI/2);Mg.put('b',l,.04,.04,m,(y0+y1)/2+.58,z,0x3a3d42,0,0,r);Mg.put('b',l,.14,.03,m,(y0+y1)/2+.07,z,0x3a3d42,0,0,r);}}
+  /* abutments, bollards, lamps and name plates at each end */
+  for(const [ex,sg,g] of [[-LA,-1,S.A.g],[LB,1,S.B.g]]){Mg.put('b',2.4,1.6,HW*2+1.2,ex+sg*.6,g-.5,0,0x9a968c);for(const z of [-1,0,1]){Mg.put('c',.22,.9,.22,ex+sg*1.4,g+.45,z,0xf2c21b);Mg.put('c',.23,.12,.23,ex+sg*1.4,g+.75,z,0x15171b);sol(ex+sg*1.4,z,.14,g+.95,g-1);}
+    Mg.put('c',.1,3.6,.1,ex+sg*1.6,g+1.8,-HW-.6,0x2a2c30);{const l=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),new THREE.MeshBasicMaterial({color:0xffe6a0}));l.position.set(ex+sg*1.6,g+3.75,-HW-.6);G.add(l);}
+    {const yy=dy(ex)+2.75;fbrBeam(G,V(ex,yy,-HW-.25),V(ex,yy,HW+.25),.18,.22,col);const mt=prqSign([name,'PEDESTRIANS ONLY'],512,128,'#15171b','#'+col.toString(16).padStart(6,'0'),{edge:0}),pl=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.7),mt);pl.position.set(ex+sg*.14,yy-.5,0);pl.rotation.y=sg>0?Math.PI/2:-Math.PI/2;G.add(pl);const pl2=new THREE.Mesh(pl.geometry,mt);pl2.position.set(ex-sg*.14,yy-.5,0);pl2.rotation.y=sg>0?-Math.PI/2:Math.PI/2;G.add(pl2);}
+    for(const z of [-HW-.25,HW+.25])Mg.put('b',.5,1.2,.5,ex,g+.1,z,col);}
+  /* walking paths up from each bank, a little way into town */
+  for(const [E,sg] of [[S.A,-1],[S.B,1]]){let x=sg>0?LB+.5:-LA-.5;for(let n=0;n<26;n++,x+=sg*2){const [wx,wz]=W(x,0);sample(wx,wz);if(S_h<WATER+.15||(S_rv>.5&&S_h<WATER))break;if(S_br>-1e8)break;let blk=false;try{if((S_t>.35||S_c>.25)&&isRoad(wx,wz)&&n>3)blk=true;}catch(e){}
+      Mg.put('b',2.1,.08,2.8,x,S_h+.02,0,n%2?0xa89c84:0x9e927c);Mg.put('b',2.1,.12,.12,x,S_h+.04,1.45,0x8a8478);Mg.put('b',2.1,.12,.12,x,S_h+.04,-1.45,0x8a8478);if(blk)break;}}
+  const mm=Mg.mesh();if(mm){mm.frustumCulled=false;G.add(mm);}
+  /* underfoot: the deck in small squares so it can rise and fall, the railings as walls */
+  for(let x=-LA;x<=LB;x+=.6){const y=dy(x);for(const z of [-1.15,-.38,.38,1.15])sol(x,z,.42,y,y-.6);for(const z of [-HW,HW])sol(x,z,.12,y+1.15,y-.3);}
+  G.traverse(o=>o.frustumCulled=false);return {G,src};}
+function fbrDrop(B){scene.remove(B.G);B.G.traverse(o=>{if(o.geometry&&o.geometry.dispose)o.geometry.dispose();});for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src===B.src)BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src===B.src)ch.cols.b.splice(i,1);}
+function fbrTick(dt){const now=performance.now();if(!started||now<FBR.t)return;FBR.t=now+1000;const C=1000,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;
+  for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++){const k=i+':'+j;if(FBR.cells.has(k))continue;if(built)continue;let S=null;try{S=fbrSite(i,j);}catch(e){}let B=null;if(S){try{B=fbrBuild(S);B.S=S;}catch(e){console.warn('footbridge',e);}}FBR.cells.set(k,B);built++;}
+  for(const [k,B] of FBR.cells){const [i,j]=k.split(':').map(Number);if(Math.abs(i-ci)>2||Math.abs(j-cj)>2){if(B)fbrDrop(B);FBR.cells.delete(k);}}}
+function fbrList(){const out=[];for(const B of FBR.cells.values())if(B&&B.S)out.push({x:B.S.cx,z:B.S.cz,name:FBR_COL[B.S.k][1]});return out;}
+
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
