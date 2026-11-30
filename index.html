@@ -9275,7 +9275,7 @@ function rmDoors(){if(PKT.on||!started||mode!=='walk'||performance.now()<PKT.coo
     for(const [cx,id] of [[-7,'rhut'],[7,'rmart']])if(Math.abs(lx-cx)<1.15&&lz>-3.1&&lz<-1.7){pktEnter(id,{x:M.x+cx,z:M.z-3,ry:0,g:M.g},[M.x+cx,M.z-.8,M.g+.15]);return true;}}return false;}
 /* ---------- the X1914 errand: a projectionist's battery has died; buy one at the nearest Radio Hut and bring it ---------- */
 const ERRND={st:null,el:null,offT:-1,n:0};
-function errOffer(){if(ERRND.st||ERRND.el)return;let T=null;try{T=robotTownList(P.x,P.z,16000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];}catch(e){}if(!T)return;
+function errOffer(){if(ERRND.st||ERRND.el)return;let T=null;try{T=robotTownList(P.x,P.z,8000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];}catch(e){}if(!T)return;
   let mb=null;try{mb=robMallBlocks(T);}catch(e){}if(!mb||mb[0]>1e8)return;const X=mb[0]*32+16,Z=mb[1]*32+16;
   let th=null;try{th=theaterList(P.x,P.z,9000).sort((a,b)=>Math.hypot(a.fx-P.x,a.fz-P.z)-Math.hypot(b.fx-P.x,b.fz-P.z))[(Math.random()*2)|0]||theaterList(P.x,P.z,9000)[0];}catch(e){}if(!th)return;
   const d1=Math.hypot(X-P.x,Z-P.z),d2=Math.hypot(th.fx-X,th.fz-Z),pay=Math.round((90+(d1+d2)*.02)/5)*5;
@@ -19683,6 +19683,10 @@ function msBuild(){const E=[],add=o=>{o.t=(o.n+' '+o.k+' '+(o.kw||'')).toLowerCa
   try{const H=prqSite();if(H){const w=ffW(H,48.6,19.5);add({n:'Motor pool · repair bay',k:'Print Runners HQ',kw:'repair repairs fix mechanic garage motor pool damage',x:w[0],z:w[1],ic:'🔧',fn:()=>{try{const D=sefDmg();if(D.glass+D.hood+D.wheels>0){mpJet();return;}}catch(e){}const F=mpFrame(H);loadShow('JUMPING TO THE MOTOR POOL');setTimeout(()=>{Bg.fly=false;Bg.v=0;teleport(F.x-Math.sin(F.yaw)*-9,F.z-Math.cos(F.yaw)*-9,F.yaw);},60);}});}}catch(e){}
   try{const B=bvInfo();if(B){if(B.globe)add({n:'The Globe',k:'Theatre',kw:'globe shakespeare theatre theater plays hamlet macbeth romeo juliet lear frankfurt',x:B.globe.x,z:B.globe.z+2});
       try{(bvStation()||[]).forEach(st=>{const a=bvsW(st,0,20.5);add({n:'Monorail · '+st.name,k:'Monorail',kw:'monorail train station frankfurt',x:a[0],z:a[1]});});}catch(e){}}}catch(e){}
+  try{FBR.sites=FBR.sites||new Map();const C=1000,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C),L=[];for(let i=ci-4;i<=ci+4;i++)for(let j=cj-4;j<=cj+4;j++){const k=i+':'+j;if(!FBR.sites.has(k)){let S=null;try{S=fbrSite(i,j);}catch(e){}FBR.sites.set(k,S);}const S=FBR.sites.get(k);if(S)L.push(S);}
+    L.sort((a,b)=>Math.hypot(a.cx-P.x,a.cz-P.z)-Math.hypot(b.cx-P.x,b.cz-P.z)).slice(0,8).forEach(S=>{const E2=S.A,ex=E2.x+(E2.x-S.cx)/E2.d*4,ez=E2.z+(E2.z-S.cz)/E2.d*4;add({n:['The Red Bridge','The Blue Bridge','The Yellow Bridge'][S.k]+' · footbridge',k:'Footbridge',kw:'pedestrian bridge footbridge walk walking river crossing',x:ex,z:ez,yaw:Math.atan2(-(S.cx-ex),-(S.cz-ez)),ic:'🌉'});});}catch(e){}
+  try{robotTownList(P.x,P.z,8000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,3).forEach(T=>{const mb=robMallBlocks(T);if(!mb||mb[0]>1e8)return;const X=mb[0]*32+16,Z=mb[1]*32+16;
+      add({n:'Radio Hut · '+(T.name||'robot town'),k:'Robot shops',kw:'radio hut parts tubes x1914 battery robot shop store',x:X-7,z:Z+.6,yaw:0,ic:'📻'});add({n:'Bearingmart · '+(T.name||'robot town'),k:'Robot shops',kw:'bearingmart robot supermarket store oil batteries shopping',x:X+7,z:Z+.6,yaw:0,ic:'🤖'});});}catch(e){}
   MS.idx=E;MS.at=[P.x,P.z];}
 function msFind(q){q=(q||'').trim().toLowerCase();const I=MS.idx||[];const d=e=>Math.hypot(e.x-P.x,e.z-P.z);
   if(!q){const seen=new Set(),o=[];for(const e of I.slice().sort((a,b)=>d(a)-d(b))){if(seen.has(e.k))continue;seen.add(e.k);o.push(e);}return o.slice(0,10);}
