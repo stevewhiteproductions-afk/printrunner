@@ -8862,7 +8862,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-29 20:41',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-30 09:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -19577,9 +19577,29 @@ document.getElementById('side').addEventListener('pointerdown',e=>{const b=e.tar
 addEventListener('keydown',e=>{if(e.code==='Tab'&&(started||mapOpen)&&document.activeElement!==document.getElementById('mapq')){e.preventDefault();toggleMap();}});
 
 
+/* ---------- shortcut strip: the keys that matter right now, in small type over the speedo ---------- */
+const KHINT={el:null,t:0,last:''};
+function khintTick(dt){if((KHINT.t-=dt)>0)return;KHINT.t=.25;if(!KHINT.el){const st=document.createElement('style');st.textContent='#khint{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));z-index:6;pointer-events:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;max-width:330px;font:600 11px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:rgba(238,242,234,.72);text-shadow:0 1px 2px rgba(0,0,0,.8);text-transform:uppercase}#khint b{color:#ffc65c;font-weight:800;margin-right:4px}#khint span.hot b{color:#ff8a6a}';document.head.appendChild(st);
+    KHINT.el=document.createElement('div');KHINT.el.id='khint';document.body.appendChild(KHINT.el);}
+  const L=[];const add=(k,t,hot)=>L.push([k,t,hot]);
+  if(started&&!mapOpen&&!(typeof THR!=='undefined'&&THR.on)&&!(typeof PKT!=='undefined'&&PKT.on)){
+    const D=GAME.dmg||{},dmg=(D.hood||0)+(D.glass||0)+(D.wheels||0)>0;
+    if(mode==='drive'){
+      if(typeof GUN!=='undefined'&&GUN.armed)add('Shift','fire',1);
+      if(D.glass>0)add('.','Rocket Glass $25',1);
+      if(dmg)add('K','motor pool repairs',1);
+      if(GAME.fuelOn&&GAME.fuel<GAME.cap*.25)add('T','tow to fuel',1);
+      if(Bg.fly)add('Space','land');else if(!Bg.air&&Math.abs(Bg.v)<2)add('Space','take off');
+      if(!Bg.fly&&!Bg.air&&Math.abs(Bg.v)<.8&&steerMode==='easy')add('Mouse','look · scroll zooms');
+      add('V','walk');}
+    else if(mode==='walk')add('V','get in');
+    if(GAME.job)add('Tab','assignment');
+    add('F2','send a note');}
+  const key=L.map(x=>x.join()).join('|');if(key!==KHINT.last){KHINT.last=key;KHINT.el.innerHTML=L.slice(0,6).map(([k,t,h])=>'<span'+(h?' class="hot"':'')+'><b>'+k+'</b>'+t+'</span>').join('');}
+  KHINT.el.style.display=L.length?'flex':'none';if(L.length){let top=innerHeight-12;for(const id of ['speedo','hunger']){const e=document.getElementById(id);if(e&&!e.hidden&&getComputedStyle(e).display!=='none'){const r=e.getBoundingClientRect();if(r.height>0&&r.top>innerHeight*.4)top=Math.min(top,r.top);}}KHINT.el.style.bottom=(innerHeight-top+6)+'px';}}
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
@@ -20233,6 +20253,8 @@ function radioFill(){const C=radioCopy(),first=RADIO.n===0;if(first||RADIO.n%8==
   if(k==='a')RADIO.q.push({bedEnd:1});RADIO.q.push({p:k==='a'?.5:k==='f'?.9:.7});}
 function R0(a){return a[(Math.random()*a.length)|0];}
 function radioSave(){const cur=RADIO.busy&&RADIO.cur?[RADIO.cur]:[];RADIO.saved=cur.concat(RADIO.q.filter(x=>!x.j&&x.bed===undefined));}
+function radioTuneIn(){RADIO.saved=null;if(RADIO.n===0)RADIO.n=1+((Math.random()*7)|0);RADIO.q=[];try{radioFill();}catch(e){}const q=RADIO.q,lines=q.filter(x=>x.t).length,skip=lines>1?1+((Math.random()*Math.min(lines-1,2))|0):0;let seen=0;
+  RADIO.q=q.filter(x=>{if(x.j)return false;if(x.t&&seen++<skip)return false;return true;});RADIO.gap=.15;RADIO.air+=40+Math.random()*200;}
 function radioResume(){const q=RADIO.saved||[];RADIO.saved=null;return q;}
 function radioSpeak(it){RADIO.cur=it;const el=radioEl();el.querySelector('.tx').textContent=it.t;RADIO.busy=true;clearTimeout(RADIO.tm);const done=()=>{clearTimeout(RADIO.tm);RADIO.busy=false;RADIO.gap=.28;};
   const read=it.t.length*62+1300;let spoke=false;
@@ -20251,12 +20273,12 @@ function radioHeld(){return RADIO.on&&started&&mode==='walk';}
 function radioHandPose(U,carry){const m=radioHandMesh();if(!m)return;const on=radioHeld()&&!carry;m.visible=on;if(!on)return;const A=U.arms[0],t=performance.now()/1000;
   A.sh.rotation.set(.35,0,-.75);A.el.rotation.set(1.1,0,0);A.wr.rotation.set(0,.4,0);if(RADIO.hlamp)RADIO.hlamp.material.color.setHex(RADIO.busy&&Math.sin(t*12)>0?0xffb03a:0xff5a3a);}
 function radioToggle(){if(!started)return;if(!RADIO.on&&mode!=='drive'&&mode!=='walk'){toast('Not now');return;}RADIO.on=!RADIO.on;const el=radioEl();
-  if(mode==='walk'){if(RADIO.on){radioVoices();radioCtx();RADIO.q=radioResume();RADIO.gap=.5;el.hidden=false;el.querySelector('.tx').textContent='…';radioJingle('id');RADIO.was=true;toast('Transistor radio · WNDR 1955 AM · B puts it away');}else{radioSave();radioQuiet();RADIO.q=[];el.hidden=true;radioJingle('off');RADIO.was=false;toast('Radio away');}return;}
-  if(RADIO.on){radioVoices();radioCtx();RADIO.q=radioResume();RADIO.gap=.5;el.hidden=false;el.querySelector('.tx').textContent='…';radioJingle('id');toast('Radio on · WNDR 1955 AM · B turns it off');}
+  if(mode==='walk'){if(RADIO.on){radioVoices();radioCtx();radioTuneIn();el.hidden=false;el.querySelector('.tx').textContent='…';RADIO.was=true;toast('Transistor radio · WNDR 1955 AM · B puts it away');}else{radioSave();radioQuiet();RADIO.q=[];el.hidden=true;radioJingle('off');RADIO.was=false;toast('Radio away');}return;}
+  if(RADIO.on){radioVoices();radioCtx();radioTuneIn();el.hidden=false;el.querySelector('.tx').textContent='…';toast('Radio on · WNDR 1955 AM · B turns it off');}
   else{radioSave();radioQuiet();RADIO.q=[];el.hidden=true;radioJingle('off');toast('Radio off');}}
 addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.repeat||!started||mapOpen||document.activeElement.tagName==='INPUT'||(typeof PM!=='undefined'&&PM.open)||(typeof DEV!=='undefined'&&DEV.open))return;radioToggle();});
 function radioTick(dt){if(!RADIO.on)return;const live=started&&(mode==='drive'||mode==='walk');if(!live){if(RADIO.was){RADIO.was=false;radioQuiet();RADIO.q=[];radioEl().hidden=true;}return;}
-  if(!RADIO.was){RADIO.was=true;radioEl().hidden=false;RADIO.gap=.6;if(RADIO.n>0)RADIO.q=[{j:'id'},{r:'a1',t:R0(["And we're back.","W N D R. Where were we.","Welcome back to the car."])}];}
+  if(!RADIO.was){RADIO.was=true;radioEl().hidden=false;RADIO.gap=.6;radioTuneIn();}
   RADIO.air+=dt;radioBedTick();
   if(RADIO.busy)return;if((RADIO.gap-=dt)>0)return;if(!RADIO.q.length)radioFill();const it=RADIO.q.shift();if(!it)return;
   if(it.bed!==undefined){radioBedStart(it.bed);RADIO.gap=AC?1.35:.4;return;}if(it.bedEnd){radioBedEnd();RADIO.gap=AC?1.5:.3;return;}
