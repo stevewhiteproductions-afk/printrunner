@@ -4047,7 +4047,7 @@ document.addEventListener('contextmenu',e=>{if(started)e.preventDefault();});
 let mouseR=false,wheelSteer=0,lastWheel=0,mode='walk';const CL={yaw:0,pitch:-.12,t:0};
 // on foot the wheel is the lens: scroll up for a longer lens, down for a wider one (kept between walks)
 let WFOV=72;try{const v=+localStorage.getItem('wf-lens');if(v>=14&&v<=110)WFOV=v;}catch(e){}
-function lensFov(){const f=BOOTH.on==='star'?3.6:BOOTH.on==='ring'?34:mode==='walk'?WFOV:72;/* a real star is tiny at nine feet - you squint down the barrel at it */if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}
+function lensFov(){const f=BOOTH.on==='star'?3.6:BOOTH.on==='ring'?34:mode==='walk'?WFOV:72+(GUN.fpk>0?13*GUN.fpk*GUN.fpk*(3-2*GUN.fpk):0);/* a real star is tiny at nine feet - you squint down the barrel at it */if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}
 addEventListener('wheel',e=>{if(started&&mode==='walk'&&!mapOpen){e.preventDefault();const d=e.deltaMode===1?e.deltaY*33:e.deltaY;
   WFOV=clamp(WFOV*Math.exp(clamp(d/100,-1,1)*.08),14,110);lensFov();try{localStorage.setItem('wf-lens',WFOV.toFixed(1));}catch(e2){}
   toast('Lens '+Math.round(12/Math.tan(WFOV*Math.PI/360))+' mm');return;}
@@ -8894,18 +8894,20 @@ function mgtWall(x,z){let best=null;const cx=Math.floor(x/CS),cz=Math.floor(z/CS
       const px=Math.max(b.x0,Math.min(b.x1,x)),pz=Math.max(b.z0,Math.min(b.z1,z)),d=Math.hypot(x-px,z-pz);if(d<.5||d>16)continue;
       let nx=0,nz=0;if(px===b.x0&&x<b.x0)nx=-1;else if(px===b.x1&&x>b.x1)nx=1;if(pz===b.z0&&z<b.z0)nz=-1;else if(pz===b.z1&&z>b.z1)nz=1;if(nx&&nz){if(Math.abs(x-px)>Math.abs(z-pz))nz=0;else nx=0;}if(!nx&&!nz)continue;
       /* keep the art clear of the corners */const ax=nx?pz:px,lo=nx?b.z0:b.x0,hi=nx?b.z1:b.x1;if(hi-lo<6)continue;const along=Math.max(lo+3,Math.min(hi-3,ax));
-      const fx=nx?(nx<0?b.x0:b.x1):along,fz=nx?along:(nz<0?b.z0:b.z1);if(!best||d<best.d)best={d,fx,fz,nx,nz};}}
+      const fx=nx?(nx<0?b.x0:b.x1):along,fz=nx?along:(nz<0?b.z0:b.z1);if(!best||d<best.d)best={d,fx,fz,nx,nz,top:b.top};}}
   if(!best)return null;let y=P.y;try{y=groundAt(best.fx+best.nx*1.6,best.fz+best.nz*1.6,P.y+20);}catch(e){}best.y=y;return best;}
 function mgtDecal(W,G,mat){const m=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.65),mat);m.position.set(W.fx+W.nx*.06,W.y+1.75,W.fz+W.nz*.06);m.rotation.y=Math.atan2(W.nx,W.nz);G.add(m);return m;}
 function mgtSpawn(kind,x,z){const W=mgtWall(x,z);if(!W)return false;const G=new THREE.Group();scene.add(G);const ry=Math.atan2(W.nx,W.nz)/* a figure looks down its own -z: this turns it to the wall */,tx=-W.nz,tz=W.nx;
   const S={kind,G,W,t:0,figs:[]};
+  if(kind==='tag'&&W.top-W.y>10&&Math.random()<.45){const hy=Math.min(W.top-W.y-4.2,4+Math.random()*Math.max(0,W.top-W.y-10));W.yb=W.y;W.y+=hy;S.high=true;}
   if(kind==='tag'){const cv=document.createElement('canvas');cv.width=640;cv.height=240;S.cv=cv;S.tex=new THREE.CanvasTexture(cv);S.decal=mgtDecal(W,G,new THREE.MeshBasicMaterial({map:S.tex,transparent:true,depthWrite:false}));
     const f=new THREE.Group();buildFigure(f,{cat:1,skin:0x7a5a3a,jack:0x15171b,shirt:0x2a2a2e,jean:0x23262a,boot:0x15171b});const U=f.userData;
     const mask=new THREE.Mesh(new THREE.BoxGeometry(.29,.075,.03),new THREE.MeshLambertMaterial({color:0x111111}));mask.position.set(0,.07,-.14);U.head.add(mask);
     const tail=new THREE.Mesh(new THREE.CylinderGeometry(.035,.08,.95,8),new THREE.MeshLambertMaterial({color:0x6a4a2a}));tail.position.set(0,-.12,.42);tail.rotation.x=-1.1;U.hips.add(tail);U.tail=tail;
     const can=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.16,10),new THREE.MeshLambertMaterial({color:0xe8402a}));can.position.set(0,-.12,-.04);U.arms[1].wr.add(can);
-    f.position.set(W.fx+W.nx*1.05-tx*1.3,W.y,W.fz+W.nz*1.05-tz*1.3);f.rotation.y=ry;G.add(f);S.figs.push(f);S.mist=[];const mm=new THREE.MeshBasicMaterial({color:0xe8402a,transparent:true,opacity:.35,depthWrite:false});
-    for(let i=0;i<10;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.06,6,4),mm);p.visible=false;G.add(p);S.mist.push({p,t:Math.random()});}}
+    f.position.set(W.fx+W.nx*1.05+tx*2.5,W.y,W.fz+W.nz*1.05+tz*2.5);f.rotation.y=ry;G.add(f);S.figs.push(f);S.mist=[];const mm=new THREE.MeshBasicMaterial({color:0xe8402a,transparent:true,opacity:.35,depthWrite:false});
+    for(let i=0;i<10;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.06,6,4),mm);p.visible=false;G.add(p);S.mist.push({p,t:Math.random()});}
+    if(S.high){const rm=new THREE.MeshLambertMaterial({color:0xd8c9a0});S.rope=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1,6),rm);G.add(S.rope);S.seat=new THREE.Mesh(new THREE.BoxGeometry(.55,.05,.3),new THREE.MeshLambertMaterial({color:0x8a5a2a}));G.add(S.seat);S.hook=new THREE.Mesh(new THREE.BoxGeometry(.3,.2,.5),new THREE.MeshLambertMaterial({color:0x5a5f66}));G.add(S.hook);}}
   else{S.mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(mgtArt()),transparent:true,opacity:1,depthWrite:false});S.decal=mgtDecal(W,G,S.mat);
     for(const s of [-1,1]){const f=new THREE.Group();buildFigure(f,{jack:0xf2f2f0,shirt:0xf2f2f0,jean:0xf2f2f0,cap:0xf2f2f0,boot:0x2a2a2e});const U=f.userData;
       const br=new THREE.Mesh(new THREE.BoxGeometry(.22,.08,.12),new THREE.MeshLambertMaterial({color:0xd8a830}));br.position.set(0,-.14,-.05);U.arms[1].wr.add(br);
@@ -8913,21 +8915,21 @@ function mgtSpawn(kind,x,z){const W=mgtWall(x,z);if(!W)return false;const G=new 
     const bk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.17,.32,12),new THREE.MeshLambertMaterial({color:0x8a8f98}));bk.position.set(W.fx+W.nx*1.6,W.y+.16,W.fz+W.nz*1.6);G.add(bk);
     const wt=new THREE.Mesh(new THREE.CircleGeometry(.18,12),new THREE.MeshLambertMaterial({color:0x7ac0e8}));wt.rotation.x=-Math.PI/2;wt.position.set(bk.position.x,W.y+.33,bk.position.z);G.add(wt);
     S.suds=[];const sm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8});for(let i=0;i<14;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.05+Math.random()*.06,6,4),sm);p.position.set(W.fx+W.nx*.1+tx*(Math.random()-.5)*4,W.y+1+Math.random()*1.4,W.fz+W.nz*.1+tz*(Math.random()-.5)*4);G.add(p);S.suds.push(p);}}
-  G.traverse(o=>{o.frustumCulled=false;});MGT[kind]=S;return true;}
-function mgtRoll(x,z){MGT.rolls=(MGT.rolls||0)+1;if(!started||!(mode==='walk'||(mode==='drive'&&!Bg.fly&&!Bg.air))||PKT.on)return;const r=Math.random(),k=r<1/8?'tag':r<2/8?'clean':null;if(!k||MGT[k])return;
+  G.traverse(o=>{o.frustumCulled=false;});MGT[MGT.slot||kind]=S;return true;}
+function mgtRoll(x,z){MGT.rolls=(MGT.rolls||0)+1;if(!started||!(mode==='walk'||(mode==='drive'&&!Bg.fly&&!Bg.air))||PKT.on)return;const r=Math.random(),k=r<1/4?'tag':r<5/12?'clean':null;if(!k)return;const slot=(k==='tag'?['tag','tag2','tag3']:['clean','clean2']).find(s=>!MGT[s]);if(!slot)return;MGT.slot=slot;
   /* put it where you are about to look: a wall a little way ahead, else by the passer-by who tipped it */
   const f=camera.getWorldDirection(new THREE.Vector3()),fl=Math.hypot(f.x,f.z)||1;for(const d of [22,30,16,38]){if(mgtSpawn(k,P.x+f.x/fl*d,P.z+f.z/fl*d))return;}mgtSpawn(k,x,z);}
 /* every passer-by who comes within 25 m counts as someone you met */
 function mgtMeet(){if(typeof CITYW==='undefined'||!CITYW.on||!(mode==='walk'||(mode==='drive'&&!Bg.fly&&!Bg.air))||PKT.on)return;for(const p of CITYW.list){if(p.off||p.met)continue;if(Math.hypot(p.x-P.x,p.z-P.z)<25){p.met=1;mgtRoll(p.x,p.z);}}}
-function mgtTick(dt){if((MGT.mt=(MGT.mt||0)-dt)<=0){MGT.mt=.5;try{mgtMeet();}catch(e){}}for(const k of ['tag','clean']){const S=MGT[k];if(!S)continue;const W=S.W;
+function mgtTick(dt){if((MGT.mt=(MGT.mt||0)-dt)<=0){MGT.mt=.5;try{mgtMeet();}catch(e){}}for(const k of ['tag','tag2','tag3','clean','clean2']){const S=MGT[k];if(!S)continue;const W=S.W;
     if(Math.hypot(P.x-W.fx,P.z-W.fz)>170||PKT.on){scene.remove(S.G);MGT[k]=null;continue;}
     S.t+=dt;const t=S.t;
-    if(k==='tag'){const pr=Math.min(1,t/40);/* the art appears as the can sweeps across, left to right, over about forty seconds */
+    if(S.kind==='tag'){const pr=Math.min(1,t/40);/* the art appears as the can sweeps across, left to right, over about forty seconds */
       if((S.dr=(S.dr||0)-dt)<=0){S.dr=.15;const g=S.cv.getContext('2d');if(g&&g.clearRect){g.clearRect(0,0,640,240);g.save();g.beginPath();g.rect(0,0,640*pr,240);g.clip();g.drawImage(mgtArt(),0,0);g.restore();S.tex.needsUpdate=true;}}
       const f=S.figs[0],U=f.userData,tx=-W.nz,tz=W.nx,sw=pr<1?Math.sin(t*5):0;
-      /* walk along the wall as the letters go up */const off=-1.9+pr*3.8;f.position.set(W.fx+W.nx*1.05+tx*off,W.y,W.fz+W.nz*1.05+tz*off);
-      try{manPose(pr<1?.25:0,dt,false,f);}catch(e){}const A=U.arms[1];A.sh.rotation.x=pr<1?1.45+Math.sin(t*7)*.25:.3;A.sh.rotation.z=-.2+sw*.25;A.el.rotation.x=.2;if(U.tail)U.tail.rotation.z=Math.sin(t*3)*.4;U.head.rotation.y=pr<1?0:Math.sin(t*.8)*.6;/* done: he looks round, admiring it */
-      for(const m of S.mist){m.t+=dt*1.6;if(m.t>1)m.t=0;m.p.visible=pr<1;const nx=f.position.x-W.nx*(.45+m.t*.5)+(Math.random()-.5)*.08,nz=f.position.z-W.nz*(.45+m.t*.5)+(Math.random()-.5)*.08;m.p.position.set(nx,W.y+1.6+Math.sin(t*7)*.25+(Math.random()-.5)*.1,nz);m.p.scale.setScalar(.6+m.t*1.4);}}
+      /* walk with the reveal: the art fills from the +t end of the wall to the -t end, and he keeps just behind the wet edge */const edge=2.2-pr*4.4,off=pr<1?edge+.32:edge+.9;f.position.set(W.fx+W.nx*1.05+tx*off,W.y,W.fz+W.nz*1.05+tz*off);S.edge=edge;
+      try{manPose(pr<1&&!S.high?.25:0,dt,false,f);}catch(e){}if(S.high){f.position.x-=W.nx*.3;f.position.z-=W.nz*.3;f.position.y=W.y+Math.sin(t*1.3)*.04;const rx=f.position.x,rz=f.position.z,y0=W.y+.5,h=W.top-y0;S.rope.scale.y=h;S.rope.position.set(rx,y0+h/2,rz);S.seat.position.set(rx,W.y+.5,rz);S.seat.rotation.y=f.rotation.y;S.hook.position.set(rx-W.nx*.1,W.top+.1,rz-W.nz*.1);S.hook.rotation.y=f.rotation.y;}const A=U.arms[1];A.sh.rotation.x=pr<1?1.45+Math.sin(t*7)*.25:.3;A.sh.rotation.z=-.2+sw*.25;A.el.rotation.x=.2;if(U.tail)U.tail.rotation.z=Math.sin(t*3)*.4;U.head.rotation.y=pr<1?0:Math.sin(t*.8)*.6;/* done: he looks round, admiring it */
+      {const sy=W.y+1.75+Math.sin(t*3.1)*.62,hx=W.fx+tx*(S.edge+.12),hz=W.fz+tz*(S.edge+.12);for(const m of S.mist){m.t+=dt*1.6;if(m.t>1)m.t=0;m.p.visible=pr<1;const d=.85-m.t*.75;m.p.position.set(hx+W.nx*d+(Math.random()-.5)*.08,sy+(Math.random()-.5)*.12,hz+W.nz*d+(Math.random()-.5)*.08);m.p.scale.setScalar(.6+m.t*1.4);}A.sh.rotation.x=pr<1?1.35+Math.sin(t*3.1)*.45:.3;}}
     else{const pr=Math.min(1,t/70);S.mat.opacity=Math.max(.12,1-pr*.9);/* the paint comes off slowly, never quite all of it */
       S.figs.forEach((f,i)=>{const U=f.userData;try{manPose(0,dt,false,f);}catch(e){}const A=U.arms[1],ph=t*6+i*1.7;A.sh.rotation.x=1.35+Math.sin(ph)*.22;A.sh.rotation.z=-.15+Math.cos(ph)*.22;A.el.rotation.x=.35;U.arms[0].sh.rotation.x=.2;U.head.rotation.x=.1;});
       S.suds.forEach((p,i)=>{p.visible=S.mat.opacity>.15||i%3===0;});}}}
