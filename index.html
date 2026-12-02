@@ -16093,8 +16093,13 @@ function ctwBuild(bx,bz,g,ct,put,IB,IC,blds,group,X0,Z0){const X=bx+16,Z=bz+16,M
   const deck=(x0,x1,z0,z1,y,holes)=>{let R=[[x0,x1,z0,z1]];for(const [hx,hz] of holes){const N=[],a0=hx-1.86,a1=hx+1.86,b0=hz-1.86,b1=hz+1.86;
       for(const r of R){if(a1<=r[0]||a0>=r[1]||b1<=r[2]||b0>=r[3]){N.push(r);continue;}if(a0>r[0])N.push([r[0],a0,r[2],r[3]]);if(a1<r[1])N.push([a1,r[1],r[2],r[3]]);const c0=Math.max(a0,r[0]),c1=Math.min(a1,r[1]);if(b0>r[2])N.push([c0,c1,r[2],b0]);if(b1<r[3])N.push([c0,c1,b1,r[3]]);}R=N;}
     for(const [p0,p1,q0,q1] of R){box((p0+p1)/2,y-.6,(q0+q1)/2,p1-p0,.6,q1-q0,GREY);box((p0+p1)/2,y-.75,(q0+q1)/2,p1-p0+.12,.16,q1-q0+.12,GR2);sol(p0,p1,q0,q1,y,y-.6);}
-    /* a soft lip along the outer edges, so walking off the edge takes a hop */
-    for(const [e0,e1,f0,f1] of [[x0,x1,z0,z0+.4],[x0,x1,z1-.4,z1],[x0,x0+.4,z0,z1],[x1-.4,x1,z0,z1]]){const outer=(e0<=-11.9&&e1-e0<1)||(e1>=11.9&&e1-e0<1)||(f0<=-11.9&&f1-f0<1)||(f1>=11.9&&f1-f0<1);if(!outer)continue;box((e0+e1)/2,y,(f0+f1)/2,e1-e0,.7,f1-f0,GR2);sol(e0,e1,f0,f1,y+.7,y);}};
+    /* glass rails round every edge: waist-high glass, a steel handrail, and solid too high to hop over */
+    for(const [e0,e1,f0,f1] of [[x0,x1,z0,z0+.1],[x0,x1,z1-.1,z1],[x0,x0+.1,z0,z1],[x1-.1,x1,z0,z1]])ctwRail(e0,e1,f0,f1,y);};
+  const ctwRail=(e0,e1,f0,f1,y)=>{const L=Math.max(e1-e0,f1-f0),alongX=e1-e0>f1-f0,cx=(e0+e1)/2,cz=(f0+f1)/2;
+    add(new THREE.Mesh(new THREE.PlaneGeometry(L,1.05),M.glass),cx,y+.55,cz).rotation.y=alongX?0:Math.PI/2;
+    box(cx,y+1.08,cz,alongX?L:.09,.07,alongX?.09:L,[.78,.8,.84]);box(cx,y,cz,alongX?L:.09,.06,alongX?.09:L,[.6,.62,.66]);
+    const n=Math.max(1,Math.round(L/2.4));for(let k=0;k<=n;k++){const u=k/n;box(alongX?e0+u*(e1-e0):cx,y,alongX?cz:f0+u*(f1-f0),.07,1.1,.07,[.7,.72,.76]);}
+    sol(e0,e1,f0,f1,y+2.1,y);};
   deck(-12,12,-12,-3.5,18,[[-9,-9]]);deck(3.5,12,-12,12,36,[[9,-9]]);deck(-12,12,3.5,12,54,[[9,9],[-9,9]]);
   /* bowl beds and cubby houses */
   const bowl=(x,y,z,r)=>{cyl(x,y,z,r,.55,CRM);cyl(x,y+.55,z,r*.8,.05,PINK);sol(x-r*.7,x+r*.7,z-r*.7,z+r*.7,y+.55,y);};
@@ -16109,6 +16114,10 @@ function ctwBuild(bx,bz,g,ct,put,IB,IC,blds,group,X0,Z0){const X=bx+16,Z=bz+16,M
   const PR=4.7;for(let k=0;k<6;k++){const a=k*50*Math.PI/180,px=Math.sin(a)*PR,pz=Math.cos(a)*PR,top=54.85+k*.85;cyl(px,top-.45,pz,1.15,.45,k&1?CRM:GREY);sol(px-1,px+1,pz-1,pz+1,top,top-.45);
     const L=PR-2.2-.9;box(Math.sin(a)*(2.2+L/2),top-.8,Math.cos(a)*(2.2+L/2),.45,.35,L,SIS,a);const r=add(new THREE.Mesh(M.ringG,M.ring),px,top+.04,pz);r.rotation.x=-Math.PI/2;r.scale.setScalar(1.1);glows.push(r);}
   const CY=59.95;cyl(0,CY-.45,0,3.4,.45,GREY);cyl(0,CY-.6,0,3.5,.15,GR2);sol(-2.5,2.5,-2.5,2.5,CY,CY-.45);
+  {const RR=3.25,gapA=250*Math.PI/180;for(let k=0;k<12;k++){const a0=k*Math.PI/6,a1=a0+Math.PI/6,am=(a0+a1)/2;let da=Math.abs(am-gapA);da=Math.min(da,Math.PI*2-da);if(da<.7)continue;/* the way in from the last cushion stays open */
+    const xa=Math.sin(a0)*RR,za=Math.cos(a0)*RR,xb=Math.sin(a1)*RR,zb=Math.cos(a1)*RR,L=Math.hypot(xb-xa,zb-za),cx=(xa+xb)/2,cz=(za+zb)/2,ry=Math.atan2(xb-xa,zb-za)-Math.PI/2;
+    add(new THREE.Mesh(new THREE.PlaneGeometry(L,1.05),M.glass),cx,CY+.55,cz).rotation.y=ry;box(cx,CY+1.08,cz,L,.07,.09,[.78,.8,.84],ry);box(xa,CY,za,.07,1.1,.07,[.7,.72,.76]);
+    sol(Math.min(xa,xb)-.05,Math.max(xa,xb)+.05,Math.min(za,zb)-.05,Math.max(za,zb)+.05,CY+2.1,CY);}}
   const fish=new THREE.Group();{const b=new THREE.Mesh(new THREE.SphereGeometry(.5,16,10),M.gold);b.scale.set(1.5,.75,.42);fish.add(b);const t=new THREE.Mesh(new THREE.ConeGeometry(.42,.6,4),M.gold);t.rotation.z=Math.PI/2;t.position.x=-.95;t.scale.set(1,1,.35);fish.add(t);
     const e=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0x111111}));e.position.set(.48,.08,.2);fish.add(e);}
   cyl(0,CY,0,.5,1.1,CRM);cyl(0,CY+1.1,0,.62,.12,[.78,.6,.26]);add(fish,0,CY+1.85,0);
