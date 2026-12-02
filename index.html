@@ -2678,7 +2678,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
        {const ct=catTown(X,Z),cb=townCineBlock(ct,catTown)||[1e9,1e9];if(cb[0]*32===bx&&cb[1]*32===bz){meowdeon(bx,bz,g,ct);continue;}
         const pick=ex=>{let bd=1e9,rr=[1e9,1e9];const ci=Math.floor(ct.x/32),cj=Math.floor(ct.z/32);for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){const i=ci+a,j=cj+b;if(a*a+b*b>=bd||(i===cb[0]&&j===cb[1])||ex.some(e=>e[0]===i&&e[1]===j)||!blockU(i,j))continue;const c2=catTown(i*32+16,j*32+16);if(!c2||c2.x!==ct.x||c2.z!==ct.z)continue;
           sample(i*32+16,j*32+16);if(S_t<.45||S_c>.2||S_i>.2)continue;bd=a*a+b*b;rr=[i,j];}return rr;};
-        if(!ct.sb)ct.sb=pick([]);if(!ct.lb)ct.lb=pick([ct.sb]);
+        if(!ct.sb)ct.sb=pick([]);if(!ct.lb)ct.lb=pick([ct.sb]);if(!ct.tb)ct.tb=ctwPickEx(ct,cb,[ct.sb,ct.lb]);if(ct.tb[0]*32===bx&&ct.tb[1]*32===bz){try{ctwBuild(bx,bz,g,ct,put,IB,IC,blds,group,X0,Z0);}catch(e){console.warn('cat tree',e);}continue;}/* the Cat Tree: 200 feet of plush and sisal */
         if(ct.sb[0]*32===bx&&ct.sb[1]*32===bz){/* the town square: a giant ball of yarn on a plinth */
           const yc=YARN[(hash2(sd,41)*YARN.length)|0],y2=YARN[((hash2(sd,41)*YARN.length|0)+2)%YARN.length],R=4.6;
           put(IB,X,g-.1,Z,26,.16,26,[.78,.72,.62]);for(let k=0;k<4;k++){const a=k*Math.PI/2;put(IB,X+Math.cos(a)*9.6,g-.08,Z+Math.sin(a)*9.6,k&1?1.2:19,.18,k&1?19:1.2,[.62,.5,.42]);}
@@ -7119,6 +7119,7 @@ const LEIS_TASKS=[
  {k:'float',pl:'Float-in',dw:[80,30,0],tx:n=>'Take in some of the picture at '+n},
  {k:'holo',pl:'The Hot-Dog Hologram',dw:[70,12,0],tx:()=>'Pay your respects to the Hot-Dog Hologram'},
  {k:'farm',pl:'Frank Farms',dw:[130,20,0],tx:()=>'Have a look round Frank Farms. Not behind the door'},
+ {k:'tower',pl:'Cat tree',ev:'tower',tx:n=>'Climb '+n.replace(/^The Cat Tree · /,'the Cat Tree in ')+' and grab the Golden Sardine'},
  {k:'studio',pl:'Film studio',dw:[170,20,1],tx:()=>'Walk the lot at Wanderfield Pictures'}];
 function leisSites(pl){const K=PLACE_KINDS.find(k=>k[0]===pl);if(!K)return [];const o=PLR;PLR=9000;let L=[];try{L=K[1]()||[];}catch(e){}PLR=o;return L;}
 /* choosing is spread out: one kind of place looked up per call, so nothing stalls; after five finds (or the whole list) one is drawn */
@@ -16054,8 +16055,125 @@ function pyOpenMenu(){if(!pyActs())return;PYT.open=true;PYT.msg='';const M=docum
 function pyClose(){PYT.open=false;const M=document.getElementById('pyMenu');if(M.hidden)return;M.hidden=true;canvas.focus();if(started&&!('ontouchstart' in window)){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
 document.getElementById('pyMenu').addEventListener('mousedown',e=>e.stopPropagation());document.getElementById('pyMenu').querySelector('.done').onclick=pyClose;
 document.getElementById('pyPrompt').addEventListener('click',()=>pyOpenMenu());
+/* THE CAT TREE: in every cat town one block is a 200-foot cat tree: plush decks on sisal posts, glass lift tubes (each one serving its own pair of levels),
+   glowing paw prints to follow, cushions to hop up the last stretch, and the Golden Sardine waiting on the crown */
+const CTW={list:new Map(),ride:null,got:new Set(),tex:new Map(),said:0,mats:null};
+function ctwPickEx(ct,cb,ex){let bd=1e9,rr=[1e9,1e9];const ci=Math.floor(ct.x/32),cj=Math.floor(ct.z/32);for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){const i=ci+a,j=cj+b;if(a*a+b*b>=bd||(i===cb[0]&&j===cb[1])||ex.some(e=>e[0]===i&&e[1]===j)||!blockU(i,j))continue;const c2=catTown(i*32+16,j*32+16);if(!c2||c2.x!==ct.x||c2.z!==ct.z)continue;
+  sample(i*32+16,j*32+16);if(S_t<.45||S_c>.2||S_i>.2)continue;bd=a*a+b*b;rr=[i,j];}return rr;}
+function ctwPick(ct){if(ct.tb)return ct.tb;const sv=[S_ash,S_br,S_bt,S_c,S_d,S_di,S_gt,S_h,S_hd,S_i,S_m,S_o,S_ovd,S_rl,S_rt,S_rv,S_rw,S_sk,S_stu,S_t,S_w,S_wet];
+  try{const cb=townCineBlock(ct,catTown)||[1e9,1e9];if(!ct.sb)ct.sb=ctwPickEx(ct,cb,[]);if(!ct.lb)ct.lb=ctwPickEx(ct,cb,[ct.sb]);ct.tb=ctwPickEx(ct,cb,[ct.sb,ct.lb]);}
+  finally{[S_ash,S_br,S_bt,S_c,S_d,S_di,S_gt,S_h,S_hd,S_i,S_m,S_o,S_ovd,S_rl,S_rt,S_rv,S_rw,S_sk,S_stu,S_t,S_w,S_wet]=sv;}return ct.tb;}
+function ctwList(x,z,r){const out=[];for(const ct of catTownList(x,z,r)){const tb=ctwPick(ct);if(tb[0]>1e8)continue;out.push({bi:tb[0],bj:tb[1],x:tb[0]*32+16,z:tb[1]*32+16,ct});}return out;}
+function ctwMats(){if(CTW.mats)return CTW.mats;const add=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const paw=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');if(x&&x.arc){x.fillStyle='#fff';x.beginPath();x.ellipse(32,40,13,11,0,0,7);x.fill();for(const [px,py,r] of [[15,24,5.5],[26,15,6],[38,15,6],[49,24,5.5]]){x.beginPath();x.arc(px,py,r,0,7);x.fill();}}return new THREE.CanvasTexture(c);})();
+  const P=[0,1,2,3].map(()=>{const m=add(0xffc83a);m.map=paw;return m;});
+  CTW.mats={paw:P,ring:add(0x6fe8ff),red:add(0xff5a4a),band:add(0x8ff0ff),beam:new THREE.MeshBasicMaterial({color:0xffd36a,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),
+    glass:new THREE.MeshPhongMaterial({color:0xcfeeff,transparent:true,opacity:.18,shininess:110,specular:0xffffff,side:THREE.DoubleSide,depthWrite:false}),
+    car:new THREE.MeshLambertMaterial({color:0xd9d3c6}),gold:new THREE.MeshPhongMaterial({color:0xffc83a,emissive:0x5a3a00,shininess:120,specular:0xfff2c0}),
+    pawG:new THREE.PlaneGeometry(.62,.62),ringG:new THREE.RingGeometry(.55,.86,28),torG:new THREE.TorusGeometry(1.78,.06,6,28)};return CTW.mats;}
+function ctwSign(lines,w,h,bg='#1d2b3a',fg='#ffd36a'){const k=lines.join('|')+w+h+bg+fg;let mt=CTW.tex.get(k);
+  if(!mt){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const x=c.getContext('2d');if(x&&x.fillRect){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);x.strokeStyle=fg;x.lineWidth=8;x.strokeRect(8,8,c.width-16,c.height-16);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+      const n=lines.length,lh=(c.height-30)/n;lines.forEach((t,i)=>{x.font=(i===0?'800 ':'600 ')+Math.round(lh*(i===0?.78:.6))+'px "Barlow Condensed",sans-serif';x.fillText(t,256,15+lh*(i+.5),480);});}
+    mt=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide});CTW.tex.set(k,mt);}
+  return new THREE.Mesh(new THREE.PlaneGeometry(w,h),mt);}
+function ctwBuild(bx,bz,g,ct,put,IB,IC,blds,group,X0,Z0){const X=bx+16,Z=bz+16,M=ctwMats(),key=bx+':'+bz;
+  const GREY=[.62,.62,.65],GR2=[.5,.5,.54],CRM=[.88,.84,.76],SIS=[.78,.65,.44],SIS2=[.66,.54,.35],HOLE=[.08,.07,.08],PINK=[.86,.62,.66];
+  const sol=(x0,x1,z0,z1,top,bot)=>{const o={x0:X+x0,x1:X+x1,z0:Z+z0,z1:Z+z1,top:g+top};if(bot!==undefined)o.bot=g+bot;blds.push(o);};
+  const box=(cx,y,cz,w,h,d,col,ry=0)=>put(IB,X+cx,g+y,Z+cz,w,h,d,col,ry);
+  const cyl=(cx,y,cz,r,h,col)=>put(IC,X+cx,g+y,Z+cz,r,h,r,col);
+  const add=(m,cx,y,cz)=>{m.position.set(X+cx-X0,g+y,Z+cz-Z0);m.frustumCulled=false;group.add(m);return m;};
+  const glows=[];
+  /* the plinth: a carpeted base */
+  box(0,0,0,25,.3,25,GR2);sol(-12.5,12.5,-12.5,12.5,.3);
+  /* the trunk: sisal rope in bands, and four sisal posts holding the decks */
+  const TOPT=59.5;for(let y=.3,k=0;y<TOPT-.01;y+=1.2,k++)cyl(0,y,0,2.2,Math.min(1.2,TOPT-y),k&1?SIS:SIS2);sol(-1.9,1.9,-1.9,1.9,TOPT);
+  for(const [px,pz] of [[0,6],[6,0],[0,-6],[-6,0]]){for(let y=.3,k=0;y<53.99;y+=1.2,k++)cyl(px,y,pz,.5,Math.min(1.2,54-y),k&1?SIS2:SIS);sol(px-.45,px+.45,pz-.45,pz+.45,54);
+    if(pz!==6){cyl(px,54,pz,1.35,.42,GREY);sol(px-1,px+1,pz-1,pz+1,54.42,54);}}
+  /* decks: thick plush slabs; a tube that ends at a deck comes up through a hole in it */
+  const deck=(x0,x1,z0,z1,y,holes)=>{let R=[[x0,x1,z0,z1]];for(const [hx,hz] of holes){const N=[],a0=hx-1.86,a1=hx+1.86,b0=hz-1.86,b1=hz+1.86;
+      for(const r of R){if(a1<=r[0]||a0>=r[1]||b1<=r[2]||b0>=r[3]){N.push(r);continue;}if(a0>r[0])N.push([r[0],a0,r[2],r[3]]);if(a1<r[1])N.push([a1,r[1],r[2],r[3]]);const c0=Math.max(a0,r[0]),c1=Math.min(a1,r[1]);if(b0>r[2])N.push([c0,c1,r[2],b0]);if(b1<r[3])N.push([c0,c1,b1,r[3]]);}R=N;}
+    for(const [p0,p1,q0,q1] of R){box((p0+p1)/2,y-.6,(q0+q1)/2,p1-p0,.6,q1-q0,GREY);box((p0+p1)/2,y-.75,(q0+q1)/2,p1-p0+.12,.16,q1-q0+.12,GR2);sol(p0,p1,q0,q1,y,y-.6);}
+    /* a soft lip along the outer edges, so walking off the edge takes a hop */
+    for(const [e0,e1,f0,f1] of [[x0,x1,z0,z0+.4],[x0,x1,z1-.4,z1],[x0,x0+.4,z0,z1],[x1-.4,x1,z0,z1]]){const outer=(e0<=-11.9&&e1-e0<1)||(e1>=11.9&&e1-e0<1)||(f0<=-11.9&&f1-f0<1)||(f1>=11.9&&f1-f0<1);if(!outer)continue;box((e0+e1)/2,y,(f0+f1)/2,e1-e0,.7,f1-f0,GR2);sol(e0,e1,f0,f1,y+.7,y);}};
+  deck(-12,12,-12,-3.5,18,[[-9,-9]]);deck(3.5,12,-12,12,36,[[9,-9]]);deck(-12,12,3.5,12,54,[[9,9],[-9,9]]);
+  /* bowl beds and cubby houses */
+  const bowl=(x,y,z,r)=>{cyl(x,y,z,r,.55,CRM);cyl(x,y+.55,z,r*.8,.05,PINK);sol(x-r*.7,x+r*.7,z-r*.7,z+r*.7,y+.55,y);};
+  const cubby=(x,y,z,w,h,d,face)=>{box(x,y,z,w,h,d,GREY);box(x,y+h,z,w+.3,.25,d+.3,GR2);sol(x-w/2,x+w/2,z-d/2,z+d/2,y+h+.25,y);const hm=new THREE.Mesh(new THREE.CircleGeometry(Math.min(w,h)*.3,20),new THREE.MeshBasicMaterial({color:0x141214}));
+    const [nx,nz]=face;add(hm,x+nx*(w/2+.02),y+h*.45,z+nz*(d/2+.02)).rotation.y=Math.atan2(nx,nz);};
+  bowl(-10.4,18,-5.4,1.3);cubby(3,18,-11.1,3,2.4,1.8,[0,1]);bowl(5.4,36,10.4,1.2);cubby(11.1,36,0,1.8,2.4,3,[-1,0]);bowl(-3,54,10.6,1.2);cubby(3.6,54,11.1,3,2.2,1.8,[0,-1]);
+  /* side perches round the trunk, with beds on them */
+  for(const [x,y,z] of [[-4.6,9,4.6],[4.4,27,-4.4],[-4.4,45,-4.4],[4.4,45,4.4]]){cyl(x,y-.45,z,2.1,.45,GREY);sol(x-1.5,x+1.5,z-1.5,z+1.5,y,y-.45);const dx=x/Math.hypot(x,z),dz=z/Math.hypot(x,z),L=Math.hypot(x,z)-2;box(dx*(2+L/2),y-.85,dz*(2+L/2),.5,.4,L,SIS,Math.atan2(dx,dz));bowl(x,y,z,1.2);}
+  /* dangling pom-pom toys */
+  for(const [x,z,y,L,c] of [[-4,-11.6,17.4,3.2,[.9,.3,.4]],[11.6,4,35.4,4,[.3,.6,.9]],[-11.6,7,53.4,5,[.95,.8,.25]],[2,-11.6,17.4,2.4,[.4,.8,.4]]]){box(x,y-L,z,.04,L,.04,[.85,.85,.85]);cyl(x,y-L-.5,z,.3,.5,c);}
+  /* the climb to the crown: six cushions on sisal arms, then the crown and the Golden Sardine */
+  const PR=4.7;for(let k=0;k<6;k++){const a=k*50*Math.PI/180,px=Math.sin(a)*PR,pz=Math.cos(a)*PR,top=54.85+k*.85;cyl(px,top-.45,pz,1.15,.45,k&1?CRM:GREY);sol(px-1,px+1,pz-1,pz+1,top,top-.45);
+    const L=PR-2.2-.9;box(Math.sin(a)*(2.2+L/2),top-.8,Math.cos(a)*(2.2+L/2),.45,.35,L,SIS,a);const r=add(new THREE.Mesh(M.ringG,M.ring),px,top+.04,pz);r.rotation.x=-Math.PI/2;r.scale.setScalar(1.1);glows.push(r);}
+  const CY=59.95;cyl(0,CY-.45,0,3.4,.45,GREY);cyl(0,CY-.6,0,3.5,.15,GR2);sol(-2.5,2.5,-2.5,2.5,CY,CY-.45);
+  const fish=new THREE.Group();{const b=new THREE.Mesh(new THREE.SphereGeometry(.5,16,10),M.gold);b.scale.set(1.5,.75,.42);fish.add(b);const t=new THREE.Mesh(new THREE.ConeGeometry(.42,.6,4),M.gold);t.rotation.z=Math.PI/2;t.position.x=-.95;t.scale.set(1,1,.35);fish.add(t);
+    const e=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0x111111}));e.position.set(.48,.08,.2);fish.add(e);}
+  cyl(0,CY,0,.5,1.1,CRM);cyl(0,CY+1.1,0,.62,.12,[.78,.6,.26]);add(fish,0,CY+1.85,0);
+  {const bm=new THREE.Mesh(new THREE.CylinderGeometry(.5,1.4,40,12,1,true),M.beam);add(bm,0,CY+21,0);}
+  {const r=add(new THREE.Mesh(M.ringG,M.ring),0,CY+.04,0);r.rotation.x=-Math.PI/2;r.scale.setScalar(3.4);glows.push(r);}
+  {const s=ctwSign(['THE GOLDEN SARDINE','200 FT UP · YOU MADE IT'],2.6,.9,'#3a1d0a','#ffd36a');add(s,0,CY+.7,.66);const s2=s.clone();add(s2,0,CY+.7,-.66).rotation.y=Math.PI;}
+  /* the glass tubes: each serves its own pair of levels */
+  const DIR={px:[1,0],nx:[-1,0],pz:[0,1],nz:[0,-1]};
+  const TUBES=[{id:'A',x:-9,z:-9,ya:.3,yb:18,da:'nx',db:'px',la:['▲ LIFT A','UP TO 60 FT'],lb:['▼ LIFT A','DOWN TO THE STREET'],ma:'Street level',mb:'60 feet up · follow the glowing paws to Lift B'},
+    {id:'B',x:9,z:-9,ya:18,yb:36,da:'nx',db:'pz',la:['▲ LIFT B','UP TO 120 FT'],lb:['▼ LIFT B','DOWN TO 60 FT'],ma:'60 feet · Lift A is across the deck',mb:'120 feet up · the paws lead to Lift C'},
+    {id:'C',x:9,z:9,ya:36,yb:54,da:'nz',db:'nx',la:['▲ LIFT C','UP TO 180 FT'],lb:['▼ LIFT C','DOWN TO 120 FT'],ma:'120 feet · Lift B is down the deck',mb:'180 feet up · hop the cushions round the trunk to the crown (Space to jump)'},
+    {id:'D',x:-9,z:9,ya:.3,yb:54,da:'nx',db:'px',one:1,la:['EXPRESS','DOWN ONLY · CLIMB UP!'],lb:['▼ EXPRESS','STRAIGHT TO THE STREET'],ma:'Back on the street. That was quick',mb:''}];
+  const tubes=[];
+  for(const T of TUBES){const top=T.yb+2.6,stops=[[T.ya,T.da],[T.yb,T.db]];
+    /* glass: full rings between the stops, cut away for a doorway at each stop */
+    const segs=[];let y=T.ya;for(const [sy,dn] of stops){if(sy>y+.05)segs.push([y,sy,null]);segs.push([sy,Math.min(top,sy+2.5),dn]);y=Math.min(top,sy+2.5);}if(top>y+.05)segs.push([y,top,null]);
+    for(const [y0,y1,dn] of segs){const ph=dn?Math.atan2(DIR[dn][0],DIR[dn][1]):0,geo=dn?new THREE.CylinderGeometry(1.75,1.75,y1-y0,28,1,true,ph+.85,Math.PI*2-1.7):new THREE.CylinderGeometry(1.75,1.75,y1-y0,28,1,true);add(new THREE.Mesh(geo,M.glass),T.x,(y0+y1)/2,T.z);
+      if(dn)for(const s of [-1,1]){const a=ph+s*.85;box(T.x+Math.sin(a)*1.78,y0,T.z+Math.cos(a)*1.78,.14,y1-y0,.14,[.75,.78,.8]);}}
+    /* glowing bands up the glass, a cap on top */
+    const nb=Math.max(2,Math.floor((top-T.ya)/3)),im=new THREE.InstancedMesh(M.torG,M.band,nb),mm=new THREE.Matrix4(),qq=new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2,0,0)),one=new THREE.Vector3(1,1,1);
+    for(let k=0;k<nb;k++)im.setMatrixAt(k,mm.compose(new THREE.Vector3(0,T.ya+(k+1)*(top-T.ya)/(nb+1)-T.ya,0),qq,one));im.instanceMatrix.needsUpdate=true;add(im,T.x,T.ya,T.z);
+    cyl(T.x,top,T.z,1.95,.25,[.4,.42,.46]);
+    /* the walls, solid but for the doorways */
+    for(const sd of ['px','nx','pz','nz']){const [ux,uz]=DIR[sd],op=stops.filter(s=>s[1]===sd).map(s=>[s[0],s[0]+2.4]).sort((a,b)=>a[0]-b[0]);let lo=T.ya-.3;const iv=[];for(const [a,b] of op){if(a>lo+.05)iv.push([lo,a]);lo=b;}if(top>lo+.05)iv.push([lo,top]);
+      const x0=ux?T.x+ux*1.8-.08:T.x-1.88,x1=ux?T.x+ux*1.8+.08:T.x+1.88,z0=uz?T.z+uz*1.8-.08:T.z-1.88,z1=uz?T.z+uz*1.8+.08:T.z+1.88;for(const [a,b] of iv)sol(x0,x1,z0,z1,b,a);}
+    /* a floor in the hole at the top stop, so the tube never swallows you while the car is down below */
+    sol(T.x-1.76,T.x+1.76,T.z-1.76,T.z+1.76,T.yb,T.yb-.25);
+    /* the car: a plush disc with a glowing rim */
+    const car=new THREE.Group();car.add(new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.2,28),M.car));car.children[0].position.y=-.1;const rim=new THREE.Mesh(M.torG,M.ring);rim.rotation.x=Math.PI/2;rim.scale.set(.9,.9,1.4);rim.position.y=.02;car.add(rim);
+    const cy0=T.one?T.yb:T.ya;add(car,T.x,cy0,T.z);car.position.y=g+cy0;
+    /* signs over each doorway, glowing rings at each threshold */
+    for(const [sy,dn,lines,red] of [[T.ya,T.da,T.la,T.one],[T.yb,T.db,T.lb,0]]){const [ux,uz]=DIR[dn];const s=ctwSign(lines,2.2,.62,red?'#4a1010':'#1d2b3a',red?'#ffb0a0':'#ffd36a');add(s,T.x+ux*1.9,sy+2.75,T.z+uz*1.9).rotation.y=Math.atan2(ux,uz);
+      const r=add(new THREE.Mesh(M.ringG,red?M.red:M.ring),T.x+ux*2.75,sy+.05,T.z+uz*2.75);r.rotation.x=-Math.PI/2;glows.push(r);}
+    tubes.push({id:T.id,wx:X+T.x,wz:Z+T.z,ya:g+T.ya,yb:g+T.yb,one:!!T.one,car,cy:g+cy0,arm:[true,true],wait:0,call:null,ma:T.ma,mb:T.mb,g});}
+  /* glowing paw prints: the way from each lift to the next, pulsing along in a chase */
+  const paws=(pts,y)=>{let n=0;for(let i=0;i+1<pts.length;i++){const [ax,az]=pts[i],[cx,cz]=pts[i+1],L=Math.hypot(cx-ax,cz-az),dx=(cx-ax)/L,dz=(cz-az)/L;
+      for(let s=.4;s<L;s+=1.1,n++){const side=(n&1?.17:-.17),m=add(new THREE.Mesh(M.pawG,M.paw[n%4]),ax+dx*s-dz*side,y+.05,az+dz*s+dx*side);m.rotation.set(-Math.PI/2,0,Math.atan2(-dx,-dz));}}};
+  paws([[-12.4,-2.6],[-12.4,-9],[-11.9,-9]],.3);paws([[-6.4,-9],[6.4,-9]],18);paws([[9,-6.4],[9,6.4]],36);paws([[6.4,9],[2.2,6.2],[.6,4.4]],54);
+  /* the sign out front */
+  {cyl(-11.4,.3,-2.2,.08,3.6,[.3,.3,.32]);const s=ctwSign(['THE CAT TREE','200 FEET · GLASS LIFTS','THE GOLDEN SARDINE AWAITS AT THE TOP'],3.4,1.5);add(s,-11.4,3.4,-2.2).rotation.y=-Math.PI/2;const s2=s.clone();add(s2,-11.38,3.4,-2.2).rotation.y=Math.PI/2;}
+  CTW.list.set(key,{key,name:ct.name,x:X,z:Z,g,tubes,fish,glows,grp:group,prize:{x:X,z:Z,y:g+CY}});}
+/* the ride: stand in a car a moment and it takes you to the tube's other stop (the express only goes down) */
+function ctwLift(dt){if(mode!=='walk'){if(CTW.ride){CTW.ride=null;Bg.lift=null;}return false;}
+  const R=CTW.ride;if(R){const tb=R.tb;R.u=Math.min(1,R.u+dt/R.T);const k=R.u*R.u*(3-2*R.u),y=R.y0+(R.y1-R.y0)*k;P.x+=(tb.wx-P.x)*Math.min(1,dt*5);P.z+=(tb.wz-P.z)*Math.min(1,dt*5);P.y=y;P.vy=0;tb.car.position.y=y;tb.cy=y;Bg.lift=R.lk;
+    if(R.u>=1){CTW.ride=null;Bg.lift=null;Bg.liftT=-99;tb.arm[R.to]=false;tb.wait=0;try{sfxThunk();sfxBell();}catch(e){}if(R.msg)toast(R.msg);}return true;}
+  if(Bg.lift||!CTW.list.size)return false;
+  for(const [k,W] of CTW.list){if(!W.grp.parent){CTW.list.delete(k);continue;}if(Math.abs(W.x-P.x)>40||Math.abs(W.z-P.z)>40)continue;
+    /* the prize */
+    {const p=W.prize;if(Math.hypot(P.x-p.x,P.z-p.z)<2.4&&Math.abs(P.y-p.y)<1.2){if(!CTW.got.has(W.key)){CTW.got.add(W.key);GAME.money+=40;try{gameSave&&gameSave();}catch(e){}try{sfxTill();sfxBell();}catch(e){}toast('THE GOLDEN SARDINE! +'+money(40)+' · you climbed 200 feet of cat tree in '+W.name);}if(!W.at){W.at=1;try{leisEvent('tower');}catch(e){}}}else W.at=0;}
+    for(const tb of W.tubes){/* a called car travels on its own */
+      if(tb.call!==null){const d=tb.call-tb.cy,st=14*dt;if(Math.abs(d)<=st){tb.cy=tb.call;tb.call=null;}else tb.cy+=Math.sign(d)*st;tb.car.position.y=tb.cy;}
+      const d=Math.hypot(P.x-tb.wx,P.z-tb.wz);let inS=-1;
+      for(const s of [0,1]){const sy=s?tb.yb:tb.ya,dy=Math.abs(P.y-sy);if(d<1.3&&dy<.8)inS=s;else if(d>1.7||dy>2.5)tb.arm[s]=true;}
+      if(inS<0||!tb.arm[inS]){if(inS<0)tb.wait=0;continue;}
+      tb.wait+=dt;if(tb.wait<.6)continue;
+      if(tb.one&&inS===0){tb.arm[0]=false;tb.wait=0;toast('The express only goes DOWN · take Lift A and climb');continue;}
+      const sy=inS?tb.yb:tb.ya;if(Math.abs(tb.cy-sy)>.05){if(tb.call===null){tb.call=sy;toast('Calling the car…');}continue;}
+      const y1=inS?tb.ya:tb.yb,T=Math.max(2.5,Math.abs(y1-sy)/(tb.one?13:6));CTW.ride={tb,y0:sy,y1,to:1-inS,u:0,T,lk:{ctw:1},msg:inS?tb.ma:tb.mb};tb.arm[inS]=false;Bg.lift=CTW.ride.lk;try{sfxWhoosh();}catch(e){}toast(y1>sy?'Going up…':'Going down…');return true;}}
+  return false;}
+function ctwTick(dt){if(!CTW.list.size)return;const t=performance.now()/1000,M=CTW.mats;if(!M)return;
+  M.paw.forEach((m,i)=>m.opacity=.18+.82*Math.max(0,Math.sin(t*4-i*1.5708)));M.ring.opacity=.45+.4*Math.sin(t*3);M.red.opacity=.45+.4*Math.sin(t*3+1.5);M.band.opacity=.3+.25*Math.sin(t*2);M.beam.opacity=.1+.06*Math.sin(t*1.3);
+  for(const W of CTW.list.values())if(Math.abs(W.x-P.x)<400&&Math.abs(W.z-P.z)<400){W.fish.rotation.y=t*.9;W.fish.position.y=W.prize.y+1.85+Math.sin(t*2)*.12;}}
+
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
-function liftTick(dt){if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
+function liftTick(dt){try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
   /* a lift that goes down: stand in its cage up in the shack a moment and down you go */
   if(!Bg.lift&&!MINE_NOW&&GTC.size){let hit=null;for(const v of gtNear(P.x,P.z))for(const L of (v.lifts||[])){if(!L.p.dn)continue;const m=gtMine(v),dx=P.x-v.x,dz=P.z-v.z,lx=dx*m.c-dz*m.s,lz=dx*m.s+dz*m.c;
       if(lx>L.p.a+.35&&lx<L.p.b-.35&&lz>L.p.c+.35&&lz<L.p.d-.35&&Math.abs(P.y-L.p.top)<.7)hit={L,v};}
@@ -17450,6 +17568,7 @@ const PLACE_KINDS=[
  ['Pyramid',()=>gtList(P.x,P.z,Math.min(16000,PLR)).filter(v=>v.kind==='pyr').map(v=>{const c=Math.cos(v.ry),s2=Math.sin(v.ry);return {x:v.x-30*c,z:v.z+30*s2,lx:v.x,lz:v.z,name:v.name};})],
  ['Ghost town & gold mine',()=>gtList(P.x,P.z,Math.min(12000,PLR)).filter(v=>v.kind!=='pyr').map(v=>{const c=Math.cos(v.ry),s2=Math.sin(v.ry);return {x:v.x-44*c+10*s2,z:v.z+44*s2+10*c,lx:v.x-60*c+10*s2,lz:v.z+60*s2+10*c,name:v.name};})],
  ['Cat town',()=>catTownList(P.x,P.z,Math.min(20000,PLR)).map(c=>({x:Math.round((c.x-16)/32)*32+2,z:c.z,lx:c.x,lz:c.z,name:c.name}))],
+ ['Cat tree',()=>ctwList(P.x,P.z,Math.min(20000,PLR)).map(c=>({x:c.bi*32,z:c.z-2.6,lx:c.x,lz:c.z,name:'The Cat Tree · '+c.ct.name}))],
  ['Catravaganza',()=>catTownList(P.x,P.z,Math.min(20000,PLR)).map(c=>{const v=ctvSiteOf(c);if(!v)return null;const sn=Math.sin(v.ry),cc=Math.cos(v.ry);return {x:v.x+sn*(CTV_R+9),z:v.z+cc*(CTV_R+9),lx:v.x,lz:v.z,name:'Catravaganza · '+c.name};}).filter(Boolean)],
  ['Robot town',()=>robotTownList(P.x,P.z,Math.min(25000,PLR)).map(c=>({x:Math.round((c.x-16)/32)*32+2,z:c.z,lx:c.x,lz:c.z,name:c.name}))],
  ['Bot Bash',()=>robotTownList(P.x,P.z,Math.min(25000,PLR)).map(rbaSiteOf).filter(Boolean).map(v=>({x:v.x+Math.sin(v.ry)*25,z:v.z+Math.cos(v.ry)*25,lx:v.x,lz:v.z,name:'Bot Bash · '+v.town}))],
@@ -19663,7 +19782,7 @@ for(const id of ['lyGas','lyDi','lyEx','lyRd','lyRl'])document.getElementById(id
    the Globe, Guffaws, the golf courses, the Fountainhead mall and its food court, Frank Farms' museum rooms, the monorail stops...
    Nearest few of each, with distance. Click (or Enter) to route there; JUMP (or Shift+Enter) to go straight there ---- */
 const MS={idx:null,at:null,sel:0,res:[],el:null};
-const MS_KW={'Movie palace':'cinema theater theatre movies film palace marquee picture show','Drive-in':'drive in movies outdoor screen','Film exchange':'prints reels film depot',
+const MS_KW={'Cat tree':'cat tree tower climb lift lifts elevator glass tube sardine prize tall skyscraper','Movie palace':'cinema theater theatre movies film palace marquee picture show','Drive-in':'drive in movies outdoor screen','Film exchange':'prints reels film depot',
  'Frankfurt · Bun Voyage HQ':'frankfurt hot dog headquarters hq','The Grand Bun Voyage':'frankfurt hot dog flagship restaurant food','Print Runners HQ':'print runners headquarters base home',
  'Frank Farms':'hot dog farm museum','The Hot-Dog Hologram':'frankfurt hologram hot dog','Float-in':'drive-in boat lake movies','Bun Voyage':'hot dog stand food eat restaurant',
  'Gas station':'fuel gas petrol filling','Amusement park':'arcade rides funfair fair','Pyramid':'egypt splash d-nile ride','Ghost town & gold mine':'western mine gold cowboy',
@@ -19847,7 +19966,7 @@ function fbrList(){const out=[];for(const B of FBR.cells.values())if(B&&B.S)out.
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
