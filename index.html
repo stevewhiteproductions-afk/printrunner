@@ -16220,7 +16220,7 @@ function swpSite(ci,cj){const C=2200;if(hash2(ci*31+7,cj*17-3)>.55)return null;c
   for(let q=0;q<18;q++){const x=ci*C+250+hash2(ci*7+q,cj*3-q*5)*(C-500),z=cj*C+250+hash2(cj*13-q,ci*11+q*2)*(C-500),g=swpOk(x,z);if(g==null)continue;
     const code=Array.from({length:4},(_,i)=>SWP_SYM[Math.floor(hash2(ci*19+i*3,cj*23-i)*6)%6]).join('');return {x,z,g,ry:hash2(ci,cj*7)*Math.PI*2,k:SWP_KIND[k],code,key:ci+':'+cj};}return null;}
 /* extra windmills: a finer grid of them, so there are plenty to spot on the skyline (roadsides allowed: they're meant to be seen) */
-function swpMillSite(ci,cj){const C=1000;if(hash2(ci*41-9,cj*29+5)>.2)return null;
+function swpMillSite(ci,cj){const C=1000;if(hash2(ci*41-9,cj*29+5)>.45)return null;
   for(let q=0;q<14;q++){const x=ci*C+120+hash2(ci*3+q*7,cj*5-q)*(C-240),z=cj*C+120+hash2(cj*7-q*3,ci*13+q)*(C-240);sample(x,z);if(!(S_h>WATER+1.2)||S_rv>.2||S_t>.12||S_c>.12||S_i>.12||S_w!==0||T_d<10||S_br>-1e8)continue;
     const g=S_h;let ok=true;for(const [dx,dz] of [[4,0],[-4,0],[0,4],[0,-4]]){sample(x+dx,z+dz);if(Math.abs(S_h-g)>1.1||S_rv>.2){ok=false;break;}}if(!ok)continue;
     const code=Array.from({length:4},(_,i)=>SWP_SYM[Math.floor(hash2(ci*17+i*5,cj*31-i*2)*6)%6]).join('');return {x,z,g,ry:hash2(ci*3,cj*11)*Math.PI*2,k:'mill',code,key:'m'+ci+':'+cj};}return null;}
@@ -16259,14 +16259,14 @@ function swpAll(){return [...SWP.cells.values()].filter(Boolean);}
 function swpPrompt(t){if(!SWP.el){const st=document.createElement('style');st.textContent='#swpAct{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:30;pointer-events:none;font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#eef2ea;background:rgba(12,14,18,.78);border:1px solid #ffc65c;border-radius:6px;padding:8px 14px;text-shadow:0 1px 2px #000;display:none}#swpAct b{color:#ffc65c;margin-right:8px}';document.head.appendChild(st);SWP.el=document.createElement('div');SWP.el.id='swpAct';document.body.appendChild(SWP.el);}
   const v=t||'';if(SWP.el.dataset.t!==v){SWP.el.dataset.t=v;SWP.el.innerHTML=v?'<b>E</b>'+v:'';SWP.el.style.display=v?'block':'none';}}
 function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now))/1000);SWP.lt=now;if(!started){swpPrompt('');return;}
-  if(now>SWP.t&&!PKT.on){SWP.t=now+1000;const C=2200,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;
+  if(now>SWP.t&&!PKT.on){SWP.t=now+250;const t0=performance.now();const C=2200,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;const busy=()=>performance.now()-t0>6;
     for(let i=ci-1;i<=ci+1&&!built;i++)for(let j=cj-1;j<=cj+1&&!built;j++){const k=i+':'+j;if(SWP.cells.has(k))continue;let S=null;try{S=swpSite(i,j);}catch(e){}let B=null;if(S){try{B=swpBuild(S);}catch(e){console.warn('swp',e);}}SWP.cells.set(k,B);built++;}
-    {const ci2=Math.floor(P.x/1000),cj2=Math.floor(P.z/1000);for(let i=ci2-2;i<=ci2+2&&!built;i++)for(let j=cj2-2;j<=cj2+2&&!built;j++){const k='m'+i+':'+j;if(SWP.cells.has(k))continue;let S=null;try{S=swpMillSite(i,j);}catch(e){}let B=null;if(S){try{B=swpBuild(S);}catch(e){console.warn('swp',e);}}SWP.cells.set(k,B);built++;}
+    {const ci2=Math.floor(P.x/1000),cj2=Math.floor(P.z/1000);const OFF=swpMillSite.off||(swpMillSite.off=(()=>{const o=[];for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)o.push([a,b]);return o.sort((p,q)=>Math.hypot(p[0],p[1])-Math.hypot(q[0],q[1]));})());for(const [a,b] of OFF){const i=ci2+a,j=cj2+b,k='m'+i+':'+j;if(SWP.cells.has(k))continue;if(busy())break;let S=null;try{S=swpMillSite(i,j);}catch(e){}let B=null;if(S){try{B=swpBuild(S);}catch(e){console.warn('swp',e);}}SWP.cells.set(k,B);}
       for(const [k,B] of SWP.cells){if(k[0]!=='m')continue;const [i,j]=k.slice(1).split(':').map(Number);if(Math.abs(i-ci2)>3||Math.abs(j-cj2)>3){if(B)swpDrop(B);SWP.cells.delete(k);}}}
     if(!built&&!SWP.cells.has('home')){let S=null;try{S=swpHomeSite();}catch(e){}SWP.cells.set('home',S?swpBuild(S):null);}
     for(const [k,B] of SWP.cells){if(k[0]==='m')continue;if(k==='home'){if(B&&Math.hypot(B.S.x-P.x,B.S.z-P.z)>4000){swpDrop(B);SWP.cells.delete(k);}continue;}const [i,j]=k.split(':').map(Number);if(Math.abs(i-ci)>2||Math.abs(j-cj)>2){if(B)swpDrop(B);SWP.cells.delete(k);}}}
   /* sails turn; an opening hatch / door / cellar plays out, then down you go */
-  const t=now/1000;for(const B of swpAll())if(B.hub&&Math.abs(B.S.x-P.x)<400&&Math.abs(B.S.z-P.z)<400)B.hub.rotation.z=t*.7;
+  const t=now/1000;for(const B of swpAll()){const d=Math.max(Math.abs(B.S.x-P.x),Math.abs(B.S.z-P.z)),v=d<800;if(B.G.visible!==v)B.G.visible=v;if(B.hub&&d<400)B.hub.rotation.z=t*.7;}
   const O=SWP.open;if(O){O.u=Math.min(1,O.u+dt/1.1);const e=O.u*O.u*(3-2*O.u),B=O.B;if(B.lid)B.lid.rotation.x=-1.95*e;if(B.door)B.door.rotation.y=-1.7*e;if(B.fl)for(const [f,s] of B.fl)f.rotation.z=-s*1.9*e;if(B.top)B.top.rotation.y=e*9;
     if(O.u>=1){SWP.open=null;const S=B.S,bk=B.W(0,B.k==='mill'?-4.2:2.8);try{sfxWhoosh();}catch(e){}pktEnter('swp',{x:S.x,z:S.z,ry:S.ry,g:S.g},[bk[0],bk[1],S.g+.3]);swpFound(S.key);}}
   let act=null;
