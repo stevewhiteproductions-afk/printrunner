@@ -16211,7 +16211,7 @@ function swpBoardTex(code){return swpMat('B'+(code||''),()=>prqCanvas(256,140,(g
   const scr=(txt,x,y,sz)=>{g.font='700 '+sz+'px "Courier New",monospace';g.textAlign='center';g.textBaseline='middle';for(let k=0;k<5;k++){g.strokeStyle=k<2?'rgba(240,220,190,.85)':'rgba(30,18,8,.6)';g.lineWidth=k<2?2.2:1.2;g.strokeText(txt,x+(Math.random()-.5)*3,y+(Math.random()-.5)*3);}};
   scr('SWP',w/2,code?h*.36:h/2,code?58:78);if(code)scr(code.split('').join(' '),w/2,h*.75,30);
   g.fillStyle='#2a1a0c';for(const [x,y] of [[10,10],[w-10,10],[10,h-10],[w-10,h-10]]){g.beginPath();g.arc(x,y,4,0,7);g.fill();}}));}
-function swpSign(G,x,z,ry,code){const p=new THREE.Mesh(new THREE.BoxGeometry(.12,1.5,.12),swpLam(0x4a3220));p.position.set(x,.75,z);G.add(p);
+function swpSign(G,x,z,ry,code){for(const sd of [-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.09,1.5,.09),swpLam(0x4a3220));p.position.set(x+Math.cos(ry)*sd*.56,.75,z-Math.sin(ry)*sd*.56);G.add(p);}
   const b=new THREE.Mesh(new THREE.BoxGeometry(1.05,.58,.05),[swpLam(0x5a3e24),swpLam(0x5a3e24),swpLam(0x5a3e24),swpLam(0x5a3e24),new THREE.MeshLambertMaterial({map:swpBoardTex(code)}),new THREE.MeshLambertMaterial({map:swpBoardTex(code)})]);
   b.position.set(x,1.25,z);b.rotation.y=ry;b.rotation.z=.06;G.add(b);}
 /* where the ways in are: about one in every other 2.2 km square, somewhere quiet, flat and dry, away from roads and towns; and one near the start */
@@ -16244,6 +16244,9 @@ function swpBuild(S){const G=new THREE.Group(),src='swp'+S.key;G.position.set(S.
     mesh(new THREE.BoxGeometry(.3,.3,.5),0x3a3e44,1.2,1.35,-1.7);const pan=mesh(new THREE.BoxGeometry(.62,.42,.08),0x3a3e44,1.2,1.35,-1.96);B.pan=pan;B.panTex=prqCanvas(256,160,(g,w,h)=>{g.fillStyle='#1a1d22';g.fillRect(0,0,w,h);g.font='700 54px sans-serif';g.textAlign='center';g.textBaseline='middle';for(let i=0;i<4;i++){g.fillStyle='#2b3038';g.fillRect(8+i*62,40,56,80);g.fillStyle='#8fa0b0';g.fillText('?',36+i*62,82);}});
     mesh(new THREE.PlaneGeometry(.56,.36),new THREE.MeshBasicMaterial({map:B.panTex}),1.2,1.35,-2.005).rotation.y=Math.PI;
     {const c=W(0,0);bigSolid({x0:c[0]-1.6,x1:c[0]+1.6,z0:c[1]-1.6,z1:c[1]+1.6,top:S.g+9,bot:S.g-1,src});}
+    {const pl=new THREE.Group();pl.position.y=.22;G.add(pl);mesh(new THREE.CylinderGeometry(1.25,1.25,.14,20),0x6a6058,0,0,0,pl);mesh(new THREE.TorusGeometry(1.2,.05,6,24),new THREE.MeshBasicMaterial({color:0xffb860}),0,.08,0,pl).rotation.x=Math.PI/2;B.plat=pl;
+      const sh=mesh(new THREE.CylinderGeometry(5.5,5.5,16,24,1,true),new THREE.MeshLambertMaterial({color:0x3a3430,side:THREE.DoubleSide}),0,-8.6,0);B.shaft=sh;sh.visible=false;{const fl=mesh(new THREE.CircleGeometry(5.5,24),0x1a1816,0,-16.4,0);fl.rotation.x=-Math.PI/2;sh.add(fl);fl.position.set(0,-7.8,0);}
+      for(let y=-2.5;y>-16;y-=3){const r=mesh(new THREE.TorusGeometry(5.3,.07,6,32),new THREE.MeshBasicMaterial({color:0xffb860}),0,y,0);r.rotation.x=Math.PI/2;r.visible=false;(B.rings=B.rings||[]).push(r);}}
     B.at=[0,-2.9];B.r=2.2;B.say='TRY THE DOOR PANEL';swpSign(G,2.6,-2.6,.4,S.code);}
   else{/* a fire hydrant in the middle of nowhere, and beside it a cellar door in the ground */
     const hx=1.5,hz=.2;mesh(new THREE.CylinderGeometry(.17,.2,.62,12),0xc8221a,hx,.31,hz);mesh(new THREE.CylinderGeometry(.21,.21,.08,12),0xc8221a,hx,.62,hz);const top=new THREE.Group();top.position.set(hx,.66,hz);G.add(top);
@@ -16288,13 +16291,26 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
   /* sails turn; an opening hatch / door / cellar plays out, then down you go */
   const t=now/1000;for(const B of swpAll()){const d=Math.max(Math.abs(B.S.x-P.x),Math.abs(B.S.z-P.z)),v=d<800;if(B.G.visible!==v)B.G.visible=v;if(B.hub&&d<400)B.hub.rotation.z=t*.7;}
   const O=SWP.open;if(O){O.u=Math.min(1,O.u+dt/1.1);const e=O.u*O.u*(3-2*O.u),B=O.B;if(B.lid)B.lid.rotation.x=-1.95*e;if(B.door)B.door.rotation.y=-1.7*e;if(B.fl)for(const [f,s] of B.fl)f.rotation.z=-s*1.9*e;if(B.top)B.top.rotation.y=e*9;
-    if(O.u>=1){SWP.open=null;const S=B.S,bk=B.W(0,B.k==='mill'?-4.2:2.8);try{sfxWhoosh();}catch(e){}pktEnter('swp',{x:S.x,z:S.z,ry:S.ry,g:S.g},[bk[0],bk[1],S.g+.3]);swpFound(S.key);}}
+    if(O.u>=1){SWP.open=null;if(B.k==='mill'&&B.plat){SWP.desc={B,t:0,x0:P.x,z0:P.z,lk:{swp:1}};B.sol=BIGSOL.filter(o=>o.src===B.src).map(o=>({x0:o.x0,x1:o.x1,z0:o.z0,z1:o.z1,top:o.top,bot:o.bot,src:o.src}));for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src===B.src)BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src===B.src)ch.cols.b.splice(i,1);B.shaft.visible=true;for(const r of B.rings)r.visible=true;try{sfxThunk();}catch(e){}rideSay('The floor gives a lurch. Then it starts to go down.');}else swpGo(B);}}
+  if(!SWP.open&&!SWP.desc&&!PKT.on)for(const B of swpAll()){if(B.door&&B.door.rotation.y<0)B.door.rotation.y=Math.min(0,B.door.rotation.y+dt*1.2);if(B.sol){for(const o of B.sol)bigSolid(o);B.sol=null;}if(B.plat&&B.plat.position.y<.22){B.plat.position.y=.22;B.shaft.visible=false;for(const r of B.rings)r.visible=false;}if(B.lid&&B.lid.rotation.x<0)B.lid.rotation.x=Math.min(0,B.lid.rotation.x+dt*1.5);if(B.fl)for(const [f] of B.fl)f.rotation.z*=.95;}
+  /* the way down the windmill: a camera inside the shaft, watching you sink past the lamps */
+  {const D=SWP.desc;if(D&&D.t>1.5){const B=D.B,g=B.S.g,m=B.W(0,0),a=D.t*.4+B.S.ry,cy=Math.min(g-1.1,P.y+3.4);camera.position.set(m[0]+Math.sin(a)*3.6,cy,m[1]+Math.cos(a)*3.6);camera.lookAt(P.x,P.y+.9,P.z);}}
   let act=null;
   if(PKT.on==='swp')act=SWP.bact;
-  else if(!PKT.on&&mode==='walk'&&!SWP.open&&!SWP.puz&&!SWP.ride){for(const B of swpAll()){if(Math.abs(B.S.x-P.x)>12||Math.abs(B.S.z-P.z)>12||Math.abs(P.y-B.S.g)>3)continue;const w=B.W(B.at[0],B.at[1]);if(Math.hypot(P.x-w[0],P.z-w[1])<B.r){act={t:B.say,f:()=>swpUse(B)};break;}}}
+  else if(!PKT.on&&mode==='walk'&&!SWP.open&&!SWP.puz&&!SWP.ride&&!SWP.desc){for(const B of swpAll()){if(Math.abs(B.S.x-P.x)>12||Math.abs(B.S.z-P.z)>12||Math.abs(P.y-B.S.g)>3)continue;const w=B.W(B.at[0],B.at[1]);if(Math.hypot(P.x-w[0],P.z-w[1])<B.r){act={t:B.say,f:()=>swpUse(B)};break;}}}
   SWP.act=act;swpPrompt(act&&!SWP.menu&&!SWP.puz?act.t:'');
   /* the memory reel: every so often, outdoors, a frame of wherever you are goes up on the bunker's walls */
   if(!PKT.on&&!mapOpen&&!(typeof FB!=='undefined'&&FB.on)&&(SWP.grabT-=dt)<=0){SWP.grabT=40;const L=SWP.lastGrab;if(!L||Math.hypot(L[0]-P.x,L[1]-P.z)>250)SWP.grab=true;}}
+
+function swpGo(B){const S=B.S,bk=B.W(0,B.k==='mill'?-4.2:2.8);try{sfxWhoosh();}catch(e){}for(const k in keys)keys[k]=false;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();canvas.focus();}catch(e){}
+  pktEnter('swp',{x:S.x,z:S.z,ry:S.ry,g:S.g},[bk[0],bk[1],S.g+.3]);swpFound(S.key);if(!document.pointerLockElement)setTimeout(()=>toast('Click to look around'),1200);}
+/* the windmill's way down: walk in, stand on the platform, and it lowers you into a lit shaft */
+function swpLift(dt){const D=SWP.desc;if(!D)return false;if(mode!=='walk'){SWP.desc=null;Bg.lift=null;return false;}const B=D.B,S=B.S;D.t+=dt;Bg.lift=D.lk;
+  const door=B.W(0,-1.6),mid=B.W(0,0),t=D.t;
+  if(t<1.5){const u=t/1.5,e=u*u*(3-2*u);const [ax,az]=u<.5?[D.x0,D.z0]:door,[bx,bz]=u<.5?door:mid,v=u<.5?e*2:(e-.5)*2;const k=Math.min(1,Math.max(0,u<.5?u*2:(u-.5)*2));P.x=ax+(bx-ax)*k;P.z=az+(bz-az)*k;P.y=S.g+.36;P.yaw=Math.atan2(-(mid[0]-door[0]),-(mid[1]-door[1]));P.pitch=-.15;}
+  else{const u=Math.min(1,(t-1.5)/4.5),e=u*u*(3-2*u),dy=-14*e;P.x=mid[0];P.z=mid[1];P.y=S.g+.36+dy;B.plat.position.y=.22+dy;P.yaw+=dt*.35;P.pitch=-.35;
+    if(u>=1){SWP.desc=null;Bg.lift=null;P.vy=0;swpGo(B);}}
+  P.vy=0;return true;}
 function swpUse(B){if(B.k==='mill'){swpPuzOpen(B);return;}try{sfxThunk();}catch(e){}if(B.k==='hydrant')toast('The hydrant turns. Something under the ground goes clunk.');SWP.open={B,u:0};}
 function swpFound(key){let d={};try{d=JSON.parse(localStorage.getItem('swp_found')||'{}');}catch(e){}if(d[key])return;d[key]=1;try{localStorage.setItem('swp_found',JSON.stringify(d));}catch(e){}const n=Object.keys(d).length;setTimeout(()=>toast('SECRET WAY IN · '+n+' FOUND'),2600);}
 /* the windmill's panel: four symbols to set, in the order scratched on the board */
@@ -16334,18 +16350,48 @@ function swpHotDog(K,x,y,z,ry,bite){const c=Math.cos(ry),s=Math.sin(ry),L=bite?.
   for(const sd of [-1,1])K.put('c',.06,L,.06,X+c*sd*.03,y+.045,Z-s*sd*.03,0xd9a35a,ry,Math.PI/2);K.put('c',.045,L+.03,.045,X,y+.06,Z,0xa8452a,ry,Math.PI/2);
   for(let i=0;i<4;i++){const u=-L/2+.02+i*(L-.04)/3,o=(i&1?.012:-.012);K.put('b',.014,.006,(L-.04)/3,X+s*u+c*o,y+.085,Z+c*u-s*o,0xf2c21b,ry+(i&1?.5:-.5));}}
 function swpSoda(K,x,y,z,col,can){if(can){K.put('c',.066,.12,.066,x,y+.06,z,col);K.put('c',.06,.006,.06,x,y+.123,z,0xc8ccd4);return;}K.put('c',.1,.17,.09,x,y+.085,z,col);K.put('c',.104,.012,.104,x,y+.172,z,0xf2efe6);K.put('c',.012,.16,.012,x+.015,y+.24,z,0xf2efe6,0,.18);}
-PKT_DEF.swp={off:[0,0],spawn:[0,-3,0,-1],tint:['#0c1418',.25],hello:'A tunnel. Somebody strung lights all the way down it. Somebody eats a lot of hot dogs',
+PKT_DEF.swp={off:[0,0],spawn:[0,72,0,-1],tint:['#0c1418',.25],hello:'A tunnel. Somebody strung lights all the way down it. Somebody eats a lot of hot dogs',
  build(K){const CON=0x6a6a66,FLR=0x46484a,DK=0x2a2c30,M=c=>swpLam(c);SWP.bact=null;
-  /* the tunnel: lights, conduit, the way back up behind you */
-  K.floor(-2,2,-45,1.2,0,FLR);K.wall(-2.3,-2,-45,1.2,0,3.4,CON);K.wall(2,2.3,-45,1.2,0,3.4,CON);K.ceil(-2.3,2.3,-45,1.2,3.4,0x55554f);K.wall(-2.3,2.3,1.2,1.5,0,3.4,CON);
-  for(let z=-1;z>-45;z-=6){K.box(.5,.08,.16,0,3.3,z,0x2a2a2a);K.lamp(0,3.22,z,0xffe2a0);K.box(.18,3.4,.18,-1.95,0,z-3,0x5a5a56);K.box(.18,3.4,.18,1.95,0,z-3,0x5a5a56);}
-  K.put('c',.08,46,.08,1.8,2.7,-21.9,0x4a5a4a,0,Math.PI/2);K.put('c',.12,46,.12,1.75,2.95,-21.9,0x6a5a3a,0,Math.PI/2);K.put('c',.06,46,.06,-1.85,.2,-21.9,0x1a1a1a,0,Math.PI/2);
-  for(let y=.3;y<3.3;y+=.35)K.box(.7,.05,.05,0,y,1.05,0x8a8a80);K.box(.06,3.3,.06,-.36,0,1.05,0x8a8a80);K.box(.06,3.3,.06,.36,0,1.05,0x8a8a80);
-  K.sign(['UP ↑','THE WAY YOU CAME'],1.6,.5,0,2.7,1.18,Math.PI,'#15171b','#ffc65c');K.sign(['SWP · SERVICE TUNNEL','ONE OF SEVEN · BUNKER AHEAD ↓'],2.4,.62,0,2.6,-6,0,'#15171b','#ffc65c');
-  K.sign(['NO HOT DOGS','PAST THIS POINT'],1.4,.45,-1.98,1.7,-22,Math.PI/2,'#7a1a14','#fff3d8');K.sign(['(IGNORED)'],1,.25,-1.98,1.32,-22,Math.PI/2,'#15171b','#ffc65c');
-  K.zone(-2,2,-.2,1.2,()=>pktBack('Back up top. Nobody saw you.'));
+  /* the tunnel: a long way round. Down from the ladder, a dogleg, a long dark run, another dogleg, then the last straight to the blast door.
+     Some lamps are dead, some flicker; chalk SWP arrows at the turns; things nobody explains. */
+  {const RECTS=[[-2,2,36,76],[-32,2,36,40],[-32,-28,0,40],[-32,2,0,4],[-2,2,-46,4]],cell=new Set(),key=(i,j)=>i+','+j;
+    for(const [x0,x1,z0,z1] of RECTS)for(let i=x0/2;i<x1/2;i++)for(let j=z0/2;j<z1/2;j++)cell.add(key(i,j));
+    const H=3.1,TW=0x4e4c48,TF=0x3a3836,TC=0x2e2c2a,open=(i,j,side)=>side==='nz'&&j*2===-45+1&&false;
+    for(const c of cell){const [i,j]=c.split(',').map(Number),x=i*2,z=j*2;K.box(2,.2,2,x+1,-.2,z+1,(i+j)&1?TF:0x3e3c39);K.box(2,.2,2,x+1,H,z+1,TC);}
+    /* walls: run-length merged along each side so there are few solids */
+    const sides=[['px',1,0],['nx',-1,0],['pz',0,1],['nz',0,-1]];
+    for(const [sd,di,dj] of sides){const runs=new Map();for(const c of cell){const [i,j]=c.split(',').map(Number);if(cell.has(key(i+di,j+dj)))continue;if(sd==='nz'&&j*2<=-46)continue;/* open into the hall */
+        const line=di?i:j,along=di?j:i,k=line;if(!runs.has(k))runs.set(k,[]);runs.get(k).push(along);}
+      for(const [line,arr] of runs){arr.sort((a,b)=>a-b);let st=arr[0],pv=arr[0];const flush=(a0,a1)=>{if(di){const x=di>0?(line+1)*2:line*2;K.wall(x-.15,x+.15,a0*2,(a1+1)*2,0,H,TW);}else{const z=dj>0?(line+1)*2:line*2;K.wall(a0*2,(a1+1)*2,z-.15,z+.15,0,H,TW);}};
+        for(let q=1;q<=arr.length;q++){if(q<arr.length&&arr[q]===pv+1){pv=arr[q];continue;}flush(st,pv);if(q<arr.length){st=arr[q];pv=arr[q];}}}}
+    K.solid(-2,2,-46,76,0,-1.2);K.solid(-32,2,0,40,0,-1.2);
+    /* the centre line, for lamps and things along the way */
+    const PL=[[0,74],[0,38],[-30,38],[-30,2],[0,2],[0,-44]],along=[];let tot=0;for(let q=1;q<PL.length;q++){const [ax,az]=PL[q-1],[bx,bz]=PL[q],L=Math.hypot(bx-ax,bz-az);for(let d=0;d<L;d+=1)along.push([ax+(bx-ax)*d/L,az+(bz-az)*d/L,tot+d,q]);tot+=L;}
+    const lampOn=new THREE.MeshBasicMaterial({color:0xffd9a0}),lampFl=new THREE.MeshBasicMaterial({color:0xffd9a0}),lampDead=new THREE.MeshBasicMaterial({color:0x2a2622});
+    for(let d=4,k=0;d<along.length;d+=7,k++){const [x,z]=along[d];K.box(.4,.06,.16,x,H-.08,z,0x1a1a1a);K.mesh(new THREE.SphereGeometry(.14,8,6),k%5===3?lampDead:k%4===1?lampFl:lampOn,x,H-.2,z);}
+    K.anim(t=>{const f=Math.sin(t*23)+Math.sin(t*7.3)>1.1||Math.sin(t*1.7)>.93;lampFl.color.setHex(f?0x2a2622:0xffd9a0);});
+    /* conduit along the walls of the first run and the last */
+    K.put('c',.08,41,.08,1.75,2.7,56.5,0x4a5a4a,0,Math.PI/2);K.put('c',.12,41,.12,1.7,2.95,56.5,0x6a5a3a,0,Math.PI/2);K.put('c',.08,50,.08,1.75,2.7,-20,0x4a5a4a,0,Math.PI/2);K.put('c',.06,50,.06,-1.8,.2,-20,0x1a1a1a,0,Math.PI/2);
+    /* the ladder up, at the far end behind you */
+    for(let y=.3;y<3;y+=.35)K.box(.7,.05,.05,0,y,75.7,0x8a8a80);K.box(.06,3,.06,-.36,0,75.7,0x8a8a80);K.box(.06,3,.06,.36,0,75.7,0x8a8a80);
+    K.sign(['UP ↑','THE WAY YOU CAME'],1.6,.5,0,2.55,75.82,Math.PI,'#15171b','#ffc65c');K.zone(-2,2,74.6,76,()=>pktBack('Back up top. Nobody saw you.'));
+    K.sign(['SWP · SERVICE TUNNEL','ONE OF SEVEN · 1958'],2.4,.62,0,2.45,68,0,'#15171b','#ffc65c');
+    /* chalk arrows at the turns */
+    const chalk=(lines,x,y,z,ry)=>K.sign(lines,1.3,.55,x,y,z,ry,'#3a3836','#e8e4d8');
+    chalk(['SWP ←'],1.83,1.6,40.5,-Math.PI/2);chalk(['SWP ↓'],-31.83,1.6,36.5,Math.PI/2);chalk(['SWP →'],-31.83,1.6,4.5,Math.PI/2);chalk(['SWP ↓'],1.83,1.6,1.5,-Math.PI/2);
+    K.sign(['YOU ARE NOT LOST'],1.8,.4,-28.17,2.2,20,-Math.PI/2,'#3a3836','#e8e4d8');K.sign(['(PROBABLY)'],1,.25,-28.17,1.78,20,-Math.PI/2,'#3a3836','#e8e4d8');
+    /* a door in the long dark run that nobody opens */
+    K.box(1.2,2.2,.1,-31.82,0,24,0x4a3a2a,Math.PI/2);K.mesh(new THREE.SphereGeometry(.05,8,6),M(0xb8a060),-31.75,1.05,23.6);K.sign(['DO NOT OPEN','EVER · THANKS'],.9,.38,-31.74,1.75,24,Math.PI/2,'#7a1a14','#fff3d8');
+    /* rails and an old cart along the dogleg */
+    for(const z of [37.3,38.7])K.box(30,.06,.07,-15,0,z,0x6a5a4a);for(let x=-30;x<1;x+=1.2)K.box(.16,.04,1.8,x,0,38,0x4a3424);
+    K.box(1.4,.8,1,-18,.2,38,0x7a4a2a);for(const a of [-1,1])for(const b of [-1,1])K.cyl(.16,.08,-18+a*.5,.04,38+b*.45,0x2a2a2a);
+    /* crates, puddles, a vent fan turning slowly */
+    for(const [x,z,w] of [[-1.2,58,.9],[-29,12,1.1],[-28.9,13.1,.7],[-20,2.2,.8],[1.1,-8,1]])K.box(w,w,w,x,0,z,0x6a5236,hash2(x,z)*.5);
+    const pud=new THREE.MeshPhongMaterial({color:0x101418,shininess:120,specular:0x6a7a8a});for(const [x,z,r] of [[.4,49,.9],[-30.4,28,1.2],[-8,3.4,.8],[-.5,-26,1]]){const m=K.mesh(new THREE.CircleGeometry(r,18),pud,x,.012,z);m.rotation.x=-Math.PI/2;}
+    {const fan=new THREE.Group();fan.position.set(-30,H-.05,38);K.G.add(fan);for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.18,.03,1.1),M(0x5a5a5a));b.rotation.y=i*Math.PI/4*2;fan.add(b);}K.box(1.6,.05,1.6,-30,H-.02,38,0x1a1a1a);K.anim((t)=>{fan.rotation.y=t*2.2;});}
+    K.sign(['BUNKER ↓','KNOCK FIRST · OR DON\'T'],2.2,.55,0,2.45,-8,0,'#15171b','#ffc65c');K.sign(['NO HOT DOGS','PAST THIS POINT'],1.4,.45,-1.83,1.7,-22,Math.PI/2,'#7a1a14','#fff3d8');K.sign(['(IGNORED)'],1,.25,-1.83,1.32,-22,Math.PI/2,'#15171b','#ffc65c');}
   /* the blast door, swung wide */
-  K.wall(-24,-2.3,-45.2,-44.6,0,10,CON);K.wall(2.3,24,-45.2,-44.6,0,10,CON);K.wall(-2.3,2.3,-45.2,-44.6,3.4,6.6,CON);
+  K.wall(-24,-2.3,-45.2,-44.6,0,10,CON);K.wall(2.3,24,-45.2,-44.6,0,10,CON);K.wall(-2.3,2.3,-45.2,-44.6,3.1,6.6,CON);
   {const d=K.mesh(new THREE.CylinderGeometry(1.9,1.9,.5,24),M(0x5a6068),3.6,1.95,-46.2);d.rotation.set(Math.PI/2,0,0);d.rotation.y=-1.2;K.mesh(new THREE.TorusGeometry(2.05,.18,8,24),M(0x7a6a2a),0,1.7,-44.9);}
   for(const s of [-1,1])for(let i=0;i<6;i++)K.box(.3,.06,.04,s*2.35,.25+i*.55,-44.55,i&1?0x15171b:0xf2c21b,0);
   /* the hall: forty-eight by fifty-six metres, ten high */
@@ -16447,7 +16493,7 @@ function mgcTick(){if(typeof GAME==='undefined'||GAME.clock==null)return;const d
   setTimeout(()=>rideSay('A note under the wiper: "'+note+'"'+(owe>3000?' It is signed with a little drawing of a mongoose.':' — F.F. Co.')),1800);}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
-function liftTick(dt){try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
+function liftTick(dt){try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
   /* a lift that goes down: stand in its cage up in the shack a moment and down you go */
   if(!Bg.lift&&!MINE_NOW&&GTC.size){let hit=null;for(const v of gtNear(P.x,P.z))for(const L of (v.lifts||[])){if(!L.p.dn)continue;const m=gtMine(v),dx=P.x-v.x,dz=P.z-v.z,lx=dx*m.c-dz*m.s,lz=dx*m.s+dz*m.c;
       if(lx>L.p.a+.35&&lx<L.p.b-.35&&lz>L.p.c+.35&&lz<L.p.d-.35&&Math.abs(P.y-L.p.top)<.7)hit={L,v};}
