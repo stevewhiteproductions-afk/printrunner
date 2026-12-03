@@ -16294,7 +16294,7 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
     if(O.u>=1){SWP.open=null;if(B.k==='mill'&&B.plat){SWP.desc={B,t:0,x0:P.x,z0:P.z,lk:{swp:1}};B.sol=BIGSOL.filter(o=>o.src===B.src).map(o=>({x0:o.x0,x1:o.x1,z0:o.z0,z1:o.z1,top:o.top,bot:o.bot,src:o.src}));for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src===B.src)BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src===B.src)ch.cols.b.splice(i,1);B.shaft.visible=true;for(const r of B.rings)r.visible=true;try{sfxThunk();}catch(e){}rideSay('The floor gives a lurch. Then it starts to go down.');}else swpGo(B);}}
   if(!SWP.open&&!SWP.desc&&!PKT.on)for(const B of swpAll()){if(B.door&&B.door.rotation.y<0)B.door.rotation.y=Math.min(0,B.door.rotation.y+dt*1.2);if(B.sol){for(const o of B.sol)bigSolid(o);B.sol=null;}if(B.plat&&B.plat.position.y<.22){B.plat.position.y=.22;B.shaft.visible=false;for(const r of B.rings)r.visible=false;}if(B.lid&&B.lid.rotation.x<0)B.lid.rotation.x=Math.min(0,B.lid.rotation.x+dt*1.5);if(B.fl)for(const [f] of B.fl)f.rotation.z*=.95;}
   /* the way down the windmill: a camera inside the shaft, watching you sink past the lamps */
-  {const D=SWP.desc;if(D&&D.t>1.5){const B=D.B,g=B.S.g,m=B.W(0,0),a=D.t*.4+B.S.ry,cy=Math.min(g-1.1,P.y+3.4);camera.position.set(m[0]+Math.sin(a)*3.6,cy,m[1]+Math.cos(a)*3.6);camera.lookAt(P.x,P.y+.9,P.z);}}
+  {const D=SWP.desc;if(D&&D.done){SWP.desc=null;Bg.lift=null;P.vy=0;swpGo(D.B);}else if(D&&D.t>1.5){const B=D.B,g=B.S.g,m=B.W(0,0),a=D.t*.4+B.S.ry,cy=Math.min(g-1.1,P.y+3.4);camera.position.set(m[0]+Math.sin(a)*3.6,cy,m[1]+Math.cos(a)*3.6);camera.lookAt(P.x,P.y+.9,P.z);}}
   if(SWP.puz||SWP.menu){const lh=document.getElementById('lockHint');if(lh&&!lh.hidden)lh.hidden=true;}
   let act=null;
   if(PKT.on==='swp')act=SWP.bact;
@@ -16306,11 +16306,11 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
 function swpGo(B){const S=B.S,bk=B.W(0,B.k==='mill'?-4.2:2.8);try{sfxWhoosh();}catch(e){}for(const k in keys)keys[k]=false;try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();canvas.focus();}catch(e){}
   pktEnter('swp',{x:S.x,z:S.z,ry:S.ry,g:S.g},[bk[0],bk[1],S.g+.3]);swpFound(S.key);if(!document.pointerLockElement)setTimeout(()=>toast('Click to look around'),1200);}
 /* the windmill's way down: walk in, stand on the platform, and it lowers you into a lit shaft */
-function swpLift(dt){const D=SWP.desc;if(!D)return false;if(mode!=='walk'){SWP.desc=null;Bg.lift=null;return false;}const B=D.B,S=B.S;D.t+=dt;Bg.lift=D.lk;
+function swpLift(dt){const D=SWP.desc;if(!D)return false;if(D.done){Bg.lift=D.lk;P.vy=0;return true;}if(mode!=='walk'){SWP.desc=null;Bg.lift=null;return false;}const B=D.B,S=B.S;D.t+=dt;Bg.lift=D.lk;
   const door=B.W(0,-1.6),mid=B.W(0,0),t=D.t;
   if(t<1.5){const u=t/1.5,e=u*u*(3-2*u);const [ax,az]=u<.5?[D.x0,D.z0]:door,[bx,bz]=u<.5?door:mid,v=u<.5?e*2:(e-.5)*2;const k=Math.min(1,Math.max(0,u<.5?u*2:(u-.5)*2));P.x=ax+(bx-ax)*k;P.z=az+(bz-az)*k;P.y=S.g+.36;P.yaw=Math.atan2(-(mid[0]-door[0]),-(mid[1]-door[1]));P.pitch=-.15;}
   else{const u=Math.min(1,(t-1.5)/4.5),e=u*u*(3-2*u),dy=-14*e;P.x=mid[0];P.z=mid[1];P.y=S.g+.36+dy;B.plat.position.y=.22+dy;P.yaw+=dt*.35;P.pitch=-.35;
-    if(u>=1){SWP.desc=null;Bg.lift=null;P.vy=0;swpGo(B);}}
+    if(u>=1){D.done=true;}}
   P.vy=0;return true;}
 function swpUse(B){if(B.k==='mill'){swpPuzOpen(B);return;}try{sfxThunk();}catch(e){}if(B.k==='hydrant')toast('The hydrant turns. Something under the ground goes clunk.');SWP.open={B,u:0};}
 function swpFound(key){let d={};try{d=JSON.parse(localStorage.getItem('swp_found')||'{}');}catch(e){}if(d[key])return;d[key]=1;try{localStorage.setItem('swp_found',JSON.stringify(d));}catch(e){}const n=Object.keys(d).length;setTimeout(()=>toast('SECRET WAY IN · '+n+' FOUND'),2600);}
