@@ -2927,7 +2927,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
       if(!AS)B(x,g,fz-sd*.14,1.4,2.3,.08,DK);for(const wx of [-3.3,3.3])if(H(k,wx)>.3)B(x+wx,g+3.4,fz-sd*.14,1.4,1.4,.08,[.08,.08,.09]);// door and broken windows
       for(let q=0;q<3;q++)B(x+(H(q,k+sd)-.5)*8,g,fz-sd*(3.6+H(k,q)*2),2.4,.12,.25,col,IB,H(q,sd)*3);}// loose boards in the street
     // the church at the end of the street with a leaning steeple, and a busted water tower
-    B(40,g,0,7,6,10,GW[2],IB,.04);solid(40,0,7,10,6);B(40,g+6,0,7.4,2.2,10.4,DK,IPy,.04);B(36.2,g,0,3,9,3,GW[2],IB,0,.12);B(36,g+9,0,3.2,4.5,3.2,DK,IPy,0,.18);B(35.4,g+13.2,0,.15,1.6,.15,DK,IB,0,.2);B(35.3,g+13.8,0,.9,.15,.15,DK,IB,0,.2);
+    try{chuBuild(v,B,solid,T,group,X0,Z0,GW,DK,H);}catch(e){console.warn('church',e);}
     for(const [a,b2] of [[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]])B(22+a,g,-20+b2,.3,7*(a>0&&b2>0?.55:1),.3,DK,IB,0,a>0&&b2>0?.3:0);B(22,g+6.6,-20,4.2,2.6,4.2,GW[4],IC,0,.22);B(22,g+6.4,-20,4.2,.3,4.2,DK,IB,0,.22);
     // fences half down, a wagon wheel, a broken wagon
     for(let q=0;q<10;q++){const fx=-30+q*3.2;if(H(q,77)<.3)continue;{const [cx2,cz2]=T(fx,16);cols.t.push(cx2,cz2,.12,g,0);}B(fx,g,16,.15,1.2,.15,DK,IB,0,(H(q,7)-.5)*.6);if(H(q,8)>.4)B(fx+1.6,g+.9,16,3.2,.12,.08,DK,IB,(H(q,9)-.5)*.3);}
@@ -2939,7 +2939,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     for(const sd of [-.55,.55])B(-46,g,10+sd,16,.1,.1,[.35,.3,.28]);for(let q=0;q<8;q++)B(-53+q*2,g-.05,10,.25,.12,1.6,[.3,.22,.14]);
     B(-47,g+.35,13.4,1.6,.9,1.2,[.38,.32,.28],IB,.5,.12);B(-47,g+1.25,13.4,1.5,.25,1.1,[.85,.68,.2],IB,.5,.12);// a cart run off the rails
     for(const [a,b2] of [[-2,-2],[2,-2],[-2,2],[2,2]])B(-66+a*.6,g+5.5,-6+b2*.6,.35,11,.35,[.3,.22,.14],IB,b2*.12,a*.12);B(-66,g+15.8,-6,.4,3.4,3.4,[.2,.18,.16],IC,0,0);B(-66,g+16.4,-6,.3,2.6,2.6,[.55,.4,.2],IC,Math.PI/2,Math.PI/2);
-    solid(-47,13.4,1.9,1.9,1.5);solid(36.2,0,3,3,9);solid(-12,-3,4,1.8,1);// ore cart by the portal, the steeple, the broken wagon
+    solid(-47,13.4,1.9,1.9,1.5);solid(-12,-3,4,1.8,1);// ore cart by the portal, the steeple, the broken wagon
     for(const [lx,lz,r] of [[-57,15.5,.2],[32,-8,.2],[20.4,-21.6,.3],[23.6,-21.6,.3],[20.4,-18.4,.3],[23.6,-18.4,.3],[-10.6,-2.2,.7],[5,4.5,.7]]){const [x,z]=T(lx,lz);cols.t.push(x,z,r,g,0);}
     for(const [a,b2] of [[-2,-2],[2,-2],[-2,2],[2,2]]){const [x,z]=T(-66+a*.6,-6+b2*.6);cols.t.push(x,z,.3,g,0);}
     {const [x,z]=T(-57,15.5);put(IB,x,g,z,.2,3.2,.2,[.3,.22,.14],ry);const m=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1),gtSignMat(v.name.toUpperCase()+' GOLD MINE'));m.position.set(x-X0,g+3.4,z-Z0);m.rotation.y=ry+Math.PI/2;m.frustumCulled=false;group.add(m);
@@ -17385,6 +17385,78 @@ function hyperDraw(k,dt){const K0=HYP.k;HYP.k+=(k-HYP.k)*Math.min(1,dt*(k>HYP.k?
     g.strokeStyle=s.w<.15?'rgba(170,210,255,'+al+')':'rgba(240,246,255,'+al+')';g.lineWidth=.8+s.r*2.6;g.beginPath();g.moveTo(cx+ca*r0,cy+sa*r0);g.lineTo(cx+ca*r1,cy+sa*r1);g.stroke();}
   if(K0<.5&&K>=.5)try{sfxWhoosh();}catch(e){}}
 
+/* ---- THE GHOST-TOWN CHURCH: the old church at the end of every ghost town's street, its roof half fallen in, door hanging open, pews inside,
+   and at the far end a whole wall of stained glass glowing: a figure with arms outstretched, a hot dog in one hand and a soda in the other.
+   In one church only (the ghost town nearest the middle of the world) a solid gold reel stands on the stone base below the window:
+   the only copy of Jerry Lewis's The Day the Clown Cried. Wanderfield Pictures will pay $150,000 to get it back. ---- */
+const GOLDF={v:null,have:false,done:false,mesh:null,el:null,said:0,loaded:false};
+function goldLoad(){if(GOLDF.loaded)return;GOLDF.loaded=true;try{const d=JSON.parse(localStorage.getItem('wf_gold')||'null');if(d){GOLDF.have=!!d.have;GOLDF.done=!!d.done;}}catch(e){}}
+function goldSave(){if(window.__wiped)return;try{localStorage.setItem('wf_gold',JSON.stringify({have:GOLDF.have,done:GOLDF.done}));}catch(e){}}
+function goldSite(){if(GOLDF.v)return GOLDF.v;for(const r of [4000,8000,16000]){const L=gtList(0,0,r).filter(v=>v.kind!=='pyr').sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z));if(L.length){GOLDF.v=L[0];break;}}return GOLDF.v;}
+function goldIs(v){const G=goldSite();return !!G&&G.x===v.x&&G.z===v.z;}
+const CHU_ALTAR=[47.6,0];
+function chuGlassTex(){if(chuGlassTex.t)return chuGlassTex.t;const W=768,H=528,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  /* a pointed arch: everything outside it is clear */const arch=()=>{g.beginPath();g.moveTo(20,H);g.lineTo(20,200);g.quadraticCurveTo(30,30,W/2,6);g.quadraticCurveTo(W-30,30,W-20,200);g.lineTo(W-20,H);g.closePath();};
+  g.save();arch();g.clip();
+  /* glory: rays of coloured glass fanning out from behind the figure */const cx=W/2,cy=170,RC=['#1a3a9a','#3a1a7a','#0a6a7a','#1a2a6a','#5a1a6a','#0a4a8a'];for(let i=0;i<36;i++){const a0=i/36*Math.PI*2,a1=(i+1)/36*Math.PI*2;g.fillStyle=RC[i%RC.length];g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,900,a0,a1);g.fill();}
+  for(let i=0;i<18;i++){const a=i/18*Math.PI*2+.08;g.fillStyle='rgba(255,200,60,.55)';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,900,a,a+.06);g.fill();}
+  /* quarry panes: vary each little piece a touch */for(let y=0;y<H;y+=44)for(let x=0;x<W;x+=48){const h=Math.sin(x*12.9898+y*78.233)*43758.5;const r=h-Math.floor(h);g.fillStyle=`rgba(${r>.5?255:0},${r>.7?255:80},255,${.04+r*.08})`;g.fillRect(x,y,48,44);}
+  /* the halo and the head */g.fillStyle='#ffd23a';g.beginPath();g.arc(cx,cy-12,62,0,7);g.fill();g.fillStyle='#ffef9a';g.beginPath();g.arc(cx,cy-12,48,0,7);g.fill();g.fillStyle='#f2c08a';g.beginPath();g.ellipse(cx,cy-8,30,36,0,0,7);g.fill();g.fillStyle='#7a4a1a';g.beginPath();g.ellipse(cx,cy-34,32,16,0,Math.PI,0);g.fill();g.fillRect(cx-32,cy-34,10,44);g.fillRect(cx+22,cy-34,10,44);
+  g.fillStyle='#3a1a0a';g.fillRect(cx-13,cy-12,6,5);g.fillRect(cx+7,cy-12,6,5);g.strokeStyle='#3a1a0a';g.lineWidth=3;g.beginPath();g.arc(cx,cy+4,10,.3,Math.PI-.3);g.stroke();
+  /* the arms, outstretched, sleeves hanging */g.fillStyle='#f2efe6';g.beginPath();g.moveTo(cx-40,cy+40);g.lineTo(cx-228,cy+52);g.lineTo(cx-228,cy+92);g.lineTo(cx-150,cy+120);g.lineTo(cx-40,cy+110);g.fill();g.beginPath();g.moveTo(cx+40,cy+40);g.lineTo(cx+228,cy+52);g.lineTo(cx+228,cy+92);g.lineTo(cx+150,cy+120);g.lineTo(cx+40,cy+110);g.fill();
+  g.fillStyle='#f2c08a';for(const sd of [-1,1]){g.beginPath();g.ellipse(cx+sd*250,cy+70,24,18,0,0,7);g.fill();}
+  /* the robe, the sash, the feet */g.fillStyle='#f2efe6';g.beginPath();g.moveTo(cx-48,cy+32);g.lineTo(cx+48,cy+32);g.lineTo(cx+110,H-40);g.lineTo(cx-110,H-40);g.fill();g.fillStyle='#c81e1e';g.beginPath();g.moveTo(cx-40,cy+34);g.lineTo(cx-10,cy+34);g.lineTo(cx+70,H-40);g.lineTo(cx+20,H-40);g.fill();
+  g.strokeStyle='rgba(120,110,90,.6)';g.lineWidth=3;for(let k=-3;k<=3;k++){g.beginPath();g.moveTo(cx+k*12,cy+130);g.lineTo(cx+k*26,H-44);g.stroke();}g.fillStyle='#f2c08a';g.fillRect(cx-40,H-44,30,12);g.fillRect(cx+10,H-44,30,12);
+  /* the hot dog, raised in the right hand (our left) */{const hx=cx-258,hy=cy+44;g.fillStyle='#e8a850';g.beginPath();g.ellipse(hx,hy,70,20,-.15,0,7);g.fill();g.fillStyle='#b8402a';g.beginPath();g.ellipse(hx,hy-8,78,12,-.15,0,7);g.fill();g.strokeStyle='#ffd23a';g.lineWidth=5;g.beginPath();for(let k=0;k<=10;k++){const x=hx-60+k*12,y=hy-10+(k%2?5:-5)-k*1.8+9;k?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+  /* the soda, raised in the left */{const bx=cx+258,by=cy+30;g.fillStyle='#4a1e08';g.beginPath();g.moveTo(bx-20,by+60);g.lineTo(bx-20,by-10);g.quadraticCurveTo(bx-20,by-30,bx-8,by-44);g.lineTo(bx-8,by-70);g.lineTo(bx+8,by-70);g.lineTo(bx+8,by-44);g.quadraticCurveTo(bx+20,by-30,bx+20,by-10);g.lineTo(bx+20,by+60);g.fill();g.fillStyle='#d8261e';g.fillRect(bx-20,by+4,40,22);g.fillStyle='#ffd23a';g.fillRect(bx-9,by-78,18,8);}
+  /* little glories round the hot dog and soda */for(const sd of [-1,1])for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.strokeStyle='rgba(255,230,120,.8)';g.lineWidth=4;g.beginPath();g.moveTo(cx+sd*258+Math.cos(a)*90,cy+40+Math.sin(a)*90);g.lineTo(cx+sd*258+Math.cos(a)*118,cy+40+Math.sin(a)*118);g.stroke();}
+  /* a ribbon along the foot */g.fillStyle='#f2e6c0';g.fillRect(60,H-38,W-120,30);g.fillStyle='#5a1a0a';g.font='italic 700 22px Georgia,serif';g.textAlign='center';g.fillText('BLESSED ARE THE HUNGRY, FOR THEY SHALL HAVE RELISH',W/2,H-16);
+  /* lead: the outline of everything, then the quarry grid */g.strokeStyle='#141010';g.lineWidth=5;g.lineJoin='round';
+  for(let i=0;i<36;i+=1){const a=i/36*Math.PI*2;g.beginPath();g.moveTo(cx+Math.cos(a)*70,cy+Math.sin(a)*70);g.lineTo(cx+Math.cos(a)*900,cy+Math.sin(a)*900);g.stroke();}
+  g.lineWidth=2.5;for(let y=44;y<H;y+=44){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}for(let x=48;x<W;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  g.lineWidth=6;g.beginPath();g.arc(cx,cy-12,62,0,7);g.stroke();g.beginPath();g.moveTo(cx-48,cy+32);g.lineTo(cx-110,H-40);g.moveTo(cx+48,cy+32);g.lineTo(cx+110,H-40);g.stroke();g.beginPath();g.moveTo(cx-228,cy+52);g.lineTo(cx-228,cy+92);g.moveTo(cx+228,cy+52);g.lineTo(cx+228,cy+92);g.stroke();g.restore();
+  /* the stone frame round the arch */g.lineWidth=16;g.strokeStyle='#5a5248';arch();g.stroke();
+  const t=new THREE.CanvasTexture(c);t.anisotropy=4;return chuGlassTex.t=t;}
+function chuGlowTex(){return chuGlowTex.t||(chuGlowTex.t=prqCanvas(128,128,(g,w,h)=>{const r=g.createRadialGradient(64,64,4,64,64,64);r.addColorStop(0,'rgba(255,220,140,.9)');r.addColorStop(.4,'rgba(120,90,255,.45)');r.addColorStop(1,'rgba(20,60,160,0)');g.fillStyle=r;g.fillRect(0,0,w,h);}));}
+/* the church itself, built into a ghost town's chunk: B/solid/T are that town's local-frame helpers */
+function chuBuild(v,B,solid,T,group,X0,Z0,GW,DK,H){const g=v.g,ry=v.ry,c=Math.cos(ry),sn=Math.sin(ry),WC=GW[2],x0=37,x1=49,zh=5,HT=6.5,STONE=[.5,.47,.42];
+  const add=(m,lx,y,lz,turn=0)=>{const [x,z]=T(lx,lz);m.position.set(x-X0,y,z-Z0);m.rotation.y=ry+turn;m.frustumCulled=false;group.add(m);return m;};
+  /* floor, walls (front with a door gap, two sides with broken windows, the back), all hollow so you walk in */
+  B((x0+x1)/2,g-.05,0,x1-x0,.15,zh*2,[.42,.32,.22]);
+  for(const sd of [-1,1]){B((x0+x1)/2,g,sd*zh,x1-x0,HT,.25,WC);solid((x0+x1)/2,sd*zh,x1-x0,.35,HT);for(let k=0;k<3;k++)B(x0+2.6+k*3.6,g+2.2,sd*(zh+.01),1.3,2,.27,[.08,.08,.09]);}
+  for(const sd of [-1,1]){B(x0,g,sd*3.2,.25,HT,3.6,WC);solid(x0,sd*3.2,.35,3.6,HT);}B(x0,g+3.1,0,.25,HT-3.1,2.8,WC);/* front wall either side of the door, and above it */
+  B(x1,g,0,.25,HT,zh*2,STONE);solid(x1,0,.35,zh*2,HT);B(x0-.1,g+HT,0,.3,1.6,zh*2,WC,IB,0,0);
+  /* the doors: one hanging open, one fallen in the doorway */B(x0-.7,g,-1.9,1.3,2.9,.1,DK,IB,1.25);B(x0+1.2,g+.05,.6,1.2,.08,2.7,DK,IB,.2);
+  /* roof: rafters, a ridge beam, and only some of the boards still up */for(let lx=x0+.4;lx<x1;lx+=1.5){if(H(lx,3)<.2)continue;for(const sd of [-1,1])B(lx,g+HT+.9,sd*2.5,.18,.2,5.6,DK,IB,0,sd*.42);}B((x0+x1)/2,g+HT+1.95,0,x1-x0,.25,.25,DK);
+  for(let lx=x0+.8;lx<x1;lx+=1.9)for(const sd of [-1,1])if(H(lx,sd+5)>.45)B(lx,g+HT+1,sd*2.6,1.7,.12,5.7,[.3,.24,.18],IB,0,sd*.42);
+  for(let q=0;q<4;q++)B(x0+3+q*2.3,g,(H(q,1)-.5)*6,1.6,.1,4,[.3,.24,.18],IB,H(q,2)*3,(H(q,3)-.5)*.5);/* boards fallen in */
+  /* the steeple: a leaning tower off the front corner */B(x0+1,g,-zh-1.8,3,9,3,WC,IB,0,.12);B(x0+1,g+9,-zh-1.8,3.2,4.5,3.2,DK,IPy,0,.18);B(x0+1.4,g+13.2,-zh-1.8,.15,1.6,.15,DK,IB,0,.2);B(x0+1.4,g+13.8,-zh-1.8,.9,.15,.15,DK,IB,0,.2);solid(x0+1,-zh-1.8,3,3,9);
+  /* pews in two blocks, a few knocked over */for(let k=0;k<6;k++)for(const sd of [-1,1]){const lx=x0+2.2+k*1.35,lz=sd*2.55;if(H(k,sd+9)<.15)continue;const over=H(k,sd+2)<.25;
+    if(over){B(lx,g,lz,.5,.45,2.9,[.36,.24,.14],IB,(H(k,sd)-.5)*.6,sd*1.4);}else{B(lx,g+.42,lz,.45,.08,2.9,[.4,.27,.15]);B(lx+.22,g+.42,lz,.08,.5,2.9,[.36,.24,.14]);for(const e of [-1.35,1.35])B(lx,g,lz+e,.45,.9,.08,[.36,.24,.14]);solid(lx+.05,lz,.6,2.9,.95);}}
+  /* the altar step and the stone base under the window */B(x1-1.6,g,0,2.6,.25,zh*2-.6,STONE);B(CHU_ALTAR[0],g+.25,0,1.2,1.05,1.2,[.62,.58,.52]);B(CHU_ALTAR[0],g+1.3,0,1.4,.12,1.4,[.7,.66,.58]);solid(CHU_ALTAR[0],0,1.4,1.4,1.42);
+  /* the window: the whole far wall, glowing */const gw=new THREE.Mesh(new THREE.PlaneGeometry(9,6.2),new THREE.MeshBasicMaterial({map:chuGlassTex(),transparent:true,alphaTest:.05,side:THREE.DoubleSide,fog:false}));add(gw,x1-.15,g+.3+3.1,0,-Math.PI/2);
+  /* its light lying on the floor, and hanging in the air */const fl=new THREE.Mesh(new THREE.PlaneGeometry(8,9),new THREE.MeshBasicMaterial({map:chuGlowTex(),transparent:true,opacity:.45,blending:THREE.AdditiveBlending,depthWrite:false}));fl.rotation.x=-Math.PI/2;{const [x,z]=T(x1-4.5,0);fl.position.set(x-X0,g+.05,z-Z0);fl.rotation.z=ry;group.add(fl);fl.frustumCulled=false;}
+  const hz=new THREE.Mesh(new THREE.PlaneGeometry(9,6),new THREE.MeshBasicMaterial({map:chuGlowTex(),transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));add(hz,x1-1.2,g+3.4,0,-Math.PI/2);
+  /* the gold film, in the one church that has it */
+  if(goldIs(v)){goldLoad();if(!GOLDF.have&&!GOLDF.done){const R=new THREE.Group(),gm=new THREE.MeshPhongMaterial({color:0xffc830,emissive:0x5a3a00,shininess:220,specular:0xfff2b0});
+      const disc=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.07,40),gm);disc.rotation.x=Math.PI/2;disc.position.y=.62;R.add(disc);for(let k=0;k<5;k++){const a=k/5*Math.PI*2,h=new THREE.Mesh(new THREE.CircleGeometry(.1,16),new THREE.MeshBasicMaterial({color:0x2a1a04,side:THREE.DoubleSide}));h.position.set(Math.cos(a)*.27,.62+Math.sin(a)*.27,.037);R.add(h);const h2=h.clone();h2.position.z=-.037;R.add(h2);}
+      const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.12,16),gm);hub.rotation.x=Math.PI/2;hub.position.y=.62;R.add(hub);const st=new THREE.Mesh(new THREE.BoxGeometry(.08,.5,.08),gm);st.position.y=.25;R.add(st);const ft=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.06,20),gm);ft.position.y=.03;R.add(ft);
+      const strip=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,4,24,Math.PI*.9),gm);strip.position.set(.3,.3,0);strip.rotation.z=-1.2;R.add(strip);
+      const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:chuGlowTex(),color:0xffd870,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(2.2,2.2,1);glow.position.y=.6;R.add(glow);
+      const [x,z]=T(CHU_ALTAR[0],0);R.position.set(x-X0,g+1.42,z-Z0);R.frustumCulled=false;R.traverse(o=>o.frustumCulled=false);group.add(R);GOLDF.mesh=R;GOLDF.glow=glow;}
+    const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.5),new THREE.MeshLambertMaterial({map:prqCanvas(256,116,(q,w,h)=>{q.fillStyle='#c8a040';q.fillRect(0,0,w,h);q.strokeStyle='#5a3a10';q.lineWidth=6;q.strokeRect(4,4,w-8,h-8);q.fillStyle='#3a2408';q.textAlign='center';q.font='700 19px Georgia,serif';q.fillText('THE DAY THE CLOWN CRIED',w/2,38);q.font='italic 15px Georgia,serif';q.fillText('Jerry Lewis · the only copy',w/2,62);q.font='700 13px Georgia,serif';q.fillText('PROPERTY OF WANDERFIELD PICTURES',w/2,88);})}));add(pl,CHU_ALTAR[0]-.61,g+.75,0,-Math.PI/2);}}
+/* each frame: the reel turns and glints; walk up to it and it's yours; take it to the studio's front office for the reward */
+function goldTick(dt){goldLoad();const t=performance.now()*.001;
+  if(GOLDF.mesh&&GOLDF.mesh.parent){GOLDF.mesh.rotation.y=t*.6;if(GOLDF.glow)GOLDF.glow.material.opacity=.45+.2*Math.sin(t*3);}
+  const V=GOLDF.done?null:goldSite();
+  if(V&&!GOLDF.have&&mode==='walk'){const c=Math.cos(V.ry),sn=Math.sin(V.ry),ax=V.x+CHU_ALTAR[0]*c,az=V.z-CHU_ALTAR[0]*sn,d=Math.hypot(P.x-ax,P.z-az);
+    if(d<40&&t-GOLDF.said>60){GOLDF.said=t;rideSay('Something glints inside the old church. Gold.');}
+    if(d<1.7&&Math.abs(P.y-(V.g+.6))<2.2){GOLDF.have=true;goldSave();if(GOLDF.mesh){GOLDF.mesh.visible=false;}try{sfxBell();}catch(e){}rideSay('THE DAY THE CLOWN CRIED · Jerry Lewis · solid gold, the only copy. Wanderfield Pictures pays $150,000 to get it back. Take it to the studio\'s front office.');}}
+  if(GOLDF.have&&!GOLDF.done){let el=GOLDF.el;if(!el){el=GOLDF.el=document.createElement('div');el.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:30;background:rgba(40,28,6,.88);border:2px solid #ffc830;border-radius:8px;padding:6px 14px;color:#ffe6a0;font:700 13px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;text-align:center';document.body.appendChild(el);}
+    const S=studioSite();let tx='';if(S){const T2=studioT(S),[ox,oz]=T2(48,113),d=Math.hypot(P.x-ox,P.z-oz);tx=' · studio '+fmtD(d);if(d<7){GOLDF.have=false;GOLDF.done=true;goldSave();GAME.money+=150000;try{gameSave();}catch(e){}try{sfxTill();}catch(e){}el.remove();GOLDF.el=null;
+        rideSay('Wanderfield Pictures has its gold film back. "We\'ll never show it, but we\'re thrilled to own it." +$150,000');return;}}
+    el.innerHTML='🎞 THE DAY THE CLOWN CRIED · SOLID GOLD · $150,000 on delivery'+tx;el.style.display=(PKT&&PKT.on)?'none':'block';}}
+
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
   /* a lift that goes down: stand in its cage up in the shack a moment and down you go */
@@ -21181,7 +21253,7 @@ function fbrList(){const out=[];for(const B of FBR.cells.values())if(B&&B.S)out.
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
