@@ -11136,9 +11136,18 @@ function tubeBuild(F,G,Bx,Pt,mesh,sol,sign,anim){const P=tubePath(),S=P.S,N=P.N;
   /* the station on the car park's edge: a platform, a striped canopy, a stack of tubes, and the name up top */
   {const x0=108,x1=148;Bx(x1-x0,.56,2.4,(x0+x1)/2,3.04,89.5,0xc8b89a);sol(x0,x1,88.3,90.7,3.6);Bx(x1-x0,.2,.6,(x0+x1)/2,3.04,88.1,0x8a7a62);
     for(let x=x0;x<=x1;x+=5)for(const z of [88.4,95])Bx(.3,4.4,.3,x,3.6,z,0xf2efe6);for(let k=0;k<16;k++){const x=x0+k*2.5+1.25;Bx(2.5,.2,7.2,x,8,91.7,k%2?0xd8261e:0xfff6e2);}
-    Bx(x1-x0,.08,.08,(x0+x1)/2,4.65,88.35,0xf2c21b);sol(x0,140,88.1,88.5,4.7,3);sol(141.5,x1,88.1,88.5,4.7,3);
+    const g0=137,g1=139.6;Bx(g0-x0,.08,.08,(x0+g0)/2,4.65,88.35,0xf2c21b);Bx(x1-g1,.08,.08,(g1+x1)/2,4.65,88.35,0xf2c21b);for(let x=x0;x<g0;x+=1.5)Bx(.06,1.05,.06,x,3.6,88.35,0xf2c21b);for(let x=g1;x<=x1;x+=1.5)Bx(.06,1.05,.06,x,3.6,88.35,0xf2c21b);
+    sol(x0,g0,88.1,88.5,4.7,3);sol(g1,x1,88.1,88.5,4.7,3);for(const ex of [x0,x1]){Bx(.08,.08,2.4,ex,4.65,89.5,0xf2c21b);sol(ex-.2,ex+.2,88.3,90.7,4.7,3);}
+    /* the way in: a railed ramp up from the car park, under an arch, with arrows painted on the tarmac */
+    {const z0=80.5,z1=88.3,n=8,cx=(g0+g1)/2,w=g1-g0;for(let k=0;k<n;k++){const za=z0+(z1-z0)*k/n,zb=z0+(z1-z0)*(k+1)/n,top=3.04+.56*(k+1)/n;Bx(w,top-3.04,zb-za,cx,3.04,(za+zb)/2,0xd8261e);sol(g0,g1,za,zb,top,2.5);}
+      const L=z1-z0,a=Math.atan2(.56,L);for(const x of [g0-.05,g1+.05]){Pt('b',.09,.09,L,x,3.04+.28+1.05,(z0+z1)/2,0xf2c21b,0,-a,0);Pt('b',.06,.06,L,x,3.04+.28+.55,(z0+z1)/2,0xf2c21b,0,-a,0);for(let k=0;k<=4;k++){const z=z0+L*k/4;Bx(.07,1.05,.07,x,3.04+.56*k/4,z,0xf2c21b);}sol(x-.15,x+.15,z0,z1,4.8,2.5);}
+      for(const x of [g0-.4,g1+.4])Bx(.4,6,.4,x,3.04,z0-.6,0xf2efe6);Bx(w+1.4,.9,.5,cx,9.04,z0-.6,0xd8261e);sign(['ENTER HERE · THE TUBE RIDGE'],w+1.2,.75,cx,9.1,z0-.88,Math.PI,'#d8261e','#fff6e2');
+      for(const x of [g0-.4,g1+.4])for(let k=0;k<6;k++){const l=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:k%2?0xffd23a:0xfff6e2}));l.position.set(x,4+k,z0-.85);G.add(l);}
+      /* chevrons on the tarmac pointing to the ramp */const ch=prqCanvas(64,64,(g,w2,h)=>{g.clearRect(0,0,w2,h);g.strokeStyle='#ffd23a';g.lineWidth=12;g.lineCap='round';g.beginPath();g.moveTo(10,44);g.lineTo(32,18);g.lineTo(54,44);g.stroke();}),chm=new THREE.MeshBasicMaterial({map:ch,transparent:true,depthWrite:false});
+      for(let k=0;k<6;k++){const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),chm);m.rotation.x=-Math.PI/2;m.position.set(cx,3.08,z0-3-k*3);G.add(m);}
+      sign(['THE TUBE RIDGE','ENTRANCE ↑ · UP THE RAMP'],5,1.4,cx-4.5,6,z0-3,Math.PI,'#2ab8b0','#fff');Bx(.2,5.3,.2,cx-4.5,3.04,z0-2.9,0x5a5e64);}
     for(let k=0;k<7;k++){const m=new THREE.Mesh(TUBE.tg||(TUBE.tg=new THREE.TorusGeometry(.7,.3,10,26)),new THREE.MeshPhongMaterial({color:[0xd8261e,0xf2c21b,0x2a8ad8,0xff6a1a][k%4],shininess:80}));m.rotation.x=Math.PI/2;m.position.set(112,3.9+k*.6,89.6);G.add(m);}
-    sign(['THE TUBE RIDGE','RIDE THE SODA · BOARD HERE ↓'],14,3.2,128,10.2,88,Math.PI,'#d8261e','#fff6e2');sign(['BOARD HERE'],2.6,.6,140.8,6,88.3,Math.PI,'#2ab8b0','#fff');}
+    sign(['THE TUBE RIDGE','RIDE THE SODA · BOARD HERE ↓'],14,3.2,128,10.2,88,Math.PI,'#d8261e','#fff6e2');sign(['BOARD HERE ↓'],2.6,.6,141.5,6,88.3,Math.PI,'#2ab8b0','#fff');}
   /* the riders */TUBE.riders=[];const cols=[0xd8261e,0xf2c21b,0x2a8ad8,0xff6a1a,0x3aa84a,0xe84ab8,0xffffff,0x8a4ae8,0x2ab8b0];for(let k=0;k<9;k++){const g=tubeRider(cols[k],cols[(k+4)%9]);G.add(g);TUBE.riders.push({g,u:P.L*(k+.5)/9,v:4,spin:Math.random()*6,sd:k%2?1:-1});}
   {const g=tubeRider(0xd8261e,0xc8321f,true);g.visible=false;G.add(g);TUBE.mine={g};}
   anim.push((t,dt)=>tubeTick(Math.min(dt,.1)));}
