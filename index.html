@@ -1043,7 +1043,7 @@ function sample(x,z){
   if(!sample.edge&&aw===0){const F=pmzNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(Math.abs(lx)-41,Math.abs(lz)-47,0),w2=sm(22,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// the maze's lawn
   if(!sample.edge&&aw===0){const F=moonNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(Math.hypot(lx,lz)-47,0),w2=sm(24,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// the moonbase pad
   if(!sample.edge&&aw===0){const F=gufNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(Math.abs(lx)-27,lz-24,-42-lz,0),w2=sm(16,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// the comedy club's lot
-  if(!sample.edge&&aw===0){o=fhTerrain(o,x,z);o=fulTerrain(o,x,z);o=bwTerrain(o,x,z);}// fountainhead, the bearing works
+  if(!sample.edge&&aw===0){o=fhTerrain(o,x,z);o=fulTerrain(o,x,z);o=sfTerrain(o,x,z);o=bwTerrain(o,x,z);}// fountainhead, the bearing works
   let hdw=0;{const hs=aw<1&&!sample.edge?hdNear(x,z):null;if(hs){const dx=x-hs.x,dz=z-hs.z,f=dx*hs.rx+dz*hs.rz,a=Math.abs(-dx*hs.rz+dz*hs.rx);// the stand's lot and its apron out to the road
     hdw=sm(3,0,Math.max(a-9,Math.abs(f)-6));if(!hs.sky&&!hs.pyr){const as=-dx*hs.rz+dz*hs.rx;hdw=Math.max(hdw,sm(3,0,Math.max(-13.2-as,as-11.5,-6-f,f-Math.min(7.5,hs.off-4.5))));}if(f>0&&f<hs.off)hdw=Math.max(hdw,sm(7.5,5,a)*sm(hs.off-2.5,hs.off-6,f));/* the apron blends out before the street, never leaving a step in it */if(hdw>0)o+=(hs.g-.04-o)*hdw;}}
   let skw=0;{const ss=mm>.3?skyNear(x,z):null;if(ss){const d=Math.hypot(x-ss.x,z-ss.z);skw=sm(40,35,d);const w=o>ss.g?sm(64,35,d):skw;if(w>0)o+=(ss.g-o)*w;}}// a summit plot: flat inside 35 m; higher ground is cut back, lower ground meets the rim in a short bank
@@ -3495,7 +3495,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
   {const F=moonNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{moonBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('moonbase',e);}if(F.g+22>maxH)maxH=F.g+22;}}
   {const F=gufNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{gufBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('guffaws',e);}if(F.g+15>maxH)maxH=F.g+15;}}
   {const F=bwNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{bwBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('bearing works',e);}if(F.g+20>maxH)maxH=F.g+20;}}
-  {const F=fhNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{fhBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('fountainhead',e);}if(F.g+52>maxH)maxH=F.g+52;}}{const F=fulNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{fulBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('fullerton',e);}if(F.g+80>maxH)maxH=F.g+80;}}
+  {const F=fhNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{fhBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('fountainhead',e);}if(F.g+52>maxH)maxH=F.g+52;}}{const F=fulNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{fulBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('fullerton',e);}if(F.g+80>maxH)maxH=F.g+80;}}{const F=sfNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){try{sfBuild(F,group,X0,Z0,blds,key(cx,cz));}catch(e){console.warn('soda falls',e);}if(F.g+110>maxH)maxH=F.g+110;}}
   for(const v of thrNear(X0+CS/2,Z0+CS/2)){if(v.x<X0||v.x>=X0+CS||v.z<Z0||v.z>=Z0+CS)continue;try{thrBuild(v,group,X0,Z0,blds,addStaff,key(cx,cz));}catch(e){console.warn('thrill row',e);}if(v.g+30>maxH)maxH=v.g+30;}
   for(const v of rbxNear(X0+CS/2,Z0+CS/2)){if(v.x<X0||v.x>=X0+CS||v.z<Z0||v.z>=Z0+CS)continue;try{rbxBuild(v,group,X0,Z0,blds);}catch(e){console.warn('works row',e);}if(v.g+16>maxH)maxH=v.g+16;}
   for(const v of rbaNear(X0+CS/2,Z0+CS/2)){if(v.x<X0||v.x>=X0+CS||v.z<Z0||v.z>=Z0+CS)continue;try{rbaBuild(v,group,X0,Z0,blds);}catch(e){console.warn('bot bash',e);}if(v.g+12>maxH)maxH=v.g+12;}
@@ -3783,7 +3783,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     sample(x,z);
     if(S_gt>.3||S_ash>.02||S_c>.2||S_i>.15||S_t>.15||S_bt||S_di>.02||S_rv>.3||S_w>0||T_d<8.5||S_rl<9||S_h<WATER+.6)continue;
     if(GTC.size&&gtNear(x,z).some(v=>{const dx=x-v.x,dz=z-v.z,c=Math.cos(v.ry),sn=Math.sin(v.ry),lx=dx*c-dz*sn,lz=dx*sn+dz*c;if(v.kind==='pyr')return lx>-58&&lx<36&&lz>42&&lz<154;/* Splash D-Nile's grounds: no trees or rocks on or by the flume */return lx>-50&&lx<-26&&lz>-42&&lz<-24;}))continue;// none in or round the hoist house// none in or round the hoist house
-    {const Fq=prqNear(x,z);if(Fq){const [qa,qb]=ffL(Fq,x,z);if(Math.abs(qa)<80&&Math.abs(qb)<68)continue;}}if(rbaNear(x,z).some(v=>Math.hypot(x-v.x,z-v.z)<31))continue;if(rbxNear(x,z).some(v=>{const [qa,qb]=ffL(v,x,z);return Math.abs(qa)<52&&Math.abs(qb)<46;}))continue;if(thrNear(x,z).some(v=>{const [qa,qb]=ffL(v,x,z);return Math.abs(qa)<89&&Math.abs(qb)<68;}))continue;{const Fz=pmzNear(x,z);if(Fz){const [qa,qb]=ffL(Fz,x,z);if(Math.abs(qa)<43&&Math.abs(qb)<50)continue;}}{const Fm=moonNear(x,z);if(Fm&&Math.hypot(x-Fm.x,z-Fm.z)<56)continue;}{const Fg=gufNear(x,z);if(Fg){const [qa,qb]=ffL(Fg,x,z);if(Math.abs(qa)<32&&qb>-48&&qb<30)continue;}}{const Ff=fhNear(x,z);if(Ff){const [qa,qb]=ffL(Ff,x,z),Rr=(Ff.R||100)+22;if(Math.abs(qa)<Rr&&Math.abs(qb)<Rr)continue;}}{const Fu=fulNear(x,z);if(Fu){const [qa,qb]=ffL(Fu,x,z),Rr=(Fu.R||100)+22;if(qa>-Rr-FUL_EXT&&qa<Rr&&Math.abs(qb)<Rr)continue;}}{const Fb=bwNear(x,z);if(Fb){const [qa,qb]=ffL(Fb,x,z);if(Math.abs(qa-4)<64&&qb>-86&&qb<80)continue;}}/* no trees or rocks on the runners' field, or a fighting pit */
+    {const Fq=prqNear(x,z);if(Fq){const [qa,qb]=ffL(Fq,x,z);if(Math.abs(qa)<80&&Math.abs(qb)<68)continue;}}if(rbaNear(x,z).some(v=>Math.hypot(x-v.x,z-v.z)<31))continue;if(rbxNear(x,z).some(v=>{const [qa,qb]=ffL(v,x,z);return Math.abs(qa)<52&&Math.abs(qb)<46;}))continue;if(thrNear(x,z).some(v=>{const [qa,qb]=ffL(v,x,z);return Math.abs(qa)<89&&Math.abs(qb)<68;}))continue;{const Fz=pmzNear(x,z);if(Fz){const [qa,qb]=ffL(Fz,x,z);if(Math.abs(qa)<43&&Math.abs(qb)<50)continue;}}{const Fm=moonNear(x,z);if(Fm&&Math.hypot(x-Fm.x,z-Fm.z)<56)continue;}{const Fg=gufNear(x,z);if(Fg){const [qa,qb]=ffL(Fg,x,z);if(Math.abs(qa)<32&&qb>-48&&qb<30)continue;}}{const Ff=fhNear(x,z);if(Ff){const [qa,qb]=ffL(Ff,x,z),Rr=(Ff.R||100)+22;if(Math.abs(qa)<Rr&&Math.abs(qb)<Rr)continue;}}{const Fu=fulNear(x,z);if(Fu){const [qa,qb]=ffL(Fu,x,z),Rr=(Fu.R||100)+22;if(qa>-Rr-FUL_EXT&&qa<Rr&&Math.abs(qb)<Rr)continue;}}{const Fs=sfNear(x,z);if(Fs){const qa=x-Fs.x,qb=z-Fs.z;if(Math.hypot(qa/176,(qb-5)/121)<1||Math.hypot(qa,qb+120)<86||(qa>90&&qa<240&&qb>-75&&qb<100)||(qb<-115&&Math.hypot(qa,qb+120)<155)||(Math.abs(qa)<50&&qb<-185)||(qa>230&&qa<430&&qb>60&&qb<96))continue;}}{const Fb=bwNear(x,z);if(Fb){const [qa,qb]=ffL(Fb,x,z);if(Math.abs(qa-4)<64&&qb>-86&&qb<80)continue;}}/* no trees or rocks on the runners' field, or a fighting pit */
     let near=false;for(const b of bbs){const ex=x-b[0],ez=z-b[2];if(ex*ex+ez*ez<196){near=true;break;}}if(near)continue;
     if(rr<pr&&S_h<62){const ii=Math.floor(x*7),jj=Math.floor(z*5);
       const pine=S_h>16||vn(x*.02,z*.02)>.55?1:0;
@@ -3869,7 +3869,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
   {const F=moonNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x,F.g+10,F.z);sphere.radius=Math.max(sphere.radius,80);}}
   {const F=gufNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x,F.g+6,F.z);sphere.radius=Math.max(sphere.radius,60);}}
   {const F=bwNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x,F.g+8,F.z);sphere.radius=Math.max(sphere.radius,95);}}
-  {const F=fhNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x,F.g+20,F.z);sphere.radius=Math.max(sphere.radius,165);}}{const F=fulNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x,F.g+30,F.z);sphere.radius=Math.max(sphere.radius,330);}}
+  {const F=fhNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x,F.g+20,F.z);sphere.radius=Math.max(sphere.radius,165);}}{const F=fulNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x,F.g+30,F.z);sphere.radius=Math.max(sphere.radius,330);}}{const F=sfNear(X0+CS/2,Z0+CS/2);if(F&&F.x>=X0&&F.x<X0+CS&&F.z>=Z0&&F.z<Z0+CS){sphere.center.set(F.x+110,F.g+40,F.z-20);sphere.radius=Math.max(sphere.radius,470);}}
   for(const v of rbxNear(X0+CS/2,Z0+CS/2))if(v.x>=X0&&v.x<X0+CS&&v.z>=Z0&&v.z<Z0+CS){sphere.center.set(v.x,v.g+5,v.z);sphere.radius=Math.max(sphere.radius,72);}
   for(const v of rbaNear(X0+CS/2,Z0+CS/2))if(v.x>=X0&&v.x<X0+CS&&v.z>=Z0&&v.z<Z0+CS){sphere.center.set(v.x,v.g+5,v.z);sphere.radius=Math.max(sphere.radius,34);}
   for(const cv of ctvNear(X0+CS/2,Z0+CS/2))if(cv.x>=X0&&cv.x<X0+CS&&cv.z>=Z0&&cv.z<Z0+CS){sphere.center.set(cv.x,cv.g+8,cv.z);sphere.radius=Math.max(sphere.radius,48);}
@@ -10628,6 +10628,193 @@ function fulBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
 function fulTick(dt){const B=FUL.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch||ch.group!==B.grp){FUL.B=null;return;}const t=performance.now()*.001;const [lx,lz]=ffL(B.F,P.x,P.z);const R=B.F.R||100;
   if(Math.abs(lx)<R+400&&Math.abs(lz)<R+400)for(const f of B.anim)f(t,Math.min(dt,.1));
   if(!PKT.on&&started&&!FUL.told&&Math.abs(lx)<R&&Math.abs(lz)<R){FUL.told=1;rideSay('FULLERTON · domes, Dymaxion houses, tensegrity, and an airship that delivers houses by bomb. The Fuller Brush shop is no relation.');}}
+
+/* ---- SODA FALLS: deep in the mountains, a river of soda pours over a horseshoe cliff seventy-odd metres into a lake of the stuff.
+   Dark, almost gold where the light comes through, fizzing where it lands. At the foot of the falls the intakes drink it in, and fat pipes on
+   trestles carry it across the lake to the bottling works: a refinery's worth of tanks, columns, spheres, cooling towers and pipe racks.
+   Park at the visitor centre and take the tour inside. The tenth wonder of the world, and somehow still small next to the falls. ---- */
+const SF={seed:null,site:null,retry:0,busy:false,B:null,R:430,mats:{}};
+function sfSite(){if(SF.seed===SEED&&(SF.site||performance.now()<SF.retry))return SF.site;if(SF.busy||FUL.busy||FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
+  const others=[H];for(const f of [()=>pmzSite(),()=>moonSite(),()=>fhSite(),()=>bwSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite(),()=>gufSite(),()=>fulSite()]){try{const s=f();if(s&&isFinite(s.x))others.push(s);}catch(e){}}
+  SF.busy=true;SF.seed=SEED;SF.site=null;SF.retry=performance.now()+12000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];let best=null;
+  try{const C=[];for(let x=-8500;x<=8500;x+=340)for(let z=-8500;z<=8500;z+=340){if(Math.hypot(x-H.x,z-H.z)<1800)continue;
+      if(others.some(o=>Math.hypot(o.x-x,o.z-z)<SF.R+900))continue;let mn=1;for(let lx=-380;lx<=380;lx+=190)for(let lz=-380;lz<=380;lz+=190)mn=Math.min(mn,mmask(x+lx,z+lz));if(mn>.35)C.push({x,z,mn});}
+    C.sort((a,b)=>b.mn-a.mn||Math.hypot(a.x-H.x,a.z-H.z)-Math.hypot(b.x-H.x,b.z-H.z));
+    SF.dbg={C:C.length,why:{}};const why=k=>{SF.dbg.why[k]=(SF.dbg.why[k]||0)+1;};for(const c of C.slice(0,40)){let clear=true;for(let lx=-380;lx<=380&&clear;lx+=76)for(let lz=-380;lz<=380;lz+=76){const px=c.x+lx,pz=c.z+lz;tunnel(px,pz);const mm=mmask(px,pz),inner=Math.hypot(lx,lz)<320;const r=T_d<24?'road':(inner&&rivBand(px,pz)>.06)?'river':cityAt(px,pz,mm)>.01?'city':townRaw(px,pz)*(1-sm(.15,.4,mm))>.05?'town':ashW(px,pz)>0?'ash':diNear(px,pz)?'di':gasNear(px,pz)?'gas':(railNear(px,pz)&&R_d<24)?'rail':null;if(r){why(r);clear=false;break;}}if(!clear)continue;
+      let sum=0,n=0;for(let k=0;k<24;k++){const a=k/24*6.2832;sample(c.x+Math.cos(a)*360,c.z+Math.sin(a)*360);sum+=S_h;n++;}const m=sum/n;if(m<WATER+30){why('low');continue;}
+      best={x:c.x,z:c.z,m};break;}
+    if(best)SF.site={x:best.x,z:best.z,g:WATER+9,ry:0,key:'sf',R:SF.R};}catch(e){SF.site=null;SF.err=String(e&&e.stack||e);}
+  [T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw]=sv;SF.busy=false;return SF.site;}
+function sfNear(x,z){if(Math.abs(x)>9400||Math.abs(z)>9400)return null;const F=sfSite();if(!F||Math.abs(x-F.x)>500||Math.abs(z-F.z)>500)return null;return F;}
+/* the shape of the place, in metres above the lake bed's datum: a plateau, a horseshoe bite where the falls go over, a lake, and a shelf for the works */
+const SF_C=[0,-120],SF_RB=80,SF_PLAT=42,SF_RIV=39.5;
+function sfInPlant(lx,lz){return lx>95&&lx<235&&lz>-70&&lz<95;}
+function sfDesign(lx,lz){const e=Math.hypot(lx/170,(lz-5)/115),dB=Math.hypot(lx-SF_C[0],lz-SF_C[1]);
+  if(sfInPlant(lx,lz))return 3;
+  if(lx>=235&&lx<425&&lz>64&&lz<92)return 3+Math.max(0,(lx-245)/170)*(SF_PLAT-3);/* the road in, cut into the mountain */
+  if(dB<SF_RB)return -1.5+Math.min(1,dB/SF_RB)*1.9;
+  if(e<1)return e<.8?.4:.4+(e-.8)/.2*2.1;
+  if((lz<-120&&dB<150)||(Math.abs(lx)<45&&lz<-190))return SF_RIV;
+  return SF_PLAT;}
+function sfTerrain(o,x,z){const F=sfNear(x,z);if(!F)return o;const lx=x-F.x,lz=z-F.z,r=Math.hypot(lx,lz),w=sm(SF.R+50,SF.R,r);if(w<=0)return o;const d=F.g+sfDesign(lx,lz);return o+((d>=F.g+SF_PLAT-.01?Math.max(d,o):d)-o)*w;}
+function sfPlaces(){const F=sfSite();if(!F)return [];return [{x:F.x+150,z:F.z+75,lx:F.x,lz:F.z-120,name:'Soda Falls · the tenth wonder'}];}
+/* textures */
+function sfTex(k,w,h,draw,rep){return SF.mats[k]||(SF.mats[k]=(()=>{const t=prqCanvas(w,h,draw);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);return t;})());}
+function sfFallTex(){return sfTex('fall',256,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);g.fillStyle='#2a1206';g.fillRect(0,0,w,h);
+  for(let i=0;i<70;i++){const x=Math.random()*w,ww=2+Math.random()*10,c=['#3a1a08','#5a2a0c','#7a3e12','#a8641e','#d89a3a','#1e0c04'][i%6];g.fillStyle=c;g.globalAlpha=.35+Math.random()*.5;g.fillRect(x,0,ww,h);}
+  g.globalAlpha=1;for(let i=0;i<260;i++){const x=Math.random()*w,y=Math.random()*h,l=8+Math.random()*40;g.fillStyle=Math.random()<.5?'rgba(255,226,170,.55)':'rgba(255,248,230,.4)';g.fillRect(x,y,1+Math.random()*2,l);}
+  for(let i=0;i<120;i++){g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.arc(Math.random()*w,Math.random()*h,1+Math.random()*1.6,0,7);g.fill();}});}
+function sfLakeTex(){return sfTex('lake',256,256,(g,w,h)=>{g.fillStyle='#24100a';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){g.fillStyle=['rgba(122,62,18,.35)','rgba(170,100,30,.25)','rgba(60,28,10,.5)','rgba(255,220,160,.12)'][i%4];g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,10+Math.random()*40,3+Math.random()*8,Math.random()*3,0,7);g.fill();}
+  for(let i=0;i<140;i++){g.fillStyle='rgba(255,240,210,'+(.25+Math.random()*.5)+')';g.beginPath();g.arc(Math.random()*w,Math.random()*h,.6+Math.random()*1.4,0,7);g.fill();}},[18,18]);}
+function sfFoamTex(){return sfTex('foam',256,128,(g,w,h)=>{g.clearRect(0,0,w,h);for(let i=0;i<400;i++){const a=.2+Math.random()*.6;g.fillStyle=Math.random()<.6?'rgba(232,206,160,'+a+')':'rgba(255,250,240,'+a+')';g.beginPath();g.arc(Math.random()*w,Math.random()*h,1+Math.random()*4,0,7);g.fill();}});}
+function sfRockTex(){return sfTex('rock',256,256,(g,w,h)=>{g.fillStyle='#6a5a4a';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=6+Math.random()*10){g.fillStyle=['#5a4a3c','#7a6a58','#4c3e32','#86745e','#625244'][Math.floor(Math.random()*5)];g.fillRect(0,y,w,3+Math.random()*7);}
+  for(let i=0;i<60;i++){g.strokeStyle='rgba(30,22,16,.5)';g.lineWidth=1+Math.random()*2;g.beginPath();const x=Math.random()*w;g.moveTo(x,0);for(let y=0;y<h;y+=16)g.lineTo(x+(Math.random()-.5)*20,y);g.stroke();}},[1,1]);}
+function sfBubbleTex(){return SF.mats.bub||(SF.mats.bub=prqCanvas(32,32,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(255,246,226,.95)';g.lineWidth=2.5;g.beginPath();g.arc(16,16,11,0,7);g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(12,11,3,0,7);g.fill();}));}
+function sfMistTex(){return SF.mats.mist||(SF.mats.mist=prqCanvas(64,64,(g,w,h)=>{const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,240,220,.55)');r.addColorStop(1,'rgba(255,240,220,0)');g.fillStyle=r;g.fillRect(0,0,64,64);}));}
+/* a surface sheet from a function: fn(u,v) -> [x,y,z], with uv */
+function sfSheet(nu,nv,fn,uvs){const pos=[],uv=[],idx=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,p=fn(u,v);pos.push(p[0],p[1],p[2]);uv.push(u*uvs[0],v*uvs[1]);}
+  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;idx.push(a,c,b,b,c,d);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;}
+function sfBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='sf')BIGSOL.splice(i,1);
+  const G=new THREE.Group();G.position.set(F.x-X0,F.g,F.z-Z0);group.add(G);const Mg=prqMerger(),Bx=Mg.box,Pt=Mg.put,Cy=Mg.cyl,anim=[];
+  const sol=(x0,x1,z0,z1,top,bot)=>{const o={x0:F.x+x0,x1:F.x+x1,z0:F.z+z0,z1:F.z+z1,top:F.g+top,src:'sf'};if(bot!==undefined)o.bot=F.g+bot;blds.push(o);bigSolid(o);};
+  const mesh=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.frustumCulled=false;G.add(m);return m;};
+  const sign=(lines,w,h,x,y,z,ry,bg,fg)=>{const cw=Math.min(2048,Math.max(256,Math.round(160*w/h)));const m=mesh(new THREE.PlaneGeometry(w,h),prqSign(lines,cw,Math.max(40,Math.round(cw*h/w)),bg||'#2a1206',fg||'#ffd27a',{edge:0}),x,y,z);m.rotation.y=ry||0;return m;};
+  const C=SF_C,RB=SF_RB,A0=-1.72,A1=1.72,SODA=1.2;
+  /* ===== THE FALLS ===== */
+  const ft=sfFallTex(),fm=new THREE.MeshBasicMaterial({map:ft,side:THREE.DoubleSide,color:0xd8b090,transparent:true,opacity:.97});ft.repeat.set(1,1);
+  const crest=(u)=>{const a=A0+(A1-A0)*u;return [C[0]+Math.sin(a)*RB,C[1]-Math.cos(a)*RB,-Math.sin(a),Math.cos(a)];};
+  const fall=sfSheet(96,24,(u,v)=>{const [x,z,nx,nz]=crest(u),out=7*Math.sqrt(v)+v*v*2,y=SF_RIV+1.4-(SF_RIV+1.4-SODA)*Math.pow(v,1.25);return [x+nx*out,y,z+nz*out];},[RB*(A1-A0)/26,6]);
+  const fallM=mesh(fall,fm,0,0,0);
+  const fz=sfFoamTex(),fzM=new THREE.MeshBasicMaterial({map:fz,transparent:true,depthWrite:false,side:THREE.DoubleSide,opacity:.55});
+  const fall2=mesh(sfSheet(96,12,(u,v)=>{const [x,z,nx,nz]=crest(u),out=7.4*Math.sqrt(v)+v*v*2.2,y=SF_RIV+1.4-(SF_RIV+1.4-SODA)*Math.pow(v,1.25);return [x+nx*out,y,z+nz*out];},[RB*(A1-A0)/14,4]),fzM,0,0,0);fall2.renderOrder=2;
+  /* the river on the plateau, sliding toward the crest */
+  const rt=sfLakeTex().clone();rt.needsUpdate=true;rt.repeat.set(10,3);const rm=new THREE.MeshPhongMaterial({map:rt,color:0xffffff,shininess:90,specular:0x8a6a3a});
+  mesh(sfSheet(64,8,(u,v)=>{const a=A0-.1+(A1-A0+.2)*u,r=RB+.2+v*72;return [C[0]+Math.sin(a)*r,SF_RIV+1.4,C[1]-Math.cos(a)*r];},[1,1]),rm,0,0,0);
+  mesh(new THREE.PlaneGeometry(92,180).rotateX(-Math.PI/2),rm,0,SF_RIV+1.4,-280);
+  /* the lip: a lighter, glassy band where it tips over */
+  mesh(sfSheet(96,1,(u,v)=>{const [x,z,nx,nz]=crest(u);return [x-nx*(3-v*3),SF_RIV+1.45,z-nz*(3-v*3)];},[RB*(A1-A0)/20,1]),new THREE.MeshBasicMaterial({map:ft,transparent:true,opacity:.85,color:0xffc070}),0,0,0);
+  /* the lake */
+  const lt=sfLakeTex(),lm=new THREE.MeshPhongMaterial({map:lt,shininess:110,specular:0x8a6a40,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});SF.lake=mesh(new THREE.CircleGeometry(1,72).rotateX(-Math.PI/2).scale(169,1,114),lm,0,SODA,5);mesh(new THREE.CircleGeometry(RB-.3,48).rotateX(-Math.PI/2),lm,C[0],SODA,C[1]);
+  /* foam where it lands */
+  const ft2=sfFoamTex().clone();ft2.needsUpdate=true;ft2.wrapS=ft2.wrapT=THREE.RepeatWrapping;const fom=new THREE.MeshBasicMaterial({map:ft2,transparent:true,depthWrite:false,opacity:.8});
+  mesh(sfSheet(96,4,(u,v)=>{const [x,z,nx,nz]=crest(u),r=9+v*26;return [x+nx*r,SODA+.08,z+nz*r];},[RB*(A1-A0)/12,2]),fom,0,0,0).renderOrder=3;
+  /* rock: the cliff behind the curtain, the bowl's walls, the shelf's edges */
+  const rk=new THREE.MeshLambertMaterial({map:sfRockTex(),color:0x9a8878,side:THREE.DoubleSide});const quads=[];
+  const wall=(ax,az,bx,bz,y0,y1)=>quads.push([ax,az,bx,bz,y0,y1]);
+  for(let i=0;i<60;i++){const a=A0-.15+(A1-A0+.3)*i/60,b=A0-.15+(A1-A0+.3)*(i+1)/60;wall(C[0]+Math.sin(a)*(RB-.5),C[1]-Math.cos(a)*(RB-.5),C[0]+Math.sin(b)*(RB-.5),C[1]-Math.cos(b)*(RB-.5),-2,SF_RIV+1.3);}
+  for(let i=0;i<220;i++){const a=i/220*Math.PI*2,b=(i+1)/220*Math.PI*2,ax=170*Math.cos(a)*.988,az=5+115*Math.sin(a)*.988,bx=170*Math.cos(b)*.988,bz=5+115*Math.sin(b)*.988;
+    if(sfInPlant(ax/.988,(az-5)/.988+5)||sfInPlant(bx/.988,(bz-5)/.988+5)||Math.hypot(ax-C[0],az-C[1])<RB+1||Math.hypot(bx-C[0],bz-C[1])<RB+1)continue;wall(ax,az,bx,bz,-1,SF_PLAT+.6);}
+  {const inE=(x,z)=>Math.hypot(x/170,(z-5)/115)<1;for(const [ax,az,bx,bz] of [[95,-69.5,234.5,-69.5],[95,94.5,234.5,94.5],[234.5,-69.5,234.5,64]]){const n=28;for(let k=0;k<n;k++){const x0=ax+(bx-ax)*k/n,z0=az+(bz-az)*k/n,x1=ax+(bx-ax)*(k+1)/n,z1=az+(bz-az)*(k+1)/n;if(Math.hypot((x0+x1)/2/170,((z0+z1)/2-5)/115)<1.01)continue;wall(x0,z0,x1,z1,2.8,SF_PLAT+.6);}}}
+  {const pos=[],uv=[];for(const [ax,az,bx,bz,y0,y1] of quads){const L=Math.hypot(bx-ax,bz-az),u0=(ax+az)/40,u1=u0+L/40;const P2=[[ax,y0,az,u0,y0/40],[bx,y0,bz,u1,y0/40],[bx,y1,bz,u1,y1/40],[ax,y1,az,u0,y1/40]];for(const k of [0,1,2,0,2,3]){pos.push(P2[k][0],P2[k][1],P2[k][2]);uv.push(P2[k][3],P2[k][4]);}}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();mesh(g,rk,0,0,0);}
+  /* a quay wall where the works meet the lake */
+  Bx(1.2,3.1,165,95.6,-.1,12.5,0x8a8478);sol(94.6,96,-70,95,3.3,-1);
+  /* fizz: bubbles popping all over the plunge pool, and mist drifting off the falls */
+  const NB=900,bp=new Float32Array(NB*3),bl=[];for(let i=0;i<NB;i++){const u=Math.random(),[x,z,nx,nz]=crest(u),r=4+Math.random()*60;bl.push({x:x+nx*r,z:z+nz*r,y:SODA+Math.random()*2,v:.5+Math.random()*1.5,u,r});}
+  const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));const bpts=new THREE.Points(bg,new THREE.PointsMaterial({map:sfBubbleTex(),size:.55,transparent:true,depthWrite:false,alphaTest:.05,color:0xfff2dc}));bpts.frustumCulled=false;G.add(bpts);
+  const NM=70,mp=new Float32Array(NM*3),ml=[];for(let i=0;i<NM;i++){ml.push({u:Math.random(),r:6+Math.random()*30,y:SODA+Math.random()*40,v:2+Math.random()*3});}
+  const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(mp,3));const mpts=new THREE.Points(mg,new THREE.PointsMaterial({map:sfMistTex(),size:26,transparent:true,depthWrite:false,opacity:.5,color:0xf2e2cc}));mpts.frustumCulled=false;G.add(mpts);
+  anim.push((t,dt)=>{ft.offset.y=(t*.55)%1;fz.offset.y=(t*.9)%1;rt.offset.y=-(t*.12)%1;lt.offset.x=(t*.006)%1;lt.offset.y=(t*.004)%1;ft2.offset.y=-(t*.08)%1;
+    for(let i=0;i<NB;i++){const b=bl[i];b.y+=b.v*dt*(b.r<20?3:1);if(b.y>SODA+(b.r<20?6:1.2)){b.y=SODA;const r=4+Math.random()*60,[x,z,nx,nz]=crest(Math.random());b.x=x+nx*r;b.z=z+nz*r;b.r=r;}bp[i*3]=b.x;bp[i*3+1]=b.y;bp[i*3+2]=b.z;}bg.attributes.position.needsUpdate=true;
+    for(let i=0;i<NM;i++){const m=ml[i];m.y+=m.v*dt;m.r+=dt*1.5;if(m.y>SODA+45){m.y=SODA;m.r=6+Math.random()*10;m.u=Math.random();}const [x,z,nx,nz]=crest(m.u);mp[i*3]=x+nx*m.r;mp[i*3+1]=m.y;mp[i*3+2]=z+nz*m.r;}mg.attributes.position.needsUpdate=true;});
+  /* ===== THE INTAKES and the pipes across the lake ===== */
+  const pm=new THREE.MeshPhongMaterial({color:0xb8bcc2,shininess:70}),cu=new THREE.MeshPhongMaterial({color:0xb87333,shininess:80});
+  [-1.15,-.55,0,.55,1.15].forEach((a,k)=>{const ix=C[0]+Math.sin(a)*48,iz=C[1]-Math.cos(a)*48;mesh(new THREE.CylinderGeometry(4.2,1.4,3,18,1,true),cu,ix,SODA+1.4,iz);Cy(4.3,.4,ix,SODA+2.8,iz,0x8a5a2a);
+    const tz=-50+k*24,pts=[new THREE.Vector3(ix,SODA+.8,iz),new THREE.Vector3(ix*.8,SODA+2.5,iz+18),new THREE.Vector3(40+k*6,SODA+2.6,(iz+tz)/2),new THREE.Vector3(90,SODA+2.6,tz),new THREE.Vector3(110,9+k*2,tz),new THREE.Vector3(128,14+k*2,tz)];
+    const cv=new THREE.CatmullRomCurve3(pts);mesh(new THREE.TubeGeometry(cv,90,1.3,12,false),pm,0,0,0);for(let s=0;s<=60;s++){const p=cv.getPoint(s/60);if(p.x>94)continue;Bx(.5,p.y-SODA+.4,.5,p.x,SODA-1,p.z,0x5a5e64);Bx(3,.35,.6,p.x,p.y-1.5,p.z,0x5a5e64);}
+    for(let s=1;s<12;s++){const p=cv.getPoint(s/12);const b=mesh(new THREE.TorusGeometry(1.36,.14,6,16),cu,p.x,p.y,p.z);const tg=cv.getTangent(s/12);b.lookAt(p.x+tg.x,p.y+tg.y,p.z+tg.z);}});
+  sign(['INTAKE Nº 1–5','PURE SODA · DO NOT SWIM'],8,2,30,6,-44,Math.PI,'#2a1206','#ffd27a');Bx(.3,5,.3,26,0,-44,0x5a5e64);Bx(.3,5,.3,34,0,-44,0x5a5e64);
+  /* ===== THE BOTTLING WORKS ===== */
+  const R=(a,b)=>a+(b-a)*hash2(Math.round(a*13+b*7),Math.round(b*3-a*11)+anim.length);let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const TC=[0xe8e4da,0xd8dce0,0xc9a060,0xe8e4da,0xb8bcc2];const nodes=[];
+  /* the tank farm */
+  [[112,-58,9,22],[134,-58,8,18],[156,-58,10,26],[112,-30,8,16],[134,-30,9,24],[156,-30,7,14],[112,-6,7,12],[156,-4,8,20]].forEach(([x,z,r,h],i)=>{Cy(r,h,x,3,z,TC[i%5]);Pt('s',r*2,r*.6,r*2,x,3+h,z,TC[i%5]);Cy(r+.15,.4,x,3+h*.55,z,0x8a1a10);Cy(r+.15,.4,x,3+h*.25,z,0x8a1a10);
+    for(let k=0;k<12;k++){const a=k/12*Math.PI*2+h*.1,y=3+k*h/12;Bx(1.4,.08,.7,x+Math.sin(a)*(r+.5),y,z+Math.cos(a)*(r+.5),0x5a5e64,a);}sol(x-r*.9,x+r*.9,z-r*.9,z+r*.9,3+h+r*.3);
+    nodes.push([x,3+h+r*.3,z],[x+r,3+h*.4,z],[x-r,3+h*.7,z]);if(i%3===0)sign([['SYRUP','FIZZ','SODA','CO₂','SODA','SODA','SWEET','DARK'][i],'TANK '+(i+1)],r*1.2,r*.4,x,3+h*.75,z+r+.05,0,'#2a1206','#ffd27a');});
+  /* columns: carbonation, clarification, the fizz towers */
+  [[176,-56,2.6,62],[186,-48,3.2,54],[198,-58,2.2,70],[208,-46,3,48],[180,-28,2.4,40],[196,-30,2.8,58]].forEach(([x,z,r,h],i)=>{Cy(r,h,x,3,z,0xd8dce0);Pt('s',r*2,r*1.2,r*2,x,3+h,z,0xd8dce0);Cy(.3,4,x,3+h+r*.5,z,0x8a8f98);
+    for(let y=10;y<h;y+=9){Cy(r+1.3,.25,x,3+y,z,0x5a5e64);for(let k=0;k<8;k++){const a=k/8*Math.PI*2;Bx(.06,1.1,.06,x+Math.sin(a)*(r+1.25),3+y,z+Math.cos(a)*(r+1.25),0xf2c21b);}}
+    Bx(.5,h,.12,x+r+.3,3,z,0x5a5e64);sol(x-r,x+r,z-r,z+r,3+h);for(let y=8;y<h;y+=14)nodes.push([x+(i%2?r:-r),3+y,z]);
+    if(i<4){const L=new THREE.Mesh(new THREE.SphereGeometry(.4,8,6),new THREE.MeshBasicMaterial({color:0xff3a2a}));L.position.set(x,3+h+r*.6+4,z);G.add(L);anim.push(t=>{L.visible=Math.sin(t*3+i)>0;});}});
+  /* the CO2 spheres */
+  [[204,8,7],[222,14,6.5],[206,32,6]].forEach(([x,z,r])=>{Pt('s',r*2,r*2,r*2,x,3+r+3,z,0xe8e4da);for(let k=0;k<8;k++){const a=k/8*Math.PI*2;Bx(.5,r+3,.5,x+Math.sin(a)*r*.75,3,z+Math.cos(a)*r*.75,0x8a8f98);}Cy(r*.7,.4,x,3+r+3,z,0x5a5e64);sol(x-r,x+r,z-r,z+r,3+r*2+3);nodes.push([x,3+r*2+3,z],[x,6,z]);});
+  /* cooling towers, breathing */
+  const ctower=(x,z,r,h)=>{const pts=[];for(let i=0;i<=16;i++){const v=i/16,rr=r*(1-.38*Math.sin(Math.PI*Math.min(1,v*1.15)))*(1+v*.08);pts.push(new THREE.Vector2(rr,v*h));}const m=mesh(new THREE.LatheGeometry(pts,32),new THREE.MeshLambertMaterial({color:0xc8c2b4,side:THREE.DoubleSide}),x,3,z);for(let k=0;k<10;k++){const a=k/10*Math.PI*2;Bx(.5,4,.5,x+Math.sin(a)*r*.95,3,z+Math.cos(a)*r*.95,0x8a8478);}sol(x-r*.8,x+r*.8,z-r*.8,z+r*.8,3+h);};
+  ctower(224,-50,11,38);ctower(224,-22,10,34);
+  /* pipe racks: tiers of pipes on steel frames */
+  const rack=(x0,z0,x1,z1,tiers)=>{const L=Math.hypot(x1-x0,z1-z0),ux=(x1-x0)/L,uz=(z1-z0)/L,px=-uz,pz=ux,ry=Math.atan2(ux,uz);for(let s=0;s<=L;s+=7){const x=x0+ux*s,z=z0+uz*s;for(const sd of [-1,1])Bx(.4,7+tiers*1.6,.4,x+px*sd*2.2,3,z+pz*sd*2.2,0x5a5e64);for(let k=0;k<tiers;k++)Bx(4.8,.25,.3,x,8+k*1.6,z,0x5a5e64,ry);}
+    for(let k=0;k<tiers;k++)for(let j=0;j<4;j++){const off=-1.6+j*1.05,y=8.4+k*1.6,c=[0xb8bcc2,0xc9a060,0x8a1a10,0xe8e4da,0x2a6a8a][(k+j)%5];fulRod(Pt,[x0+px*off,y,z0+pz*off],[x1+px*off,y,z1+pz*off],.24+(j%2)*.08,c);}};
+  rack(100,-18,232,-18,4);rack(100,6,190,6,3);rack(168,-68,168,18,5);rack(128,-44,128,12,3);
+  /* and the spaghetti: pipes from everything to everything, square-routed up to a rack height, across, and down */
+  for(let i=0;i<110;i++){const a=nodes[Math.floor(rnd()*nodes.length)],b=nodes[Math.floor(rnd()*nodes.length)];if(a===b)continue;const H2=Math.max(a[1],b[1])+2+rnd()*8,r=.18+rnd()*.35,c=[0xb8bcc2,0xc9a060,0xe8e4da,0x8a1a10,0x2a6a8a,0xb87333][i%6];
+    const p1=[a[0],a[1],a[2]],p2=[a[0],H2,a[2]],p3=[b[0],H2,a[2]],p4=[b[0],H2,b[2]],p5=[b[0],b[1],b[2]];for(const [u,v] of [[p1,p2],[p2,p3],[p3,p4],[p4,p5]])fulRod(Pt,u,v,r,c);for(const p of [p2,p3,p4])Pt('s',r*2.4,r*2.4,r*2.4,p[0],p[1],p[2],c);}
+  /* vent stacks puffing CO2 */
+  const puffs=[];[[146,-44,28],[190,-6,34],[214,-62,40],[120,-18,24]].forEach(([x,z,h])=>{Cy(1,h,x,3,z,0x8a8f98);Cy(1.3,.6,x,3+h,z,0x5a5e64);for(let k=0;k<6;k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sfMistTex(),transparent:true,depthWrite:false,opacity:.6,color:0xffffff}));G.add(s);puffs.push({s,x,z,y0:3+h+1,ph:k/6});}});
+  anim.push((t,dt)=>{for(const p of puffs){const u=(t*.12+p.ph)%1;p.s.position.set(p.x+u*8,p.y0+u*22,p.z+u*3);p.s.scale.setScalar(3+u*14);p.s.material.opacity=.55*(1-u);}});
+  /* the bottling hall, with a sawtooth roof and the name on it */
+  {const x0=108,x1=166,z0=20,z1=48,h=16;Bx(x1-x0,h,z1-z0,(x0+x1)/2,3,(z0+z1)/2,0xb8a890);for(let x=x0;x<x1;x+=6.4){Pt('b',6.4,4,.3,x+3.2,3+h+1.9,z0+14,0xd8dce0,0,0,0);Pt('b',6.6,.3,(z1-z0)*.98,x+3.2,3+h+2,(z0+z1)/2,0x8a8478,0,0,0);}
+    for(let x=x0+2;x<x1-2;x+=3.6)Bx(2.6,2.2,.1,x+1.3,3+h-5,z1+.05,0x2a3440);sol(x0,x1,z0,z1,3+h+4);
+    sign(['SODA FALLS BOTTLING WORKS','FROM THE FALLS TO YOUR HAND · EST. FOREVER'],44,5,(x0+x1)/2,3+h+6.5,z1+.3,0,'#2a1206','#ffd27a');
+    /* trucks waiting at the dock */
+    for(let k=0;k<4;k++){const x=x0+6+k*13;Bx(3.2,3.4,9,x,3.6,z1+7,0xf2efe6);Bx(3,2.6,3,x,3.6,z1+13,0x8a1a10);for(const s of [-1,1])for(const dz of [3,9,12.5])Cy(.55,.5,x+s*1.5,3.55,z1+dz,0x1a1a1a);sign(['SODA FALLS'],3,.8,x+1.62,5.8,z1+7,Math.PI/2,'#f2efe6','#8a1a10');sol(x-1.7,x+1.7,z1+2.5,z1+14.6,6.5);}}
+  /* lights, so it glitters at night like a refinery */
+  {const lm=new THREE.MeshBasicMaterial({color:0xffe0a0});for(let i=0;i<220;i++){const n=nodes[i%nodes.length];const l=new THREE.Mesh(new THREE.SphereGeometry(.22,6,4),lm);l.position.set(n[0]+(rnd()-.5)*6,n[1]-rnd()*10,n[2]+(rnd()-.5)*6);G.add(l);}}
+  /* the road in: up the cut and onto the mountain */
+  {const pos=[],uv=[];for(const zz of [64,92])for(let k=0;k<24;k++){const x0=235+k*7.9,x1=x0+7.9,y0a=sfDesign(x0,78),y0b=sfDesign(x1,78),top=SF_PLAT+.6;const P2=[[x0,y0a,zz,0,0],[x1,y0b,zz,1,0],[x1,top,zz,1,1],[x0,top,zz,0,1]];for(const q of [0,1,2,0,2,3]){pos.push(P2[q][0],P2[q][1],P2[q][2]);uv.push(P2[q][3],P2[q][4]*3);}}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();mesh(g,rk,0,0,0);
+    const rd=sfSheet(48,1,(u,v)=>{const x=235+u*190;return [x,sfDesign(x,78)+.06,70+v*16];},[24,1]);mesh(rd,fulMat(0x3e4044),0,0,0);
+    sign(['SODA FALLS ↓','BOTTLING WORKS · VISITOR CENTRE · TOURS'],10,2.2,418,SF_PLAT+4,92.5,Math.PI,'#2a1206','#ffd27a');Bx(.4,4,.4,413,SF_PLAT,92.8,0x5a5e64);Bx(.4,4,.4,423,SF_PLAT,92.8,0x5a5e64);}
+  /* ===== the visitor centre and the car park ===== */
+  mesh(new THREE.PlaneGeometry(120,30).rotateX(-Math.PI/2),fulMat(0x3e4044),170,3.04,77);for(let i=0;i<20;i++)Bx(.15,.02,5,114+i*6,3.05,72,0xe8e0c8);for(let i=0;i<20;i++)Bx(.15,.02,5,114+i*6,3.05,86,0xe8e0c8);
+  {const vx=196,vz=56;Bx(26,7,10,vx,3,vz,0xe8e4da);Bx(27,.6,11,vx,10,vz,0x8a1a10);Bx(3.4,3.2,.2,vx,3,vz+5.05,0x2a1206);sign(['VISITOR CENTRE','TOURS OF THE WORKS · THIS WAY IN'],12,2,vx,8.2,vz+5.12,0,'#2a1206','#ffd27a');
+    for(let k=0;k<4;k++)Bx(3.4,2.2,.1,vx-10+k*2.9+(k>1?10:0),4.2,vz+5.06,0x2a3440);sol(vx-13,vx-1.9,vz-5,vz+5,10.6);sol(vx+1.9,vx+13,vz-5,vz+5,10.6);sol(vx-1.9,vx+1.9,vz-5,vz+3.8,10.6);SF.door=[vx,vz+4.6];}
+  {const s=sign(['SODA FALLS','THE TENTH WONDER OF THE WORLD'],16,3.4,140,7,62,Math.PI,'#2a1206','#ffd27a');const s2=sign(['SODA FALLS','THE TENTH WONDER OF THE WORLD'],16,3.4,140,7,61.9,0,'#2a1206','#ffd27a');Bx(.4,6,.4,133,3,62,0x5a5e64);Bx(.4,6,.4,147,3,62,0x5a5e64);}
+  /* a viewing terrace on the quay, with coin telescopes */
+  for(let k=0;k<5;k++){const z=50+k*7;Cy(.12,1.1,98,3,z,0x5a5e64);Pt('c',.3,.8,.3,98,4.3,z,0x2a6a3a,0,1.3);}sign(['LOOK, BUT DO NOT DRINK FROM THE LAKE','(WE KNOW. EVERYONE DOES.)'],7,1.4,99.5,5.5,44,-Math.PI/2,'#2a1206','#ffd27a');
+  const mm=Mg.mesh();if(mm){mm.frustumCulled=false;G.add(mm);}G.traverse(o=>{o.frustumCulled=false;});
+  return SF.B={F,G,grp:group,ck,anim};}
+function sfTick(dt){const B=SF.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch||ch.group!==B.grp){SF.B=null;return;}const F=B.F,lx=P.x-F.x,lz=P.z-F.z,d=Math.hypot(lx,lz);const t=performance.now()*.001;
+  if(d<1400)for(const f of B.anim)f(t,Math.min(dt,.1));
+  if(!PKT.on&&started&&!SF.told&&d<300){SF.told=1;rideSay('SODA FALLS · the tenth wonder of the world. The visitor centre does tours of the works.');}
+  if(!PKT.on&&started&&mode==='walk'&&SF.door&&performance.now()>PKT.cool){const [dx,dz]=SF.door;if(Math.abs(lx-dx)<1.5&&lz>dz-.9&&lz<dz+.3&&Math.abs(P.y-(F.g+3))<2){pktEnter('soda',{x:F.x+dx,z:F.z+dz-5,ry:0,g:F.g+3},[F.x+dx,F.z+dz+3.2,F.g+3.15]);}}}
+/* ---- THE TOUR: inside the works. The fizz core, the vats, a hundred metres of pipe overhead, and the bottling line ---- */
+PKT_DEF.soda={off:[0,0],spawn:[0,-2,0,-1],tint:['#2a1206',.08],hello:'THE SODA FALLS BOTTLING WORKS · TOUR ROUTE IS THE YELLOW RAIL · PLEASE DO NOT LICK THE VATS',
+ build(K){const M=c=>new THREE.MeshLambertMaterial({color:c});const H=18;
+  K.floor(-30,30,-80,0,0,0x7a6a58);K.wall(-30.3,-30,-80,0,0,H,0xb8a890);K.wall(30,30.3,-80,0,0,H,0xb8a890);K.wall(-30.3,30.3,-80.3,-80,0,H,0xb8a890);K.wall(-30.3,-1.8,0,.3,0,H,0xb8a890);K.wall(1.8,30.3,0,.3,0,H,0xb8a890);K.wall(-1.8,1.8,0,.3,3.2,H,0xb8a890);K.ceil(-30.3,30.3,-80.3,.3,H,0x3a342c);
+  K.zone(-1.8,1.8,-.4,.6,()=>pktBack('Back out in the car park. The roar of the falls again.'));
+  for(const x of [-18,0,18])for(const z of [-12,-32,-52,-72])K.lamp(x,H-.6,z,0xffe8c0);
+  /* the tour rail */
+  for(const x of [-3,3]){for(let z=-2;z>-78;z-=2.5)K.box(.08,1.05,.08,x,0,z,0xf2c21b);K.box(.08,.08,76,x,1.05,-40,0xf2c21b);}
+  K.sign(['SODA FALLS BOTTLING WORKS','THE TOUR · FOLLOW THE YELLOW RAIL'],8,1.6,0,6,-1,Math.PI,'#2a1206','#ffd27a');
+  /* THE FIZZ CORE: a glass column of soda, ten storeys of bubbles */
+  {const fx=0,fz=-40;K.mesh(new THREE.CylinderGeometry(4,4,H-.4,32,1,true),new THREE.MeshPhongMaterial({color:0xcfe6ff,transparent:true,opacity:.18,shininess:120,side:THREE.DoubleSide,depthWrite:false}),fx,H/2,fz);
+    const lq=K.mesh(new THREE.CylinderGeometry(3.85,3.85,H-1,32),new THREE.MeshPhongMaterial({color:0x3a1606,emissive:0x2a0e02,transparent:true,opacity:.85,shininess:90}),fx,H/2-.2,fz);
+    K.cyl(4.4,.6,fx,0,fz,0x8a8f98);K.cyl(4.4,.6,fx,H-.6,fz,0x8a8f98);for(let y=3;y<H;y+=3)K.mesh(new THREE.TorusGeometry(4.02,.08,6,32),M(0xb87333),fx,y,fz).rotation.x=Math.PI/2;K.solid(fx-4,fx+4,fz-4,fz+4,H,0);
+    const NB=500,bp=new Float32Array(NB*3),bl=[];for(let i=0;i<NB;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*3.6;bl.push([fx+Math.sin(a)*r,Math.random()*H,fz+Math.cos(a)*r,.8+Math.random()*2.4]);}
+    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));const pts=new THREE.Points(bg,new THREE.PointsMaterial({map:sfBubbleTex(),size:.3,transparent:true,depthWrite:false,color:0xfff2dc}));pts.frustumCulled=false;K.G.add(pts);
+    K.anim((t,dt)=>{for(let i=0;i<NB;i++){const b=bl[i];b[1]+=b[3]*dt;if(b[1]>H-1)b[1]=.6;bp[i*3]=b[0]+Math.sin(t*3+i)*.05;bp[i*3+1]=b[1];bp[i*3+2]=b[2];}bg.attributes.position.needsUpdate=true;});
+    K.sign(['THE FIZZ CORE','EVERY DROP FROM THE FALLS PASSES THROUGH HERE'],6,1.2,fx,1.6,fz+4.6,0,'#2a1206','#ffd27a');}
+  /* copper vats with portholes, either side of the rail */
+  for(const [x,z] of [[-14,-14],[-24,-14],[-14,-28],[-24,-28],[14,-14],[24,-14],[14,-28],[24,-28]]){K.cyl(3.2,8,x,0,z,0xb87333);K.put('s',6.4,2,6.4,x,8,z,0xb87333);K.cyl(.3,3,x,9,z,0x8a5a2a);for(const a of [0,2.1,4.2]){const p=K.mesh(new THREE.CircleGeometry(.55,16),new THREE.MeshPhongMaterial({color:0x3a1606,emissive:0x1a0802,shininess:120}),x+Math.sin(a)*3.22,4,z+Math.cos(a)*3.22);p.rotation.y=a;}K.solid(x-3.2,x+3.2,z-3.2,z+3.2,10,0);}
+  K.sign(['PLEASE DO NOT LICK THE VATS','(WE KNOW)'],4,.9,-9,2.4,-21,Math.PI/2,'#7a1a14','#fff3d8');
+  /* the overhead: dozens of pipes crossing the ceiling, dripping down to the vats */
+  {let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};for(let i=0;i<60;i++){const y=11+rnd()*6,r=.15+rnd()*.35,c=[0xb8bcc2,0xb87333,0xe8e4da,0x8a1a10,0x2a6a8a][i%5];if(i%2){const z=-4-rnd()*74;K.put('c',r*2,60,r*2,0,y,z,c,Math.PI/2,Math.PI/2);}else{const x=-28+rnd()*56;K.put('c',r*2,78,r*2,x,y,-40,c,0,Math.PI/2);}}
+    for(const [x,z] of [[-14,-14],[-24,-14],[-14,-28],[-24,-28],[14,-14],[24,-14],[14,-28],[24,-28]])K.put('c',.5,6,.5,x,14,z,0xb8bcc2);}
+  /* the bottling line: a long conveyor, bottles filling, capping, off to the cases */
+  {const z0=-62,L=50,x0=-25;K.box(L,.9,1.2,x0+L/2,0,z0,0x5a5e64);K.box(L,.05,1.1,x0+L/2,.9,z0,0x1a1a1a);K.solid(x0,x0+L,z0-.6,z0+.6,1,0);
+    for(const [x,lab] of [[-12,'FILL'],[0,'CAP'],[12,'LABEL']]){K.box(2.6,3.6,2,x,0,z0-.1,0xd8dce0);K.box(2.6,.6,2.4,x,3.6,z0,0x8a1a10);K.sign([lab],1.6,.5,x,3.9,z0+1.22,0,'#8a1a10','#fff3d8');}
+    const N=90,geo=new THREE.CylinderGeometry(.11,.13,.5,8),cap=new THREE.CylinderGeometry(.06,.06,.08,8),mt=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.75,shininess:120});
+    const empty=new THREE.InstancedMesh(geo,mt,N),full=new THREE.InstancedMesh(geo,new THREE.MeshPhongMaterial({color:0x3a1606,shininess:120}),N),caps=new THREE.InstancedMesh(cap,M(0xd8261e),N);[empty,full,caps].forEach(m=>{m.frustumCulled=false;K.G.add(m);});const m4=new THREE.Matrix4(),hid=new THREE.Matrix4().makeScale(0,0,0);
+    K.anim(t=>{for(let i=0;i<N;i++){const u=((t*1.2+i*L/N)%L),x=x0+u;m4.makeTranslation(x,1.18,z0);const filled=x>-12,capped=x>0;empty.setMatrixAt(i,filled?hid:m4);full.setMatrixAt(i,filled?m4:hid);m4.makeTranslation(x,1.47,z0);caps.setMatrixAt(i,capped?m4:hid);}empty.instanceMatrix.needsUpdate=full.instanceMatrix.needsUpdate=caps.instanceMatrix.needsUpdate=true;});
+    for(let k=0;k<5;k++)for(let j=0;j<3;j++)K.box(1.2,.8,.8,24+k*.0,j*.8,z0-4+k*1.3,0xc8a070);K.sign(['THREE MILLION A DAY','AND STILL NOT ENOUGH'],5,1,0,5.5,z0-2.5,0,'#2a1206','#ffd27a');}
+  /* the control room window at the back, gauges swinging */
+  {const z=-79.8;K.box(24,5,.2,0,4,z+.2,0x2a3440);const cv=document.createElement('canvas');cv.width=1024;cv.height=200;const tx=new THREE.CanvasTexture(cv),g=cv.getContext('2d');K.mesh(new THREE.PlaneGeometry(24,4.6),new THREE.MeshBasicMaterial({map:tx}),0,6.5,z+.35);
+    let tt=0;K.anim((t,dt)=>{if((tt-=dt)>0||!g||!g.fillRect)return;tt=.1;g.fillStyle='#14202a';g.fillRect(0,0,1024,200);const L=['FIZZ','FLOW','SWEET','PRESSURE','COLD','WONDER'];L.forEach((nm,i)=>{const cx=90+i*170,cy=110;g.strokeStyle='#e8e4da';g.lineWidth=4;g.beginPath();g.arc(cx,cy,60,Math.PI,0);g.stroke();
+      const a=Math.PI+Math.PI*(.5+.4*Math.sin(t*(.7+i*.3)+i));g.strokeStyle='#ff5a3a';g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*54,cy+Math.sin(a)*54);g.stroke();g.fillStyle='#ffd27a';g.font='700 22px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(nm,cx,cy+34);});
+      g.fillStyle='#9fe39a';g.font='700 18px monospace';g.textAlign='left';g.fillText('INTAKE 1-5 OK · LAKE LEVEL NOMINAL · FALLS: STILL FALLING',20,24);tx.needsUpdate=true;});}
+  /* the tasting bar */
+  {const bx=22,bz=-48;K.box(8,1.1,1.4,bx,0,bz,0x6a3a1a);K.box(8.2,.08,1.6,bx,1.1,bz,0x2a1206);K.solid(bx-4,bx+4,bz-.7,bz+.7,1.2,0);for(let k=0;k<6;k++){K.put('c',.14,.4,.14,bx-3+k*1.2,1.34,bz,0x3a1606);}K.sign(['THE TASTING BAR','FRESH FROM THE FALLS'],5,1.1,bx,3,bz-.75,0,'#2a1206','#ffd27a');SF.bar=[bx,bz+1.4];
+    K.anim((t,dt,lx,lz)=>{if(Math.hypot(lx-SF.bar[0],lz-SF.bar[1])<1.6){if(!SF.drank||t-SF.drank>20){SF.drank=t;rideSay('A cold one, straight from the falls. It tastes like the first sip, every sip.');try{sfxBell();}catch(e){}}}});}}};
 
 /* ---- THE FOUNTAINHEAD UNDERGROUND: a mall under the plaza that is also one big escape room. Concourse → (keypad: the clocks all
    say 4:17) → South Arcade → (a water curtain: the valve is behind Plumb Perfect Hardware) → three breakers (toys, florist,
@@ -17709,7 +17896,7 @@ function areaName(x,z){const i=Math.floor(x/400),j=Math.floor(z/400);let s='';co
 let lastBiome='',hudT=0;const HB={};
 function biomeAt(){sample(P.x,P.z);const ch=chunks.get(key(Math.floor(P.x/CS),Math.floor(P.z/CS)));
   if(MINE_NOW){const v=MINE_NOW[2];if(v.kind==='pyr')return v.name+' · '+(P.y>v.g-2?'Inside':P.y>v.g-12?'Level 1':P.y>v.g-24?'Level 2':'Level 3');return v.name+' Gold Mine · '+(P.y<v.g-33?'Level 4':P.y<v.g-27?'Level 3':P.y<v.g-18?'Level 2':P.y<v.g-11?'Level 1':'Decline');}
-  try{if(PKT.on){const N={lost:'Busted Flush · Level 5',moon:'Moonbase · Level B',mall:'Fountainhead Underground',cine:'The Underground Cinema',guff:'Guffaws Comedy Club'}[PKT.on];if(N)return N;}const Ff=fhNear(P.x,P.z);if(Ff){const [a,b]=ffL(Ff,P.x,P.z);if(Math.abs(a)<(Ff.R||100)&&Math.abs(b)<(Ff.R||100))return 'Fountainhead';}{const Fu=fulNear(P.x,P.z);if(Fu){const [a,b]=ffL(Fu,P.x,P.z);if(a>-(Fu.R||100)-FUL_EXT&&a<(Fu.R||100)&&Math.abs(b)<(Fu.R||100))return a<-(Fu.R||100)?'Geodesic Estates':'Fullerton';}}const Fm=moonNear(P.x,P.z);if(Fm&&Math.hypot(P.x-Fm.x,P.z-Fm.z)<48)return 'Moonbase';const Fg=gufNear(P.x,P.z);if(Fg&&Math.hypot(P.x-Fg.x,P.z-Fg.z)<40)return 'Guffaws · '+Fg.city;}catch(e){}
+  try{if(PKT.on){const N={lost:'Busted Flush · Level 5',moon:'Moonbase · Level B',mall:'Fountainhead Underground',cine:'The Underground Cinema',guff:'Guffaws Comedy Club'}[PKT.on];if(N)return N;}const Ff=fhNear(P.x,P.z);if(Ff){const [a,b]=ffL(Ff,P.x,P.z);if(Math.abs(a)<(Ff.R||100)&&Math.abs(b)<(Ff.R||100))return 'Fountainhead';}{const Fu=fulNear(P.x,P.z);if(Fu){const [a,b]=ffL(Fu,P.x,P.z);if(a>-(Fu.R||100)-FUL_EXT&&a<(Fu.R||100)&&Math.abs(b)<(Fu.R||100))return a<-(Fu.R||100)?'Geodesic Estates':'Fullerton';}}{const Fs=sfNear(P.x,P.z);if(Fs&&Math.hypot(P.x-Fs.x,P.z-Fs.z)<SF.R)return P.x-Fs.x>90?'The Bottling Works':'Soda Falls';}const Fm=moonNear(P.x,P.z);if(Fm&&Math.hypot(P.x-Fm.x,P.z-Fm.z)<48)return 'Moonbase';const Fg=gufNear(P.x,P.z);if(Fg&&Math.hypot(P.x-Fg.x,P.z-Fg.z)<40)return 'Guffaws · '+Fg.city;}catch(e){}
   if(S_ash>.5&&ASH.data)return 'Asheville';if(GA_ug===1)return 'Underground';if(GA_ug===2)return 'Ramp';if(GA_ceil<Infinity)return 'Tunnel';if(S_stu>.5)return 'Wanderfield Pictures';if(S_gt>.6){const v=gtNear(P.x,P.z)[0];return v?(v.kind==='pyr'?v.name:'Ghost town · '+v.name):'Ghost town';}if(S_hd>.5)return 'Bun Voyage';if(S_sk>.5)return 'Summit pad';if(S_di>1.3)return 'Gas station';if(S_di>.5&&S_di<=1)return 'Drive-in';if(S_br>-1e8&&S_wet&&T_d<3)return 'Bridge';if(S_rv>.5)return 'River';if(T_rt===3&&T_d<1&&S_rw>.5)return 'Highway';if(S_t>.4)return catTown(P.x,P.z)?'Cat town':S_t>.85?'Downtown':'Town';if(S_i>.4){const C=INDCO[indCo(P.x,P.z)];return C.n.charAt(0)+C.n.slice(1).toLowerCase().replace(' inc.',' Inc.');}if(S_c>.4)return 'City';if(T_d<3.6&&S_rw>.5)return T_rt===1?'Paved road':'Gravel road';if(S_c>.3)return 'Outskirts';if(S_h<WATER+.4)return 'Lakeshore';
   if(S_m>.4&&S_h>24)return S_h>48?'High peaks':'Mountains';if(sm(.42,.6,fdens(P.x,P.z))>.5)return 'Forest';return 'Meadow';}
 const DIRS=['N','NE','E','SE','S','SW','W','NW'];
@@ -18365,6 +18552,7 @@ const PLACE_KINDS=[
  ['Moonbase',()=>moonPlaces()],  ['Comedy club',()=>gufPlaces()],
  ['Fountainhead',()=>fhPlaces()],
  ['Fullerton',()=>fulPlaces()],
+ ['Soda Falls',()=>sfPlaces()],
  ['The Bearing Works',()=>bwPlaces()],
  ['Roller coaster',()=>thrPlaces(30,63,-20,-2,'The Reel Thriller')],
  ['Bumper cars',()=>thrPlaces(30,63,12,36,'Bump City')],
@@ -20572,7 +20760,7 @@ for(const id of ['lyGas','lyDi','lyEx','lyRd','lyRl'])document.getElementById(id
    the Globe, Guffaws, the golf courses, the Fountainhead mall and its food court, Frank Farms' museum rooms, the monorail stops...
    Nearest few of each, with distance. Click (or Enter) to route there; JUMP (or Shift+Enter) to go straight there ---- */
 const MS={idx:null,at:null,sel:0,res:[],el:null};
-const MS_KW={'Fullerton':'fullerton bucky buckminster fuller geodesic dome dymaxion tensegrity 4d tower fuller brush airship blimp city town','Cat tree':'cat tree tower climb lift lifts elevator glass tube sardine prize tall skyscraper','Movie palace':'cinema theater theatre movies film palace marquee picture show','Drive-in':'drive in movies outdoor screen','Film exchange':'prints reels film depot',
+const MS_KW={'Soda Falls':'soda falls waterfall niagara lake bottling plant works refinery wonder tour cola pop','Fullerton':'fullerton bucky buckminster fuller geodesic dome dymaxion tensegrity 4d tower fuller brush airship blimp city town','Cat tree':'cat tree tower climb lift lifts elevator glass tube sardine prize tall skyscraper','Movie palace':'cinema theater theatre movies film palace marquee picture show','Drive-in':'drive in movies outdoor screen','Film exchange':'prints reels film depot',
  'Frankfurt · Bun Voyage HQ':'frankfurt hot dog headquarters hq','The Grand Bun Voyage':'frankfurt hot dog flagship restaurant food','Print Runners HQ':'print runners headquarters base home',
  'Frank Farms':'hot dog farm museum','The Hot-Dog Hologram':'frankfurt hologram hot dog','Float-in':'drive-in boat lake movies','Bun Voyage':'hot dog stand food eat restaurant',
  'Gas station':'fuel gas petrol filling','Amusement park':'arcade rides funfair fair','Pyramid':'egypt splash d-nile ride','Ghost town & gold mine':'western mine gold cowboy',
@@ -20830,7 +21018,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     {hemi.intensity*=.08+.92*day;sun.intensity*=day;const gm=v.kind!=='pyr';MINE_EM.value=gm?.2+.46*day:.66;pyLamp.intensity=(gm?.22:.7)*(1-day*.7);pyLamp.position.set(camera.position.x,camera.position.y+.25,camera.position.z);
      const dv=camera.getWorldDirection(_mlv);mineLamp.intensity=(gm?1.9:1.05)*(1-day*.8);mineLamp.distance=gm?34:20;mineLamp.decay=gm?.9:1.7;mineLamp.angle=gm?.62:.45;mineLamp.penumbra=gm?.55:.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}}else if(Bg.inMine){Bg.inMine=false;water.visible=true;setView(VIEW);}
   const hlDark=TZ==='mall'&&typeof MALL!=='undefined'&&MALL.room&&/^(stars|forest|prescott)$/.test(MALL.room.g),hlK=hlDark?.75:sm(.3,.65,night)*(1-sm(.2,.55,IND)*sm(.55,.8,INDv));if(!MINE_NOW&&started&&mode==='walk'&&hlK>.02){const dv=camera.getWorldDirection(_mlv),k=hlK;mineLamp.intensity=1.5*k;mineLamp.distance=36;mineLamp.decay=1.1;mineLamp.angle=.6;mineLamp.penumbra=.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}// a headlamp after dark, on foot
-  flyHum();boatSnd();radioTick(dt);prqTick(dt);rbaTick(dt);rbxTick(dt);thrTick(dt);atrTick(dt);pmzTick(dt);try{xrTick(dt);}catch(e){if(!window.__xrErr){window.__xrErr=1;console.warn('new rides',e);}}try{bwTick(dt);}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{skbTick(dt);}catch(e){if(!window.__skbErr){window.__skbErr=1;console.warn('skyway',e);}}try{0;}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{mallTick(dt);}catch(e){if(!window.__mlErr){window.__mlErr=1;console.warn('mall',e);}}try{fhTick(dt);}catch(e){if(!window.__fhErr){window.__fhErr=1;console.warn('fountainhead',e);}}try{fulTick(dt);}catch(e){if(!window.__fulErr){window.__fulErr=1;console.warn('fullerton',e);}}try{lostTick(dt);}catch(e){if(!window.__lsErr){window.__lsErr=1;console.warn('lost level',e);}}try{moonTick(dt);}catch(e){if(!window.__mnErr){window.__mnErr=1;console.warn('moonbase',e);}}try{gufTick(dt);}catch(e){if(!window.__gfErr){window.__gfErr=1;console.warn('guffaws',e);}}try{rglTick(dt);}catch(e){if(!window.__rgErr){window.__rgErr=1;console.warn('rocket glass',e);}}try{hudMapTick(dt);}catch(e){}try{mgtTick(dt);}catch(e){}try{edgeTurn(dt);}catch(e){}pktTick(dt);leisTick(dt);punchTick(dt);try{ambTick(dt);}catch(e){if(!window.__ambErr){window.__ambErr=1;console.warn('ambience',e);}}thSettle();{const w=dt<.021?1:((thWarm.n=(thWarm.n|0)+1)%6?0:.01);/* warming waits its turn when frames are already slow */if(w&&thWarm(P.x,P.z,9900,w)&&STUDIO)thWarm(STUDIO.x,STUDIO.z,15000,w);}stream(started?(mode==='drive'&&Math.abs(Bg.v)>45?11:5):8);
+  flyHum();boatSnd();radioTick(dt);prqTick(dt);rbaTick(dt);rbxTick(dt);thrTick(dt);atrTick(dt);pmzTick(dt);try{xrTick(dt);}catch(e){if(!window.__xrErr){window.__xrErr=1;console.warn('new rides',e);}}try{bwTick(dt);}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{skbTick(dt);}catch(e){if(!window.__skbErr){window.__skbErr=1;console.warn('skyway',e);}}try{0;}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{mallTick(dt);}catch(e){if(!window.__mlErr){window.__mlErr=1;console.warn('mall',e);}}try{fhTick(dt);}catch(e){if(!window.__fhErr){window.__fhErr=1;console.warn('fountainhead',e);}}try{fulTick(dt);}catch(e){if(!window.__fulErr){window.__fulErr=1;console.warn('fullerton',e);}}try{sfTick(dt);}catch(e){if(!window.__sfErr){window.__sfErr=1;console.warn('soda falls',e);}}try{lostTick(dt);}catch(e){if(!window.__lsErr){window.__lsErr=1;console.warn('lost level',e);}}try{moonTick(dt);}catch(e){if(!window.__mnErr){window.__mnErr=1;console.warn('moonbase',e);}}try{gufTick(dt);}catch(e){if(!window.__gfErr){window.__gfErr=1;console.warn('guffaws',e);}}try{rglTick(dt);}catch(e){if(!window.__rgErr){window.__rgErr=1;console.warn('rocket glass',e);}}try{hudMapTick(dt);}catch(e){}try{mgtTick(dt);}catch(e){}try{edgeTurn(dt);}catch(e){}pktTick(dt);leisTick(dt);punchTick(dt);try{ambTick(dt);}catch(e){if(!window.__ambErr){window.__ambErr=1;console.warn('ambience',e);}}thSettle();{const w=dt<.021?1:((thWarm.n=(thWarm.n|0)+1)%6?0:.01);/* warming waits its turn when frames are already slow */if(w&&thWarm(P.x,P.z,9900,w)&&STUDIO)thWarm(STUDIO.x,STUDIO.z,15000,w);}stream(started?(mode==='drive'&&Math.abs(Bg.v)>45?11:5):8);
   {const on=mode==='drive'&&(night>.2||GA_ug===1||GA_ceil<Infinity);headL.intensity=on?Math.max(night,.6)*4:0;
    if(on){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);headL.position.set(P.x+fx*2.2,P.y+1.2,P.z+fz*2.2);headL.target.position.set(P.x+fx*26,P.y-1.5+Math.sin(Bg.pitch)*-20,P.z+fz*26);headL.target.updateMatrixWorld();}}
   if(mode==='drive'){if(!Bg.cam){buggy.position.set(P.x,P.y,P.z);buggy.rotation.set(0,P.yaw,0);camera.position.set(P.x+Math.sin(P.yaw)*9,P.y+3.5,P.z+Math.cos(P.yaw)*9);}else camera.position.copy(Bg.cam);
