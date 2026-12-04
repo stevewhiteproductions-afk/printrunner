@@ -11000,7 +11000,7 @@ PKT_DEF.soda={off:[0,0],spawn:[0,-3,0,-1],tint:['#2a1206',.06],hello:'SODA FALLS
         K.anim(t=>{for(let i=0;i<NBb;i++){const q=ph[i],z=-2-((q[0]*116+t*6*dir)%116+116)%116;bm.makeTranslation(x+q[2]*.4,y+q[1]*.5+.05,z);bi.setMatrixAt(i,bm);}bi.instanceMatrix.needsUpdate=true;});}}
     /* and the front wall, above the doors */for(let k=0;k<8;k++)K.put('c',.4+k%3*.15,XW*2-4,.4+k%3*.15,0,6+k*2.4,-.6-k%2*.4,PC[k%7],Math.PI/2,Math.PI/2);}
   /* ===== visitors: school groups (a teacher, kids with bottles and bottle balloons) and people in cup and bottle costumes ===== */
-  {const walkers=[],TOURS=[[[-5,-9],[-5,-30],[5,-30],[5,-9]],[[-21,-16],[-21,-100],[21,-100],[21,-16]]],
+  {const walkers=[],TOURS=[[[-5,-9],[-5,-27],[5,-27],[5,-9]],[[-22.6,-15],[-22.6,-100],[22.6,-100],[22.6,-15]]],
     tourLen=TR=>{let c=[0];for(let i=0;i<TR.length;i++){const a=TR[i],b=TR[(i+1)%TR.length];c.push(c[i]+Math.hypot(b[0]-a[0],b[1]-a[1]));}return c;},TC=TOURS.map(tourLen);
     const along=(k,s)=>{const TR=TOURS[k],C=TC[k],L=C[C.length-1];s=((s%L)+L)%L;let i=0;while(C[i+1]<s)i++;const a=TR[i],b=TR[(i+1)%TR.length],u=(s-C[i])/(C[i+1]-C[i]);return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,Math.atan2(-(b[0]-a[0]),-(b[1]-a[1]))];};
     const balloon=(c)=>{const g=new THREE.Group(),m=new THREE.MeshPhongMaterial({color:c,shininess:120,specular:0xffffff});const bd=new THREE.Mesh(new THREE.SphereGeometry(.26,12,10),m);bd.scale.set(1,1.7,1);g.add(bd);const nk=new THREE.Mesh(new THREE.CylinderGeometry(.08,.16,.32,10),m);nk.position.y=.55;g.add(nk);
@@ -11029,6 +11029,56 @@ PKT_DEF.soda={off:[0,0],spawn:[0,-3,0,-1],tint:['#2a1206',.06],hello:'SODA FALLS
     K.anim((t,dt)=>{for(const W of walkers){const p=along(W.k,W.s0+t*W.v+W.off),f=W.f,ex=Math.cos(p[2]),ez=-Math.sin(p[2]);f.position.set(p[0]+ex*W.lat,0,p[1]+ez*W.lat);f.rotation.y=p[2]+(W.kid?Math.sin(t*.7+W.off)*.25:0);const ph=t*(W.kid?7:5)+W.off;
       W.legs[0].rotation.x=Math.sin(ph)*.5;W.legs[1].rotation.x=-Math.sin(ph)*.5;
       if(W.suit){W.arms[0].rotation.z=-2.3-Math.sin(t*6+W.s0)*.45;W.arms[1].rotation.z=2.3+Math.sin(t*5+W.s0)*.3;f.position.y=Math.abs(Math.sin(ph))*.12;}else if(W.kid)f.position.y=Math.abs(Math.sin(ph))*.05;}});}
+  /* ===== THE TOP POP CAFÉ: a deck over the middle of the hall, up a grand stair, with truss footbridges out to the mezzanines ===== */
+  {const CY=13,X0c=-14,X1c=14,Z0c=-30,Z1c=-50,CH=0xb8bcc2,RD=0xd8261e;
+    /* the deck, its checkerboard floor, its columns */
+    K.box(X1c-X0c,.5,Z0c-Z1c,0,CY-.5,(Z0c+Z1c)/2,0x5a5e64);K.solid(X0c,X1c,Z1c,Z0c,CY,CY-.6);
+    {const ft=prqCanvas(256,256,(g,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){g.fillStyle=(i+j)%2?'#f2efe6':'#c81e1e';g.fillRect(i*32,j*32,32,32);}});ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(7,5);const fm=K.mesh(new THREE.PlaneGeometry(X1c-X0c,Z0c-Z1c),new THREE.MeshLambertMaterial({map:ft}),0,CY+.01,(Z0c+Z1c)/2);fm.rotation.x=-Math.PI/2;}
+    for(const x of [-12,0,12])for(const z of [-32,-48])if(!(x===0))K.cyl(.35,CY-.5,x,0,z,0x5a5e64);K.box(X1c-X0c+.3,.3,.3,0,CY-.1,Z0c,RD);K.box(X1c-X0c+.3,.3,.3,0,CY-.1,Z1c,RD);
+    /* railings, with gaps for the stair landing and the two bridges */
+    const rail=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/1.2));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,z=z0+(z1-z0)*k/n;K.box(.07,1.05,.07,x,CY,z,CH);}const cx=(x0+x1)/2,cz=(z0+z1)/2,ry=Math.atan2(x1-x0,z1-z0);K.box(.08,.08,L,cx,CY+1.05,cz,CH,ry);K.box(.05,.05,L,cx,CY+.55,cz,CH,ry);K.solid(Math.min(x0,x1)-.12,Math.max(x0,x1)+.12,Math.min(z0,z1)-.12,Math.max(z0,z1)+.12,CY+1.1,CY-.2);};
+    rail(X0c,Z0c,X1c,Z0c);rail(X0c,Z1c,X1c,Z1c);rail(X0c,Z0c,X0c,-43.9);rail(X1c,-34.6,X1c,Z1c);rail(X1c,Z0c,X1c,-30.4);
+    /* the grand stair: from the lobby floor up the west side to a landing */
+    const SX0=-20,SX1=-16.6,SZ0=-18,SZ1=-44,NS=Math.round(CY/.25),run=(SZ0-SZ1)/NS;
+    for(let k=0;k<NS;k++){const z=SZ0-(k+.5)*run,top=(k+1)*.25;K.box(SX1-SX0,.25,run+.02,(SX0+SX1)/2,top-.25,z,k%2?0xd8261e:0xb8261e);K.solid(SX0,SX1,z-run/2,z+run/2,top,top-1.2);}
+    {const L=Math.hypot(SZ0-SZ1,CY),a=Math.atan2(CY,SZ0-SZ1);for(const x of [SX0-.1,SX1+.1]){K.put('b',.25,.6,L,x,CY/2-.2,(SZ0+SZ1)/2,0x5a5e64,0,a,0);K.put('b',.08,.08,L,x,CY/2+1.05,(SZ0+SZ1)/2,CH,0,a,0);for(let k=0;k<NS;k+=3){const z=SZ0-(k+.5)*run;K.box(.06,1.05,.06,x,(k+1)*.25,z,CH);}K.solid(x-.1,x+.1,SZ1,SZ0,CY+1.1,-1);}
+      for(const z of [-26,-36])K.box(.4,z===-26?4.3:9.4,.4,(SX0+SX1)/2,0,z,0x5a5e64);}
+    K.box(X0c-SX0+.2,.5,3.2,(SX0+X0c)/2,CY-.5,-45.6,0x5a5e64);K.solid(SX0,X0c,-47.2,-43.9,CY,CY-.6);K.box(.08,.08,3.2,SX0-.1,CY+1.05,-45.6,CH);K.solid(SX0-.25,SX0+.05,-47.2,-44,CY+1.1,CY-.2);K.box(X0c-SX1,.08,.08,(SX1+X0c)/2,CY+1.05,-43.9,CH);K.solid(SX1,X0c,-44.05,-43.85,CY+1.1,CY-.2);
+    K.sign(['TOP POP CAFÉ ↑','HOT DOGS · SODAS · BOOTHS · UP THE STAIRS'],4.4,1,(SX0+SX1)/2,2.6,SZ0+1,0,'#d8261e','#fff6e2');
+    /* truss footbridges: west down to the low mezzanine, east up to the high one */
+    const bridge=(xa,ya,xb,yb,zc)=>{const L=xb-xa,a=Math.atan2(yb-ya,L),Ls=Math.hypot(L,yb-ya),cx=(xa+xb)/2,cy=(ya+yb)/2;K.put('b',Ls,.25,2.6,cx,cy-.125,zc,0x6a6e74,0,0,a);K.put('b',Ls,.02,2.2,cx,cy+.01,zc,0x3a3e44,0,0,a);
+      for(const sd of [-1,1]){const z=zc+sd*1.35;K.put('b',Ls,.12,.12,cx,cy+1.6,z,RD,0,0,a);K.put('b',Ls,.1,.1,cx,cy+.15,z,RD,0,0,a);K.put('b',Ls,.06,.06,cx,cy+1,z,CH,0,0,a);
+        const n=Math.round(L/2);for(let k=0;k<=n;k++){const x=xa+L*k/n,y=ya+(yb-ya)*k/n;K.box(.1,1.6,.1,x,y,z,RD);if(k<n){const x2=xa+L*(k+1)/n,y2=ya+(yb-ya)*(k+1)/n,dl=Math.hypot(x2-x,(y2+1.6)-y),da=Math.atan2((y2+1.6)-y,x2-x);K.put('b',dl,.07,.07,(x+x2)/2,(y+y2+1.6)/2,z,RD,0,0,da);}}
+        K.solid(xa,xb,z-.15,z+.15,Math.max(ya,yb)+1.6,Math.min(ya,yb)-.3);}
+      const steps=Math.ceil(L/.5);for(let k=0;k<steps;k++){const x=xa+L*(k+.5)/steps,y=ya+(yb-ya)*(k+1)/steps;K.solid(xa+L*k/steps,xa+L*(k+1)/steps,zc-1.2,zc+1.2,y,y-1);}};
+    bridge(-30.2,9,X0c,CY,-48.5);bridge(X1c,CY,30.2,18,-32.5);
+    /* booths: red vinyl, chrome trim, a table with a hot dog and two sodas on it */
+    const booth=(x,z)=>{for(const sd of [-1,1]){const bz=z+sd*.95;K.box(1.5,.42,.55,x,CY,bz,0x8a1a10);K.box(1.5,.12,.55,x,CY+.42,bz,RD);K.box(1.5,.85,.16,x,CY+.42,bz+sd*.3,RD);K.box(1.52,.05,.18,x,CY+1.27,bz+sd*.3,CH);}
+      K.box(1.3,.05,.85,x,CY+.74,z,0xf2efe6);K.box(1.34,.03,.89,x,CY+.72,z,CH);K.cyl(.08,.72,x,CY,z,CH);for(const dx of [-.35,.35]){K.cyl(.06,.2,x+dx,CY+.79,z+(dx>0?.2:-.2),0xffffff);K.cyl(.012,.12,x+dx,CY+.99,z+(dx>0?.2:-.2),RD);}K.box(.3,.06,.12,x,CY+.79,z,0xe8a850);K.box(.32,.05,.06,x,CY+.84,z,0xb8402a);K.box(.12,.14,.08,x+.5,CY+.79,z-.3,CH);
+      K.solid(x-.75,x+.75,z-1.35,z+1.35,CY+1.3,CY);};
+    for(const x of [-11.5,-8,-4.5,4.5,8,11.5])for(const z of [-33,-37,-41,-45]){if(x===-11.5&&z<=-41)continue;if(x>0&&z===-33)continue;if(Math.abs(x)<5&&z>-35&&z<-45)continue;booth(x,z);}
+    /* the counter: a hot-dog roller grill, napkins, and the menu board */
+    {const cz=-48.6;K.box(9,1.05,1.1,0,CY,cz,RD);K.box(9.2,.08,1.3,0,CY+1.05,cz,0xf2efe6);K.box(9.25,.12,.1,0,CY+.5,cz+.57,CH);K.solid(-4.6,4.6,cz-.6,cz+.6,CY+1.15,CY);
+      const rollers=[];for(let k=0;k<10;k++){const r=K.mesh(new THREE.CylinderGeometry(.05,.05,.7,8),M(0xb8402a),-2.5+k*.2,CY+1.2,cz);r.rotation.x=Math.PI/2;rollers.push(r);}K.box(2.3,.06,.85,-1.6,CY+1.12,cz,0x8a8f98);K.anim((t,dt)=>{for(const r of rollers)r.rotation.y+=dt*3;});
+      const mb=K.mesh(new THREE.PlaneGeometry(8,2.6),new THREE.MeshBasicMaterial({map:prqCanvas(640,208,(g,w,h)=>{g.fillStyle='#1a0a04';g.fillRect(0,0,w,h);g.strokeStyle='#ffd23a';g.lineWidth=6;g.strokeRect(6,6,w-12,h-12);g.textAlign='center';g.fillStyle='#ff4a3a';g.font='italic 900 44px Georgia,serif';g.fillText('Top Pop Café',w/2,56);g.font='700 22px "Courier New",monospace';g.fillStyle='#ffe8b0';
+        g.textAlign='left';[['THE FALLS DOG','$2'],['THE CHILI CASCADE','$3'],['FOOT-LONG FIZZ DOG','$4']].forEach(([a,b],i)=>{g.fillText(a,40,100+i*32);g.fillText(b,270,100+i*32);});[['SODA (BIG)','$1'],['SODA (HUGE)','$2'],['SODA (A BUCKET)','$3']].forEach(([a,b],i)=>{g.fillText(a,350,100+i*32);g.fillText(b,560,100+i*32);});})}),0,CY+3.4,cz-.4);
+      /* a giant hot dog turning on top */const hd=new THREE.Group();hd.position.set(0,CY+5.6,cz-.4);K.G.add(hd);{const bn=new THREE.Mesh(new THREE.CapsuleGeometry?new THREE.CapsuleGeometry(.55,2.6,6,12):new THREE.CylinderGeometry(.55,.55,3.6,12),M(0xe8a850));bn.rotation.z=Math.PI/2;bn.scale.set(1,1,.8);hd.add(bn);const sg=new THREE.Mesh(THREE.CapsuleGeometry?new THREE.CapsuleGeometry(.34,3.2,6,12):new THREE.CylinderGeometry(.34,.34,3.9,12),M(0xb8402a));sg.rotation.z=Math.PI/2;sg.position.y=.38;hd.add(sg);for(let k=0;k<7;k++){const m=new THREE.Mesh(new THREE.TorusGeometry(.18,.05,4,10,Math.PI),M(0xffd23a));m.position.set(-1.4+k*.47,.72,0);m.rotation.x=-Math.PI/2;m.rotation.z=k%2?0:Math.PI;hd.add(m);}}K.anim(t=>{hd.rotation.y=t*.5;});}
+    /* the giant self-serve fountains: one each side of the counter, five metres of chrome and red, sodas pouring into bucket-cups */
+    const streams=[];for(const sx of [-1,1]){const fx=sx*9.6,fz=-48.4;K.box(5,5,1.4,fx,CY,fz,RD);K.box(5.2,.3,1.6,fx,CY+5,fz,CH);K.box(5,.4,2.4,fx,CY+1.2,fz+.5,CH);K.box(4.6,.06,1.8,fx,CY+1.6,fz+.6,0x2a2a30);K.solid(fx-2.5,fx+2.5,fz-.7,fz+1.7,CY+1.6,CY);
+      const lp=K.mesh(new THREE.PlaneGeometry(4.4,2),new THREE.MeshBasicMaterial({map:SODA.fTex||(SODA.fTex=prqCanvas(256,116,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#ff3a2a');gr.addColorStop(1,'#8a0a06');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#fff6e2';g.font='italic 900 44px Georgia,serif';g.textAlign='center';g.fillText('Soda Falls',w/2,58);g.font='700 16px sans-serif';g.fillText('HELP YOURSELF · REFILLS FOREVER',w/2,92);}))}),fx,CY+3.6,fz+.71);
+      for(let k=0;k<5;k++){const nx=fx-1.8+k*.9;K.box(.5,.7,.5,nx,CY+2.45,fz+.95,CH);K.put('c',.12,.25,.12,nx,CY+2.35,fz+1.05,0x2a2a30);K.box(.1,.5,.1,nx,CY+2.2,fz+1.25,0x2a2a30);
+        const cup=k%2===0;if(cup){K.cyl(.28,.65,nx,CY+1.66,fz+1.05,0xf2efe6);K.cyl(.285,.2,nx,CY+1.96,fz+1.05,RD);}const st=K.mesh(new THREE.CylinderGeometry(.04,.04,cup?.6:.72,6),new THREE.MeshBasicMaterial({color:0x5a2408}),nx,CY+(cup?2.0:1.95),fz+1.05);streams.push({m:st,ph:k*1.7+sx});}}
+    K.anim(t=>{for(const S of streams){const on=Math.sin(t*.8+S.ph)>-.3;S.m.visible=on;if(on)S.m.scale.x=S.m.scale.z=.8+.4*Math.sin(t*20+S.ph);}});
+    /* and in the middle, a three-tier soda fountain spraying and falling */
+    {const fx=0,fz=-40;K.cyl(2.3,.6,fx,CY,fz,0xb8bcc2);K.cyl(2.1,.05,fx,CY+.56,fz,0x3a1606);K.cyl(.3,3.2,fx,CY,fz,0xb8bcc2);K.cyl(1.4,.25,fx,CY+1.8,fz,0xb8bcc2);K.cyl(1.25,.05,fx,CY+2.03,fz,0x3a1606);K.cyl(.75,.2,fx,CY+3.2,fz,0xb8bcc2);K.cyl(.65,.05,fx,CY+3.38,fz,0x3a1606);K.cyl(.12,.7,fx,CY+3.4,fz,0xb8bcc2);K.solid(fx-2.3,fx+2.3,fz-2.3,fz+2.3,CY+.7,CY);
+      const ND=360,dm=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,5,4),new THREE.MeshPhongMaterial({color:0x5a2408,emissive:0x2a0a02,shininess:120}),ND),dmm=new THREE.Matrix4();dm.frustumCulled=false;K.G.add(dm);
+      const SRC=[[4.1,.0,3.4,2.2],[3.4,.65,2.1,1.6],[2.05,1.25,.6,1.2]];/* [y0, r0, yLand, outward speed] */
+      K.anim(t=>{for(let i=0;i<ND;i++){const S=SRC[i%3],a=(i*2.399)%6.283,u=((t*.9+i*.0173)%1),tt=u*.9;let r,y;if(i%3===0){r=.05+tt*.7;y=S[0]+2.2*tt-4.9*tt*tt;if(y<S[2]){y=S[2]+.05;}}else{r=S[1]+S[3]*tt*.5;y=S[0]-4.9*tt*tt*.6;if(y<S[2])y=S[2]+.05;}dmm.makeTranslation(fx+Math.cos(a)*r,CY+y,fz+Math.sin(a)*r);dm.setMatrixAt(i,dmm);}dm.instanceMatrix.needsUpdate=true;});}
+    /* the café's own sign, hanging over it, facing the doors */
+    K.mesh(new THREE.PlaneGeometry(12,2.6),new THREE.MeshBasicMaterial({map:prqCanvas(600,130,(g,w,h)=>{g.fillStyle='#1a0a04';g.fillRect(0,0,w,h);g.strokeStyle='#ffd23a';g.lineWidth=8;g.strokeRect(6,6,w-12,h-12);g.textAlign='center';g.shadowColor='#ff3a8a';g.shadowBlur=20;g.fillStyle='#ff7ab8';g.font='italic 900 64px Georgia,serif';g.fillText('Top Pop Café',w/2,74);g.shadowBlur=0;g.fillStyle='#ffe8b0';g.font='700 22px sans-serif';g.fillText('HOT DOGS · SODAS · BOOTHS · ONE FLOOR UP',w/2,112);}),side:THREE.DoubleSide}),0,CY+7.4,Z0c-.2);
+    for(const x of [-5,5])K.box(.06,H-CY-8.7,.06,x,CY+8.7,Z0c-.2,CH);
+    /* pendant lamps over the booths */const lm=new THREE.MeshBasicMaterial({color:0xfff0c8});for(const x of [-8,-4.5,4.5,8])for(const z of [-35,-43]){K.box(.03,H-CY-3.2,.03,x,CY+3.2,z,0x2a2a30);K.mesh(new THREE.ConeGeometry(.45,.4,14,1,true),M(RD),x,CY+3.2,z);K.mesh(new THREE.SphereGeometry(.16,8,6),lm,x,CY+3.05,z);}
+  }
   /* ===== the tasting bar and the gift shop ===== */
   {const bx=30,bz=-8;K.box(10,1.1,1.6,bx,0,bz,0x6a3a1a);K.box(10.2,.08,1.8,bx,1.1,bz,0x2a1206);K.solid(bx-5,bx+5,bz-.8,bz+.8,1.2,0);for(let k=0;k<8;k++)K.put('c',.14,.4,.14,bx-4+k*1.15,1.34,bz,0x3a1606);K.sign(['THE TASTING BAR','FRESH FROM THE FALLS · POPTASTIC!'],6,1.2,bx,3.2,bz-.85,0,'#2a1206','#ffd27a');SF.bar=[bx,bz+1.6];}
   {const gx=-30,gz=-8;for(let k=0;k<3;k++){K.box(6,2,1,gx,0,gz-k*2.4,0xe8e4da);for(let j=0;j<10;j++)K.put('c',.14,.4,.14,gx-2.6+j*.58,2.2,gz-k*2.4,[0xd8261e,0x3a1606,0xffd23a][j%3]);}K.sign(['GIFT SHOP','BOTTLE OPENERS · SNOW GLOBES (FULL OF SODA)'],6,1.2,gx,3.6,gz+1,0,'#2a1206','#ffd27a');K.solid(gx-3,gx+3,gz-6,gz+.5,2.3,0);}
@@ -16950,7 +17000,7 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
   {const D=SWP.desc;if(D&&D.done){SWP.desc=null;Bg.lift=null;P.vy=0;swpGo(D.B);}else if(D&&D.t>1.5){const B=D.B,g=B.S.g,m=B.W(0,0),a=D.t*.4+B.S.ry,cy=Math.min(g-1.1,P.y+3.4);camera.position.set(m[0]+Math.sin(a)*3.6,cy,m[1]+Math.cos(a)*3.6);camera.lookAt(P.x,P.y+.9,P.z);}}
   if(SWP.puz||SWP.menu){const lh=document.getElementById('lockHint');if(lh&&!lh.hidden)lh.hidden=true;}
   /* down there it's always the same light, day or night */
-  if(PKT.on==='swp'){hemi.color.copy(DAY.hs);hemi.groundColor.copy(DAY.hg);hemi.intensity=.78;sun.color.copy(DAY.sun);sun.intensity=.9;fog.color.setHex(0x1c1610);renderer.setClearColor(fog.color);}
+  if(PKT.on==='swp'||PKT.on==='soda'){hemi.color.copy(DAY.hs);hemi.groundColor.copy(DAY.hg);hemi.intensity=.78;sun.color.copy(DAY.sun);sun.intensity=.9;fog.color.setHex(PKT.on==='soda'?0x2a2018:0x1c1610);renderer.setClearColor(fog.color);}
   let act=null;
   if(PKT.on==='swp')act=SWP.bact;
   else if(!PKT.on&&mode==='walk'&&!SWP.open&&!SWP.puz&&!SWP.ride&&!SWP.desc){for(const B of swpAll()){if(B.isOpen)continue;if(Math.abs(B.S.x-P.x)>12||Math.abs(B.S.z-P.z)>12||Math.abs(P.y-B.S.g)>3)continue;const w=B.W(B.at[0],B.at[1]);if(Math.hypot(P.x-w[0],P.z-w[1])<B.r){act={t:B.say,f:()=>swpUse(B)};break;}}}
