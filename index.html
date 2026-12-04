@@ -10632,7 +10632,7 @@ function fulTick(dt){const B=FUL.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch
 /* ---- SODA FALLS: deep in the mountains, a river of soda pours over a horseshoe cliff seventy-odd metres into a lake of the stuff.
    Dark, almost gold where the light comes through, fizzing where it lands. At the foot of the falls the intakes drink it in, and fat pipes on
    trestles carry it across the lake to the bottling works: a refinery's worth of tanks, columns, spheres, cooling towers and pipe racks.
-   Park at the visitor centre and take the tour inside. The tenth wonder of the world, and somehow still small next to the falls. ---- */
+   Park at the visitor centre and take the tour inside. POPTASTIC!, and somehow still small next to the falls. ---- */
 const SF={seed:null,site:null,retry:0,busy:false,B:null,R:430,mats:{}};
 function sfSite(){if(SF.seed===SEED&&(SF.site||performance.now()<SF.retry))return SF.site;if(SF.busy||FUL.busy||FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
   const others=[H];for(const f of [()=>pmzSite(),()=>moonSite(),()=>fhSite(),()=>bwSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite(),()=>gufSite(),()=>fulSite()]){try{const s=f();if(s&&isFinite(s.x))others.push(s);}catch(e){}}
@@ -10657,7 +10657,7 @@ function sfDesign(lx,lz){const e=Math.hypot(lx/170,(lz-5)/115),dB=Math.hypot(lx-
   if((lz<-120&&dB<150)||(Math.abs(lx)<45&&lz<-190))return SF_RIV;
   return SF_PLAT;}
 function sfTerrain(o,x,z){const F=sfNear(x,z);if(!F)return o;const lx=x-F.x,lz=z-F.z,r=Math.hypot(lx,lz),w=sm(SF.R+50,SF.R,r);if(w<=0)return o;const d=F.g+sfDesign(lx,lz);return o+((d>=F.g+SF_PLAT-.01?Math.max(d,o):d)-o)*w;}
-function sfPlaces(){const F=sfSite();if(!F)return [];return [{x:F.x+150,z:F.z+75,lx:F.x,lz:F.z-120,name:'Soda Falls · the tenth wonder'}];}
+function sfPlaces(){const F=sfSite();if(!F)return [];return [{x:F.x+150,z:F.z+75,lx:F.x,lz:F.z-120,name:'Soda Falls · POPTASTIC!'}];}
 /* textures */
 function sfTex(k,w,h,draw,rep){return SF.mats[k]||(SF.mats[k]=(()=>{const t=prqCanvas(w,h,draw);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);return t;})());}
 function sfFallTex(){return sfTex('fall',256,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);g.fillStyle='#2a1206';g.fillRect(0,0,w,h);
@@ -10768,53 +10768,152 @@ function sfBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BI
   mesh(new THREE.PlaneGeometry(120,30).rotateX(-Math.PI/2),fulMat(0x3e4044),170,3.04,77);for(let i=0;i<20;i++)Bx(.15,.02,5,114+i*6,3.05,72,0xe8e0c8);for(let i=0;i<20;i++)Bx(.15,.02,5,114+i*6,3.05,86,0xe8e0c8);
   {const vx=196,vz=56;Bx(26,7,10,vx,3,vz,0xe8e4da);Bx(27,.6,11,vx,10,vz,0x8a1a10);Bx(3.4,3.2,.2,vx,3,vz+5.05,0x2a1206);sign(['VISITOR CENTRE','TOURS OF THE WORKS · THIS WAY IN'],12,2,vx,8.2,vz+5.12,0,'#2a1206','#ffd27a');
     for(let k=0;k<4;k++)Bx(3.4,2.2,.1,vx-10+k*2.9+(k>1?10:0),4.2,vz+5.06,0x2a3440);sol(vx-13,vx-1.9,vz-5,vz+5,10.6);sol(vx+1.9,vx+13,vz-5,vz+5,10.6);sol(vx-1.9,vx+1.9,vz-5,vz+3.8,10.6);SF.door=[vx,vz+4.6];}
-  {const s=sign(['SODA FALLS','THE TENTH WONDER OF THE WORLD'],16,3.4,140,7,62,Math.PI,'#2a1206','#ffd27a');const s2=sign(['SODA FALLS','THE TENTH WONDER OF THE WORLD'],16,3.4,140,7,61.9,0,'#2a1206','#ffd27a');Bx(.4,6,.4,133,3,62,0x5a5e64);Bx(.4,6,.4,147,3,62,0x5a5e64);}
+  {const s=sign(['SODA FALLS','POPTASTIC!'],16,3.4,140,7,62,Math.PI,'#2a1206','#ffd27a');const s2=sign(['SODA FALLS','POPTASTIC!'],16,3.4,140,7,61.9,0,'#2a1206','#ffd27a');Bx(.4,6,.4,133,3,62,0x5a5e64);Bx(.4,6,.4,147,3,62,0x5a5e64);}
   /* a viewing terrace on the quay, with coin telescopes */
   for(let k=0;k<5;k++){const z=50+k*7;Cy(.12,1.1,98,3,z,0x5a5e64);Pt('c',.3,.8,.3,98,4.3,z,0x2a6a3a,0,1.3);}sign(['LOOK, BUT DO NOT DRINK FROM THE LAKE','(WE KNOW. EVERYONE DOES.)'],7,1.4,99.5,5.5,44,-Math.PI/2,'#2a1206','#ffd27a');
   const mm=Mg.mesh();if(mm){mm.frustumCulled=false;G.add(mm);}G.traverse(o=>{o.frustumCulled=false;});
   return SF.B={F,G,grp:group,ck,anim};}
 function sfTick(dt){const B=SF.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch||ch.group!==B.grp){SF.B=null;return;}const F=B.F,lx=P.x-F.x,lz=P.z-F.z,d=Math.hypot(lx,lz);const t=performance.now()*.001;
   if(d<1400)for(const f of B.anim)f(t,Math.min(dt,.1));
-  if(!PKT.on&&started&&!SF.told&&d<300){SF.told=1;rideSay('SODA FALLS · the tenth wonder of the world. The visitor centre does tours of the works.');}
+  if(!PKT.on&&started&&!SF.told&&d<300){SF.told=1;rideSay('SODA FALLS · POPTASTIC! The visitor centre runs the automated tour of the works.');}
   if(!PKT.on&&started&&mode==='walk'&&SF.door&&performance.now()>PKT.cool){const [dx,dz]=SF.door;if(Math.abs(lx-dx)<1.5&&lz>dz-.9&&lz<dz+.3&&Math.abs(P.y-(F.g+3))<2){pktEnter('soda',{x:F.x+dx,z:F.z+dz-5,ry:0,g:F.g+3},[F.x+dx,F.z+dz+3.2,F.g+3.15]);}}}
-/* ---- THE TOUR: inside the works. The fizz core, the vats, a hundred metres of pipe overhead, and the bottling line ---- */
-PKT_DEF.soda={off:[0,0],spawn:[0,-2,0,-1],tint:['#2a1206',.08],hello:'THE SODA FALLS BOTTLING WORKS · TOUR ROUTE IS THE YELLOW RAIL · PLEASE DO NOT LICK THE VATS',
- build(K){const M=c=>new THREE.MeshLambertMaterial({color:c});const H=18;
-  K.floor(-30,30,-80,0,0,0x7a6a58);K.wall(-30.3,-30,-80,0,0,H,0xb8a890);K.wall(30,30.3,-80,0,0,H,0xb8a890);K.wall(-30.3,30.3,-80.3,-80,0,H,0xb8a890);K.wall(-30.3,-1.8,0,.3,0,H,0xb8a890);K.wall(1.8,30.3,0,.3,0,H,0xb8a890);K.wall(-1.8,1.8,0,.3,3.2,H,0xb8a890);K.ceil(-30.3,30.3,-80.3,.3,H,0x3a342c);
+/* ---- INSIDE THE WORKS: the POPTASTIC! hall. Ninety metres of it. Bottling lines on three levels, the Fizz Core, copper vats, statues to soda,
+   a forty-metre screen running a hundred years of soda advertising, upbeat music, and the Pop-Tour: step on the pad and a floating platform carries you round it all ---- */
+const SODA={tour:null,mus:null,scr:null};
+const SODA_ADS=[
+ {y:'1886',bg:['#e8d8b0','#c8a870'],tone:'sepia',logo:'Soda Falls',lf:'italic 700 58px Georgia,serif',sl:['A DELICIOUS & INVIGORATING TONIC','CURES MELANCHOLY, HICCUPS & MOST WEATHER'],scene:'apoth'},
+ {y:'1912',bg:['#e0d0a8','#a89060'],tone:'sepia',logo:'Soda Falls',lf:'italic 700 58px Georgia,serif',sl:['THE DRINK OF THE MOTOR AGE','GOES 4 MILES AN HOUR · STAYS COLD THE WHOLE WAY'],scene:'motor'},
+ {y:'1927',bg:['#141414','#2a2210'],tone:'deco',logo:'SODA FALLS',lf:'900 54px "Arial Black",sans-serif',sl:['IT FIZZES. YOU FIZZ.','THE BEE\'S KNEES IN A BOTTLE'],scene:'jazz'},
+ {y:'1955',bg:['#9ae0d8','#ff9ab8'],tone:'pastel',logo:'Soda Falls!',lf:'italic 900 60px "Brush Script MT","Comic Sans MS",cursive',sl:['THE PAUSE THAT POPS','ONE BOTTLE · TWO STRAWS · ZERO REGRETS'],scene:'diner'},
+ {y:'1962',bg:['#05081a','#1a2450'],tone:'space',logo:'SODA FALLS',lf:'700 52px "Courier New",monospace',sl:['FIRST SODA IN ORBIT','THE SECOND ONE WAS EVEN BETTER'],scene:'orbit'},
+ {y:'1969',bg:['#ff6ad5','#ffd23a'],tone:'groovy',logo:'Soda Falls',lf:'900 60px "Comic Sans MS",cursive',sl:['FEEL THE FIZZ, MAN','PEACE · LOVE · CARBONATION'],scene:'groovy'},
+ {y:'1977',bg:['#2a0a3a','#7a1a6a'],tone:'disco',logo:'SODA FALLS',lf:'italic 900 56px "Arial Black",sans-serif',sl:["STAYIN' CARBONATED",'GET DOWN. GET A COLD ONE.'],scene:'disco'},
+ {y:'1985',bg:['#0a0420','#ff3a8a'],tone:'neon',logo:'SODA FALLS',lf:'italic 900 58px Impact,sans-serif',sl:['TOTALLY TUBULAR','THE FUTURE TASTES LIKE THIS'],scene:'grid'},
+ {y:'1994',bg:['#7ad0ff','#f2f2f2'],tone:'xtreme',logo:'SODA FALLZ',lf:'italic 900 60px Impact,sans-serif',sl:['GET RADICALLY REFRESHED','DON\'T TRY THIS AT HOME · DO TRY THE SODA'],scene:'snow'},
+ {y:'2003',bg:['#f6f6f6','#e0e0e0'],tone:'minimal',logo:'soda falls',lf:'300 54px "Helvetica Neue",Arial,sans-serif',sl:['1,000 SIPS IN YOUR POCKET','(WE DID NOT THINK THIS THROUGH)'],scene:'silhouette'},
+ {y:'NOW',bg:['#0a2a4a','#2a8aaa'],tone:'world',logo:'SODA FALLS',lf:'900 58px "Arial Black",sans-serif',sl:['EVERYWHERE YOU ARE','UNDER THE SEA · ON THE MOON · IN A VOLCANO (NOT RECOMMENDED)'],scene:'world'},
+ {y:'FOREVER',bg:['#2a1206','#7a3e12'],tone:'finale',logo:'SODA FALLS',lf:'900 70px "Arial Black",sans-serif',sl:['POPTASTIC!','FROM THE FALLS TO YOUR HAND · FOREVER'],scene:'finale'}];
+function sodaFig(g,x,y,s,col,t,ph,sip){/* a figure raising a bottle: body, head, the drinking arm */g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=col;g.fillRect(-9,-48,18,36);g.beginPath();g.arc(0,-58,10,0,7);g.fill();g.fillRect(-9,-12,7,30);g.fillRect(2,-12,7,30);
+  const a=sip?-2.2+Math.sin(t*2+ph)*.25:-.4+Math.sin(t*3+ph)*.6;g.save();g.translate(7,-44);g.rotate(a);g.fillRect(0,-3,24,6);g.translate(24,0);g.fillStyle='#3a1606';g.save();g.rotate(sip?-1.2:0);g.fillRect(-3,-16,8,18);g.fillRect(-1,-22,4,7);g.restore();g.restore();g.fillStyle=col;g.save();g.translate(-7,-44);g.rotate(Math.PI-a*.4+.3);g.fillRect(0,-3,22,6);g.restore();g.restore();}
+function sodaAd(S,t){const g=S.g,W=1024,H=460;if(!g||!g.fillRect)return;const N=SODA_ADS.length,D=9,k=Math.floor(t/D)%N,u=(t%D)/D,A=SODA_ADS[k];
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,A.bg[0]);gr.addColorStop(1,A.bg[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);g.save();
+  const fig=(x,y,s,c,ph,sip)=>sodaFig(g,x,y,s,c,t,ph,sip);
+  switch(A.scene){
+   case 'apoth':g.fillStyle='#8a6a3a';g.fillRect(0,320,W,140);for(let i=0;i<14;i++){g.fillStyle=['#a84a2a','#2a6a8a','#6a8a3a'][i%3];g.fillRect(90+i*60,120,26,60);g.fillRect(96+i*60,108,14,14);}g.fillStyle='#5a3a1a';g.fillRect(0,300,W,24);fig(420,320,2,'#2a1a0a',0,true);g.fillStyle='#2a1a0a';g.fillRect(400,196,40,10);/* a moustache */g.fillRect(612,238,8,80);fig(640,320,1.6,'#3a2a1a',1,false);break;
+   case 'motor':{g.fillStyle='#9a8a5a';g.fillRect(0,330,W,130);const cx=((u*1.2)*W)%(W+300)-150;g.fillStyle='#2a1a0a';g.fillRect(cx,250,190,60);g.fillRect(cx+40,210,90,44);for(const wx of [cx+30,cx+160]){g.beginPath();g.arc(wx,318,26,0,7);g.fill();}fig(cx+90,250,1.1,'#4a3a2a',0,true);
+     for(let i=0;i<6;i++){g.fillStyle='#6a7a4a';g.beginPath();g.arc(80+i*180,330,40,Math.PI,0);g.fill();}break;}
+   case 'jazz':{g.strokeStyle='#d8b048';g.lineWidth=3;for(let i=0;i<24;i++){const a=i/24*Math.PI;g.beginPath();g.moveTo(512,460);g.lineTo(512+Math.cos(a+t*.1)*700,460-Math.sin(a+t*.1)*700);g.stroke();}
+     for(let i=0;i<5;i++){const x=180+i*160,b=Math.abs(Math.sin(t*4+i))*14;fig(x,380-b,1.8,i%2?'#d8b048':'#f2efe6',i,i===2);}g.fillStyle='#d8b048';g.fillRect(0,400,W,6);break;}
+   case 'diner':{g.fillStyle='#f2efe6';for(let i=0;i<20;i++){g.fillStyle=i%2?'#f2efe6':'#d82a3a';g.fillRect(i*52,380,52,80);}g.fillStyle='#d82a3a';g.fillRect(300,300,420,22);fig(450,300,1.8,'#2a5aa8',0,true);fig(570,300,1.8,'#d82a6a',1.5,true);
+     g.fillStyle='#3a1606';g.fillRect(500,220,20,60);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(506,220);g.lineTo(470,190);g.moveTo(514,220);g.lineTo(550,190);g.stroke();
+     g.fillStyle='#ff9ab8';g.beginPath();g.ellipse(860,140,90,40,-.3,0,7);g.fill();g.fillStyle='#9ae0d8';g.fillRect(830,170,60,14);break;}
+   case 'orbit':{for(let i=0;i<120;i++){g.fillStyle='#fff';g.fillRect((i*97)%W,(i*53)%H,2,2);}g.fillStyle='#3a7ab8';g.beginPath();g.arc(160,560,260,0,7);g.fill();
+     const fx=512+Math.sin(t*.7)*120,fy=230+Math.cos(t*.9)*40;g.save();g.translate(fx,fy);g.rotate(Math.sin(t*.5)*.6);g.fillStyle='#f2f2f2';g.fillRect(-26,-40,52,70);g.beginPath();g.arc(0,-60,26,0,7);g.fill();g.fillStyle='#ffd23a';g.beginPath();g.arc(0,-60,17,0,7);g.fill();g.fillStyle='#3a1606';g.fillRect(30,-50,12,30);g.restore();
+     for(let i=0;i<14;i++){g.strokeStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(fx+60+((t*30+i*20)%160),fy-40-Math.sin(i)*30,4+i%3,0,7);g.stroke();}break;}
+   case 'groovy':{for(let i=0;i<12;i++){g.fillStyle=['#ff6ad5','#ffd23a','#6af0ff','#9aff6a'][i%4];g.beginPath();g.arc(512,230,600-i*50+Math.sin(t*2+i)*14,0,7);g.fill();}
+     for(let i=0;i<8;i++){const a=i/8*6.28+t*.5;g.fillStyle='#fff';g.beginPath();g.arc(512+Math.cos(a)*300,230+Math.sin(a)*150,26,0,7);g.fill();g.fillStyle='#ff9a2a';g.beginPath();g.arc(512+Math.cos(a)*300,230+Math.sin(a)*150,10,0,7);g.fill();}fig(512,380,2,'#3a1a5a',0,true);break;}
+   case 'disco':{g.fillStyle='#1a0a2a';g.fillRect(0,360,W,100);for(let i=0;i<10;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j+Math.floor(t*4))%3?'#ff3aa8':'#3ad8ff';g.fillRect(i*104,360+j*50,100,46);}
+     const bx=512,by=70;g.fillStyle='#d8d8e8';g.beginPath();g.arc(bx,by,46,0,7);g.fill();for(let i=0;i<16;i++){const a=i/16*6.28+t;g.strokeStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(bx,by);g.lineTo(bx+Math.cos(a)*900,by+Math.sin(a)*600);g.stroke();}
+     for(let i=0;i<4;i++){fig(230+i*190,360,1.9,['#f2f2f2','#ffd23a','#ff6ad5','#6af0ff'][i],i*1.2,i===1);}break;}
+   case 'grid':{const hz=250;g.fillStyle='#ff9a2a';g.beginPath();g.arc(512,hz,120,Math.PI,0);g.fill();g.fillStyle='#ff3a8a';for(let i=0;i<6;i++)g.fillRect(392,hz-100+i*18,240,6);g.fillStyle='#0a0420';g.fillRect(0,hz,W,H-hz);
+     g.strokeStyle='#ff3aea';g.lineWidth=2;for(let i=-12;i<=12;i++){g.beginPath();g.moveTo(512+i*20,hz);g.lineTo(512+i*140,H);g.stroke();}for(let k=0;k<10;k++){const y=hz+Math.pow(((k+t*1.5)%10)/10,2)*(H-hz);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+     g.fillStyle='#f2f2f2';g.beginPath();g.moveTo(380,400);g.lineTo(640,400);g.lineTo(610,370);g.lineTo(440,360);g.fill();fig(700,400,1.6,'#3ad8ff',0,true);break;}
+   case 'snow':{g.fillStyle='#fff';g.beginPath();g.moveTo(0,460);g.lineTo(0,300);g.lineTo(380,200);g.lineTo(1024,380);g.lineTo(1024,460);g.fill();const p=(u*1.4)%1,x=200+p*600,y=150-Math.sin(p*Math.PI)*90;g.save();g.translate(x,y);g.rotate(p*6.28);g.fillStyle='#ff6a1a';g.fillRect(-50,22,100,10);sodaFig(g,0,22,1.3,'#1a6aff',t,0,true);g.restore();
+     g.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<40;i++)g.fillRect((i*131+t*200)%W,(i*71+t*120)%H,4,4);g.fillStyle='#ff2a2a';g.font='900 40px Impact';g.fillText('WHOA',820,120);break;}
+   case 'silhouette':{g.fillStyle='#e8e8e8';g.fillRect(0,0,W,H);const b=Math.sin(t*5)*10;g.save();g.translate(512,400);g.rotate(Math.sin(t*2.5)*.15);sodaFig(g,0,0,3.4,'#111',t,0,u>.5);g.restore();g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(490,240);g.bezierCurveTo(460,300,520,330,530,400);g.stroke();break;}
+   case 'world':{const sc=Math.floor(u*4),cols=[['#0a3a6a','#2a8aaa'],['#7ab8e8','#f2f2f2'],['#05081a','#3a3a4a'],['#2a0a04','#ff6a1a']][sc];const g2=g.createLinearGradient(0,0,0,H);g2.addColorStop(0,cols[0]);g2.addColorStop(1,cols[1]);g.fillStyle=g2;g.fillRect(0,0,W,H);
+     if(sc===0){for(let i=0;i<20;i++){g.strokeStyle='rgba(255,255,255,.5)';g.beginPath();g.arc((i*77)%W,H-((t*90+i*40)%H),6,0,7);g.stroke();}g.fillStyle='#ffb040';g.beginPath();g.ellipse(250,300,60,24,0,0,7);g.fill();}
+     if(sc===1){g.fillStyle='#fff';g.beginPath();g.moveTo(200,460);g.lineTo(512,160);g.lineTo(820,460);g.fill();}
+     if(sc===2){g.fillStyle='#bbb';g.beginPath();g.arc(512,700,420,0,7);g.fill();g.fillStyle='#3a7ab8';g.beginPath();g.arc(850,100,50,0,7);g.fill();}
+     if(sc===3){g.fillStyle='#3a1a0a';g.beginPath();g.moveTo(150,460);g.lineTo(420,220);g.lineTo(600,220);g.lineTo(870,460);g.fill();g.fillStyle='#ff6a1a';for(let i=0;i<10;i++){g.beginPath();g.arc(510+Math.sin(t*3+i)*60,220-((t*80+i*30)%160),8,0,7);g.fill();}}
+     fig(512,sc===1?190:400,sc===1?1.2:2,['#ffd23a','#ff3a3a','#f2f2f2','#2a2a2a'][sc],0,true);g.fillStyle='#fff';g.font='900 30px "Arial Black"';g.fillText(['UNDER THE SEA','ON TOP OF THE WORLD','ON THE MOON','IN A VOLCANO (NOT RECOMMENDED)'][sc],40,60);break;}
+   case 'finale':{g.fillStyle='#5a2a0c';g.beginPath();g.moveTo(200,460);g.quadraticCurveTo(512,120,824,460);g.fill();const fg=g.createLinearGradient(0,150,0,460);fg.addColorStop(0,'#d89a3a');fg.addColorStop(1,'#3a1606');g.fillStyle=fg;g.fillRect(360,170,304,290);
+     for(let i=0;i<5;i++){const fx=150+i*180,fy=100+(i%2)*40,r=(t*80+i*40)%140;for(let k=0;k<14;k++){const a=k/14*6.28;g.fillStyle=['#ffd23a','#ff6ad5','#6af0ff','#fff'][(i+k)%4];g.globalAlpha=1-r/140;g.beginPath();g.arc(fx+Math.cos(a)*r,fy+Math.sin(a)*r,4,0,7);g.fill();}}g.globalAlpha=1;break;}}
+  g.restore();
+  /* the era's logo, the year, the slogan */
+  g.save();g.globalAlpha=Math.min(1,u*6,(1-u)*6);g.textAlign='center';g.textBaseline='middle';const dark=['deco','space','disco','neon','world','finale','groovy'].includes(A.tone);
+  g.font=A.lf;g.lineWidth=8;g.strokeStyle=dark?'#000':'#fff';g.fillStyle=A.tone==='sepia'?'#6a2a10':A.tone==='deco'?'#d8b048':A.tone==='neon'?'#3af0ff':A.tone==='minimal'?'#111':A.tone==='pastel'?'#d82a3a':'#ffd23a';
+  g.strokeText(A.logo,W/2,64);g.fillText(A.logo,W/2,64);g.font='900 26px "Barlow Condensed",sans-serif';g.lineWidth=6;g.strokeText(A.sl[0],W/2,H-70);g.fillText(A.sl[0],W/2,H-70);g.font='700 18px "Barlow Condensed",sans-serif';g.strokeText(A.sl[1],W/2,H-38);g.fillText(A.sl[1],W/2,H-38);
+  g.textAlign='left';g.font='900 34px "Courier New",monospace';g.fillStyle='rgba(255,255,255,.85)';g.fillText(A.y,24,H-20);g.restore();
+  if(A.tone==='sepia'){g.fillStyle='rgba(120,80,30,.18)';g.fillRect(0,0,W,H);for(let i=0;i<30;i++){g.fillStyle='rgba(40,20,0,.25)';g.fillRect(Math.random()*W,0,1,H);}}
+  g.fillStyle='rgba(0,0,0,.07)';for(let y=0;y<H;y+=4)g.fillRect(0,y,W,1);g.fillStyle='rgba(0,0,0,.65)';g.fillRect(W-260,8,250,30);g.fillStyle='#ffd23a';g.font='700 16px monospace';g.fillText('100 YEARS OF POP · '+(k+1)+'/'+N,W-250,28);S.tex.needsUpdate=true;}
+/* the music: a bright, hopeful pop loop (I–V–vi–IV), bass, plucked arpeggios, a whistled tune, claps; only while you're inside */
+function sodaMusic(on){const a=audio();if(!a)return;if(on&&!SODA.mus){const out=a.createGain();out.gain.value=0;out.gain.setTargetAtTime(.16,a.currentTime,.8);out.connect(a.destination);SODA.mus={out,next:a.currentTime+.1,step:0};}
+  if(!on&&SODA.mus){const M=SODA.mus;SODA.mus=null;M.out.gain.setTargetAtTime(0,a.currentTime,.4);setTimeout(()=>{try{M.out.disconnect();}catch(e){}},2500);return;}
+  const M=SODA.mus;if(!M)return;const BPM=118,st=60/BPM/2,CH=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],MEL=[76,74,72,74,76,76,76,-1,74,74,74,-1,76,79,79,-1,76,74,72,74,76,76,76,76,74,74,76,74,72,-1,-1,-1];
+  const hz=m=>440*Math.pow(2,(m-69)/12),note=(t,f,d,type,v,att=.005)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(M.out);o.start(t);o.stop(t+d+.05);};
+  const noise=(t,d,v,f)=>{const n=a.sampleRate*d|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();s.buffer=b;bp.type='bandpass';bp.frequency.value=f;g.gain.value=v;s.connect(bp);bp.connect(g);g.connect(M.out);s.start(t);};
+  while(M.next<a.currentTime+.3){const t=M.next,s8=M.step%8,bar=Math.floor(M.step/8)%4,C=CH[bar];
+    note(t,hz(C[0]-24),st*.9,'triangle',.5);if(s8%2===1)note(t,hz(C[0]-12),st*.6,'triangle',.25);
+    note(t,hz(C[s8%3]+12),st*1.6,'square',.05,.002);
+    if(s8===0||s8===4){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(M.out);o.start(t);o.stop(t+.25);}
+    if(s8===2||s8===6)noise(t,.12,.6,1500);if(s8%2===1)noise(t,.03,.12,8000);
+    const m=MEL[M.step%32];if(m>0&&Math.floor(M.step/32)%2===1)note(t,hz(m),st*1.8,'sine',.16,.02);
+    if(s8===0)for(const n of C)note(t,hz(n),st*7.5,'sawtooth',.018,.15);
+    M.next+=st;M.step++;}}
+/* the Pop-Tour: a floating platform round the whole hall */
+const SODA_TP=[[-6,0,-6],[-30,10,-14],[-34,12,-60],[-34,12,-104],[-12,16,-112],[0,19,-80],[12,16,-50],[34,20,-40],[34,20,-100],[16,12,-112],[0,8,-100],[-14,4,-60],[-10,2,-20],[-6,0,-6]];
+const SODA_SAY=[[3,'THE POP-TOUR · relax. The platform knows the way. W hurries it, S slows it, X hops off'],[30,'On your left: Bottling Line One. Twelve thousand bottles an hour, and every one of them is excited'],[75,'Up on the mezzanine: Line Two. The bottles here are slightly more senior'],[120,'Ahead, the screen. One hundred years of telling people to drink soda. It worked'],[150,'Rising beside the Fizz Core. Every bubble in the world passes through here at least once'],[205,'Line Three, the top line. The bottles up here can see their houses'],[250,'Below: the copper vats. Please do not lick them. We say this a lot'],[300,'The Founder, in bronze, holding the first bottle. It was warm. He drank it anyway'],[335,'Coming in to land beside the tasting bar. This is a coincidence. It is not a coincidence']];
+function sodaLift(dt){const T=SODA.tour;if(!T)return false;if(PKT.on!=='soda'||mode!=='walk'){SODA.tour=null;Bg.lift=null;return false;}const PK=PKT.PK;
+  const want=(keys.KeyW||keys.ArrowUp)?10:(keys.KeyS||keys.ArrowDown)?1.6:4;T.v+=(want-T.v)*Math.min(1,dt*2.5);T.s+=T.v*Math.min(dt,.1);
+  if(!T.cum){T.cum=[0];for(let i=0;i<SODA_TP.length-1;i++){const a=SODA_TP[i],b=SODA_TP[i+1];T.cum.push(T.cum[i]+Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));}T.L=T.cum[T.cum.length-1];}
+  for(const [at,tx] of SODA_SAY)if(T.s>=at&&!T.said[at]){T.said[at]=1;rideSay(tx);}
+  let i=0;while(i<SODA_TP.length-2&&T.cum[i+1]<T.s)i++;const a=SODA_TP[i],b=SODA_TP[i+1],u=Math.min(1,(T.s-T.cum[i])/(T.cum[i+1]-T.cum[i]));const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u,z=a[2]+(b[2]-a[2])*u;
+  const w=ffW(PK,x,z);P.x=w[0];P.z=w[1];P.y=PK.Y+y+.25;P.vy=0;Bg.lift=T.lk;if(T.plat){T.plat.position.set(x,y,z);}
+  if(T.s>=T.L){SODA.tour=null;Bg.lift=null;const q=ffW(PK,-3,-6);P.x=q[0];P.z=q[1];P.y=PK.Y+.1;if(T.plat)T.plat.position.set(-6,0,-6);rideSay('Pop-Tour complete · you have now seen soda from every angle. It saw you too');try{sfxBell();}catch(e){}}return true;}
+addEventListener('keydown',e=>{if(SODA.tour&&e.code==='KeyX'){e.preventDefault();e.stopImmediatePropagation();const PK=PKT.PK;if(PK){const q=ffW(PK,-3,-6);P.x=q[0];P.z=q[1];P.y=PK.Y+.1;P.vy=0;}if(SODA.tour.plat)SODA.tour.plat.position.set(-6,0,-6);SODA.tour=null;Bg.lift=null;rideSay('You hopped off the Pop-Tour. It will wait for you. It is very patient');}},true);
+PKT_DEF.soda={off:[0,0],spawn:[0,-3,0,-1],tint:['#2a1206',.06],hello:'SODA FALLS · THE WORKS · POPTASTIC! · step on the glowing pad for the Pop-Tour',
+ build(K){const M=c=>new THREE.MeshLambertMaterial({color:c}),H=28,XW=46,ZB=-120;SODA.scr=null;
+  K.floor(-XW,XW,ZB,0,0,0x8a7a62);K.wall(-XW-.3,-XW,ZB,0,0,H,0xd8c8a8);K.wall(XW,XW+.3,ZB,0,0,H,0xd8c8a8);K.wall(-XW-.3,XW+.3,ZB-.3,ZB,0,H,0x3a2a1a);K.wall(-XW-.3,-1.8,0,.3,0,H,0xd8c8a8);K.wall(1.8,XW+.3,0,.3,0,H,0xd8c8a8);K.wall(-1.8,1.8,0,.3,3.2,H,0xd8c8a8);K.ceil(-XW-.3,XW+.3,ZB-.3,.3,H,0x2a2018);
   K.zone(-1.8,1.8,-.4,.6,()=>pktBack('Back out in the car park. The roar of the falls again.'));
-  for(const x of [-18,0,18])for(const z of [-12,-32,-52,-72])K.lamp(x,H-.6,z,0xffe8c0);
-  /* the tour rail */
-  for(const x of [-3,3]){for(let z=-2;z>-78;z-=2.5)K.box(.08,1.05,.08,x,0,z,0xf2c21b);K.box(.08,.08,76,x,1.05,-40,0xf2c21b);}
-  K.sign(['SODA FALLS BOTTLING WORKS','THE TOUR · FOLLOW THE YELLOW RAIL'],8,1.6,0,6,-1,Math.PI,'#2a1206','#ffd27a');
-  /* THE FIZZ CORE: a glass column of soda, ten storeys of bubbles */
-  {const fx=0,fz=-40;K.mesh(new THREE.CylinderGeometry(4,4,H-.4,32,1,true),new THREE.MeshPhongMaterial({color:0xcfe6ff,transparent:true,opacity:.18,shininess:120,side:THREE.DoubleSide,depthWrite:false}),fx,H/2,fz);
-    const lq=K.mesh(new THREE.CylinderGeometry(3.85,3.85,H-1,32),new THREE.MeshPhongMaterial({color:0x3a1606,emissive:0x2a0e02,transparent:true,opacity:.85,shininess:90}),fx,H/2-.2,fz);
-    K.cyl(4.4,.6,fx,0,fz,0x8a8f98);K.cyl(4.4,.6,fx,H-.6,fz,0x8a8f98);for(let y=3;y<H;y+=3)K.mesh(new THREE.TorusGeometry(4.02,.08,6,32),M(0xb87333),fx,y,fz).rotation.x=Math.PI/2;K.solid(fx-4,fx+4,fz-4,fz+4,H,0);
-    const NB=500,bp=new Float32Array(NB*3),bl=[];for(let i=0;i<NB;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*3.6;bl.push([fx+Math.sin(a)*r,Math.random()*H,fz+Math.cos(a)*r,.8+Math.random()*2.4]);}
-    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));const pts=new THREE.Points(bg,new THREE.PointsMaterial({map:sfBubbleTex(),size:.3,transparent:true,depthWrite:false,color:0xfff2dc}));pts.frustumCulled=false;K.G.add(pts);
-    K.anim((t,dt)=>{for(let i=0;i<NB;i++){const b=bl[i];b[1]+=b[3]*dt;if(b[1]>H-1)b[1]=.6;bp[i*3]=b[0]+Math.sin(t*3+i)*.05;bp[i*3+1]=b[1];bp[i*3+2]=b[2];}bg.attributes.position.needsUpdate=true;});
-    K.sign(['THE FIZZ CORE','EVERY DROP FROM THE FALLS PASSES THROUGH HERE'],6,1.2,fx,1.6,fz+4.6,0,'#2a1206','#ffd27a');}
-  /* copper vats with portholes, either side of the rail */
-  for(const [x,z] of [[-14,-14],[-24,-14],[-14,-28],[-24,-28],[14,-14],[24,-14],[14,-28],[24,-28]]){K.cyl(3.2,8,x,0,z,0xb87333);K.put('s',6.4,2,6.4,x,8,z,0xb87333);K.cyl(.3,3,x,9,z,0x8a5a2a);for(const a of [0,2.1,4.2]){const p=K.mesh(new THREE.CircleGeometry(.55,16),new THREE.MeshPhongMaterial({color:0x3a1606,emissive:0x1a0802,shininess:120}),x+Math.sin(a)*3.22,4,z+Math.cos(a)*3.22);p.rotation.y=a;}K.solid(x-3.2,x+3.2,z-3.2,z+3.2,10,0);}
-  K.sign(['PLEASE DO NOT LICK THE VATS','(WE KNOW)'],4,.9,-9,2.4,-21,Math.PI/2,'#7a1a14','#fff3d8');
-  /* the overhead: dozens of pipes crossing the ceiling, dripping down to the vats */
-  {let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};for(let i=0;i<60;i++){const y=11+rnd()*6,r=.15+rnd()*.35,c=[0xb8bcc2,0xb87333,0xe8e4da,0x8a1a10,0x2a6a8a][i%5];if(i%2){const z=-4-rnd()*74;K.put('c',r*2,60,r*2,0,y,z,c,Math.PI/2,Math.PI/2);}else{const x=-28+rnd()*56;K.put('c',r*2,78,r*2,x,y,-40,c,0,Math.PI/2);}}
-    for(const [x,z] of [[-14,-14],[-24,-14],[-14,-28],[-24,-28],[14,-14],[24,-14],[14,-28],[24,-28]])K.put('c',.5,6,.5,x,14,z,0xb8bcc2);}
-  /* the bottling line: a long conveyor, bottles filling, capping, off to the cases */
-  {const z0=-62,L=50,x0=-25;K.box(L,.9,1.2,x0+L/2,0,z0,0x5a5e64);K.box(L,.05,1.1,x0+L/2,.9,z0,0x1a1a1a);K.solid(x0,x0+L,z0-.6,z0+.6,1,0);
-    for(const [x,lab] of [[-12,'FILL'],[0,'CAP'],[12,'LABEL']]){K.box(2.6,3.6,2,x,0,z0-.1,0xd8dce0);K.box(2.6,.6,2.4,x,3.6,z0,0x8a1a10);K.sign([lab],1.6,.5,x,3.9,z0+1.22,0,'#8a1a10','#fff3d8');}
-    const N=90,geo=new THREE.CylinderGeometry(.11,.13,.5,8),cap=new THREE.CylinderGeometry(.06,.06,.08,8),mt=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.75,shininess:120});
-    const empty=new THREE.InstancedMesh(geo,mt,N),full=new THREE.InstancedMesh(geo,new THREE.MeshPhongMaterial({color:0x3a1606,shininess:120}),N),caps=new THREE.InstancedMesh(cap,M(0xd8261e),N);[empty,full,caps].forEach(m=>{m.frustumCulled=false;K.G.add(m);});const m4=new THREE.Matrix4(),hid=new THREE.Matrix4().makeScale(0,0,0);
-    K.anim(t=>{for(let i=0;i<N;i++){const u=((t*1.2+i*L/N)%L),x=x0+u;m4.makeTranslation(x,1.18,z0);const filled=x>-12,capped=x>0;empty.setMatrixAt(i,filled?hid:m4);full.setMatrixAt(i,filled?m4:hid);m4.makeTranslation(x,1.47,z0);caps.setMatrixAt(i,capped?m4:hid);}empty.instanceMatrix.needsUpdate=full.instanceMatrix.needsUpdate=caps.instanceMatrix.needsUpdate=true;});
-    for(let k=0;k<5;k++)for(let j=0;j<3;j++)K.box(1.2,.8,.8,24+k*.0,j*.8,z0-4+k*1.3,0xc8a070);K.sign(['THREE MILLION A DAY','AND STILL NOT ENOUGH'],5,1,0,5.5,z0-2.5,0,'#2a1206','#ffd27a');}
-  /* the control room window at the back, gauges swinging */
-  {const z=-79.8;K.box(24,5,.2,0,4,z+.2,0x2a3440);const cv=document.createElement('canvas');cv.width=1024;cv.height=200;const tx=new THREE.CanvasTexture(cv),g=cv.getContext('2d');K.mesh(new THREE.PlaneGeometry(24,4.6),new THREE.MeshBasicMaterial({map:tx}),0,6.5,z+.35);
-    let tt=0;K.anim((t,dt)=>{if((tt-=dt)>0||!g||!g.fillRect)return;tt=.1;g.fillStyle='#14202a';g.fillRect(0,0,1024,200);const L=['FIZZ','FLOW','SWEET','PRESSURE','COLD','WONDER'];L.forEach((nm,i)=>{const cx=90+i*170,cy=110;g.strokeStyle='#e8e4da';g.lineWidth=4;g.beginPath();g.arc(cx,cy,60,Math.PI,0);g.stroke();
-      const a=Math.PI+Math.PI*(.5+.4*Math.sin(t*(.7+i*.3)+i));g.strokeStyle='#ff5a3a';g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*54,cy+Math.sin(a)*54);g.stroke();g.fillStyle='#ffd27a';g.font='700 22px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(nm,cx,cy+34);});
-      g.fillStyle='#9fe39a';g.font='700 18px monospace';g.textAlign='left';g.fillText('INTAKE 1-5 OK · LAKE LEVEL NOMINAL · FALLS: STILL FALLING',20,24);tx.needsUpdate=true;});}
-  /* the tasting bar */
-  {const bx=22,bz=-48;K.box(8,1.1,1.4,bx,0,bz,0x6a3a1a);K.box(8.2,.08,1.6,bx,1.1,bz,0x2a1206);K.solid(bx-4,bx+4,bz-.7,bz+.7,1.2,0);for(let k=0;k<6;k++){K.put('c',.14,.4,.14,bx-3+k*1.2,1.34,bz,0x3a1606);}K.sign(['THE TASTING BAR','FRESH FROM THE FALLS'],5,1.1,bx,3,bz-.75,0,'#2a1206','#ffd27a');SF.bar=[bx,bz+1.4];
-    K.anim((t,dt,lx,lz)=>{if(Math.hypot(lx-SF.bar[0],lz-SF.bar[1])<1.6){if(!SF.drank||t-SF.drank>20){SF.drank=t;rideSay('A cold one, straight from the falls. It tastes like the first sip, every sip.');try{sfxBell();}catch(e){}}}});}}};
+  for(const x of [-30,-10,10,30])for(const z of [-15,-45,-75,-105])K.lamp(x,H-.8,z,0xfff0d0);
+  /* floor stripes and a red carpet in */
+  K.box(4,.02,40,0,.01,-20,0x8a1a10);for(const x of [-2.2,2.2])K.box(.12,.03,40,x,.012,-20,0xd8b048);
+  /* ===== THE LOBBY: statues to soda ===== */
+  {/* the Founder, in bronze, raising the first bottle */const fx=0,fz=-24;K.box(5,2.2,5,fx,0,fz,0x5a4a3a);K.box(5.4,.3,5.4,fx,2.2,fz,0x8a7a5a);K.solid(fx-2.5,fx+2.5,fz-2.5,fz+2.5,2.5,0);
+    const f=new THREE.Group();f.position.set(fx,2.5,fz);f.scale.setScalar(4.2);K.G.add(f);try{buildFigure(f,{jack:0x8a5a2a,shirt:0x8a5a2a,jean:0x7a4a22,hair:0x7a4a22,boot:0x6a3a1a,skin:0x9a6a32});const U=f.userData;if(U.arms){U.arms[1].sh.rotation.x=2.8;U.arms[1].el.rotation.x=.1;const b=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.26,10),new THREE.MeshPhongMaterial({color:0xb88a3a,shininess:120}));b.position.set(0,-.26,0);U.arms[1].wr?U.arms[1].wr.add(b):U.arms[1].el.add(b);}}catch(e){}
+    f.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshPhongMaterial({color:0xa8783a,shininess:90,specular:0xffe0a0});});K.sign(['THE FOUNDER','"IT WAS WARM. I DRANK IT ANYWAY." · 1886'],4.4,.8,fx,1.2,fz+2.56,0,'#3a2a1a','#ffd27a');}
+  /* giant bottles either side of the carpet, and a bubble sculpture */
+  for(const sx of [-1,1]){const x=sx*11,z=-12;K.cyl(1.6,.6,x,0,z,0x5a4a3a);const bm=new THREE.MeshPhongMaterial({color:0x3a1606,shininess:120,specular:0xffd8a0,transparent:true,opacity:.92});K.mesh(new THREE.CylinderGeometry(1.2,1.25,5,24),bm,x,3.1,z);K.mesh(new THREE.CylinderGeometry(.45,1.2,2.2,24),bm,x,6.7,z);K.mesh(new THREE.CylinderGeometry(.42,.45,1.2,20),bm,x,8.4,z);K.cyl(.5,.3,x,9,z,0xd8261e);
+    const lab=K.mesh(new THREE.CylinderGeometry(1.27,1.27,1.6,24,1,true),new THREE.MeshLambertMaterial({map:prqCanvas(512,96,(g,w,h)=>{g.fillStyle='#d8261e';g.fillRect(0,0,w,h);g.fillStyle='#fff6e2';g.font='italic 900 56px Georgia,serif';g.textAlign='center';g.fillText('Soda Falls',w/4,68);g.fillText('Soda Falls',w*3/4,68);})}),x,3.4,z);K.solid(x-1.3,x+1.3,z-1.3,z+1.3,9.3,0);}
+  {const bx=-11,bz=-34,R=[];for(let i=0;i<26;i++){const h=hash2(i,5),y=1+i*.42,r=.35+h*.7;K.mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshPhongMaterial({color:0xffe8c0,transparent:true,opacity:.45,shininess:140,specular:0xffffff}),bx+Math.sin(i*1.7)*1.4*(1-i/30),y,bz+Math.cos(i*1.7)*1.4*(1-i/30));}K.cyl(1.8,.5,bx,0,bz,0x5a4a3a);K.sign(['EVERY BUBBLE COUNTS','(SCULPTURE)'],2.6,.5,bx,.9,bz+1.85,0,'#3a2a1a','#ffd27a');K.solid(bx-1.8,bx+1.8,bz-1.8,bz+1.8,12,0);}
+  {const bx=11,bz=-34;/* the Golden Cap */const cap=K.mesh(new THREE.CylinderGeometry(2.4,2.6,.8,21),new THREE.MeshPhongMaterial({color:0xd8b048,shininess:120,specular:0xfff2c0}),bx,4,bz);cap.rotation.x=Math.PI/2;K.cyl(.3,3.6,bx,0,bz,0x5a4a3a);K.cyl(1.4,.5,bx,0,bz,0x5a4a3a);K.sign(['THE GOLDEN CAP','THE TEN-BILLIONTH BOTTLE · 1978'],3,.55,bx,.9,bz+1.45,0,'#3a2a1a','#ffd27a');K.anim(t=>{cap.rotation.z=t*.6;});K.solid(bx-1.4,bx+1.4,bz-1.4,bz+1.4,6.5,0);}
+  /* ===== THE FIZZ CORE, now full height, with a spiral of lights ===== */
+  {const fx=0,fz=-62,R=5;K.mesh(new THREE.CylinderGeometry(R,R,H-.4,40,1,true),new THREE.MeshPhongMaterial({color:0xcfe6ff,transparent:true,opacity:.16,shininess:120,side:THREE.DoubleSide,depthWrite:false}),fx,H/2,fz);
+    K.mesh(new THREE.CylinderGeometry(R-.15,R-.15,H-1,40),new THREE.MeshPhongMaterial({color:0x3a1606,emissive:0x2a0e02,transparent:true,opacity:.86,shininess:90}),fx,H/2-.2,fz);K.cyl(R+.5,.8,fx,0,fz,0x8a8f98);K.cyl(R+.5,.8,fx,H-.8,fz,0x8a8f98);for(let y=3;y<H;y+=3)K.mesh(new THREE.TorusGeometry(R+.02,.1,6,40),M(0xb87333),fx,y,fz).rotation.x=Math.PI/2;K.solid(fx-R,fx+R,fz-R,fz+R,H,0);
+    const NB=900,bp=new Float32Array(NB*3),bl=[];for(let i=0;i<NB;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*(R-.4);bl.push([fx+Math.sin(a)*r,Math.random()*H,fz+Math.cos(a)*r,.8+Math.random()*3]);}
+    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));const pts=new THREE.Points(bg,new THREE.PointsMaterial({map:sfBubbleTex(),size:.34,transparent:true,depthWrite:false,color:0xfff2dc}));pts.frustumCulled=false;K.G.add(pts);
+    const lm=new THREE.MeshBasicMaterial({color:0xffd27a}),ls=[];for(let i=0;i<60;i++){const a=i*.42,y=1+i*.43;const l=K.mesh(new THREE.SphereGeometry(.14,6,4),lm.clone(),fx+Math.sin(a)*(R+.3),y,fz+Math.cos(a)*(R+.3));ls.push(l);}
+    K.anim((t,dt)=>{for(let i=0;i<NB;i++){const b=bl[i];b[1]+=b[3]*dt;if(b[1]>H-1)b[1]=.6;bp[i*3]=b[0]+Math.sin(t*3+i)*.05;bp[i*3+1]=b[1];bp[i*3+2]=b[2];}bg.attributes.position.needsUpdate=true;ls.forEach((l,i)=>l.material.color.setHex((Math.floor(t*8)-i)%12===0?0xffffff:0xffb040));});
+    K.sign(['THE FIZZ CORE','EVERY DROP FROM THE FALLS PASSES THROUGH HERE'],7,1.3,fx,1.8,fz+R+.4,0,'#2a1206','#ffd27a');}
+  /* copper vats in the middle */
+  for(const [x,z] of [[-16,-52],[-16,-70],[16,-52],[16,-70],[-16,-88],[16,-88]]){K.cyl(3.4,9,x,0,z,0xb87333);K.put('s',6.8,2.2,6.8,x,9,z,0xb87333);K.cyl(.3,3,x,10,z,0x8a5a2a);K.put('c',.6,H-12,.6,x,12+(H-12)/2,z,0xb8bcc2);for(const a of [0,2.1,4.2]){const p=K.mesh(new THREE.CircleGeometry(.6,16),new THREE.MeshPhongMaterial({color:0x3a1606,emissive:0x1a0802,shininess:120}),x+Math.sin(a)*3.42,4,z+Math.cos(a)*3.42);p.rotation.y=a;}K.solid(x-3.4,x+3.4,z-3.4,z+3.4,11,0);}
+  K.sign(['PLEASE DO NOT LICK THE VATS','(WE KNOW)'],4,.9,-12.4,2.4,-61,Math.PI/2,'#7a1a14','#fff3d8');
+  /* ===== BOTTLING LINES on three levels: the floor and two mezzanines down each side ===== */
+  const bottles=[],geo=new THREE.CylinderGeometry(.11,.13,.5,8),cap=new THREE.CylinderGeometry(.06,.06,.08,8),mtE=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.7,shininess:120}),mtF=new THREE.MeshPhongMaterial({color:0x3a1606,shininess:120}),mtC=M(0xd8261e),m4=new THREE.Matrix4(),hid=new THREE.Matrix4().makeScale(0,0,0);
+  const line=(x,y,z0,z1,sp,label)=>{const L=z0-z1,zc=(z0+z1)/2;K.box(1.3,.9,L,x,y,zc,0x5a5e64);K.box(1.2,.05,L,x,y+.9,zc,0x1a1a1a);K.solid(x-.65,x+.65,z1,z0,y+1,y);
+    const st=[[.2,'RINSE'],[.4,'FILL'],[.55,'FIZZ'],[.7,'CAP'],[.85,'LABEL']];for(const [f,nm] of st){const z=z0-L*f;K.box(2.2,3.4,2,x,y,z,0xd8dce0);K.box(2.4,.5,2.4,x,y+3.4,z,0x8a1a10);K.sign([nm],1.5,.45,x+(x<0?1.25:-1.25),y+3.65,z,x<0?Math.PI/2:-Math.PI/2,'#8a1a10','#fff3d8');}
+    K.sign([label],3.4,.7,x,y+5,z0-1,0,'#2a1206','#ffd27a');const N=70,E=new THREE.InstancedMesh(geo,mtE,N),Fm=new THREE.InstancedMesh(geo,mtF,N),C=new THREE.InstancedMesh(cap,mtC,N);[E,Fm,C].forEach(m=>{m.frustumCulled=false;K.G.add(m);});bottles.push({x,y,z0,L,N,E,F:Fm,C,sp});};
+  const deck=(x0,x1,y)=>{K.box(x1-x0,.4,ZB*-1-24,(x0+x1)/2,y-.4,(ZB-4+(-20))/2,0x6a6e74);K.solid(x0,x1,ZB+4,-20,y,y-.4);const ix=x0<0?x1:x0;for(let z=-20;z>ZB+4;z-=2.5)K.box(.07,1.05,.07,ix,y,z,0xf2c21b);K.box(.07,.07,ZB*-1-24,ix,y+1.05,(ZB+4-20)/2,0xf2c21b);
+    for(let z=-24;z>ZB+4;z-=16){K.box(.4,y,.4,ix,0,z,0x5a5e64);}};
+  line(-26,0,-18,-110,1.4,'LINE ONE');line(26,0,-18,-110,1.6,'LINE TWO');deck(-XW,-30,9);deck(30,XW,9);line(-38,9,-24,-110,1.8,'LINE THREE');line(38,9,-24,-110,2,'LINE FOUR');deck(-XW,-30,18);deck(30,XW,18);line(-38,18,-24,-110,2.2,'LINE FIVE · THE TOP LINE');line(38,18,-24,-110,2.4,'LINE SIX · EXPRESS');
+  K.anim(t=>{for(const B of bottles){for(let i=0;i<B.N;i++){const u=((t*B.sp+i*B.L/B.N)%B.L),z=B.z0-u,f=u/B.L;m4.makeTranslation(B.x,B.y+1.18,z);B.E.setMatrixAt(i,f>.4?hid:m4);B.F.setMatrixAt(i,f>.4?m4:hid);m4.makeTranslation(B.x,B.y+1.47,z);B.C.setMatrixAt(i,f>.7?m4:hid);}B.E.instanceMatrix.needsUpdate=B.F.instanceMatrix.needsUpdate=B.C.instanceMatrix.needsUpdate=true;}});
+  /* overhead: pipes everywhere */
+  {let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};for(let i=0;i<70;i++){const y=21+rnd()*6,r=.15+rnd()*.4,c=[0xb8bcc2,0xb87333,0xe8e4da,0x8a1a10,0x2a6a8a][i%5];if(i%2){const z=-4-rnd()*114;K.put('c',r*2,XW*2,r*2,0,y,z,c,Math.PI/2,Math.PI/2);}else{const x=-44+rnd()*88;K.put('c',r*2,118,r*2,x,y,-60,c,0,Math.PI/2);}}}
+  /* ===== THE SCREEN: forty metres of a hundred years of soda ===== */
+  {const c=document.createElement('canvas');c.width=1024;c.height=460;const tex=new THREE.CanvasTexture(c);SODA.scr={g:c.getContext('2d'),tex};K.box(42,19.4,.6,0,5,ZB+.35,0x111111);const m=K.mesh(new THREE.PlaneGeometry(40,18),new THREE.MeshBasicMaterial({map:tex}),0,14,ZB+.7);
+    K.sign(['100 YEARS OF POP','THE SODA FALLS STORY · NOW SHOWING · ALWAYS SHOWING'],16,1.6,0,3.4,ZB+.75,0,'#2a1206','#ffd27a');let ft=0;K.anim((t,dt)=>{if((ft-=dt)>0)return;ft=1/15;sodaAd(SODA.scr,t);});}
+  /* ===== the tasting bar and the gift shop ===== */
+  {const bx=30,bz=-8;K.box(10,1.1,1.6,bx,0,bz,0x6a3a1a);K.box(10.2,.08,1.8,bx,1.1,bz,0x2a1206);K.solid(bx-5,bx+5,bz-.8,bz+.8,1.2,0);for(let k=0;k<8;k++)K.put('c',.14,.4,.14,bx-4+k*1.15,1.34,bz,0x3a1606);K.sign(['THE TASTING BAR','FRESH FROM THE FALLS · POPTASTIC!'],6,1.2,bx,3.2,bz-.85,0,'#2a1206','#ffd27a');SF.bar=[bx,bz+1.6];}
+  {const gx=-30,gz=-8;for(let k=0;k<3;k++){K.box(6,2,1,gx,0,gz-k*2.4,0xe8e4da);for(let j=0;j<10;j++)K.put('c',.14,.4,.14,gx-2.6+j*.58,2.2,gz-k*2.4,[0xd8261e,0x3a1606,0xffd23a][j%3]);}K.sign(['GIFT SHOP','BOTTLE OPENERS · SNOW GLOBES (FULL OF SODA)'],6,1.2,gx,3.6,gz+1,0,'#2a1206','#ffd27a');K.solid(gx-3,gx+3,gz-6,gz+.5,2.3,0);}
+  /* ===== the Pop-Tour pad and its platform ===== */
+  const plat=new THREE.Group();plat.position.set(-6,0,-6);K.G.add(plat);{plat.add(new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.2,.22,24),new THREE.MeshPhongMaterial({color:0xd8261e,shininess:80})));const rim=new THREE.Mesh(new THREE.TorusGeometry(1.4,.07,6,28),new THREE.MeshBasicMaterial({color:0xffd27a}));rim.rotation.x=Math.PI/2;rim.position.y=.12;plat.add(rim);
+    for(let k=0;k<4;k++){const p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.1,6),M(0xf2c21b));const a=k/4*6.28+.4;p.position.set(Math.sin(a)*1.3,.6,Math.cos(a)*1.3);plat.add(p);}const top=new THREE.Mesh(new THREE.TorusGeometry(1.3,.05,6,28),M(0xf2c21b));top.rotation.x=Math.PI/2;top.position.y=1.15;plat.add(top);}
+  K.sign(['THE POP-TOUR','STAND ON THE PLATFORM · IT DOES THE REST'],3.4,.8,-6,3.4,-3.2,Math.PI,'#d8261e','#fff6e2');
+  /* each frame: the tasting bar, the platform pickup, the music */
+  K.anim((t,dt,lx,lz)=>{sodaMusic(true);if(SF.bar&&Math.hypot(lx-SF.bar[0],lz-SF.bar[1])<1.8){if(!SF.drank||t-SF.drank>20){SF.drank=t;rideSay('A cold one, straight from the falls. POPTASTIC!');try{sfxBell();}catch(e){}}}
+    if(!SODA.tour&&mode==='walk'&&Math.hypot(lx+6,lz+6)<1.1&&(!SODA.offT||t-SODA.offT>3)){SODA.tour={s:0,v:0,said:{},lk:{soda:1},plat};SODA.offT=t+9999;try{sfxBell();}catch(e){}}
+    if(!SODA.tour&&SODA.offT>t+9000)SODA.offT=t;});}};
 
 /* ---- THE FOUNTAINHEAD UNDERGROUND: a mall under the plaza that is also one big escape room. Concourse → (keypad: the clocks all
    say 4:17) → South Arcade → (a water curtain: the valve is behind Plumb Perfect Hardware) → three breakers (toys, florist,
@@ -17161,7 +17260,7 @@ function hyperDraw(k,dt){const K0=HYP.k;HYP.k+=(k-HYP.k)*Math.min(1,dt*(k>HYP.k?
   if(K0<.5&&K>=.5)try{sfxWhoosh();}catch(e){}}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
-function liftTick(dt){try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
+function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
   /* a lift that goes down: stand in its cage up in the shack a moment and down you go */
   if(!Bg.lift&&!MINE_NOW&&GTC.size){let hit=null;for(const v of gtNear(P.x,P.z))for(const L of (v.lifts||[])){if(!L.p.dn)continue;const m=gtMine(v),dx=P.x-v.x,dz=P.z-v.z,lx=dx*m.c-dz*m.s,lz=dx*m.s+dz*m.c;
       if(lx>L.p.a+.35&&lx<L.p.b-.35&&lz>L.p.c+.35&&lz<L.p.d-.35&&Math.abs(P.y-L.p.top)<.7)hit={L,v};}
@@ -20956,7 +21055,7 @@ function fbrList(){const out=[];for(const B of FBR.cells.values())if(B&&B.S)out.
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
