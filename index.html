@@ -10777,7 +10777,7 @@ function sfBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BI
     /* the cradle it rests in */for(const z of [bz0+5,bz0+16])Bx(15,2.2,1.6,bx,3,z,0x5a5e64);
     /* inside the mouth: a floor, a glowing door, the dark of the bottle beyond */
     Bx(3.2,.3,7,bx,FL-.3,bz0+26.2,0x8a7a62);const dk=mesh(new THREE.CircleGeometry(2.65,32),new THREE.MeshBasicMaterial({color:0x120602}),bx,cy,bz0+24.2);dk.rotation.y=0;
-    Bx(2.4,2.6,.12,bx,FL,bz0+24.3,0xffd27a);Bx(2,2.3,.14,bx,FL,bz0+24.32,0x2a1206);sign(['TOURS · STEP INSIDE'],3.6,.6,bx,FL+3,bz0+24.4,0,'#d8261e','#fff6e2');
+    Bx(2.4,2.6,.12,bx,FL,bz0+24.3,0xffd27a);mesh(new THREE.PlaneGeometry(2,2.3),new THREE.MeshBasicMaterial({color:0xffe6b0}),bx,FL+1.15,bz0+24.37);Bx(.1,2.3,1.9,bx-1.02,FL,bz0+24.32+.95,0x2a1206);Bx(.14,.14,.2,bx-.9,FL+1.1,bz0+25.9,0xd8b048);sign(['TOURS · STEP INSIDE'],3.6,.6,bx,FL+3,bz0+24.4,0,'#d8261e','#fff6e2');
     sol(bx-7,bx+7,bz0,bz0+23.5,17);sol(bx-3,bx-1.5,bz0+23.5,bz0+29.3,13);sol(bx+1.5,bx+3,bz0+23.5,bz0+29.3,13);sol(bx-1.6,bx+1.6,bz0+23.5,bz0+33.5,FL);
     SF.door=[bx,bz0+24.9];SF.dy=FL;
     /* the landing at the mouth and the ramp curving up to it from the car park */
@@ -10791,13 +10791,13 @@ function sfBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BI
     const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sk,3));sg.computeVertexNormals();mesh(sg,new THREE.MeshLambertMaterial({color:0xe8e4da,side:THREE.DoubleSide}),0,0,0);
     /* rails: posts, a top rail and a mid rail each side, and posts you can't slip between */
     for(const sd of [1,-1]){const E=pts.map(p=>[p.x+p.n[0]*(HW+.05)*sd,p.y,p.z+p.n[1]*(HW+.05)*sd]);for(let i=0;i<NS;i++){for(const h of [1.05,.55])fulRod(Pt,[E[i][0],E[i][1]+h,E[i][2]],[E[i+1][0],E[i+1][1]+h,E[i+1][2]],h>1?.06:.035,0xf2c21b);
-        if(i%2===0)Bx(.08,1.05,.08,E[i][0],E[i][1],E[i][2],0xf2c21b);const q=[(E[i][0]+E[i+1][0])/2,(E[i][2]+E[i+1][2])/2],y=Math.min(E[i][1],E[i+1][1]);sol(q[0]-.22,q[0]+.22,q[1]-.22,q[1]+.22,y+1.1,y-.2);sol(E[i][0]-.22,E[i][0]+.22,E[i][2]-.22,E[i][2]+.22,y+1.1,y-.2);}}
+        if(i%2===0)Bx(.08,1.05,.08,E[i][0],E[i][1],E[i][2],0xf2c21b);const y=Math.max(E[i][1],E[i+1][1]);for(let f=0;f<1;f+=.25){const qx=E[i][0]+(E[i+1][0]-E[i][0])*f,qz=E[i][2]+(E[i+1][2]-E[i][2])*f;sol(qx-.25,qx+.25,qz-.25,qz+.25,y+1.7,y-1);}}}
     /* landing rails, leaving the mouth and the ramp open */for(const sd of [-1,1]){Bx(.08,1.05,4.2,bx+sd*2.45,FL,bz0+31.4,0xf2c21b);fulRod(Pt,[bx+sd*2.45,FL+1.05,bz0+29.3],[bx+sd*2.45,FL+1.05,bz0+33.5],.06,0xf2c21b);sol(bx+sd*2.45-.2,bx+sd*2.45+.2,bz0+29.3,bz0+33.6,FL+1.1,FL-.3);}
     sign(['VISITOR CENTRE ↑','TOURS OF THE WORKS · UP THE RAMP, INTO THE BOTTLE'],8,1.6,164,5.6,85.5,0,'#2a1206','#ffd27a');Bx(.3,4.8,.3,160.5,3,85.6,0x5a5e64);Bx(.3,4.8,.3,167.5,3,85.6,0x5a5e64);}
   /* the main sign: pop-art neon on a blob, up on two masts above everything, the same from both sides */
-  {const N=sfNeon(),mt=new THREE.MeshBasicMaterial({map:N.tex,transparent:true,alphaTest:.04,side:THREE.FrontSide,fog:false}),sx=226,sz=58,W=26,H=13,y=3+10+H/2,R=Math.PI/4,nx=Math.sin(R),nz=Math.cos(R),tx=Math.cos(R),tz=-Math.sin(R);
+  {const N=sfNeon(),mt=new THREE.MeshBasicMaterial({map:N.tex,transparent:true,alphaTest:.04,side:THREE.FrontSide,fog:false}),sx=222,sz=38,W=52,H=26,y=3+22+H/2,R=-.77,nx=Math.sin(R),nz=Math.cos(R),tx=Math.cos(R),tz=-Math.sin(R);
     for(const [d,ry] of [[.35,R],[-.35,R+Math.PI]]){const m=mesh(new THREE.PlaneGeometry(W,H),mt,sx+nx*d,y,sz+nz*d);m.rotation.y=ry;}
-    for(const o of [-7.5,7.5]){const px=sx+tx*o,pz=sz+tz*o;Bx(.6,10+H*.55,.6,px,3,pz,0x2a2a30);Bx(1.6,.4,1.6,px,3,pz,0x5a5e64);sol(px-.4,px+.4,pz-.4,pz+.4,3+18);}fulRod(Pt,[sx-tx*8,3+11.2,sz-tz*8],[sx+tx*8,3+11.2,sz+tz*8],.25,0x2a2a30);
+    for(const o of [-15,15]){const px=sx+tx*o,pz=sz+tz*o;Bx(1.1,22+H*.55,1.1,px,3,pz,0x2a2a30);Bx(3,.6,3,px,3,pz,0x5a5e64);sol(px-.7,px+.7,pz-.7,pz+.7,3+38);for(const q of [-1,1])fulRod(Pt,[px+tx*q*3,3.3,pz+tz*q*3],[px,3+14,pz],.18,0x2a2a30);}fulRod(Pt,[sx-tx*17,3+23.4,sz-tz*17],[sx+tx*17,3+23.4,sz+tz*17],.45,0x2a2a30);
     let ft=0;anim.push((t,dt)=>{if((ft-=dt)>0)return;ft=1/14;if(Math.hypot(P.x-F.x-sx,P.z-F.z-sz)>900)return;N.draw(t);});N.draw(0);}
   /* a viewing terrace on the quay, with coin telescopes */
   for(let k=0;k<5;k++){const z=50+k*7;Cy(.12,1.1,98,3,z,0x5a5e64);Pt('c',.3,.8,.3,98,4.3,z,0x2a6a3a,0,1.3);}sign(['LOOK, BUT DO NOT DRINK FROM THE LAKE','(WE KNOW. EVERYONE DOES.)'],7,1.4,99.5,5.5,44,-Math.PI/2,'#2a1206','#ffd27a');
@@ -10926,8 +10926,8 @@ function sodaLift(dt){const T=SODA.tour;if(!T)return false;if(PKT.on!=='soda'||m
 addEventListener('keydown',e=>{if(SODA.tour&&e.code==='KeyX'){e.preventDefault();e.stopImmediatePropagation();const PK=PKT.PK;if(PK){const q=ffW(PK,-3,-6);P.x=q[0];P.z=q[1];P.y=PK.Y+.1;P.vy=0;}if(SODA.tour.plat)SODA.tour.plat.position.set(-6,0,-6);SODA.tour=null;Bg.lift=null;rideSay('You hopped off the Pop-Tour. It will wait for you. It is very patient');}},true);
 PKT_DEF.soda={off:[0,0],spawn:[0,-3,0,-1],tint:['#2a1206',.06],hello:'SODA FALLS · THE WORKS · POPTASTIC! · step on the glowing pad for the Pop-Tour',
  build(K){const M=c=>new THREE.MeshLambertMaterial({color:c}),H=28,XW=46,ZB=-120;SODA.scr=null;
-  K.floor(-XW,XW,ZB,0,0,0x8a7a62);K.wall(-XW-.3,-XW,ZB,0,0,H,0xd8c8a8);K.wall(XW,XW+.3,ZB,0,0,H,0xd8c8a8);K.wall(-XW-.3,XW+.3,ZB-.3,ZB,0,H,0x3a2a1a);K.wall(-XW-.3,-1.8,0,.3,0,H,0xd8c8a8);K.wall(1.8,XW+.3,0,.3,0,H,0xd8c8a8);K.wall(-1.8,1.8,0,.3,3.2,H,0xd8c8a8);K.ceil(-XW-.3,XW+.3,ZB-.3,.3,H,0x2a2018);
-  K.zone(-1.8,1.8,-.4,.6,()=>pktBack('Back out in the car park. The roar of the falls again.'));
+  K.floor(-XW,XW,ZB,0,0,0x8a7a62);K.wall(-XW-.3,-XW,ZB,0,0,H,0xd8c8a8);K.wall(XW,XW+.3,ZB,0,0,H,0xd8c8a8);K.wall(-XW-.3,XW+.3,ZB-.3,ZB,0,H,0x3a2a1a);K.wall(-XW-.3,-1.8,0,.3,0,H,0xd8c8a8);K.wall(1.8,XW+.3,0,.3,0,H,0xd8c8a8);K.box(3.6,H-3.2,.3,0,3.2,.15,0xd8c8a8);K.solid(-1.8,1.8,0,.3,H,3.1);K.mesh(new THREE.PlaneGeometry(3.6,3.2),new THREE.MeshBasicMaterial({color:0xfff0d0}),0,1.6,.25).rotation.y=Math.PI;for(const sd of [-1,1]){K.box(.12,3.2,1.7,sd*1.8,0,-.9,0x6a3a1a);K.box(.14,.14,.2,sd*1.65,1.1,-1.6,0xd8b048);}K.box(4,.3,.3,0,3.1,-.1,0xd8b048);K.sign(['EXIT · BACK OUT TO THE FALLS'],3.4,.55,0,3.6,-.2,Math.PI,'#d8261e','#fff6e2');K.ceil(-XW-.3,XW+.3,ZB-.3,.3,H,0x2a2018);
+  K.zone(-1.8,1.8,-.9,.6,()=>pktBack('Back out in the car park. The roar of the falls again.'));
   for(const x of [-30,-10,10,30])for(const z of [-15,-45,-75,-105])K.lamp(x,H-.8,z,0xfff0d0);
   /* floor stripes and a red carpet in */
   K.box(4,.02,40,0,.01,-20,0x8a1a10);for(const x of [-2.2,2.2])K.box(.12,.03,40,x,.012,-20,0xd8b048);
@@ -17439,10 +17439,11 @@ function hyperDraw(k,dt){const K0=HYP.k;HYP.k+=(k-HYP.k)*Math.min(1,dt*(k>HYP.k?
    and at the far end a whole wall of stained glass glowing: a figure with arms outstretched, a hot dog in one hand and a soda in the other.
    In one church only (the ghost town nearest the middle of the world) a solid gold reel stands on the stone base below the window:
    the only copy of Jerry Lewis's The Day the Clown Cried. Wanderfield Pictures will pay $150,000 to get it back. ---- */
-const GOLDF={v:null,have:false,done:false,mesh:null,el:null,said:0,loaded:false};
-function goldLoad(){if(GOLDF.loaded)return;GOLDF.loaded=true;try{const d=JSON.parse(localStorage.getItem('wf_gold')||'null');if(d){GOLDF.have=!!d.have;GOLDF.done=!!d.done;}}catch(e){}}
-function goldSave(){if(window.__wiped)return;try{localStorage.setItem('wf_gold',JSON.stringify({have:GOLDF.have,done:GOLDF.done}));}catch(e){}}
-function goldSite(){if(GOLDF.v)return GOLDF.v;for(const r of [4000,8000,16000]){const L=gtList(0,0,r).filter(v=>v.kind!=='pyr').sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z));if(L.length){GOLDF.v=L[0];break;}}return GOLDF.v;}
+const GOLDF={v:null,key:null,have:false,done:false,mesh:null,el:null,said:0,loaded:false};
+function goldLoad(){if(GOLDF.loaded)return;GOLDF.loaded=true;try{const d=JSON.parse(localStorage.getItem('wf_gold')||'null');if(d){GOLDF.have=!!d.have;GOLDF.done=!!d.done;GOLDF.key=d.key||null;}}catch(e){}}
+function goldSave(){if(window.__wiped)return;try{localStorage.setItem('wf_gold',JSON.stringify({have:GOLDF.have,done:GOLDF.done,key:GOLDF.key}));}catch(e){}}
+/* the film is in whichever ghost-town church you reach first (remembered), so it's there the first time you go in */
+function goldSite(){goldLoad();if(GOLDF.v)return GOLDF.v;if(!GOLDF.key)return null;const m=/^gt(-?\d+):(-?\d+)$/.exec(GOLDF.key);if(m)GOLDF.v=ghostTown(+m[1],+m[2]);return GOLDF.v;}
 function goldIs(v){const G=goldSite();return !!G&&G.x===v.x&&G.z===v.z;}
 const CHU_ALTAR=[47.6,0];
 function chuGlassTex(){if(chuGlassTex.t)return chuGlassTex.t;const W=768,H=528,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
@@ -17487,21 +17488,25 @@ function chuBuild(v,B,solid,T,group,X0,Z0,GW,DK,H){const g=v.g,ry=v.ry,c=Math.co
   /* the window: the whole far wall, glowing */const gw=new THREE.Mesh(new THREE.PlaneGeometry(9,6.2),new THREE.MeshBasicMaterial({map:chuGlassTex(),transparent:true,alphaTest:.05,side:THREE.DoubleSide,fog:false}));add(gw,x1-.15,g+.3+3.1,0,-Math.PI/2);
   /* its light lying on the floor, and hanging in the air */const fl=new THREE.Mesh(new THREE.PlaneGeometry(8,9),new THREE.MeshBasicMaterial({map:chuGlowTex(),transparent:true,opacity:.45,blending:THREE.AdditiveBlending,depthWrite:false}));fl.rotation.x=-Math.PI/2;{const [x,z]=T(x1-4.5,0);fl.position.set(x-X0,g+.05,z-Z0);fl.rotation.z=ry;group.add(fl);fl.frustumCulled=false;}
   const hz=new THREE.Mesh(new THREE.PlaneGeometry(9,6),new THREE.MeshBasicMaterial({map:chuGlowTex(),transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));add(hz,x1-1.2,g+3.4,0,-Math.PI/2);
-  /* the gold film, in the one church that has it */
-  if(goldIs(v)){goldLoad();if(!GOLDF.have&&!GOLDF.done){const R=new THREE.Group(),gm=new THREE.MeshPhongMaterial({color:0xffc830,emissive:0x5a3a00,shininess:220,specular:0xfff2b0});
-      const disc=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.07,40),gm);disc.rotation.x=Math.PI/2;disc.position.y=.62;R.add(disc);for(let k=0;k<5;k++){const a=k/5*Math.PI*2,h=new THREE.Mesh(new THREE.CircleGeometry(.1,16),new THREE.MeshBasicMaterial({color:0x2a1a04,side:THREE.DoubleSide}));h.position.set(Math.cos(a)*.27,.62+Math.sin(a)*.27,.037);R.add(h);const h2=h.clone();h2.position.z=-.037;R.add(h2);}
-      const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.12,16),gm);hub.rotation.x=Math.PI/2;hub.position.y=.62;R.add(hub);const st=new THREE.Mesh(new THREE.BoxGeometry(.08,.5,.08),gm);st.position.y=.25;R.add(st);const ft=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.06,20),gm);ft.position.y=.03;R.add(ft);
-      const strip=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,4,24,Math.PI*.9),gm);strip.position.set(.3,.3,0);strip.rotation.z=-1.2;R.add(strip);
-      const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:chuGlowTex(),color:0xffd870,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(2.2,2.2,1);glow.position.y=.6;R.add(glow);
-      const [x,z]=T(CHU_ALTAR[0],0);R.position.set(x-X0,g+1.42,z-Z0);R.frustumCulled=false;R.traverse(o=>o.frustumCulled=false);group.add(R);GOLDF.mesh=R;GOLDF.glow=glow;}
-    const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.5),new THREE.MeshLambertMaterial({map:prqCanvas(256,116,(q,w,h)=>{q.fillStyle='#c8a040';q.fillRect(0,0,w,h);q.strokeStyle='#5a3a10';q.lineWidth=6;q.strokeRect(4,4,w-8,h-8);q.fillStyle='#3a2408';q.textAlign='center';q.font='700 19px Georgia,serif';q.fillText('THE DAY THE CLOWN CRIED',w/2,38);q.font='italic 15px Georgia,serif';q.fillText('Jerry Lewis · the only copy',w/2,62);q.font='700 13px Georgia,serif';q.fillText('PROPERTY OF WANDERFIELD PICTURES',w/2,88);})}));add(pl,CHU_ALTAR[0]-.61,g+.75,0,-Math.PI/2);}}
+}
 /* each frame: the reel turns and glints; walk up to it and it's yours; take it to the studio's front office for the reward */
+function goldMake(V){const G=new THREE.Group(),c=Math.cos(V.ry),sn=Math.sin(V.ry);G.position.set(V.x+CHU_ALTAR[0]*c,V.g+1.42,V.z-CHU_ALTAR[0]*sn);G.rotation.y=V.ry;
+  const R=new THREE.Group(),gm=new THREE.MeshPhongMaterial({color:0xffc830,emissive:0x5a3a00,shininess:220,specular:0xfff2b0});G.add(R);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.07,40),gm);disc.rotation.x=Math.PI/2;disc.position.y=.62;R.add(disc);for(let k=0;k<5;k++){const a=k/5*Math.PI*2,h=new THREE.Mesh(new THREE.CircleGeometry(.1,16),new THREE.MeshBasicMaterial({color:0x2a1a04,side:THREE.DoubleSide}));h.position.set(Math.cos(a)*.27,.62+Math.sin(a)*.27,.037);R.add(h);const h2=h.clone();h2.position.z=-.037;R.add(h2);}
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.12,16),gm);hub.rotation.x=Math.PI/2;hub.position.y=.62;R.add(hub);const st=new THREE.Mesh(new THREE.BoxGeometry(.08,.5,.08),gm);st.position.y=.25;R.add(st);const ft=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.06,20),gm);ft.position.y=.03;R.add(ft);
+  const strip=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,4,24,Math.PI*.9),gm);strip.position.set(.3,.3,0);strip.rotation.z=-1.2;R.add(strip);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:chuGlowTex(),color:0xffd870,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(2.2,2.2,1);glow.position.y=.6;R.add(glow);
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.5),new THREE.MeshLambertMaterial({map:prqCanvas(256,116,(q,w,h)=>{q.fillStyle='#c8a040';q.fillRect(0,0,w,h);q.strokeStyle='#5a3a10';q.lineWidth=6;q.strokeRect(4,4,w-8,h-8);q.fillStyle='#3a2408';q.textAlign='center';q.font='700 19px Georgia,serif';q.fillText('THE DAY THE CLOWN CRIED',w/2,38);q.font='italic 15px Georgia,serif';q.fillText('Jerry Lewis · the only copy',w/2,62);q.font='700 13px Georgia,serif';q.fillText('PROPERTY OF WANDERFIELD PICTURES',w/2,88);})}));
+  pl.position.set(-.61,-.67,0);pl.rotation.y=-Math.PI/2;G.add(pl);G.traverse(o=>o.frustumCulled=false);scene.add(G);GOLDF.mesh=R;GOLDF.grp=G;GOLDF.glow=glow;}
 function goldTick(dt){goldLoad();const t=performance.now()*.001;
-  if(GOLDF.mesh&&GOLDF.mesh.parent){GOLDF.mesh.rotation.y=t*.6;if(GOLDF.glow)GOLDF.glow.material.opacity=.45+.2*Math.sin(t*3);}
+  /* no church chosen yet: the first ghost-town church you come near gets it */
+  if(!GOLDF.key&&!GOLDF.have&&!GOLDF.done&&!PKT.on){for(const v of gtNear(P.x,P.z)){if(v.kind==='pyr')continue;const ax=v.x+CHU_ALTAR[0]*Math.cos(v.ry),az=v.z-CHU_ALTAR[0]*Math.sin(v.ry);if(Math.hypot(P.x-ax,P.z-az)<160){GOLDF.key=v.key;GOLDF.v=v;goldSave();break;}}}
+  {const V=goldSite(),want=V&&!GOLDF.have&&!GOLDF.done&&Math.hypot(P.x-V.x,P.z-V.z)<500;if(want&&!GOLDF.grp)goldMake(V);else if(!want&&GOLDF.grp){scene.remove(GOLDF.grp);GOLDF.grp=null;GOLDF.mesh=null;}}
+  if(GOLDF.mesh){GOLDF.mesh.rotation.y=t*.6;if(GOLDF.glow)GOLDF.glow.material.opacity=.45+.2*Math.sin(t*3);}
   const V=GOLDF.done?null:goldSite();
   if(V&&!GOLDF.have&&mode==='walk'){const c=Math.cos(V.ry),sn=Math.sin(V.ry),ax=V.x+CHU_ALTAR[0]*c,az=V.z-CHU_ALTAR[0]*sn,d=Math.hypot(P.x-ax,P.z-az);
     if(d<40&&t-GOLDF.said>60){GOLDF.said=t;rideSay('Something glints inside the old church. Gold.');}
-    if(d<1.7&&Math.abs(P.y-(V.g+.6))<2.2){GOLDF.have=true;goldSave();if(GOLDF.mesh){GOLDF.mesh.visible=false;}try{sfxBell();}catch(e){}rideSay('THE DAY THE CLOWN CRIED · Jerry Lewis · solid gold, the only copy. Wanderfield Pictures pays $150,000 to get it back. Take it to the studio\'s front office.');}}
+    if(d<1.7&&Math.abs(P.y-(V.g+.6))<2.2){GOLDF.have=true;goldSave();if(GOLDF.grp){scene.remove(GOLDF.grp);GOLDF.grp=null;GOLDF.mesh=null;}try{sfxBell();}catch(e){}rideSay('THE DAY THE CLOWN CRIED · Jerry Lewis · solid gold, the only copy. Wanderfield Pictures pays $150,000 to get it back. Take it to the studio\'s front office.');}}
   if(GOLDF.have&&!GOLDF.done){let el=GOLDF.el;if(!el){el=GOLDF.el=document.createElement('div');el.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:30;background:rgba(40,28,6,.88);border:2px solid #ffc830;border-radius:8px;padding:6px 14px;color:#ffe6a0;font:700 13px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;text-align:center';document.body.appendChild(el);}
     const S=studioSite();let tx='';if(S){const T2=studioT(S),[ox,oz]=T2(48,113),d=Math.hypot(P.x-ox,P.z-oz);tx=' · studio '+fmtD(d);if(d<7){GOLDF.have=false;GOLDF.done=true;goldSave();GAME.money+=150000;try{gameSave();}catch(e){}try{sfxTill();}catch(e){}el.remove();GOLDF.el=null;
         rideSay('Wanderfield Pictures has its gold film back. "We\'ll never show it, but we\'re thrilled to own it." +$150,000');return;}}
