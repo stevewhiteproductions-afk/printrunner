@@ -11269,10 +11269,10 @@ function manStatue(){const Q=prqMerger(),P=Q.put,FUR=0x5a3a1e,FUR2=0x3e2814,BUCK
   P('b',.14,.36,.15,.33,1.52,.08,FUR,0,-.9,.3);P('b',.12,.34,.13,.3,1.72,.24,FUR,0,-2.2,.2);/* right arm raising the bottle */
   P('c',.13,.42,.13,.16,1.96,.34,0x3a1606,0,-2.1,0);P('c',.135,.12,.135,.18,1.9,.3,0xd8261e,0,-2.1,0);P('c',.06,.12,.06,.07,2.05,.24,0x3a1606,0,-2.1,0);/* the bottle, tipped back */
   return Q.mesh();}
-const MAN_AT=[[16,122],[-20,121]];
-function manBuild(F,G,Bx,Pt,mesh,anim){for(const [x,z] of MAN_AT){const g=tubeGround(F,x,z),ry=Math.atan2(0-x,5-z),S=5,st=new THREE.Group();st.position.set(x,g,z);st.rotation.y=ry;G.add(st);
+const MAN_AT=[[16,122],[-20,121],[197,136],[129,141]];
+function manBuild(F,G,Bx,Pt,mesh,anim){try{histBuild(F,G,anim);}catch(e){console.warn('soda history',e);}for(const [x,z] of MAN_AT.slice(0,2)){const g=tubeGround(F,x,z),ry=Math.atan2(0-x,5-z),S=5,st=new THREE.Group();st.position.set(x,g,z);st.rotation.y=ry;G.add(st);
     const ped=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.8,1.6,10),new THREE.MeshLambertMaterial({color:0x8a7a68}));ped.position.y=.4;st.add(ped);const m=manStatue();m.scale.setScalar(S);m.position.y=1.2;st.add(m);
-    const sgn=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.7),prqSign(['OLD SODA PETE'],360,70,'#3a2414','#ffd27a',{edge:0}));sgn.position.set(0,.6,2.9);st.add(sgn);
+    const sgn=new THREE.Mesh(new THREE.PlaneGeometry(5.2,1.3),prqSign(['OLD SODA PETE · 1849','FIRST MAN TO DRINK STRAIGHT FROM THE FALLS · AND THE LAST ONE ALLOWED TO'],720,180,'#3a2414','#ffd27a',{edge:0}));sgn.position.set(0,.75,2.95);st.add(sgn);
     /* the overflow: from the bottle's mouth, over his shoulder and off the cliff into the lake */
     const mo=new THREE.Vector3(.07*S,1.2+2.0*S,(.36)*S),ft=sfFallTex().clone();ft.needsUpdate=true;ft.wrapS=ft.wrapT=THREE.RepeatWrapping;
     const sheet=sfSheet(4,40,(u,v)=>{const w=.25+v*1.4,out=1+v*26,y=mo.y+2*v-(mo.y+g-1.2+2)*Math.pow(v,1.6);return [mo.x+(u-.5)*w,y,mo.z+out*.2+out*Math.pow(v,.6)*.8];},[1,6]);
@@ -11293,6 +11293,39 @@ function tubeSplash(r,a,q,me){const x=q.p.x;if(r.px!==undefined&&r.px<101&&x>=10
 function tubeSplashTick(dt){const SP=TUBE.sp;if(!SP)return;let IM=TUBE.spIM;if(!IM){IM=TUBE.spIM=new THREE.InstancedMesh(new THREE.SphereGeometry(.12,5,4),new THREE.MeshPhongMaterial({color:0x6a2e0e,emissive:0x2a0a02,shininess:120}),160);IM.frustumCulled=false;const G=TUBE.mine&&TUBE.mine.g.parent;if(G)G.add(IM);TUBE.spm=new THREE.Matrix4();}
   for(let i=SP.length-1;i>=0;i--){const p=SP[i];p.l-=dt;p.vy-=9.8*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.l<=0||p.y<1)SP.splice(i,1);}if(SP.length>160)SP.splice(0,SP.length-160);
   for(let i=0;i<160;i++){const p=SP[i];if(p)IM.setMatrixAt(i,TUBE.spm.makeTranslation(p.x,p.y,p.z));else IM.setMatrixAt(i,TUBE.spm.makeScale(0,0,0));}IM.instanceMatrix.needsUpdate=true;}
+
+/* ---- THE HISTORY OF SODA HARVESTING, in thirty-foot statues along the Tube Ridge: early on, a mountain man working an old hand pump
+   into a wooden bucket; later, a mountain woman filling stoneware jugs at an old faucet on a barrel. Each with its plaque. ---- */
+function histHead(P,y,z,cap){const SKIN=0xe0b08a;P('b',.25,.26,.24,0,y,z,SKIN);P('b',.035,.035,.01,-.06,y+.04,z+.125,0x111111);P('b',.035,.035,.01,.06,y+.04,z+.125,0x111111);
+  if(cap==='coon'){P('b',.27,.15,.08,0,y-.1,z+.12,0x6a4a2a);P('c',.3,.16,.3,0,y+.2,z,0x7a6a5a);for(let k=0;k<6;k++)P('b',.07,.07,.07,.08,y+.16-k*.06,z-.18-k*.02,k%2?0x2a2018:0x9a8a7a);}
+  else{P('s',.36,.3,.36,0,y+.1,z-.02,0xe8dcc0);P('b',.34,.06,.12,0,y+.05,z+.12,0xe8dcc0);P('b',.27,.12,.08,0,y+.02,z-.13,0x6a4a2a);}}
+function histPumpMan(){const Q=prqMerger(),P=Q.put,FUR=0x6a4224,FUR2=0x3e2814,BUCK=0xb08850,BOOT=0x2a1a10;
+  for(const sd of [-1,1]){P('b',.17,.5,.2,sd*.13,.27,sd*.08,BUCK);P('b',.2,.22,.32,sd*.13,.09,sd*.08-.04,BOOT);P('b',.17,.22,.2,sd*.13,.66,sd*.04,BUCK);}
+  P('b',.62,.5,.42,0,.88,0,FUR);for(let k=0;k<10;k++)P('b',.08,.14,.05,-.28+k*.062,.62,.2,k%2?FUR:FUR2);P('b',.56,.5,.36,0,1.25,.04,FUR,0,.15,0);P('b',.62,.14,.4,0,1.52,.08,FUR2);
+  P('b',.64,.07,.44,0,1.02,0,0x2a1a10);P('b',.06,.3,.05,-.3,.86,.2,0x3a2414);P('b',.05,.11,.05,-.3,1.08,.2,0x8a6a4a);
+  histHead(P,1.74,.12,'coon');
+  /* both arms out to the pump handle */for(const sd of [-1,1]){P('b',.13,.4,.15,sd*.3,1.4,.2,FUR,0,-1.0,sd*.2);P('b',.12,.34,.13,sd*.15,1.28,.42,FUR,0,-1.5,sd*.4);}
+  /* the pump: cast-iron body, cap, spout, and a wooden bucket of soda under it */P('c',.24,1.1,.24,0,.55,.85,0x2a2e34);P('c',.3,.08,.3,0,1.12,.85,0x2a2e34);P('b',.28,.08,.08,.14,.92,.85,0x2a2e34);P('c',.14,.12,.14,0,.06,.85,0x2a2e34);
+  P('c',.42,.32,.42,.42,.16,.85,0x8a6a42);P('c',.44,.04,.44,.42,.08,.85,0x3a3a3a);P('c',.44,.04,.44,.42,.26,.85,0x3a3a3a);P('c',.36,.02,.36,.42,.29,.85,0x4a1e08);
+  return Q.mesh();}
+function histPumpHandle(){const Q=prqMerger();Q.put('b',.05,.05,.6,0,0,-.28,0x2a2e34);Q.put('b',.07,.07,.14,0,0,-.56,0x6a4a2a);return Q.mesh();}
+function histJugWoman(){const Q=prqMerger(),P=Q.put,DRESS=0x3a4a7a,APRON=0xf2efe6,SHAWL=0x8a2a1a,SKIN=0xe0b08a;
+  P('k',.8,.95,.8,0,.47,0,DRESS);P('b',.3,.6,.04,0,.55,.33,APRON,0,-.35,0);P('b',.42,.45,.3,0,1.15,0,DRESS);P('b',.5,.18,.36,0,1.32,0,SHAWL);P('b',.2,.25,.02,0,1.2,.16,SHAWL);
+  histHead(P,1.6,.02,'bonnet');
+  /* right arm holding a jug under the faucet, left hand on the barrel */P('b',.12,.36,.13,.27,1.2,.1,DRESS,0,-.6,.4);P('b',.11,.3,.12,.33,1.02,.26,SKIN,0,-1.1,.2);P('b',.12,.36,.13,-.26,1.12,.08,DRESS,0,-.3,-.3);
+  /* the barrel and its brass faucet */P('c',.62,.85,.62,.55,.43,.6,0x8a6a42);for(const y of [.12,.43,.74])P('c',.64,.05,.64,.55,y,.6,0x3a3a3a);P('b',.22,.06,.06,.32,.6,.6,0xd8b048);P('b',.06,.1,.06,.23,.54,.6,0xd8b048);P('b',.04,.14,.04,.3,.7,.6,0xd8b048);
+  /* the jug she's filling, held up under the tap */P('c',.2,.26,.2,.24,.33,.55,0xe8dcc0);P('c',.2,.07,.2,.24,.47,.55,0x6a4a2a);P('c',.08,.05,.08,.24,.51,.55,0x6a4a2a);
+  /* full jugs in a row, corked, with XXX on them */for(let k=0;k<4;k++){const x=-.55+k*.24,z=.45-k*.02;P('c',.2,.26,.2,x,.13,z,0xe8dcc0);P('c',.2,.07,.2,x,.27,z,0x6a4a2a);P('c',.06,.05,.06,x,.32,z,0x8a6a42);P('b',.1,.04,.01,x,.16,z+.1,0x3a1606);}
+  return Q.mesh();}
+function histBuild(F,G,anim){const Tp=tubePath(),S=5,face=(x,z)=>{let b=1e9,q=null;for(let i=0;i<Tp.N;i+=4){const p=Tp.S[i].p,d=Math.hypot(p.x-x,p.z-z);if(d<b&&!Tp.S[i].lift){b=d;q=p;}}return q?Math.atan2(q.x-x,q.z-z):0;};
+  const place=(x,z,mk)=>{const g=tubeGround(F,x,z),st=new THREE.Group();st.position.set(x,g,z);st.rotation.y=face(x,z);G.add(st);const ped=new THREE.Mesh(new THREE.CylinderGeometry(2.6,3.1,1.6,10),new THREE.MeshLambertMaterial({color:0x8a7a68}));ped.position.y=.4;st.add(ped);const m=mk();m.scale.setScalar(S);m.position.y=1.2;st.add(m);return st;};
+  const plaque=(st,lines)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.7),prqSign(lines,800,212,'#3a2414','#ffd27a',{edge:0}));p.position.set(0,.8,3.25);st.add(p);};
+  const soda=new THREE.MeshBasicMaterial({color:0x5a2408});
+  /* 1852: the first pump */{const [x,z]=MAN_AT[2],st=place(x,z,histPumpMan);plaque(st,['1852 · THE FIRST HARVEST','JEDEDIAH "FIZZ" PRUETT PUMPS THE FIRST BUCKET OF WILD SODA FROM THE RIDGE','IT WENT FLAT BY TUESDAY. HE DID NOT CARE.']);
+    const h=histPumpHandle();h.scale.setScalar(S);h.position.set(0,1.2+1.15*S,.85*S);st.add(h);const strm=new THREE.Mesh(new THREE.CylinderGeometry(.08*S,.05*S,.6*S,8),soda);strm.position.set(.3*S,1.2+.62*S,.85*S);st.add(strm);
+    anim.push(t=>{const k=Math.sin(t*2.2);h.rotation.x=.35*k;strm.visible=k>-.2;strm.scale.x=strm.scale.z=.7+.3*Math.max(0,k);});}
+  /* 1871: the jug brigade */{const [x,z]=MAN_AT[3],st=place(x,z,histJugWoman);plaque(st,['1871 · THE JUG BRIGADE','THE LADIES\' SODA AUXILIARY FILL TEN THOUSAND STONEWARE JUGS A SUMMER AT THE OLD FAUCET','CORKS OPTIONAL. MANNERS NOT.']);
+    const strm=new THREE.Mesh(new THREE.CylinderGeometry(.03*S,.025*S,.16*S,8),soda);strm.position.set(.23*S,1.2+.58*S,.58*S);st.add(strm);anim.push(t=>{strm.scale.x=strm.scale.z=.85+.15*Math.sin(t*9);});}}
 
 /* ---- THE FOUNTAINHEAD UNDERGROUND: a mall under the plaza that is also one big escape room. Concourse → (keypad: the clocks all
    say 4:17) → South Arcade → (a water curtain: the valve is behind Plumb Perfect Hardware) → three breakers (toys, florist,
