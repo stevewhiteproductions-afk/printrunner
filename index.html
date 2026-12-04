@@ -11096,23 +11096,23 @@ PKT_DEF.soda={off:[0,0],spawn:[0,-3,0,-1],tint:['#2a1206',.06],hello:'SODA FALLS
    on tall wooden trestles, back to where you started. Other riders float ahead of you. ---- */
 const TUBE={P:null,S:null,R:{kind:'tube'},me:null,riders:[],B:null};
 function tubePts(){const P=[[104,3.8,92],[120,3.8,92],[136,3.8,92],[146,3.8,92],[150,4.2,92],[166,15.7,92],[182,27.1,92],[198,38.6,92],[214,50,92],[219,50.4,97],[218,50.1,108],[206,49.7,116],[190,49.3,114],[176,48.9,124],[170,48.5,140],[178,48.1,152],[170,47.8,162],
-  [156,47.5,158],[146,47.2,146],[150,46.9,130],[138,46.6,120],[122,46.3,126],[112,46,142],[118,45.7,156],[104,45.4,164],[98,45.1,150],[84,44.8,140],[66,44.5,148],[48,44.2,140],[34,43.9,128],[56,43.4,108],[62,42.9,92]];
-  /* the spiral down over the lake shore: two and three-quarter turns round (42,80), radius 20, from the cliff top nearly to the water */const cx=42,cz=80,r=20,N=48,turns=2.75;for(let k=0;k<=N;k++){const u=k/N,a=-u*turns*Math.PI*2,y=42.5-u*35.5;P.push([cx+Math.cos(a)*r,y,cz+Math.sin(a)*r]);}
-  P.push([70,5.8,97],[88,4.6,93.5]);return P;}
+  [156,47.5,158],[146,47.2,146],[150,46.9,130],[138,46.6,120],[122,46.3,126],[112,46,142],[118,45.7,156],[104,45.4,164],[98,45.1,150],[84,44.8,140],[66,44.5,148],[48,44.2,140],[34,43.9,128],[56,43.4,110],[66,43,97],[70.5,42.8,87]];
+  /* the spiral down over the lake shore: two and three-quarter turns round (42,80), closing in from 28 m to 14 m as it drops, so no turn sits on top of another */const cx=42,cz=80,N=52,turns=2.75;for(let k=0;k<=N;k++){const u=k/N,a=-u*turns*Math.PI*2,y=42.5-u*35.5,r=28-14*u;P.push([cx+Math.cos(a)*r,y,cz+Math.sin(a)*r]);}
+  P.push([60,6,95.5],[76,5.4,96],[90,4.6,93.5]);return P;}
 function tubePath(){if(TUBE.P)return TUBE.P;const C=new THREE.CatmullRomCurve3(tubePts().map(p=>new THREE.Vector3(p[0],p[1],p[2])),true,'centripetal'),L=C.getLength(),N=Math.ceil(L/.5),S=[];
   for(let i=0;i<N;i++){const u=i/N,p=C.getPointAt(u),T=C.getTangentAt(u);S.push({p,T,s:u*L});}
   const up=new THREE.Vector3(0,1,0);for(let i=0;i<N;i++){const a=S[(i-6+N)%N].T,b=S[(i+6)%N].T,turn=Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z)/6;S[i].turn=turn;}
   for(let i=0;i<N;i++){let t=0;for(let k=-8;k<=8;k++)t+=S[(i+k+N)%N].turn;t/=17;const q=S[i],lift=q.p.x>149&&q.p.x<215&&Math.abs(q.p.z-92)<.6&&q.p.y>4.1;q.lift=lift;q.stn=q.p.x<149&&q.p.x>100&&Math.abs(q.p.z-92)<.6&&q.p.y<4.2;
-    const bank=lift||q.stn?0:clamp(-t*12,-.45,.45),N0=new THREE.Vector3().crossVectors(up,q.T).normalize(),B0=new THREE.Vector3().crossVectors(q.T,N0);q.N=N0.clone().multiplyScalar(Math.cos(bank)).addScaledVector(B0,Math.sin(bank));q.B=new THREE.Vector3().crossVectors(q.T,q.N);}
+    const bank=lift||q.stn?0:clamp(t*12,-.45,.45),N0=new THREE.Vector3().crossVectors(up,q.T).normalize(),B0=new THREE.Vector3().crossVectors(q.T,N0);q.N=N0.clone().multiplyScalar(Math.cos(bank)).addScaledVector(B0,Math.sin(bank));q.B=new THREE.Vector3().crossVectors(q.T,q.N);}
   return TUBE.P={C,L,N,S};}
 function tubeAt(u){const P=tubePath();u=((u%P.L)+P.L)%P.L;const i=Math.floor(u/P.L*P.N)%P.N,j=(i+1)%P.N,f=u/P.L*P.N-Math.floor(u/P.L*P.N),a=P.S[i],b=P.S[j];
   return {p:a.p.clone().lerp(b.p,f),T:a.T.clone().lerp(b.T,f).normalize(),N:a.N.clone().lerp(b.N,f).normalize(),B:a.B.clone().lerp(b.B,f).normalize(),lift:a.lift,stn:a.stn};}
 function tubeGround(F,lx,lz){const d=sfDesign(lx,lz);if(d<SF_PLAT-.01)return d;let b=SF_PLAT;try{b=Math.max(SF_PLAT,baseH(F.x+lx,F.z+lz)-F.g);}catch(e){}return b;}
 function tubeRider(col,suit,me){const G=new THREE.Group(),tb=new THREE.Mesh(TUBE.tg||(TUBE.tg=new THREE.TorusGeometry(.7,.3,10,26)),new THREE.MeshPhongMaterial({color:col,shininess:80,specular:0x664444}));tb.rotation.x=Math.PI/2;tb.position.y=.05;G.add(tb);
-  const Q=prqMerger();Q.put('b',.4,.5,.26,0,.42,-.12,suit);Q.put('b',.25,.26,.24,0,.86,-.12,0xe0b08a);Q.put('b',.27,.08,.26,0,1.01,-.12,[0x2a1a0a,0x8a5a2a,0xd8b048,0x111111][Math.floor(Math.random()*4)]);for(const e of [-1,1])Q.put('b',.035,.035,.01,e*.06,.88,-.245+.0,0x111111);
+  const Q=prqMerger();Q.put('b',.4,.5,.26,0,.42,-.12,suit);Q.put('b',.25,.26,.24,0,.86,-.12,0xe0b08a);Q.put('b',.27,.08,.26,0,1.01,-.12,[0x2a1a0a,0x8a5a2a,0xd8b048,0x111111][Math.floor(Math.random()*4)]);for(const e of [-1,1])Q.put('b',.035,.035,.01,e*.06,.88,.006,0x111111);Q.put('b',.27,.18,.05,0,.95,-.24,[0x2a1a0a,0x8a5a2a,0xd8b048,0x111111][Math.floor(Math.random()*4)]);
   for(const sd of [-1,1]){Q.put('b',.15,.15,.6,sd*.11,.28,.25,0x2d4f7c);Q.put('b',.14,.42,.15,sd*.11,.12,.58,0xe0b08a,0,.5,0);}
   const arms=me?null:Math.random()<.5;if(arms){for(const sd of [-1,1])Q.put('b',.11,.55,.12,sd*.28,1.0,-.1,suit,0,0,sd*.25);}else{for(const sd of [-1,1])Q.put('b',.11,.12,.5,sd*.42,.4,-.05,suit);}
-  const m=Q.mesh();m.rotation.y=Math.PI;/* the figure faces local +z, the way the tube is going */G.add(m);return G;}
+  const m=Q.mesh();/* face and feet toward local +z, the way the tube is going */G.add(m);return G;}
 function tubeBuild(F,G,Bx,Pt,mesh,sol,sign,anim){const P=tubePath(),S=P.S,N=P.N;TUBE.F=F;
   /* the trough: a U of teal fibreglass swept along the track (not on the conveyor), and the soda running in it */
   {const R=1.25,K=12,pos=[],idx=[],sp=[],si=[],suv=[];let row=0,srow=0,prev=false;const prof=[];for(let k=0;k<=K;k++){const a=Math.PI*(1.06+.88*k/K);prof.push([Math.cos(a)*R,Math.sin(a)*R+.15]);}prof.unshift([-R-.12,.32]);prof.push([R+.12,.32]);
@@ -11130,8 +11130,11 @@ function tubeBuild(F,G,Bx,Pt,mesh,sol,sign,anim){const P=tubePath(),S=P.S,N=P.N;
     for(const sd of [-1,1]){Pt('b',Lc,.5,.12,cx,cy-.1,92+sd*1.05,0xf2c21b,0,0,ang);Pt('b',Lc,.08,.08,cx,cy+.6,92+sd*1.05,0xd8261e,0,0,ang);}Pt('b',Lc,.6,1.9,cx,cy-.95,92,0x5a5e64,0,0,ang);
     for(let s=2;s<Lc;s+=4){const x=p0.x+Math.cos(ang)*s,y=p0.y+Math.sin(ang)*s-1.25;for(const sd of [-1,1])Bx(.35,y-3,.35,x,3,92+sd*.85,0x7a5a36);Bx(.25,.25,2,x,y-.2,92,0x7a5a36);for(let h=8;h<y-3;h+=7)Bx(.2,.2,2,x,3+h,92,0x6a4a2a);}}
   /* timber bents under the trough wherever it's off the ground: two posts, a cap, cross ties and braces on the tall ones */
-  for(let i=0;i<N;i+=8){const q=S[i];if(q.lift||q.stn)continue;const top=q.p.y-1.15;for(const sd of [-1,1]){const x=q.p.x+q.N.x*1.15*sd,z=q.p.z+q.N.z*1.15*sd,g=tubeGround(F,x,z);if(top-g<.3)continue;Bx(.3,top-g,.3,x,g,z,0x7a5a36);}
-    const gm=tubeGround(F,q.p.x,q.p.z),h=top-gm;if(h<.3)continue;const ry=Math.atan2(q.N.x,q.N.z);Bx(.25,.25,2.6,q.p.x,top-.25,q.p.z,0x6a4a2a,ry);for(let y=gm+5;y<top-2;y+=5)Bx(.18,.18,2.5,q.p.x,y,q.p.z,0x6a4a2a,ry);
+  const grid=new Map();for(let i=0;i<N;i+=2){const q=S[i],k=Math.floor(q.p.x/3)*4096+Math.floor(q.p.z/3);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(q);}
+  /* the footing for a post: the ground, or the rim of any stretch of track that passes underneath it */
+  const foot=(x,z,top)=>{let g=tubeGround(F,x,z);const cx=Math.floor(x/3),cz=Math.floor(z/3);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=grid.get((cx+a)*4096+(cz+b));if(L)for(const o of L){const dh=Math.hypot(o.p.x-x,o.p.z-z);if(dh<2.6&&o.p.y+2.6<top-.5)g=Math.max(g,o.p.y+2.6);else if(dh<2.6&&o.p.y<top)g=top;}}return g;};
+  for(let i=0;i<N;i+=8){const q=S[i];if(q.lift||q.stn)continue;const top=q.p.y-1.15;for(const sd of [-1,1]){const x=q.p.x+q.N.x*1.15*sd,z=q.p.z+q.N.z*1.15*sd,g=foot(x,z,top);if(top-g<.3)continue;Bx(.3,top-g,.3,x,g,z,0x7a5a36);}
+    const gm=Math.max(foot(q.p.x+q.N.x*1.15,q.p.z+q.N.z*1.15,top),foot(q.p.x-q.N.x*1.15,q.p.z-q.N.z*1.15,top)),h=top-gm;if(h<.3)continue;const ry=Math.atan2(q.N.x,q.N.z);Bx(.25,.25,2.6,q.p.x,top-.25,q.p.z,0x6a4a2a,ry);for(let y=gm+5;y<top-2;y+=5)Bx(.18,.18,2.5,q.p.x,y,q.p.z,0x6a4a2a,ry);
     if(h>6)for(let y=gm;y<top-4;y+=5){const L2=Math.hypot(2.3,5);Pt('b',.12,L2,.12,q.p.x,y+2.5,q.p.z,0x6a4a2a,ry,0,((y/5|0)%2?1:-1)*Math.atan2(2.3,5));}}
   /* the station on the car park's edge: a platform, a striped canopy, a stack of tubes, and the name up top */
   {const x0=108,x1=148;Bx(x1-x0,.56,2.4,(x0+x1)/2,3.04,89.5,0xc8b89a);sol(x0,x1,88.3,90.7,3.6);Bx(x1-x0,.2,.6,(x0+x1)/2,3.04,88.1,0x8a7a62);
@@ -11151,10 +11154,10 @@ function tubeBuild(F,G,Bx,Pt,mesh,sol,sign,anim){const P=tubePath(),S=P.S,N=P.N;
   /* the riders */TUBE.riders=[];const cols=[0xd8261e,0xf2c21b,0x2a8ad8,0xff6a1a,0x3aa84a,0xe84ab8,0xffffff,0x8a4ae8,0x2ab8b0];for(let k=0;k<9;k++){const g=tubeRider(cols[k],cols[(k+4)%9]);G.add(g);TUBE.riders.push({g,u:P.L*(k+.5)/9,v:4,spin:Math.random()*6,sd:k%2?1:-1});}
   {const g=tubeRider(0xd8261e,0xc8321f,true);g.visible=false;G.add(g);TUBE.mine={g};}
   anim.push((t,dt)=>tubeTick(Math.min(dt,.1)));}
-function tubeSpeed(q,v,dt){if(q.lift)return v+(5-v)*Math.min(1,dt*2);if(q.stn)return v+(2.6-v)*Math.min(1,dt*1.5);v+=(-9.8*q.T.y*.9-.011*v*v)*dt;return clamp(v,3.2,15);}
+function tubeSpeed(q,v,dt){if(q.lift)return v+(6.5-v)*Math.min(1,dt*2);if(q.stn)return v+(3-v)*Math.min(1,dt*1.5);v+=(-9.8*q.T.y*.95-.007*v*v)*dt;return clamp(v,5.5,19);}
 function tubePlace(g,u,spin){const a=tubeAt(u),m=new THREE.Matrix4().makeBasis(a.N,a.B,a.T);g.position.copy(a.p).addScaledVector(a.B,-.18);g.quaternion.setFromRotationMatrix(m);g.rotateY(spin);return a;}
 function tubeTick(dt){const now=performance.now()/1000;dt=Math.min(.1,TUBE.lt?now-TUBE.lt:dt);TUBE.lt=now;const P=tubePath();for(const r of TUBE.riders){const a=tubeAt(r.u);r.v=tubeSpeed(a,r.v,dt);r.u=(r.u+r.v*dt)%P.L;if(!a.lift&&!a.stn)r.spin+=r.sd*r.v*.06*dt;tubePlace(r.g,r.u,a.lift?0:r.spin);}
-  const M=TUBE.me;if(!M)return;const a=tubeAt(M.u);M.v=tubeSpeed(a,M.v,dt);M.u+=M.v*dt;if(!a.lift&&!a.stn)M.spin+=M.v*.05*dt;const q=tubePlace(TUBE.mine.g,M.u,a.lift?0:M.spin);M.q=q;
+  const M=TUBE.me;if(!M)return;const a=tubeAt(M.u);M.v=tubeSpeed(a,M.v,dt);M.u+=M.v*dt;M.spin=Math.sin((M.u-M.u0)*.05)*.35*(a.lift||a.stn?0:1);/* you keep facing downstream, swaying a little */const q=tubePlace(TUBE.mine.g,M.u,M.spin);M.q=q;
   for(const [at,tx] of TUBE_SAY)if(M.u-M.u0>=at&&!M.said[at]){M.said[at]=1;rideSay(tx);}
   thrHud('<div><b>THE TUBE RIDGE</b> · '+(a.lift?'going up · ':'')+Math.round(M.v*3.6)+' km/h · '+Math.round(a.p.y)+' m up</div><div class="k">MOUSE looks around · X hops off</div>');
   if(M.u-M.u0>=P.L-.3)tubeEnd(false);}
