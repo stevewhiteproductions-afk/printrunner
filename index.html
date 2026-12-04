@@ -11325,7 +11325,14 @@ function histBuild(F,G,anim){const Tp=tubePath(),S=5,face=(x,z)=>{let b=1e9,q=nu
     const h=histPumpHandle();h.scale.setScalar(S);h.position.set(0,1.2+1.15*S,.85*S);st.add(h);const strm=new THREE.Mesh(new THREE.CylinderGeometry(.08*S,.05*S,.6*S,8),soda);strm.position.set(.3*S,1.2+.62*S,.85*S);st.add(strm);
     anim.push(t=>{const k=Math.sin(t*2.2);h.rotation.x=.35*k;strm.visible=k>-.2;strm.scale.x=strm.scale.z=.7+.3*Math.max(0,k);});}
   /* 1871: the jug brigade */{const [x,z]=MAN_AT[3],st=place(x,z,histJugWoman);plaque(st,['1871 · THE JUG BRIGADE','THE LADIES\' SODA AUXILIARY FILL TEN THOUSAND STONEWARE JUGS A SUMMER AT THE OLD FAUCET','CORKS OPTIONAL. MANNERS NOT.']);
-    const strm=new THREE.Mesh(new THREE.CylinderGeometry(.03*S,.025*S,.16*S,8),soda);strm.position.set(.23*S,1.2+.58*S,.58*S);st.add(strm);anim.push(t=>{strm.scale.x=strm.scale.z=.85+.15*Math.sin(t*9);});}}
+    const strm=new THREE.Mesh(new THREE.CylinderGeometry(.03*S,.025*S,.16*S,8),soda);strm.position.set(.23*S,1.2+.58*S,.58*S);st.add(strm);anim.push(t=>{strm.scale.x=strm.scale.z=.85+.15*Math.sin(t*9);});}
+  /* a column of bubbles boiling up out of the lake in the eye of the big spiral, rising right up through it */
+  {const cx=42,cz=80,NB=520,bp=new Float32Array(NB*3),bl=[];for(let i=0;i<NB;i++){const r=Math.sqrt(Math.random())*9;const a=Math.random()*6.283;bl.push({a,r,y:1.2+Math.random()*48,v:1.5+Math.random()*3.5,w:.5+Math.random()});}
+    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));const pts=new THREE.Points(bg,new THREE.PointsMaterial({map:sfBubbleTex(),size:1.1,transparent:true,depthWrite:false,alphaTest:.05,color:0xfff2dc}));pts.frustumCulled=false;G.add(pts);
+    const BI=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshPhongMaterial({color:0xffe8c0,transparent:true,opacity:.35,shininess:150,specular:0xffffff,depthWrite:false}),24),bm=new THREE.Matrix4(),big=[];for(let i=0;i<24;i++)big.push({a:Math.random()*6.283,r:Math.random()*6,y:Math.random()*48,v:2+Math.random()*2,s:.4+Math.random()*.9});BI.frustumCulled=false;G.add(BI);
+    const boil=new THREE.Mesh(new THREE.CircleGeometry(10,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:sfFoamTex(),transparent:true,opacity:.75,depthWrite:false}));boil.position.set(cx,1.28,cz);G.add(boil);
+    anim.push((t,dt)=>{for(let i=0;i<NB;i++){const b=bl[i];b.y+=b.v*dt;if(b.y>50){b.y=1.2;b.r=Math.sqrt(Math.random())*9;}const w=b.r+Math.sin(t*b.w+i)*.6*(b.y/50);bp[i*3]=cx+Math.cos(b.a+t*.15*b.w)*w;bp[i*3+1]=b.y;bp[i*3+2]=cz+Math.sin(b.a+t*.15*b.w)*w;}bg.attributes.position.needsUpdate=true;
+      big.forEach((b,i)=>{b.y+=b.v*dt;if(b.y>50)b.y=1;const sc=b.s*(1+b.y/80);bm.makeScale(sc,sc,sc).setPosition(cx+Math.cos(b.a+t*.2)*b.r,b.y,cz+Math.sin(b.a+t*.2)*b.r);BI.setMatrixAt(i,bm);});BI.instanceMatrix.needsUpdate=true;boil.rotation.y=t*.2;});}}
 
 /* ---- THE FOUNTAINHEAD UNDERGROUND: a mall under the plaza that is also one big escape room. Concourse → (keypad: the clocks all
    say 4:17) → South Arcade → (a water curtain: the valve is behind Plumb Perfect Hardware) → three breakers (toys, florist,
