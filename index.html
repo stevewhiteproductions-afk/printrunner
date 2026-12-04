@@ -11209,7 +11209,7 @@ function boatShip(){const G=new THREE.Group(),Q=prqMerger(),P=Q.put,W=0xf2efe6,R
   return G;}
 function boatTram(){const G=new THREE.Group(),Q=prqMerger(),P=Q.put,R=0xb8261e,C=0xf2e6c0;
   P('b',2.3,.35,6.2,0,.45,0,0x3a3a3a);for(const z of [-2,2])for(const sd of [-1,1])P('c',.6,.12,.6,sd*.85,.3,z,0x1a1a1a,0,0,Math.PI/2);P('b',2.3,.8,6.2,0,.95,0,R);P('b',2.34,.12,6.24,0,1.35,0,0xd8b048);
-  for(const z of [-3,-1.5,0,1.5,3])for(const sd of [-1,1])P('b',.1,1.5,.1,sd*1.1,2.1,z,C);P('b',2.5,.2,6.6,0,2.95,0,C);P('b',2.1,.15,6.2,0,3.12,0,R);for(let k=0;k<4;k++){P('b',2,.1,.6,0,1.55,-2.2+k*1.45,0x8a5a2a);P('b',2,.6,.1,0,1.85,-2.45+k*1.45,0x8a5a2a);}
+  for(const z of [-3,-1.5,0,1.5,3])for(const sd of [-1,1])P('b',.1,1.5,.1,sd*1.1,2.1,z,C);P('b',2.5,.2,6.6,0,2.95,0,C);P('b',2.1,.15,6.2,0,3.12,0,R);for(let k=0;k<4;k++){P('b',2,.1,.6,0,1.55,-2.2+k*1.45,0x8a5a2a);P('b',2,.4,.1,0,1.75,-2.45+k*1.45,0x8a5a2a);}
   P('b',.06,1.6,.06,0,3.9,-1.8,0x2a2a30,0,.7,0);G.add(Q.mesh());const sgn=new THREE.Mesh(new THREE.PlaneGeometry(2,.4),prqSign(['TO THE STEAMBOAT'],240,48,'#b8261e','#fff6e2',{edge:0}));sgn.position.set(0,2.75,3.31);G.add(sgn);return G;}
 function boatBuild(F,G,Bx,Pt,mesh,sol,sign,anim){BOAT.F=F;const T=tramPath();
   /* the trolley line: rails and sleepers, and a trestle where it leaves the quay */
@@ -11253,7 +11253,7 @@ function boatEnd(early){if(MM.ride!==BOAT.R)return;MM.ride=null;BOAT.ride=null;B
   rideSay(early?'You hop off and find your own way back. It is a long way. Somehow you are at the trolley stop':'Thanks for sailing the SODA QUEEN!');}
 function boatCam(){const R=BOAT.ride,F=BOAT.F,pl=BOAT.pl;if(!R||!F||!pl)return;let e,d;
   if(R.ph==='boat'||R.ph==='wait'||R.ph==='dock'){const sh=BOAT.ship;sh.updateMatrixWorld(true);e=sh.localToWorld(new THREE.Vector3(.6,3.25,6.4));const tg=sh.localToWorld(new THREE.Vector3(.6,2.9,16));d=tg.sub(e);}
-  else{const tg=BOAT.tram;tg.updateMatrixWorld(true);e=tg.localToWorld(new THREE.Vector3(0,2.15,-1.2));const t2=tg.localToWorld(new THREE.Vector3(0,2.2,8));d=t2.sub(e);}
+  else{const tg=BOAT.tram;tg.updateMatrixWorld(true);e=tg.localToWorld(new THREE.Vector3(0,2.4,2.3));const t2=tg.localToWorld(new THREE.Vector3(0,2.1,12));d=t2.sub(e);}
   camera.position.copy(e);camera.rotation.set(Math.atan2(d.y,Math.hypot(d.x,d.z))+MM.pitch,Math.atan2(-d.x,-d.z)+MM.yaw,0,'YXZ');MAN.visible=false;}
 /* ---- the mountain men: two thirty-foot statues on the cliff edges along the Tube Ridge, coonskin caps and bearskin coats,
    bowie knives on their belts, each tipping back a giant bottle of soda that overflows and pours off the cliff into the lake ---- */
