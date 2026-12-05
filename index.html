@@ -17643,7 +17643,7 @@ PKT_DEF.swp={off:[0,0],spawn:[0,72,0,-1],tint:['#1a1208',.12],hello:'A tunnel. S
     let a=null;const dC=Math.hypot(lx-0,lz-(DZ+.95));if(C&&C.st==='type'&&t>C.w&&dC<2.9)a={t:'TAP THE CREATOR',f:()=>{C.st='turn';try{sfxTick&&sfxTick();}catch(e){}}};
     else if(Math.hypot(lx-SWP.tube[0],lz-SWP.tube[1])<1.05)a={t:'RIDE THE EARTH EXPRESS',f:swpExpress};
     else if(lz>73.6&&Math.abs(lx)<2)a={t:'CLIMB BACK UP',f:()=>pktBack('Back up top. Nobody saw you.')};
-    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}}};
+    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}try{bunkerLife(K,OCC);}catch(e){console.warn('bunker life',e);}}};
 /* the creator's menu */
 function swpMenuOpen(){rideSay('"What do you want?"');if(!SWP.mel){const st=document.createElement('style');st.textContent=`#swpMenu{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}#swpMenu.on{display:flex}#swpMenu .c{width:min(520px,92vw);background:#0f1318;border:2px solid #9fe39a;border-radius:10px;padding:16px 18px;font:600 14px/1.4 "IBM Plex Mono",monospace;color:#e8eef4;box-shadow:0 14px 40px rgba(0,0,0,.6)}
 #swpMenu h3{margin:0 0 10px;font:800 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#9fe39a}#swpMenu button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;background:#18202a;color:#e8eef4;border:1px solid #3a4a5a;border-radius:6px;font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;cursor:pointer}#swpMenu button:hover{border-color:#9fe39a}#swpMenu button b{color:#9fe39a;margin-right:10px}
@@ -17769,10 +17769,36 @@ function protoBuild(K){const P=protoPath(),S=P.S,N=P.N;PROTO.cars=[];const PG=ne
     MG.add(new THREE.Mesh(new THREE.TubeGeometry(C,400,.012,5,true),new THREE.MeshLambertMaterial({color:0xd8d8d8})));
     const lp=[];for(let i=0;i<N;i+=12){const q=mp(S[i].p);lp.push(q.x,q.y,q.z,q.x,0,q.z);}const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));MG.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xc8281e})));
     const pit=new THREE.Mesh(new THREE.CircleGeometry(PIT[3]*.95*SC,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff6a1a}));const pc=mp(new THREE.Vector3(PIT[0],PIT[1]-PIT[3]*1.2*.86,PIT[2]));pit.position.copy(pc);MG.add(pit);
+    /* the pits in miniature: a red glass dome of a cavern, a glowing lava pool, tiny flames, a glow */const cc=mp(new THREE.Vector3(PIT[0],PIT[1],PIT[2]));const dome=new THREE.Mesh(new THREE.SphereGeometry(PIT[3]*SC,20,14),new THREE.MeshBasicMaterial({color:0xff3a1a,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));dome.scale.y=1.2;dome.position.copy(cc);MG.add(dome);
+    const mfl=[];for(let k=0;k<12;k++){const a=k/12*Math.PI*2,r=PIT[3]*SC*(.25+.5*((k*7)%5)/5),f=new THREE.Mesh(new THREE.ConeGeometry(.018,.08,6),new THREE.MeshBasicMaterial({color:k%2?0xffd040:0xff6a1a}));f.position.set(pc.x+Math.cos(a)*r,pc.y+.04,pc.z+Math.sin(a)*r);MG.add(f);mfl.push(f);}
+    const mg=new THREE.Sprite(new THREE.SpriteMaterial({map:sfMistTex(),color:0xff5a1a,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));mg.scale.setScalar(.6);mg.position.copy(pc).add(new THREE.Vector3(0,.1,0));MG.add(mg);
+    const ml=new THREE.Mesh(new THREE.PlaneGeometry(.5,.12),prqSign(['THE PITS'],160,40,'#2a0806','#ff8a3a',{edge:0}));ml.position.copy(cc).add(new THREE.Vector3(.55,.1,0));ml.rotation.y=Math.PI/2;MG.add(ml);
+    K.anim(t=>{mfl.forEach((f,i)=>f.scale.y=.6+.6*Math.abs(Math.sin(t*6+i*1.7)));pit.material.color.setHSL(.05+.03*Math.sin(t*2),1,.5+.08*Math.sin(t*3));mg.material.opacity=.5+.25*Math.sin(t*4);});
     const wall=new THREE.Mesh(new THREE.PlaneGeometry(60*SC,10*SC),new THREE.MeshLambertMaterial({color:0x5a4e42,transparent:true,opacity:.5,side:THREE.DoubleSide}));const wc=mp(new THREE.Vector3(24.15,5,-73));wall.position.copy(wc);wall.rotation.y=Math.PI/2;MG.add(wall);
     const car=new THREE.Mesh(new THREE.BoxGeometry(.05,.035,.07),new THREE.MeshBasicMaterial({color:0xff3a2a}));MG.add(car);const gc=new THREE.Mesh(new THREE.BoxGeometry(.05,.035,.07),new THREE.MeshBasicMaterial({color:0x3aff6a}));MG.add(gc);
     const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.36),prqSign(['WORKING MODEL · 1:40','THE RED ONE IS YOU (IF YOU ARE RIDING)'],400,90,'#1a1a1e','#ffd23a',{edge:0}));sg.position.set(bx+.92,top-.25,bz);sg.rotation.y=Math.PI/2;PG.add(sg);
     K.anim(()=>{const put=(m,u)=>{const a=protoAt(u);m.position.copy(mp(a.p)).add(new THREE.Vector3(0,.02,0));m.rotation.y=Math.atan2(a.T.x,a.T.z);};if(PROTO.me){car.visible=true;put(car,PROTO.me.u);}else car.visible=false;if(PROTO.ghost&&!PROTO.me){gc.visible=true;put(gc,PROTO.ghost.u);}else gc.visible=false;});}
+  /* the repair crew, at the spot where it always breaks down: hard hats, hi-vis, a hammer going, a welder throwing sparks, a torch on the chain */
+  if(PROTO.stall>0){const at=(ds,lat,up)=>{const a=protoAt(PROTO.stall+ds),n=new THREE.Vector3(-a.T.z,0,a.T.x).normalize();return {p:a.p.clone().addScaledVector(n,lat).add(new THREE.Vector3(0,up,0)),T:a.T,n};};
+    const crew=(pose,col)=>{const Q=prqMerger(),P=Q.put,kneel=pose==='weld';const hy=kneel?.45:.9;
+      if(kneel){for(const sd of [-1,1]){P('b',.16,.18,.5,sd*.12,.12,.12,0x2d3f5c);P('b',.16,.42,.18,sd*.12,.3,-.12,0x2d3f5c);}}else{for(const sd of [-1,1])P('b',.16,.88,.19,sd*.12,.44,0,0x2d3f5c);}
+      P('b',.42,.55,.26,0,hy+.3,0,0x3a5a8a);P('b',.44,.4,.28,0,hy+.32,0,col);P('b',.44,.05,.29,0,hy+.42,0,0xe8e8e8);P('b',.25,.26,.24,0,hy+.76,0,0xe0b08a);P('c',.32,.12,.32,0,hy+.94,0,0xf2c21b);P('c',.38,.03,.38,0,hy+.88,.02,0xf2c21b);
+      if(pose==='weld'){P('b',.28,.24,.06,0,hy+.76,.14,0x1a1a1a);P('b',.2,.06,.02,0,hy+.78,.175,0x2aff6a);}
+      if(pose==='torch'){P('b',.11,.5,.13,.28,hy+.4,.1,0x3a5a8a,0,-.9,0);P('c',.08,.22,.08,.3,hy+.48,.32,0x2a2a2a,0,-1.5,0);}
+      P('b',.11,.5,.13,-.28,hy+.3,0,0x3a5a8a);const g=new THREE.Group();g.add(Q.mesh());let arm=null;if(pose==='hammer'||pose==='weld'){const A=prqMerger();A.put('b',.11,.5,.13,0,-.22,0,0x3a5a8a);if(pose==='hammer'){A.put('b',.04,.34,.04,0,-.5,.1,0x6a4a2a);A.put('b',.16,.08,.08,0,-.66,.14,0x4a4a4a);}else A.put('b',.05,.05,.3,0,-.46,.12,0x4a4a4a);arm=A.mesh();arm.position.set(.28,hy+.55,0);g.add(arm);}return {g,arm};};
+    const plat=(q)=>{strips.push([q.p.x-.5,q.p.y,q.p.z-.5,q.p.x+.5,q.p.y,q.p.z+.5,.5,0xc8281e],[q.p.x-.5,q.p.y,q.p.z+.5,q.p.x+.5,q.p.y,q.p.z-.5,.5,0xc8281e]);};
+    const place=(o,q,face)=>{o.g.position.copy(q.p);o.g.rotation.y=face;PG.add(o.g);};
+    const back=a=>Math.atan2(-a.T.x,-a.T.z);
+    const q1=at(-3,1.15,-.5),w1=crew('hammer',0xff6a1a);plat(q1);place(w1,q1,back(q1)+.6);
+    const q2=at(2.5,-1.15,-.5),w2=crew('weld',0xff6a1a);plat(q2);place(w2,q2,back(q2)-1.2);
+    const q3=at(6,1.1,-.5),w3=crew('torch',0xd8ff2a);plat(q3);place(w3,q3,back(q3)+.3);
+    const beam=new THREE.Mesh(new THREE.ConeGeometry(.6,3,16,1,true),new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));beam.rotation.x=Math.PI/2;beam.position.set(.3,1.5,1.9);w3.g.add(beam);
+    /* a work lamp on a tripod, and a toolbox */const ql=at(-1,-1.1,-.5);plat(ql);const lamp=new THREE.Mesh(new THREE.BoxGeometry(.3,.25,.12),new THREE.MeshBasicMaterial({color:0xfff6d0}));lamp.position.copy(ql.p).add(new THREE.Vector3(0,1.3,0));PG.add(lamp);strips.push([ql.p.x,ql.p.y,ql.p.z,ql.p.x,ql.p.y+1.2,ql.p.z,.05,0x2a2a30]);
+    K.put('b',.5,.25,.25,q1.p.x+.2,q1.p.y+.12,q1.p.z+.2,0xc8281e);
+    /* sparks from the welder, falling down the slope */const sp=at(2.5,-.5,.05).p,NS=60,spp=new Float32Array(NS*3),spl=[];for(let i=0;i<NS;i++)spl.push({t:Math.random()});const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(spp,3));const spm=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffc040,size:.09,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));spm.frustumCulled=false;PG.add(spm);
+    K.anim((t,dt)=>{if(w1.arm)w1.arm.rotation.x=-1.6+Math.abs(Math.sin(t*5))*1.4;if(w2.arm)w2.arm.rotation.x=-1.2+Math.sin(t*13)*.08;const on=Math.sin(t*1.3)>-.4;spm.visible=on;
+      for(let i=0;i<NS;i++){const o=spl[i];o.t+=dt*1.6;if(o.t>1){o.t=0;o.vx=(Math.random()-.5)*2;o.vy=Math.random()*2;o.vz=(Math.random()-.5)*2;}const tt=o.t*.6;spp[i*3]=sp.x+(o.vx||0)*tt;spp[i*3+1]=sp.y+(o.vy||0)*tt-4.9*tt*tt;spp[i*3+2]=sp.z+(o.vz||0)*tt;}sg.attributes.position.needsUpdate=true;
+      const M=PROTO.me;if(M&&M.ph==='stall'){/* they all stop and look at you */w1.g.rotation.y=back(q1)+Math.PI*0+.0;}});}
   protoStrips(K,strips);
   /* breach rims round the two holes in the wall */for(const h of protoHoles()){for(let k=0;k<14;k++){const a=k/14*Math.PI*2;K.put('s',.9,.9,.7,24.15,h.y+.6+Math.sin(a)*2.1,h.z+Math.cos(a)*1.9,0x4e4236);}}
   /* the cars: the one you ride, and an empty one going round on test runs */const me=protoCar();PG.add(me);const ghost=protoCar();PG.add(ghost);PROTO.car=me;PROTO.ghost={g:ghost,u:P.L*.5,v:3};PROTO.u=protoStationU();protoPlace(me,PROTO.u,0);
@@ -17798,7 +17824,7 @@ function protoTick(dt){const now=performance.now()/1000;dt=Math.min(.1,PROTO.lt?
     const nu=M.u+M.v*dt;if(!M.broke&&PROTO.stall>0&&((M.u-M.u0+P.L)%P.L)<((PROTO.stall-M.u0+P.L)%P.L)&&((nu-M.u0+P.L)%P.L)>=((PROTO.stall-M.u0+P.L)%P.L)){M.ph='stall';M.t=0;M.broke=1;M.ev={};protoSnd('clank');}
     if(!M.doom&&a.p.x>65&&a.p.y<-2){M.doom=1;try{sfxWhoosh();}catch(e){}rideSay('THE DOOM DROP');}M.u=nu;sh=.012*M.v/6+(a.lift?.01:0)+(a.pit?.01:0);if(nu-M.u0>=P.L-.2){protoEnd(false);return;}}
   else if(M.ph==='stall'){M.t+=dt;const E=M.ev,at=(k,tt,f)=>{if(M.t>=tt&&!E[k]){E[k]=1;f();}};
-    at('g',.5,()=>protoSnd('grind'));at('d',1.6,()=>{protoSnd('down');PROTO.dim=1;});at('v1',2.4,()=>protoVoice('Please stay in the car.'));at('b',4.4,()=>protoSnd('ratchet'));at('b2',5.3,()=>protoSnd('boing'));at('v2',6.8,()=>protoVoice('Please stay in the car.'));at('b3',8.4,()=>{protoSnd('clank');protoSnd('ratchet');});
+    at('g',.5,()=>protoSnd('grind'));at('d',1.6,()=>{protoSnd('down');PROTO.dim=1;});at('v1',2.4,()=>protoVoice('Please stay in the car.'));at('b',4.4,()=>protoSnd('ratchet'));at('b2',5.3,()=>protoSnd('boing'));at('v2',6.8,()=>protoVoice('Please stay in the car.'));at('c1',5.9,()=>rideSay('"It does this." — the man with the hammer'));at('b3',8.4,()=>{protoSnd('clank');protoSnd('ratchet');});
     at('u',9.6,()=>{protoSnd('up');PROTO.dim=0;});at('v3',10.6,()=>protoVoice('Resuming ride.'));if(M.t>11.4){M.ph='run';M.v=.5;}sh=M.t<1.4?.06:(Math.sin(M.t*40)>.97?.05:.004);}
   protoPlace(PROTO.car,M.u,sh);M.a=a;
   thrHud('<div><b>THE PROTOTYPE COASTER</b> · '+(M.ph==='stall'?'<span style="color:#ff6a5a">STOPPED</span>':Math.round(M.v*3.6)+' km/h')+'</div><div class="k">MOUSE looks around · X climbs out (not recommended)</div>');}
@@ -17813,6 +17839,35 @@ function protoCam(){const M=PROTO.me;if(!M)return;const PK=PKT.PK,g=PROTO.car;if
 addEventListener('keydown',e=>{if(e.code!=='F4'||e.repeat||e.altKey)return;e.preventDefault();try{if(typeof started!=='undefined'&&!started)return;if(MM.ride)return;
   const go=()=>{const PK=PKT.PK;if(!PK)return;const w=ffW(PK,18,-60.5);P.x=w[0];P.z=w[1];P.y=PK.Y+4.1;P.vy=0;P.yaw=0;P.pitch=0;rideSay('The secret way in. The Prototype Coaster is right here');};
   if(PKT.on==='swp'){go();return;}if(PKT.on)return;if(mode!=='walk')setMode('walk',true);const g=groundAt(P.x,P.z,P.y+5);pktEnter('swp',{x:P.x,z:P.z,ry:0,g},[P.x,P.z,(isFinite(g)?g:P.y)+.2]);setTimeout(go,250);}catch(err){}},true);
+
+/* ---- life in the bunker: cats and robots of every sort, wandering the gaps between the junk ---- */
+function bunkerLife(K,OCC){const X0=-23,Z0=-100,NX=47,NZ=55,free=new Uint8Array(NX*NZ);
+  for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){const x=X0+i+.5,z=Z0+j+.5;let ok=true;for(const o of OCC){if(o[4]-0<.25)continue;if(o[5]>2)continue;if(x>o[0]-.55&&x<o[1]+.55&&z>o[2]-.55&&z<o[3]+.55){ok=false;break;}}if(Math.hypot(x-18,z+70)<2.2)ok=false;free[i*NZ+j]=ok?1:0;}
+  const fr=(i,j)=>i>=0&&j>=0&&i<NX&&j<NZ&&free[i*NZ+j];
+  const route=(si,sj,maxd)=>{const seen=new Map(),q=[[si,sj]];seen.set(si*NZ+sj,-1);const cand=[];while(q.length){const [i,j]=q.shift();const d=Math.abs(i-si)+Math.abs(j-sj);if(d>=maxd*.5)cand.push([i,j]);if(d>maxd)continue;for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj,k=a*NZ+b;if(!fr(a,b)||seen.has(k))continue;seen.set(k,i*NZ+j);q.push([a,b]);}}
+    if(!cand.length)return null;const [ti,tj]=cand[Math.floor(Math.random()*cand.length)];const path=[];let k=ti*NZ+tj;while(k!==-1){path.push([Math.floor(k/NZ),k%NZ]);k=seen.get(k);}return path.reverse();};
+  const spots=[];for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++)if(fr(i,j)&&fr(i+1,j)&&fr(i,j+1)&&fr(i-1,j)&&fr(i,j-1))spots.push([i,j]);if(!spots.length)return;
+  const M=c=>new THREE.MeshLambertMaterial({color:c});
+  const cat=(fur,dark)=>{const g=new THREE.Group(),Q=prqMerger(),P=Q.put;P('b',.2,.18,.42,0,.24,0,fur);P('b',.17,.16,.16,0,.36,.26,fur);P('k',.06,.08,.04,-.05,.48,.27,dark);P('k',.06,.08,.04,.05,.48,.27,dark);P('b',.03,.03,.01,-.04,.38,.345,0x1a3a1a);P('b',.03,.03,.01,.04,.38,.345,0x1a3a1a);
+    for(const [x,z] of [[-.07,.14],[.07,.14],[-.07,-.14],[.07,-.14]])P('b',.06,.16,.06,x,.08,z,dark);g.add(Q.mesh());const tl=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.32),M(dark));tl.geometry.translate(0,0,-.16);tl.position.set(0,.3,-.2);tl.rotation.x=-.6;g.add(tl);g.userData.tail=tl;return g;};
+  const bot=(kind)=>{const g=new THREE.Group(),Q=prqMerger(),P=Q.put;let spin=null,blink=null;
+    if(kind==='box'){P('b',.6,.5,.5,0,.5,0,0x8a9aa8);P('b',.66,.18,.6,0,.12,0,0x2a2a2a);P('b',.4,.15,.02,0,.6,.26,0x1a2a3a);P('b',.03,.4,.03,.18,.95,0,0x5a5a5a);}
+    else if(kind==='tall'){for(const sd of [-1,1])P('b',.08,.9,.08,sd*.14,.45,0,0x5a6a7a);P('b',.36,.5,.26,0,1.15,0,0xd8d0c0);P('s',.34,.3,.34,0,1.55,0,0xd8d0c0);P('b',.22,.06,.02,0,1.56,.165,0x2aff8a);}
+    else if(kind==='spider'){P('s',.5,.32,.5,0,.4,0,0x3a3a40);for(let k=0;k<6;k++){const a=k/6*Math.PI*2;P('b',.05,.05,.5,Math.sin(a)*.32,.3,Math.cos(a)*.32,0x5a5a60,a,.7,0);}P('b',.08,.05,.02,0,.45,.25,0xff3a2a);}
+    else if(kind==='vac'){P('c',.6,.12,.6,0,.08,0,0x2a2a2e);P('c',.2,.03,.2,0,.15,.1,0x3a8aff);}
+    else if(kind==='can'){P('c',.5,.7,.5,0,.4,0,0xb8bcc2);P('s',.5,.3,.5,0,.78,0,0xb8bcc2);P('c',.14,.04,.14,0,.8,.24,0x1a1a1a,0,Math.PI/2,0);P('b',.56,.05,.56,0,.08,0,0x2a2a2a);}
+    else{P('b',.5,.25,.6,0,.2,0,0xf2c21b);P('c',.16,.4,.16,0,.5,0,0x2a2a2a);P('b',.08,.5,.08,0,.9,.1,0xf2c21b,0,-.5,0);P('b',.18,.1,.08,0,1.12,.3,0x2a2a2a);}
+    g.add(Q.mesh());if(kind==='vac'){spin=new THREE.Mesh(new THREE.BoxGeometry(.5,.02,.06),M(0x5a5a5a));spin.position.y=.02;g.add(spin);}
+    const lt=new THREE.Mesh(new THREE.SphereGeometry(.05,6,4),new THREE.MeshBasicMaterial({color:0xff3a2a}));lt.position.set(kind==='box'?.18:0,kind==='box'?1.17:kind==='tall'?1.75:kind==='spider'?.6:kind==='vac'?.16:kind==='can'?.95:1.2,0);g.add(lt);blink=lt;g.userData.spin=spin;g.userData.blink=blink;g.userData.kind=kind;return g;};
+  const furs=[[0xe08a3a,0xa8581a],[0x1a1a1a,0x0a0a0a],[0xf2efe6,0xc8c0b0],[0x8a8a8a,0x5a5a5a],[0xe8d0a8,0x5a3a2a],[0xd8a868,0x2a1a10],[0x6a5a4a,0x3a2a1a],[0xf2efe6,0xe08a3a]];
+  const W=[];const add=(g,v,isCat)=>{const s=spots[Math.floor(Math.random()*spots.length)];g.position.set(X0+s[0]+.5,0,Z0+s[1]+.5);K.G.add(g);W.push({g,i:s[0],j:s[1],path:null,k:0,v,cat:isCat,wait:Math.random()*4,ph:Math.random()*6});};
+  furs.forEach(f=>add(cat(f[0],f[1]),.9+Math.random()*.6,true));['box','tall','spider','vac','can','arm','vac','box'].forEach(k=>add(bot(k),k==='vac'?.9:k==='spider'?1.3:.7,false));
+  K.anim((t,dt)=>{for(const w of W){const g=w.g;if(w.wait>0){w.wait-=dt;if(w.cat&&w.g.userData.tail)w.g.userData.tail.rotation.y=Math.sin(t*3+w.ph)*.5;continue;}
+      if(!w.path||w.k>=w.path.length){w.path=route(w.i,w.j,w.cat?14:18);w.k=1;if(!w.path||w.path.length<2){w.wait=2+Math.random()*3;w.path=null;continue;}}
+      const [ti,tj]=w.path[w.k],tx=X0+ti+.5,tz=Z0+tj+.5,dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);if(d<.05){w.i=ti;w.j=tj;w.k++;if(w.k>=w.path.length)w.wait=w.cat?(Math.random()<.4?6+Math.random()*8:1+Math.random()*2):1+Math.random()*3;continue;}
+      const st=Math.min(d,w.v*dt);g.position.x+=dx/d*st;g.position.z+=dz/d*st;const want=Math.atan2(dx,dz);let da=want-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));g.rotation.y+=da*Math.min(1,dt*8);
+      const U=g.userData;if(w.cat){g.position.y=Math.abs(Math.sin(t*12+w.ph))*.02;if(U.tail)U.tail.rotation.y=Math.sin(t*2+w.ph)*.3;}else{if(U.kind==='tall'||U.kind==='spider')g.position.y=Math.abs(Math.sin(t*8+w.ph))*.04;if(U.spin)U.spin.rotation.y+=dt*14;}}
+    for(const w of W){const b=w.g.userData.blink;if(b)b.visible=Math.sin(t*4+w.ph)>0;}});}
 
 /* the tow's long haul goes to hyperspace: stars stretch into streaks rushing past from the middle of the screen, the lens widens, and it all snaps back for the drop */
 const HYP={c:null,g:null,s:[],k:0,want:0};
