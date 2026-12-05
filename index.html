@@ -20,8 +20,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0b100e;color:var(--in
 #bl{bottom:calc(12px + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));font-variant-numeric:tabular-nums;color:var(--dim)}
 #biome{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
 #area{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-#map{display:block;width:min(320px,calc(20vw - 28px));height:min(320px,calc(20vw - 28px));border-radius:4px;margin-bottom:6px;background:#0d1411}
-@media (max-width:520px){#map{width:187px;height:187px}}
+#map{display:block;width:min(320px,15vw);height:min(320px,15vw);border-radius:4px;margin-bottom:6px;background:#0d1411}
+@media (max-width:520px){#map{width:15vw;height:15vw;min-width:80px;min-height:80px}}
 #compass{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.06em}
 #fps{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
 #cross{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none}
@@ -17808,6 +17808,11 @@ function protoEnd(early){if(MM.ride!==PROTO.R)return;MM.ride=null;PROTO.me=null;
   rideSay(early?'You climb out. The car rolls back to the station on its own. That is not a feature':'Thank you for testing the Prototype Coaster. Your feedback has been ignored');}
 function protoCam(){const M=PROTO.me;if(!M)return;const PK=PKT.PK,g=PROTO.car;if(!PK||!g)return;g.updateMatrixWorld(true);const e=g.localToWorld(new THREE.Vector3(0,1.45,-.35)),t=g.localToWorld(new THREE.Vector3(0,1.1,8));camera.position.copy(e);const d=t.sub(e);
   camera.rotation.set(Math.atan2(d.y,Math.hypot(d.x,d.z))+MM.pitch,Math.atan2(-d.x,-d.z)+MM.yaw,0,'YXZ');MAN.visible=false;}
+
+/* the secret way in: F4 takes you straight to the Prototype Coaster's platform in the bunker (and back up out the way you came) */
+addEventListener('keydown',e=>{if(e.code!=='F4'||e.repeat||e.altKey)return;e.preventDefault();try{if(typeof started!=='undefined'&&!started)return;if(MM.ride)return;
+  const go=()=>{const PK=PKT.PK;if(!PK)return;const w=ffW(PK,18,-60.5);P.x=w[0];P.z=w[1];P.y=PK.Y+4.1;P.vy=0;P.yaw=0;P.pitch=0;rideSay('The secret way in. The Prototype Coaster is right here');};
+  if(PKT.on==='swp'){go();return;}if(PKT.on)return;if(mode!=='walk')setMode('walk',true);const g=groundAt(P.x,P.z,P.y+5);pktEnter('swp',{x:P.x,z:P.z,ry:0,g},[P.x,P.z,(isFinite(g)?g:P.y)+.2]);setTimeout(go,250);}catch(err){}},true);
 
 /* the tow's long haul goes to hyperspace: stars stretch into streaks rushing past from the middle of the screen, the lens widens, and it all snaps back for the drop */
 const HYP={c:null,g:null,s:[],k:0,want:0};
