@@ -18081,6 +18081,46 @@ function jetCam(){const M=JET.me;if(!M)return;let e,d;if(M.ph==='fly'){const J=J
   else{const J=JET.jet;J.updateMatrixWorld(true);e=J.localToWorld(new THREE.Vector3(0,1.25,.4));d=J.localToWorld(new THREE.Vector3(0,1.15,8)).sub(e);}
   camera.position.copy(e);camera.rotation.set(Math.atan2(d.y,Math.hypot(d.x,d.z))+MM.pitch,Math.atan2(-d.x,-d.z)+MM.yaw,0,'YXZ');MAN.visible=false;}
 
+/* ---- UNDER THE FLOOR: somewhere on the plateau above Soda Falls there is a hole where a few polygons are simply missing. Drive or fly into it
+   and you fall through the floor of Wanderfield, into the dark underneath, where the world is a thin skin overhead: the backs of the hills,
+   the tunnels hanging down like glowing pipes. The car flies down here. Find the hole again (it shines) and rise back up through it. ---- */
+const UND={on:false,site:null,grp:null,y:null,sv:null};
+function undSite(){if(UND.site)return UND.site;let F=null;try{F=sfSite();}catch(e){}if(!F)return null;return UND.site={x:F.x-60,z:F.z+170};}
+/* the top of the world here, from underneath: the land's surface (over tunnels, the surface above them) */
+function undSurf(x,z){const ch=chunks.get(key(Math.floor(x/CS),Math.floor(z/CS)));if(!ch){sample(x,z);return S_h;}const lx=(x-ch.X0)/RES,lz=(z-ch.Z0)/RES,i=Math.min(N-1,lx|0),j=Math.min(N-1,lz|0),fx=lx-i,fz=lz-j,Bw=ch.Bw;
+  const tri=A=>{const a=A[(j+1)*Bw+i+1],b=A[(j+1)*Bw+i+2],c=A[(j+2)*Bw+i+1],d=A[(j+2)*Bw+i+2];return fx+fz<1?a+(b-a)*fx+(c-a)*fz:d+(c-d)*(1-fx)+(b-d)*(1-fz);};let g=tri(ch.H);if(ch.O){const o=tri(ch.O);if(o>g)g=o;}return g;}
+function undMake(S){const G=new THREE.Group(),y=groundAt(S.x,S.z,1e5);if(!isFinite(y))return;UND.y=y;G.position.set(S.x,y,S.z);
+  const hole=new THREE.Mesh(new THREE.CircleGeometry(6,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));hole.position.y=.08;G.add(hole);
+  /* the torn edge: shards of missing-texture checker, magenta and black, sticking up at angles */const ck=prqCanvas(32,32,(g,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=(i+j)%2?'#ff00ff':'#000000';g.fillRect(i*8,j*8,8,8);}});ck.magFilter=THREE.NearestFilter;
+  const cm=new THREE.MeshBasicMaterial({map:ck,side:THREE.DoubleSide});for(let k=0;k<26;k++){const a=k/26*Math.PI*2+hash2(k,3)*.2,r=5.6+hash2(k,5)*.9,t=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-.9,0,0),new THREE.Vector3(.9,0,0),new THREE.Vector3((hash2(k,7)-.5),.4+hash2(k,9)*1.2,0)]),cm);t.geometry.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,.5,1],2));t.position.set(Math.cos(a)*r,.05,Math.sin(a)*r);t.rotation.y=-a+Math.PI/2;t.rotation.x=(hash2(k,11)-.5)*.8;G.add(t);}
+  /* polygons drifting up out of it, and a faint green glow */const NT=40,tm=new THREE.InstancedMesh(new THREE.TetrahedronGeometry(.35),new THREE.MeshBasicMaterial({color:0x3aff8a,transparent:true,opacity:.75,wireframe:true}),NT),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),one=new THREE.Vector3(1,1,1),pr=[];for(let i=0;i<NT;i++)pr.push({a:Math.random()*6.28,r:Math.random()*5,y:Math.random()*10,v:.6+Math.random()*1.4});tm.frustumCulled=false;G.add(tm);
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:sfMistTex(),color:0x3aff8a,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.set(18,8,1);gl.position.y=2;G.add(gl);
+  /* the underside: a bright disc you can see from below, and a shaft of light down into the dark */const ud=new THREE.Mesh(new THREE.CircleGeometry(6.4,40).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:0xc8ffe0}));ud.position.y=-.6;G.add(ud);
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(6,22,160,24,1,true),new THREE.MeshBasicMaterial({color:0x8affc0,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));sh.position.y=-81;G.add(sh);
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.9),prqSign(['DO NOT DIG HERE','(SOMEBODY DID)'],260,96,'#f2efe6','#c8281e',{edge:0}));sg.position.set(8.5,1.4,0);sg.rotation.set(0,-1.3,.12);G.add(sg);const post=new THREE.Mesh(new THREE.BoxGeometry(.1,1.6,.1),new THREE.MeshLambertMaterial({color:0x6a4a2a}));post.position.set(8.5,.6,0);post.rotation.z=.12;G.add(post);
+  G.userData.tick=(t,dt)=>{for(let i=0;i<NT;i++){const p=pr[i];p.y+=p.v*dt;if(p.y>12)p.y=0;e.set(t+i,t*.7+i,0);q.setFromEuler(e);const s=1-p.y/12;tm.setMatrixAt(i,m4.compose(new THREE.Vector3(Math.cos(p.a+t*.2)*p.r,p.y,Math.sin(p.a+t*.2)*p.r),q,one.clone().multiplyScalar(s)));}tm.instanceMatrix.needsUpdate=true;gl.material.opacity=.25+.12*Math.sin(t*3);};
+  scene.add(G);UND.grp=G;}
+function undRender(on){if(on&&!UND.sv){UND.sv={side:terrMat.side,col:terrMat.color.getHex(),ug:ugMat.side,ugc:ugMat.color.getHex(),cv:caveMat.color.getHex(),fog:fog.color.getHex(),near:fog.near,far:fog.far};
+    terrMat.side=THREE.BackSide;terrMat.color.setHex(0x8a9ac8);terrMat.needsUpdate=true;ugMat.side=THREE.DoubleSide;ugMat.color.setHex(0x8affff);ugMat.needsUpdate=true;caveMat.color.setHex(0x8affff);
+    try{sky.visible=false;stars.visible=false;}catch(e){}if(!UND.grid){UND.grid=new THREE.GridHelper(4000,80,0x2a6a8a,0x14283a);scene.add(UND.grid);}UND.grid.visible=true;}
+  else if(!on&&UND.sv){const s=UND.sv;terrMat.side=s.side;terrMat.color.setHex(s.col);terrMat.needsUpdate=true;ugMat.side=s.ug;ugMat.color.setHex(s.ugc);ugMat.needsUpdate=true;caveMat.color.setHex(s.cv);try{fog.near=s.near;fog.far=s.far;}catch(e){}if(UND.grid)UND.grid.visible=false;UND.sv=null;try{sky.visible=true;stars.visible=true;}catch(e){}}}
+function undEnter(){UND.on=true;undRender(true);Bg.fly=true;Bg.landing=false;Bg.air=true;Bg.alt=30;Bg.vy=-14;P.y=(UND.y||P.y)-4;try{sfxWhoosh();}catch(e){}
+  let f=UND.fx;if(!f){f=UND.fx=document.createElement('div');f.style.cssText='position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .5s;background:repeating-linear-gradient(0deg,rgba(255,0,255,.25) 0 3px,rgba(0,0,0,.25) 3px 6px)';document.body.appendChild(f);}f.style.opacity='1';setTimeout(()=>f.style.opacity='0',450);
+  rideSay('You fell through the floor of Wanderfield. Down here the world is just a skin. Find the hole again to get back up · E climbs · Q sinks');}
+function undExit(){UND.on=false;undRender(false);const S=UND.site;P.x=S.x+9;P.z=S.z;P.y=(UND.y||P.y)+14;Bg.vy=8;Bg.alt=20;if(UND.fx){UND.fx.style.opacity='1';setTimeout(()=>UND.fx.style.opacity='0',400);}thrHud(null);rideSay('Back on top. Nobody saw. Probably');}
+function undTick(dt){const S=undSite();if(!S)return;const d=Math.hypot(P.x-S.x,P.z-S.z),t=performance.now()/1000;
+  if(!UND.grp&&d<1500&&!PKT.on){try{undMake(S);}catch(e){}}else if(UND.grp&&d>1700&&!UND.on){scene.remove(UND.grp);UND.grp=null;}
+  if(UND.grp&&UND.grp.userData.tick)UND.grp.userData.tick(t,dt);
+  if(!UND.on){if(mode==='drive'&&d<5.6&&UND.y!==null&&P.y<UND.y+5)undEnter();return;}
+  if(mode!=='drive'){undExit();return;}if(!Bg.fly){Bg.fly=true;Bg.air=true;Bg.landing=false;}if(UND.grid){UND.grid.position.set(Math.round(P.x/50)*50,Math.min(P.y-260,(UND.y||0)-300),Math.round(P.z/50)*50);}
+  try{fog.color.setHex(0x0a1220);renderer.setClearColor(0x0a1220);}catch(e){}
+  const dx=S.x-P.x,dz=S.z-P.z,brg=Math.atan2(-dx,-dz)-P.yaw,dir=['ahead','ahead-right','right','behind-right','behind','behind-left','left','ahead-left'][((Math.round(-brg/(Math.PI/4))%8)+8)%8];
+  thrHud('<div><b>UNDER THE FLOOR</b> · the hole is '+(d<60?'right here · fly up into it':fmtD(d)+' '+dir)+'</div><div class="k">E climbs · Q sinks · Space rises through the hole when you are under it</div>');
+  if(d<6.5&&P.y>(UND.y||0)-10&&(Bg.vy>.5||keys.KeyE))undExit();}
+/* underneath, the camera hangs below and behind the car, looking up past it at the underside of the world */
+function undCam(){try{fog.color.setHex(0x0a1220);fog.near=60;fog.far=1100;renderer.setClearColor(0x0a1220);}catch(e){}const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),back=13,e=new THREE.Vector3(P.x+sy*back,P.y-5.5,P.z+cy*back),tg=new THREE.Vector3(P.x-sy*12,P.y+6,P.z-cy*12);camera.position.copy(e);const d=tg.sub(e);
+  camera.rotation.set(Math.atan2(d.y,Math.hypot(d.x,d.z))+(P.pitch||0)*.5,Math.atan2(-d.x,-d.z),0,'YXZ');}
+
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
   /* a lift that goes down: stand in its cage up in the shack a moment and down you go */
@@ -19043,11 +19083,11 @@ function unstick(){Bg.hinted=false;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg
     if(best){P.x=best.x;P.z=best.z;P.yaw=Math.atan2(-best.dx,-best.dz);P.y=groundAt(P.x,P.z,ashGround(P.x,P.z)+1);toast('Back on the road');return;}}
   for(let r=2;r<60;r+=2)for(let a=0;a<6.28;a+=.8){const x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r,g=groundAt(x,z,P.y+2),p={x,z};collide(p,g,1.2,false);
     if(Math.hypot(p.x-x,p.z-z)<.01&&Math.abs(g-P.y)<4&&g>FLOAT-1){P.x=x;P.z=z;P.y=g;P.yaw=Math.atan2(-(x-P.x)||-Math.cos(a),-(z-P.z)||-Math.sin(a));toast('Unstuck');return;}}}
-function toggleFly(){if(Bg.fly&&!Bg.landing){Bg.landing=true;toast('Landing');return;}if(GAME.broken){toast('Grounded · '+PARTS[GAME.broken.k].n);return;}if(GAME.fuelOn&&GAME.fuel<=0){toast('No fuel to fly');return;}
+function toggleFly(){if(UND.on){const S=UND.site,d=S?Math.hypot(P.x-S.x,P.z-S.z):1e9;if(d<40){P.x=S.x;P.z=S.z;undExit();}else toast('You can only get back up through the hole · '+fmtD(d)+' away');return;}if(Bg.fly&&!Bg.landing){Bg.landing=true;toast('Landing');return;}if(GAME.broken){toast('Grounded · '+PARTS[GAME.broken.k].n);return;}if(GAME.fuelOn&&GAME.fuel<=0){toast('No fuel to fly');return;}
   Bg.fly=true;Bg.hop=null;Bg.landing=false;Bg.air=true;CL.yaw=Math.atan2(Math.sin(CL.yaw),Math.cos(CL.yaw));CL.ret=true;CL.t=0;CL.z=1;Bg.vy=Math.max(Bg.vy,7);mouseClimb=0;Bg.alt=46;// lift off to about 150 ft and hold it
   toast('Flying car · Space to land');}
 // flying: look ahead for buildings taller than us and bend around them, then settle back on the heading you chose
-function flyAvoid(dt,inp){Bg.avClear=Bg.avClear||1e9;if(Bg.course===undefined||inp>.15||Bg.v<4||Bg.landing){Bg.avClear=1e9;Bg.course=P.yaw;Bg.avOff=0;Bg.avT=0;if(inp>.15||Bg.v<4)return;}
+function flyAvoid(dt,inp){if(UND.on){Bg.avOff=0;Bg.course=P.yaw;Bg.hop=null;return;}Bg.avClear=Bg.avClear||1e9;if(Bg.course===undefined||inp>.15||Bg.v<4||Bg.landing){Bg.avClear=1e9;Bg.course=P.yaw;Bg.avOff=0;Bg.avT=0;if(inp>.15||Bg.v<4)return;}
   Bg.avT=(Bg.avT||0)-dt;
   if(Bg.avT<=0){Bg.avT=.1;const L=Math.min(260,18+Bg.v*1.6),st=Math.max(3,L/30),lvl=P.y-1.5;
     let top=-1e9;const clear=(a,rec)=>{const sy=Math.sin(Bg.course+a),cy=Math.cos(Bg.course+a),px=-cy,pz=sy;// along the ray, the props' full span (and a margin) either side
@@ -19071,12 +19111,12 @@ function flyUpdate(dt){
   flyAvoid(dt,Math.abs(target));
   const maxV=Math.max(20,Bg.vset*(boost?1.5:1)*1.3),pIn=gas?1:brk?-1:0;Bg.thr=(Bg.thr||0)+(pIn-(Bg.thr||0))*Math.min(1,dt*3);
   if(Bg.thr>.03)Bg.v+=Math.max(20,Bg.vset*.35)*Bg.thr*dt;else if(Bg.thr<-.03)Bg.v-=20*-Bg.thr*dt;else Bg.v-=Bg.v*Math.min(1,.6*dt);Bg.v=clamp(Bg.v,-14,maxV);
-  const g=Math.max(groundAt(P.x,P.z,P.y),FLOAT),climbIn=Bg.landing?-1:clamp((keys.KeyE?1:0)-(keys.KeyQ?1:0)+mouseClimb,-1,1);
+  const g=UND.on?undSurf(P.x,P.z):Math.max(groundAt(P.x,P.z,P.y),FLOAT),climbIn=Bg.landing?-1:clamp((keys.KeyE?1:0)-(keys.KeyQ?1:0)+mouseClimb,-1,1);
   // altitude hold: keep a set height above whatever is below (ground or rooftops); E/Q or mouse up/down change that height
   Bg.alt=clamp((Bg.alt||46)+climbIn*14*dt,3,400);
-  const tgtY=Math.max(g+Bg.alt,Bg.hop&&!Bg.landing?Bg.hop:-1e9),vyT=Bg.landing?-Math.min(25,Math.max(1.4,(P.y-g)*2.3)):clamp((tgtY-P.y)*1.1,-12,Bg.hop?22:14);Bg.vy+=(vyT-Bg.vy)*Math.min(1,dt*(Bg.landing?6:2.5));/* landing: drop fast while high, easing right down for the touch */
+  const tgtY=UND.on?g-Bg.alt:Math.max(g+Bg.alt,Bg.hop&&!Bg.landing?Bg.hop:-1e9),vyT=Bg.landing?-Math.min(25,Math.max(1.4,(P.y-g)*2.3)):clamp((tgtY-P.y)*1.1,-12,Bg.hop?22:14);Bg.vy+=(vyT-Bg.vy)*Math.min(1,dt*(Bg.landing?6:2.5));/* landing: drop fast while high, easing right down for the touch */
   const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),ox=P.x,oz=P.z;P.x+=-sy*Bg.v*dt;P.z+=-cy*Bg.v*dt;P.y+=Bg.vy*dt;
-  const g2=Math.max(groundAt(P.x,P.z,P.y),FLOAT);if(P.y<g2+.5&&!Bg.landing){P.y=g2+.5;if(Bg.vy<0)Bg.vy=0;}
+  if(UND.on){const s2=undSurf(P.x,P.z);if(P.y>s2-3){P.y=s2-3;if(Bg.vy>0)Bg.vy=0;}if(P.y<s2-420)P.y=s2-420;}else{const g2=Math.max(groundAt(P.x,P.z,P.y),FLOAT);if(P.y<g2+.5&&!Bg.landing){P.y=g2+.5;if(Bg.vy<0)Bg.vy=0;}}
   if(GA_ceil<Infinity&&P.y+2.4>GA_ceil){P.y=GA_ceil-2.4;if(Bg.vy>0)Bg.vy=0;}if(P.y>600){P.y=600;Bg.vy=Math.min(Bg.vy,0);}
   const bx=P.x,bz=P.z;collide(P,P.y,1.6,true);
   {const c2=Math.cos(P.yaw),s2=Math.sin(P.yaw);for(let it=0;it<2;it++)for(const [rx,rz] of [[-1.55,-1.35],[1.55,-1.35],[-1.55,1.4],[1.55,1.4]]){const wx=P.x+rx*c2+rz*s2,wz=P.z-rx*s2+rz*c2,q={x:wx,z:wz};collide(q,P.y+1.2,1.06,false);P.x+=q.x-wx;P.z+=q.z-wz;}}
@@ -21877,7 +21917,7 @@ function fbrList(){const out=[];for(const B of FBR.cells.values())if(B&&B.S)out.
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
@@ -21974,7 +22014,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
       if(SKD.ride){cyy=Math.min(cyy,P.y+1.05);}camera.position.set(cx,cyy,cz);camera.rotation.set(P.pitch,P.yaw,0);if(Bg.camK<.22)MAN.visible=false;/* pressed right up to you: look over your own shoulder, not through your head */}
     else{camera.position.set(P.x,P.y+(keys.ShiftLeft||keys.ShiftRight?1.25:1.5)+Math.sin(P.bob*2)*.05*(P.ground?1:0),P.z);camera.rotation.set(P.pitch,P.yaw,0);}
     if(SG.active)galCam();if(BOOTH.on)boothCam();if(POOL.on)poolCam();if(THR.on)thrCam();if(MM.ride)mmCam();}
-  gfCamera();try{gufCamera();}catch(e){}
+  try{if(UND.on)undCam();}catch(e){}gfCamera();try{gufCamera();}catch(e){}
   sky.position.copy(camera.position);stars.position.copy(camera.position);water.position.x=Math.round(P.x/50)*50;water.position.z=Math.round(P.z/50)*50;
   camera.updateMatrixWorld();pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(pm);
   for(const ch of chunks.values())ch.group.visible=!MC_HIDE&&frustum.intersectsSphere(ch.sphere);sky.visible=!MC_HIDE;/* inside an ore-cart tunnel only the tunnel is drawn */
