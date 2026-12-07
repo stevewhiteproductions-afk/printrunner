@@ -18358,7 +18358,7 @@ PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{cons
   homePlay(tv,sd);}};
 /* the room's own light, day or night, and only the room drawn while you are in it */
 function homeLight(){try{doorGlow();}catch(e){}const inn=PKT.on==='home'||PKT.on==='shop';
-  if(PKT.on!=='shop'&&HOME.slot){HOME.slot=null;HOME.slotView=false;try{slotHint(false);if(HOME.slotUI)HOME.slotUI.style.display='none';}catch(e){}}
+  if(PKT.on!=='shop'&&HOME.slot){HOME.slot=null;HOME.slotView=false;try{slotCursor(false);slotHint(false);if(HOME.slotUI)HOME.slotUI.style.display='none';}catch(e){}}
   if(!inn){if(HOME.v||HOME.S)homeStop();if(HOME.seal){camera.layers.mask=HOME.seal;HOME.seal=null;}return;}
   if(PKT.on==='shop'&&(HOME.v||HOME.S))homeStop();
   if(PKT.on==='shop'){hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0x8a8478);hemi.intensity=1.05;sun.color.setHex(0xfff4e0);sun.intensity=.7;fog.color.setHex(0x1a1a1a);renderer.setClearColor(0x1a1a1a);}
@@ -18591,10 +18591,11 @@ function slotBuild(K,x,z,ry){const G=new THREE.Group();G.position.set(x,0,z);G.r
 function slotEnter(){const S=HOME.slot;if(!S||HOME.slotView)return;HOME.slotView=true;HOME.slotP=[P.x,P.z,P.y];try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}
   let ui=HOME.slotUI;if(!ui){ui=HOME.slotUI=document.createElement('div');ui.style.cssText='position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:12px;z-index:60;font:600 15px system-ui,sans-serif;pointer-events:none';
     ui.innerHTML='<span id="slotMsg" style="background:rgba(20,16,12,.85);color:#f2c21b;padding:9px 16px;border-radius:6px">Click the lever to play · $1 a pull</span><button id="slotLeave" style="pointer-events:auto;background:#c8302a;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer">LEAVE · Esc</button>';document.body.appendChild(ui);ui.querySelector('#slotLeave').onclick=e=>{e.stopPropagation();slotExit();};}
-  ui.style.display='flex';slotMsg();slotHint(false);}
+  ui.style.display='flex';slotMsg();slotHint(false);slotCursor(true);}
+function slotCursor(on){for(const el of [canvas,document.body,document.documentElement]){try{if(on)el.style.setProperty('cursor','pointer','important');else el.style.removeProperty('cursor');}catch(e){}}}
 function slotMsg(){const el=document.getElementById('slotMsg');if(el)el.textContent='Click the lever to play · $1 a pull · you have '+(typeof money==='function'?money(GAME.money||0):'$'+(GAME.money|0));}
-function slotExit(){if(!HOME.slotView)return;HOME.slotView=false;if(HOME.slotUI)HOME.slotUI.style.display='none';try{canvas.requestPointerLock();}catch(e){}}
-function slotCam(){const S=HOME.slot;if(!S||PKT.on!=='shop'){HOME.slotView=false;if(HOME.slotUI)HOME.slotUI.style.display='none';return;}if(HOME.slotP){P.x=HOME.slotP[0];P.z=HOME.slotP[1];P.vy=0;}
+function slotExit(){if(!HOME.slotView)return;HOME.slotView=false;slotCursor(false);if(HOME.slotUI)HOME.slotUI.style.display='none';try{canvas.requestPointerLock();}catch(e){}}
+function slotCam(){const S=HOME.slot;if(!S||PKT.on!=='shop'){HOME.slotView=false;slotCursor(false);if(HOME.slotUI)HOME.slotUI.style.display='none';return;}if(HOME.slotP){P.x=HOME.slotP[0];P.z=HOME.slotP[1];P.vy=0;}
   const G=S.G;G.updateMatrixWorld();const c=G.localToWorld(new THREE.Vector3(.17,S.Y+.5,.92)),tg=G.localToWorld(new THREE.Vector3(.06,S.Y+.45,0));camera.position.copy(c);camera.lookAt(tg);}
 function slotRay(e){const S=HOME.slot;if(!S)return false;const r=canvas.getBoundingClientRect(),v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1),rc=new THREE.Raycaster();rc.setFromCamera(v,camera);rc.layers.enableAll();return rc.intersectObjects(S.hit,true).length>0||rc.intersectObject(S.lv,true).length>0;}
 addEventListener('mousedown',e=>{if(PKT.on!=='shop'||!HOME.slot)return;
@@ -18721,11 +18722,17 @@ PKT_DEF.shop={off:[0,0],spawn:[0,-1.5,0,-1],tint:['#000',0],hello:()=>{const S=H
   K.zone(-.65,.65,.05,1,()=>{pktBack('Back on the street');try{const h=S.h,s=Math.sin(h.ry),c=Math.cos(h.ry);P.yaw=Math.atan2(-s,-c);P.pitch=0;}catch(e){}});}};
 /* the green doors: a lit panel and a soft halo on every door you can walk through, for the doors near you */
 function doorGlow(){if(!HOME.gp){HOME.gp=[];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(120,255,140,.9)');r.addColorStop(.45,'rgba(60,230,100,.35)');r.addColorStop(1,'rgba(40,200,80,0)');g.fillStyle=r;g.fillRect(0,0,64,64);HOME.gtex=new THREE.CanvasTexture(c);
-    const dm=new THREE.MeshBasicMaterial({color:0x3aff6a}),hm=new THREE.MeshBasicMaterial({map:HOME.gtex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});HOME.gdm=dm;HOME.ghm=hm;}
+    const dm=new THREE.MeshBasicMaterial({color:0x3aff6a}),hm=new THREE.MeshBasicMaterial({map:HOME.gtex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});HOME.gdm=dm;HOME.ghm=hm;
+    /* the OPEN sign: red neon script in a blue neon border, the way every diner window had one */
+    const oc=document.createElement('canvas');oc.width=256;oc.height=112;const o=oc.getContext('2d');o.fillStyle='#0a0a12';o.fillRect(0,0,256,112);const neon=(col,blur,fn)=>{o.save();o.shadowColor=col;o.shadowBlur=blur;fn();o.restore();};
+    neon('#3a8aff',14,()=>{o.strokeStyle='#8ac8ff';o.lineWidth=5;o.beginPath();o.roundRect?o.roundRect(10,10,236,92,22):o.rect(10,10,236,92);o.stroke();});
+    neon('#ff2a4a',18,()=>{o.fillStyle='#ffd0d8';o.font='bold italic 62px Georgia,serif';o.textAlign='center';o.fillText('OPEN',128,78);o.strokeStyle='#ff3a5a';o.lineWidth=2;o.strokeText('OPEN',128,78);});
+    HOME.otex=new THREE.CanvasTexture(oc);HOME.om=new THREE.MeshBasicMaterial({map:HOME.otex});
+    const og=document.createElement('canvas');og.width=og.height=64;const q=og.getContext('2d'),rg=q.createRadialGradient(32,32,2,32,32,32);rg.addColorStop(0,'rgba(255,60,90,.7)');rg.addColorStop(1,'rgba(255,40,70,0)');q.fillStyle=rg;q.fillRect(0,0,64,64);HOME.ohm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(og),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});}
   HOME.gt=(HOME.gt||0)+1;if(HOME.gt%12)return;const vis=!PKT.on;const near=vis?homeNear(camera.position.x,camera.position.z,140):[];near.sort((a,b)=>Math.hypot(a.x-camera.position.x,a.z-camera.position.z)-Math.hypot(b.x-camera.position.x,b.z-camera.position.z));
-  for(let i=0;i<28;i++){let s=HOME.gp[i];const h=near[i];if(!h){if(s)s.g.visible=false;continue;}if(!s){const g=new THREE.Group(),d=new THREE.Mesh(new THREE.PlaneGeometry(1,1),HOME.gdm),o=new THREE.Mesh(new THREE.PlaneGeometry(1,1),HOME.ghm);o.position.z=.03;g.add(d,o);scene.add(g);s=HOME.gp[i]={g,d,o};}
-    const w=h.w||1.1,hh=h.h||2.1,y=h.y!=null?h.y:h.g+.6,off=h.kind==='shop'?.07:.1,sn=Math.sin(h.ry),cs=Math.cos(h.ry);s.g.visible=true;s.g.position.set(h.x+sn*off,y+hh/2,h.z+cs*off);s.g.rotation.set(0,h.ry,0);s.d.scale.set(w*.92,hh*.96,1);s.o.scale.set(w*3.2,hh*1.9,1);}
-  const pulse=.75+.25*Math.sin(performance.now()/420);if(HOME.ghm)HOME.ghm.opacity=pulse;}
+  for(let i=0;i<28;i++){let s=HOME.gp[i];const h=near[i];if(!h){if(s)s.g.visible=false;continue;}if(!s){const g=new THREE.Group(),d=new THREE.Mesh(new THREE.PlaneGeometry(1,1),HOME.gdm),o=new THREE.Mesh(new THREE.PlaneGeometry(1,1),HOME.ghm);o.position.z=.03;const op=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.45),HOME.om),oh=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.2),HOME.ohm);oh.position.z=.02;const os=new THREE.Group();os.add(op,oh);g.add(d,o,os);scene.add(g);s=HOME.gp[i]={g,d,o,os};}
+    const w=h.w||1.1,hh=h.h||2.1,y=h.y!=null?h.y:h.g+.6,off=h.kind==='shop'?.07:.1,sn=Math.sin(h.ry),cs=Math.cos(h.ry);s.g.visible=true;s.g.position.set(h.x+sn*off,y+hh/2,h.z+cs*off);s.g.rotation.set(0,h.ry,0);s.d.scale.set(w*.92,hh*.96,1);s.o.scale.set(w*3.2,hh*1.9,1);s.os.visible=h.kind==='shop';if(s.os.visible)s.os.position.set(-(w/2+.75),hh*.2,.02);}
+  const now=performance.now(),pulse=.75+.25*Math.sin(now/420);if(HOME.ghm)HOME.ghm.opacity=pulse;/* the neon buzzes and now and then flickers */if(HOME.om){const fl=(Math.sin(now*.0137)>.985)?.35:1;HOME.om.color.setScalar(fl);HOME.ohm.opacity=.8*fl;}}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
@@ -22550,7 +22557,7 @@ const frustum=new THREE.Frustum(),pm=new THREE.Matrix4();let last=performance.no
 function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flickTick();lensFov();
   const dt=Math.min(.05,(now-last)/1000);last=now;
   try{skyTick(dt);}catch(e){console.warn('sky',e);}// the Sky-Diver moves before you and the camera are placed, so a rider stays fixed in the seat
-  {const busy=!started||mapOpen||!menu.hidden||!$('hdMenu').hidden||ARC.open||SG.active||INTRO.on||!$('runResult').hidden;canvas.style.cursor=busy?'':'none';const on=started&&mode==='drive'&&steerMode==='easy'&&!Bg.fly,el=$('steerInd');if(el.hidden===on)el.hidden=!on;if(on)el.lastChild.style.transform='translateX('+(mouseSteer*68).toFixed(1)+'px)';}
+  {const busy=!started||mapOpen||!menu.hidden||!$('hdMenu').hidden||ARC.open||SG.active||INTRO.on||!$('runResult').hidden;canvas.style.cursor=(typeof HOME!=='undefined'&&HOME.slotView)?'pointer':busy?'':'none';const on=started&&mode==='drive'&&steerMode==='easy'&&!Bg.fly,el=$('steerInd');if(el.hidden===on)el.hidden=!on;if(on)el.lastChild.style.transform='translateX('+(mouseSteer*68).toFixed(1)+'px)';}
   towAfter(dt);if(started&&mode==='drive'){MINE_NOW=null;if(TOW.on)towTick(dt);else if(CWR.on)cwRide(dt);else if(BWR.on)bwRide(dt);else if(SKB.on)skbRide(dt);else{swoopTick(dt);driveUpdate(dt);}if((Bg.mineT=(Bg.mineT||0)-dt)<=0){Bg.mineT=.5;if(GTC.size&&!Bg.fly)for(const v of gtNear(P.x,P.z)){const c=Math.cos(v.ry),s2=Math.sin(v.ry),po=v.portal||{x:-54.6,z:10},px=v.x+(po.x-po.dir*.6)*c+po.z*s2,pz=v.z-(po.x-po.dir*.6)*s2+po.z*c;
     if(Math.hypot(P.x-px,P.z-pz)<12&&(!Bg.mineHint||performance.now()-Bg.mineHint>20000)){Bg.mineHint=performance.now();toast((v.kind==='pyr'?'The pyramid':'The mine')+' is on foot only · press V to get out and walk in');}}}}
   else if(started){
