@@ -18258,10 +18258,15 @@ PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{cons
   K.wall(-W-.3,-W,-D,.3,0,H,L.wall);K.wall(W,W+.3,-D,.3,0,H,L.wall);K.wall(-W-.3,W+.3,-D-.3,-D,0,H,L.wall);K.wall(-W,-.55,0,.3,0,H,L.wall);K.wall(.55,W,0,.3,0,H,L.wall);box(1.1,H-2.15,.3,0,2.15,.15,L.wall);
   /* the porch light through the open door, the door itself swung in */
   K.mesh(new THREE.PlaneGeometry(1.1,2.15),new THREE.MeshBasicMaterial({color:0x2a3446}),0,1.075,.62).rotation.y=Math.PI;box(1.4,2.4,.1,0,0,.7,0x1a1612);K.solid(-.7,.7,.6,.8,3,-1);
-  {const A=1.62,d=K.mesh(new THREE.BoxGeometry(.9,2.08,.05),new THREE.MeshLambertMaterial({color:0x8a5a32}),-.58+.45*Math.cos(A),1.04,-.45*Math.sin(A));d.rotation.y=A;K.mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshLambertMaterial({color:0xc8a040}),-.58+.82*Math.cos(A)+.04,1,-.82*Math.sin(A));}
+  /* the door swung right back, flat against the wall beside the frame */{const A=Math.PI-.06,hx=-.57,hz=-.04,d=K.mesh(new THREE.BoxGeometry(.9,2.08,.04),new THREE.MeshLambertMaterial({color:0x8a5a32}),hx+.45*Math.cos(A),1.04,hz-.45*Math.sin(A));d.rotation.y=A;K.mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshLambertMaterial({color:0xc8a040}),hx+.82*Math.cos(A),1,hz-.82*Math.sin(A)-.04);}
   const wpT=homeTex(L.wp,L.wc).clone();wpT.needsUpdate=true;const wpm=new THREE.MeshLambertMaterial({map:wpT});
-  for(const k of ['B','L','R','F']){const Wd=WALLS[k],f=fr(Wd),len=Wd.w;const t=wpm.map;const m=f.M(new THREE.PlaneGeometry(len,H-.12),wpm,0,(H-.12)/2+.12,.012);m.geometry.attributes.uv.array.forEach((v,i,a)=>{a[i]=i%2?v*(H/1.6):v*(len/1.6);});m.geometry.attributes.uv.needsUpdate=true;
-    f.B(len,.12,.03,0,0,.02,0x2a1e14);f.B(len,.06,.04,0,H-.06,.02,0xf2ede2);}
+  const paper=(f,cx,w,y0,y1)=>{const m=f.M(new THREE.PlaneGeometry(w,y1-y0),wpm,cx,(y0+y1)/2,.012);m.geometry.attributes.uv.array.forEach((v,i,a)=>{a[i]=i%2?v*((y1-y0)/1.6):v*(w/1.6);});m.geometry.attributes.uv.needsUpdate=true;};
+  for(const k of ['B','L','R','F']){const Wd=WALLS[k],f=fr(Wd),len=Wd.w;
+    if(k==='F'){/* the front wall keeps its doorway: paper and skirting either side, paper over the lintel, a white frame round the opening */
+      const a=len/2-.55,b=len/2+.55;for(const sd of [-1,1]){paper(f,sd*(.55+a/2),a,.12,H);f.B(a,.12,.03,sd*(.55+a/2),0,.02,0x2a1e14);}paper(f,0,1.1,2.15,H);
+      for(const sd of [-1,1])f.B(.08,2.2,.05,sd*.59,0,.02,0xf2ede2);f.B(1.26,.08,.05,0,2.15,.02,0xf2ede2);}
+    else{paper(f,0,len,.12,H);f.B(len,.12,.03,0,0,.02,0x2a1e14);}
+    f.B(len,.06,.04,0,H-.06,.02,0xf2ede2);}
   {const ft=homeTex(L.floor,[L.fc,L.fc,L.fc]),m=K.mesh(new THREE.PlaneGeometry(2*W,D),new THREE.MeshLambertMaterial({map:ft}),0,.005,-D/2);m.rotation.x=-Math.PI/2;const s=L.floor==='terrazzo'?1.2:1.6;m.geometry.attributes.uv.array.forEach((v,i,a)=>{a[i]=i%2?v*D/s:v*2*W/s;});}
   /* the viewing axis: the picture on one wall, everything faces it */
   const V=fr(WALLS[L.scr]),VW=WALLS[L.scr].w,side=hh(5)<.5?1:-1;
