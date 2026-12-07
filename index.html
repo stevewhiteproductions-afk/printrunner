@@ -18637,7 +18637,8 @@ PKT_DEF.shop={off:[0,0],spawn:[0,-1.5,0,-1],tint:['#000',0],hello:()=>{const S=H
   /* the counter and the shopkeeper, front right */
   {const cx=W-1.25,cz=-2.2;box(1.9,1,.7,cx,0,cz,0x5a3e28);box(2,.06,.8,cx,1,cz,0x2a2a2a);box(.42,.3,.36,cx+.3,1.06,cz,0x8a8a92);box(.4,.12,.3,cx+.3,1.36,cz-.05,0x5a5a62);put('b',.38,.02,.24,cx+.3,1.44,cz-.04,0x1e1e1e);
     K.solid(cx-.95,cx+.95,cz-.35,cz+.35,1.06);try{const f=K.fig(cx,0,cz-.75,0,{shirt:T.k,pants:0x2a2a2a});HOME.keeper=f;}catch(e){}}
-  shelfRun(-1,-D+.4,-1.2);shelfRun(1,-D+.4,-3.2);
+  const hasSlot=(hash2(sd,95)<.5||window.__slotAll)&&!['barber','books','fountain'].includes(T.c);
+  if(hasSlot){shelfRun(-1,-D+.4,-5.35);shelfRun(-1,-3.85,-1.2);}else shelfRun(-1,-D+.4,-1.2);shelfRun(1,-D+.4,-3.2);
   /* the back wall: stock to the ceiling unless the centrepiece needs it */
   const backWall=!['tvwall','tanks','music','clocks','barber'].includes(center);if(backWall){box(2*W-1.4,2.4,.5,0,0,-D+.25,0x5a3e28);const t2=gt.clone();t2.needsUpdate=true;t2.repeat.set((2*W-1.6)/2.6,1);K.mesh(new THREE.PlaneGeometry(2*W-1.6,2.25),new THREE.MeshLambertMaterial({map:t2}),0,1.25,-D+.51);K.solid(-W+.7,W-.7,-D,-D+.5,2.4);}
   const A=[];const AN=f=>A.push(f);
@@ -18709,7 +18710,7 @@ PKT_DEF.shop={off:[0,0],spawn:[0,-1.5,0,-1],tint:['#000',0],hello:()=>{const S=H
     const pds=[];for(let i=0;i<3;i++){const x=-1.5+i*1.5;box(.5,1.4,.3,x,0,cz-1,0x5a3a22);const p=new THREE.Group();p.position.set(x,1.25,cz-.84);K.G.add(p);const r2=new THREE.Mesh(new THREE.BoxGeometry(.015,.8,.01),new THREE.MeshLambertMaterial({color:0xc8a040}));r2.position.y=-.4;p.add(r2);const b2=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.02,14),new THREE.MeshLambertMaterial({color:0xc8a040}));b2.rotation.x=Math.PI/2;b2.position.y=-.8;p.add(b2);pds.push(p);K.solid(x-.25,x+.25,cz-1.15,cz-.85,1.4);}
     AN(t=>{pds.forEach((p,i)=>p.rotation.z=Math.sin(t*(2.6+i*.4))*.22);});
     /* the cuckoo */box(.6,.7,.3,W-.8,1.8,-D+.15,0x5a3a22);put('b',.7,.08,.4,W-.8,2.5,-D+.2,0x3a2414,0,0,.5);const bird=K.mesh(new THREE.SphereGeometry(.07,8,6),0xc8a040,W-.8,2.25,-D+.2);AN(t=>{const ph=t%20;bird.position.z=-D+.2+(ph<1.6?Math.sin(ph/1.6*Math.PI)*.25:0);});}
-  HOME.slot=null;if(hash2(sd,95)<.4||window.__slotAll){try{slotBuild(K,-W+.42,-.78,Math.PI/2);}catch(e){console.warn('slot',e);}}
+  HOME.slot=null;if(hasSlot){try{slotBuild(K,-W+.42,-4.6,Math.PI/2);}catch(e){console.warn('slot',e);}}
   for(const f of A)K.anim(f);
   /* shopkeeper idles: weight from foot to foot */
   let town='this town';try{const nm=placeName(S.h.x,S.h.z);if(nm)town=String(nm).toLowerCase().replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toUpperCase());}catch(e){}
