@@ -18457,6 +18457,50 @@ function shopGoods(kind,pal,seed){const key='g'+kind+seed;HOME.tc=HOME.tc||{};if
       else if(kind==='camera'){w=30;g.fillStyle='#1e1e1e';g.fillRect(x,yb-20,w,18);g.fillStyle='#c8c8c8';g.fillRect(x,yb-20,w,5);g.fillStyle='#3a3a3a';g.beginPath();g.arc(x+w/2,yb-10,7,0,7);g.fill();g.fillStyle='#8ab0d8';g.beginPath();g.arc(x+w/2,yb-10,3.5,0,7);g.fill();}
       x+=w+2+R()*3;}}
   const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;HOME.tc[key]=t;return t;}
+
+/* ---- what the shopkeeper tells you: the local history of wherever you are, as remembered by someone who has been behind this counter too long ---- */
+function shopTrivia(town,T,used){const R=a=>a[(Math.random()*a.length)|0],Y=()=>1850+((Math.random()*130)|0),N=()=>[3,7,11,12,19,40,44,212,1300][(Math.random()*9)|0];
+  const P=()=>R(['old Mrs. Pettibone','Doc Varga','the Lindqvist twins','a man named Gerald','Father Okonkwo','the first mayor','Hattie Crane','a traveling salesman called Mr. Sunday','Judge Whitlow','Big Lou']);
+  const A=()=>R(['goat','heron','tortoise','retired racehorse','very old cat','parrot named Admiral','mule','peacock']);
+  const O=()=>R(['bell','piano','church organ','anchor','statue of a man nobody can name','second water tower','school bus','grandfather clock','rowboat']);
+  const t=town;const L=[
+    `Nobody in ${t} owns a ladder. It's not a law. We just all agreed, back in ${Y()}.`,
+    `The mayor of ${t} is a ${A()}. Third term. Hasn't vetoed a thing.`,
+    `Every Thursday the streetlights in ${t} hum the same note. B flat. Nobody's checked why.`,
+    `${t} was founded by ${P()}, who was looking for somewhere else entirely and refused to admit it.`,
+    `There's a ${O()} buried under Main Street. We know exactly where. We don't dig there.`,
+    `In ${Y()} it rained buttons on ${t} for eleven minutes. I've still got a jar of them in the back.`,
+    `The town clock runs ${N()} minutes slow on purpose. Gives everybody a head start.`,
+    `We had a twin town once. It just stopped answering letters in ${Y()}. Still send a card at Christmas.`,
+    `Folks here don't say goodbye. We say "mind the hill." There isn't a hill. Say it anyway.`,
+    `If you see a green car parked facing the wrong way, don't knock on the window. Just keep walking.`,
+    `The sign says population ${N()*37}. It's said that for sixty years. Births, deaths, doesn't budge.`,
+    `The founder's statue turns a little every year. It's facing the bakery now. Last year it was the bank.`,
+    `${P()} won the ${t} pie contest ${N()} years running. Nobody has ever seen her eat.`,
+    `Our high school team is the Fighting Spoons. Undefeated. We've never played a game.`,
+    `Back in ${Y()} a whole streetcar went down the drain on Main. You can hear the bell when it rains.`,
+    `There's a door in the back of this shop I've never opened. Came with the lease. It's warm.`,
+    `${t} is exactly ${N()} miles from everywhere. I measured it myself. Took a while.`,
+    `The river ran the other way until ${Y()}. Then the Grange voted.`,
+    `This building was a funeral parlor before it was a shop. Some nights it forgets which.`,
+    `We don't have a dentist in ${t}. Had one once. Didn't care for it.`,
+    `Every house in ${t} has one window painted shut. You never find out which one till you try.`,
+    `The first telephone in ${t} could only call one number. Still rings sometimes. We let it.`,
+    `There's a ${A()} living in the water tower. Pays rent, too. Cash.`,
+    `${P()} left ${t} in ${Y()} to buy cigarettes. Came back forty years later with the same pack.`,
+    `We get the sunset about four minutes late here. Something to do with the hills, or the people.`,
+    `If you hear bells at night that's just the ${O()}. Ignore it. It likes attention.`,
+    `Nobody's allowed to whistle on the bridge. Last fella who did, the bridge whistled back.`,
+    `${t} has two cemeteries. One for people, one for promises. The second one's bigger.`,
+    `The library fines are paid in jokes. They've got a ledger. Some folks owe hundreds.`,
+    `Every spring the fog comes in for exactly one day and leaves a few things behind. Last year: a tuba.`,
+    `They tried to put a highway through ${t} in ${Y()}. The surveyors all got lost. Every one.`,
+    `My grandfather sold umbrellas in ${t}. It has never once rained on a Tuesday. Not once. He went broke anyway.`];
+  const S={train:[`That train's been running since ${Y()}. I've never wound it. Nobody has.`],records:[`The record on that turntable hasn't been changed since ${Y()}. Still sounds new. That's the problem.`],
+    barber:[`I cut ${P()}'s hair every week. He's been bald since ${Y()}. We don't talk about it.`],clocks:[`None of these clocks agree. Neither does the town. Pick one you like.`],tvwall:[`Channel 9 only shows ${t}. Live. From above. Nobody knows where they put the camera.`],
+    tanks:[`That big fish in the middle remembers the flood of ${Y()}. Don't ask him about it.`],cakes:[`The wedding cake's been in the window ${N()} years. Bride never came. Groom still checks.`],books:[`There's a book in here about ${t}. It's a little ahead of us. Don't read the last chapter.`],
+    arcade:[`High score on the pinball's held by somebody called "MOM". Nobody knows whose.`],fountain:[`Order the cherry phosphate. Nobody has since ${Y()}. It's been waiting.`],antique:[`Everything in here came from ${t} attics. Some of it came back on its own.`],music:[`That piano plays itself at night. Mostly hymns. Sometimes things that haven't been written yet.`]}[T.c]||[];
+  const pool=L.concat(S,S);let line,k=0;do{line=R(pool);k++;}while(used.has(line)&&k<20);used.add(line);return line;}
 PKT_DEF.shop={off:[0,0],spawn:[0,-1.5,0,-1],tint:['#000',0],hello:()=>{const S=HOME.shop;return S?S.T.n.toLowerCase().replace(/(^|[\s&])(\S)/g,(a,b,c)=>b+c.toUpperCase()).replace('Tv','TV').replace('St ','St. ')+' · open · walk back out the door to leave':'';},build(K){
   const S=HOME.shop;if(!S)return;const T=S.T,sd=S.h.seed,hh=a=>hash2(sd,a),W=3.8,D=9.5,H=3.3;
   const box=K.box,put=K.put;const SOL=[],_sol=K.solid;K.solid=(x0,x1,z0,z1,top,bot)=>{SOL.push([x0,x1,z0,z1,top]);_sol(x0,x1,z0,z1,top,bot);};
@@ -18555,7 +18599,11 @@ PKT_DEF.shop={off:[0,0],spawn:[0,-1.5,0,-1],tint:['#000',0],hello:()=>{const S=H
     /* the cuckoo */box(.6,.7,.3,W-.8,1.8,-D+.15,0x5a3a22);put('b',.7,.08,.4,W-.8,2.5,-D+.2,0x3a2414,0,0,.5);const bird=K.mesh(new THREE.SphereGeometry(.07,8,6),0xc8a040,W-.8,2.25,-D+.2);AN(t=>{const ph=t%20;bird.position.z=-D+.2+(ph<1.6?Math.sin(ph/1.6*Math.PI)*.25:0);});}
   for(const f of A)K.anim(f);
   /* shopkeeper idles: weight from foot to foot */
-  K.anim(t=>{const f=HOME.keeper;if(f)f.rotation.y=Math.sin(t*.4)*.35;});
+  let town='this town';try{const nm=placeName(S.h.x,S.h.z);if(nm)town=String(nm).toLowerCase().replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toUpperCase());}catch(e){}
+  const used=new Set(),said={t:-99,n:0};
+  K.anim(t=>{const f=HOME.keeper;if(f)f.rotation.y=Math.sin(t*.4)*.35;
+    /* the first word when you've had a look round; another whenever you come up to the counter */let near=false;try{const q=ffL(PKT.PK,P.x,P.z);near=Math.hypot(q[0]-(W-1.25),q[1]-(-2.6))<2.4;}catch(e){}
+    if((said.n===0&&t>3.5)||(said.n>0&&near&&t-said.t>13)){said.t=t;said.n++;try{rideSay('"'+shopTrivia(town,T,used)+'" · the shopkeeper');}catch(e){}}});
   K.zone(-.65,.65,.05,1,()=>{pktBack('Back on the street');try{const h=S.h,s=Math.sin(h.ry),c=Math.cos(h.ry);P.yaw=Math.atan2(-s,-c);P.pitch=0;}catch(e){}});}};
 /* the green doors: a lit panel and a soft halo on every door you can walk through, for the doors near you */
 function doorGlow(){if(!HOME.gp){HOME.gp=[];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(120,255,140,.9)');r.addColorStop(.45,'rgba(60,230,100,.35)');r.addColorStop(1,'rgba(40,200,80,0)');g.fillStyle=r;g.fillRect(0,0,64,64);HOME.gtex=new THREE.CanvasTexture(c);
