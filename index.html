@@ -18500,7 +18500,21 @@ function shopTrivia(town,T,used){const R=a=>a[(Math.random()*a.length)|0],Y=()=>
     barber:[`I cut ${P()}'s hair every week. He's been bald since ${Y()}. We don't talk about it.`],clocks:[`None of these clocks agree. Neither does the town. Pick one you like.`],tvwall:[`Channel 9 only shows ${t}. Live. From above. Nobody knows where they put the camera.`],
     tanks:[`That big fish in the middle remembers the flood of ${Y()}. Don't ask him about it.`],cakes:[`The wedding cake's been in the window ${N()} years. Bride never came. Groom still checks.`],books:[`There's a book in here about ${t}. It's a little ahead of us. Don't read the last chapter.`],
     arcade:[`High score on the pinball's held by somebody called "MOM". Nobody knows whose.`],fountain:[`Order the cherry phosphate. Nobody has since ${Y()}. It's been waiting.`],antique:[`Everything in here came from ${t} attics. Some of it came back on its own.`],music:[`That piano plays itself at night. Mostly hymns. Sometimes things that haven't been written yet.`]}[T.c]||[];
-  const pool=L.concat(S,S);let line,k=0;do{line=R(pool);k++;}while(used.has(line)&&k<20);used.add(line);return line;}
+  /* and now and then, a nudge toward something real out there */
+  const H=[`There's a soda falls up in the hills. Folks say if you dig behind the old statues, there's a hole that goes right through to the other side. Of everything.`,
+    `My cousin swears there's a bunker out past the edge of the map with a roller coaster in it. Made of erector set. Says you just press F4 and you're standing on the platform.`,
+    `In that bunker there's a hangar with a glass jet. You fix the gears and it takes you outside. Outside of what, he wouldn't say.`,
+    `There's a ghost town with a church, and in the church there's a reel of film nobody's supposed to have. A studio would pay a hundred and fifty grand for it. If you found it. Which you won't.`,
+    `If your car ever gets bored of the road, hit the space bar. It's got more in it than you'd think.`,
+    `See the green doors around town? Every one of them's open. The houses with the green doors, the families are always out. Always.`,
+    `There's a film exchange in every big city. They'll pay you to run prints out to the drive-ins. Bonus if you beat dusk.`,
+    `Somebody's got a cat in every house in this town. Nobody's ever seen one leave.`,
+    `Under the floor of the world it's blue, and you can see the bottoms of the tunnels hanging down like roots. Don't ask me how I know.`,
+    `When you fly under the world, E takes you up toward the floor. Q takes you deeper. I wouldn't go deeper.`,
+    `If your stomach starts talking, the soda fountains and diners will see you right. Hunger's no way to drive.`,
+    `There's a mall somewhere that sells everything. Even things you didn't know you'd lost.`,
+    `If you get stuck in the car, R gets you loose. Nobody tells you that. I just did.`];
+  const pool=L.concat(S,S,Math.random()<.5?H:[]);let line,k=0;do{line=R(pool);k++;}while(used.has(line)&&k<20);used.add(line);return line;}
 PKT_DEF.shop={off:[0,0],spawn:[0,-1.5,0,-1],tint:['#000',0],hello:()=>{const S=HOME.shop;return S?S.T.n.toLowerCase().replace(/(^|[\s&])(\S)/g,(a,b,c)=>b+c.toUpperCase()).replace('Tv','TV').replace('St ','St. ')+' · open · walk back out the door to leave':'';},build(K){
   const S=HOME.shop;if(!S)return;const T=S.T,sd=S.h.seed,hh=a=>hash2(sd,a),W=3.8,D=9.5,H=3.3;
   const box=K.box,put=K.put;const SOL=[],_sol=K.solid;K.solid=(x0,x1,z0,z1,top,bot)=>{SOL.push([x0,x1,z0,z1,top]);_sol(x0,x1,z0,z1,top,bot);};
