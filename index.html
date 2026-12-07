@@ -18180,13 +18180,15 @@ const HOME_LAY=[
   {scr:'R',tv:0,W:3.5,D:6.8,wall:0x2a3a5a,wp:'diamond',wc:[0x2a3a5a,0x22304a,0xd4a017],floor:'carpet',fc:0x2a6a6a,rug:0xe8e0d0,sofa:0xd4a017,chair:'egg',cc:0xece2c8,lamp:'tripod',ac:0xd4a017,A:'cred',Bw:'fire',sput:0},
   {scr:'B',tv:0,W:3.4,D:7.0,wall:0xa8a49a,wp:'stone',wc:[0xa8a49a,0x8a867c,0xc4c0b4],floor:'wood',fc:0x5a3a22,rug:0x7a8a3a,sofa:0x6a3a22,chair:'womb',cc:0xd4a017,lamp:'arc',ac:0x2a2a2a,A:'fire',Bw:'window',sput:0}];
 /* the houses register their front doors as their chunks build: a coarse grid of door spots */
-function homeReg(X,Z,g,ry,seed){const c=Math.cos(ry),s=Math.sin(ry),dx=X+(-.8)*c+3.53*s,dz=Z-(-.8)*s+3.53*c,k=Math.floor(dx/64)+','+Math.floor(dz/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);
+/* a door the hillside has swallowed (ground out front well above the step) doesn't get lit */
+function doorBuried(x,z,g,ry){try{const s=Math.sin(ry),c=Math.cos(ry);for(const k of [1.5,2.6]){sample(x+s*k,z+c*k);if(S_h>g+1.1)return true;}}catch(e){}return false;}
+function homeReg(X,Z,g,ry,seed){const c=Math.cos(ry),s=Math.sin(ry),dx=X+(-.8)*c+3.53*s,dz=Z-(-.8)*s+3.53*c,_bur=doorBuried(dx,dz,g,ry),k=Math.floor(dx/64)+','+Math.floor(dz/64);if(_bur)return;let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);
   for(const h of L)if(Math.abs(h.x-dx)<.5&&Math.abs(h.z-dz)<.5)return;L.push({x:dx,z:dz,g,ry,seed,kind:'home',y:g+.6,w:1.1,h:2.1});}
 function homeNear(x,z,r){const out=[],i0=Math.floor((x-r)/64),i1=Math.floor((x+r)/64),j0=Math.floor((z-r)/64),j1=Math.floor((z+r)/64);for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const L=HOME.grid.get(i+','+j);if(L)for(const h of L)if(Math.abs(h.x-x)<r&&Math.abs(h.z-z)<r)out.push(h);}return out;}
 /* walking up onto the porch and into the door */
 function homeDoors(){if(PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool||THR.on)return false;
-  for(const h of homeNear(P.x,P.z,4)){if(Math.abs(P.y-h.g)>1.6)continue;const c=Math.cos(h.ry),s=Math.sin(h.ry),dx=P.x-h.x,dz=P.z-h.z,lx=dx*c-dz*s,lz=dx*s+dz*c;
-    if(Math.abs(lx)<.7&&lz>.6&&lz<1.7){if(h.kind==='shop')shopGo(h);else homeGo(h);return true;}}return false;}
+  for(const h of homeNear(P.x,P.z,4)){if(Math.abs(P.y-h.g)>2.2)continue;const c=Math.cos(h.ry),s=Math.sin(h.ry),dx=P.x-h.x,dz=P.z-h.z,lx=dx*c-dz*s,lz=dx*s+dz*c;
+    if(Math.abs(lx)<(h.w||1.1)/2+.55&&lz>.25&&lz<1.8){if(h.kind==='shop')shopGo(h);else homeGo(h);return true;}}return false;}
 function homeGo(h){const lay=(hash2(h.seed,71)*HOME_LAY.length)|0,L=HOME_LAY[lay],fam=HOME_NAMES[(hash2(h.seed,73)*HOME_NAMES.length)|0];
   const c=Math.cos(h.ry),s=Math.sin(h.ry),bx=h.x+s*3.6,bz=h.z+c*3.6;HOME.cur={h,lay,L,fam};
   pktEnter('home',{x:h.x,z:h.z,ry:h.ry,g:h.g},[bx,bz,h.g+.15]);}
@@ -18435,7 +18437,7 @@ const SHOP_T=[
   {n:'DOWNBEAT MUSIC',w:0x3a2a3a,fl:'wood',fc:[0x5a3a22],g:'record',pal:['#c8a04a','#8a2a2a','#1e1e1e','#d8c8a8'],c:'music',k:0xc8a04a},
   {n:'TICK TOCK CLOCKS',w:0x4a3a2a,fl:'wood',fc:[0x4a2e1a],g:'jar',pal:['#c8a04a','#8a6a40','#d8c8a8','#5a3a22'],c:'clocks',k:0xc8a04a}];
 /* where the doors are */
-function shopReg(x,z,g,ry,seed,y,w,h){const k=Math.floor(x/64)+','+Math.floor(z/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);for(const q of L)if(Math.abs(q.x-x)<.5&&Math.abs(q.z-z)<.5)return;L.push({x,z,g,ry,seed,kind:'shop',y:y==null?g:y,w:w||1,h:h||2.4});}
+function shopReg(x,z,g,ry,seed,y,w,h){if(doorBuried(x,z,g,ry))return;const k=Math.floor(x/64)+','+Math.floor(z/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);for(const q of L)if(Math.abs(q.x-x)<.5&&Math.abs(q.z-z)<.5)return;L.push({x,z,g,ry,seed,kind:'shop',y:y==null?g:y,w:w||1,h:h||2.4});}
 function shopGo(h){const t=(hash2(h.seed,91)*SHOP_T.length)|0,T=SHOP_T[t];const c=Math.cos(h.ry),s=Math.sin(h.ry);HOME.shop={h,t,T};
   pktEnter('shop',{x:h.x,z:h.z,ry:h.ry,g:h.g},[h.x+s*2.6,h.z+c*2.6,h.g+.15]);}
 /* the stock on the shelves: rows of the shop's goods drawn on a canvas */
