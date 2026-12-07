@@ -2368,7 +2368,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
      B(0,y0+h,0,w+.9,3.4,d+.7,roof,IG);B(-.6,y0+h-.6,d*.2,4.4,2.9,w*.7,roof,IG,Math.PI/2);
      B(w/2-.3,y0-.3,d/2-.3,1.35,h+1.6,1.35,acc,IC);B(w/2-.3,y0+h/2-.1,d/2-.3,1.42,.25,1.42,TR,IC);B(w/2-.3,y0+h+1.25,d/2-.3,1.7,3.6,1.7,roof,ICo);B(w/2-.3,y0+h+4.8,d/2-.3,.12,.7,.12,[.2,.2,.2]);
      B(-.8,g+.1,d/2+1.1,w*.72,.55,2.2,[.86,.85,.8]);B(-.8,y0+2.7,d/2+1.15,w*.78,.2,2.5,roof);
-     for(const px of [-.8-w*.34,-.8,-.8+w*.34])B(px,y0,d/2+2.1,.2,2.7,.2,TR);B(-.8,y0+.75,d/2+2.1,w*.7,.1,.1,TR);
+     for(const px of [-.8-w*.34,-.8-.75,-.8+.75,-.8+w*.34])B(px,y0,d/2+2.1,.2,2.7,.2,TR);for(const sd of [-1,1])B(-.8+sd*(.75+w*.34)/2,y0+.75,d/2+2.1,w*.34-.75,.1,.1,TR);/* steps up to the porch, and the porch floor you stand on */B(-.8,g,d/2+2.45,1.4,.33,.5,[.78,.77,.72]);aabb(T,-.8-w*.36,-.8+w*.36,d/2,d/2+2.2,g+.65);aabb(T,-1.5,-.1,d/2+2.2,d/2+2.7,g+.33);
      B(-.8,y0,d/2+.03,1.1,2.1,.1,[.36,.2,.14]);B(-w/2+1,y0+h,-d/4,.7,3.4,.7,[.55,.28,.22]);
      const wins=[[-2.6,1.1,d/2],[-2.5,4.1,d/2],[-.7,4.1,d/2]];let k=0;
      for(const [lx,yy,lz] of wins){B(lx,y0+yy-.1,lz+.02,1.1,1.6,.08,TR);win(B,lit(k++),lx,y0+yy,lz+.06,.85,1.35,.08);}
@@ -18258,7 +18258,7 @@ PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{cons
   K.wall(-W-.3,-W,-D,.3,0,H,L.wall);K.wall(W,W+.3,-D,.3,0,H,L.wall);K.wall(-W-.3,W+.3,-D-.3,-D,0,H,L.wall);K.wall(-W,-.55,0,.3,0,H,L.wall);K.wall(.55,W,0,.3,0,H,L.wall);box(1.1,H-2.15,.3,0,2.15,.15,L.wall);
   /* the porch light through the open door, the door itself swung in */
   K.mesh(new THREE.PlaneGeometry(1.1,2.15),new THREE.MeshBasicMaterial({color:0x2a3446}),0,1.075,.62).rotation.y=Math.PI;box(1.4,2.4,.1,0,0,.7,0x1a1612);K.solid(-.7,.7,.6,.8,3,-1);
-  {const d=K.mesh(new THREE.BoxGeometry(.9,2.08,.05),new THREE.MeshLambertMaterial({color:0x8a5a32}),-.55+.45*Math.cos(1.2),1.04,-.45*Math.sin(1.2));d.rotation.y=1.2;K.mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshLambertMaterial({color:0xc8a040}),-.55+.82*Math.cos(1.2),1,-.82*Math.sin(1.2)-.04);}
+  {const A=1.62,d=K.mesh(new THREE.BoxGeometry(.9,2.08,.05),new THREE.MeshLambertMaterial({color:0x8a5a32}),-.58+.45*Math.cos(A),1.04,-.45*Math.sin(A));d.rotation.y=A;K.mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshLambertMaterial({color:0xc8a040}),-.58+.82*Math.cos(A)+.04,1,-.82*Math.sin(A));}
   const wpT=homeTex(L.wp,L.wc).clone();wpT.needsUpdate=true;const wpm=new THREE.MeshLambertMaterial({map:wpT});
   for(const k of ['B','L','R','F']){const Wd=WALLS[k],f=fr(Wd),len=Wd.w;const t=wpm.map;const m=f.M(new THREE.PlaneGeometry(len,H-.12),wpm,0,(H-.12)/2+.12,.012);m.geometry.attributes.uv.array.forEach((v,i,a)=>{a[i]=i%2?v*(H/1.6):v*(len/1.6);});m.geometry.attributes.uv.needsUpdate=true;
     f.B(len,.12,.03,0,0,.02,0x2a1e14);f.B(len,.06,.04,0,H-.06,.02,0xf2ede2);}
@@ -18311,9 +18311,9 @@ PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{cons
       F2.dust={pts,sd2,ax,ay:lens[1],az,dx,dy,dz,sw,sh,lat};}}
   else{/* the TV console: walnut cabinet on hairpin legs, the tube in a rounded bezel, dials, a speaker grille, rabbit ears */
     const z=.55,c=0x5a3418;V.B(1.4,.62,.5,0,.28,z,c);for(const lx of [-.62,.62])for(const lz of [-.18,.18])V.P('c',.025,.28,.025,lx,.14,z+lz,0x1a1a1a);
-    V.B(.86,.56,.03,-.2,.31,z-.26,0x1e1e1e);V.B(.42,.52,.02,.45,.33,z-.255,0xb8a888);for(let k=0;k<9;k++)V.B(.38,.012,.025,.45,.36+k*.05,z-.26,0x8a7a60);
-    const m=V.M(new THREE.PlaneGeometry(.72,.52),HOME.mat,-.2,.59,z-.285,0);m.rotation.y+=0;F2.scr=m;HOME.mat.uniforms.asp.value=1.333;
-    for(const k of [0,1])V.P('c',.06,.03,.06,.66,.72-k*.12,z-.27,0xc8a040,0,Math.PI/2);V.P('s',.12,.08,.1,-.2,.92,z,0x1a1a1a);for(const s of [-1,1])V.P('c',.008,.65,.008,-.2+s*.16,1.2,z,0xd0d0d0,0,0,s*.45);
+    V.B(.86,.56,.03,-.2,.31,z+.26,0x1e1e1e);V.B(.42,.52,.02,.45,.33,z+.255,0xb8a888);for(let k=0;k<9;k++)V.B(.38,.012,.025,.45,.36+k*.05,z+.26,0x8a7a60);
+    const m=V.M(new THREE.PlaneGeometry(.72,.52),HOME.mat,-.2,.59,z+.28,0);m.rotation.y+=0;F2.scr=m;HOME.mat.uniforms.asp.value=1.333;
+    for(const k of [0,1])V.P('c',.06,.03,.06,.66,.72-k*.12,z+.27,0xc8a040,0,Math.PI/2);V.P('s',.12,.08,.1,-.2,.92,z,0x1a1a1a);for(const s of [-1,1])V.P('c',.008,.65,.008,-.2+s*.16,1.2,z,0xd0d0d0,0,0,s*.45);
     /* the glow it throws into the room */
     {const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{try{return sfMistTex();}catch(e){return null;}})(),color:0x8ab0ff,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false}));const [x,zz]=V.at(-.2,z+.4);sp.position.set(x,.7,zz);sp.scale.set(2.4,1.6,1);K.G.add(sp);F2.glow=sp;}
     V.S(-.72,.72,z-.27,z+.27,.9);
