@@ -10674,7 +10674,7 @@ function sfMistTex(){return SF.mats.mist||(SF.mats.mist=prqCanvas(64,64,(g,w,h)=
 /* a surface sheet from a function: fn(u,v) -> [x,y,z], with uv */
 function sfSheet(nu,nv,fn,uvs){const pos=[],uv=[],idx=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,p=fn(u,v);pos.push(p[0],p[1],p[2]);uv.push(u*uvs[0],v*uvs[1]);}
   for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;idx.push(a,c,b,b,c,d);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;}
-function sfBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='sf')BIGSOL.splice(i,1);
+function sfBuild(F,group,X0,Z0,blds,ck){const _pre=new Set(group.children);for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='sf')BIGSOL.splice(i,1);
   const G=new THREE.Group();G.position.set(F.x-X0,F.g,F.z-Z0);group.add(G);const Mg=prqMerger(),Bx=Mg.box,Pt=Mg.put,Cy=Mg.cyl,anim=[];
   const sol=(x0,x1,z0,z1,top,bot)=>{const o={x0:F.x+x0,x1:F.x+x1,z0:F.z+z0,z1:F.z+z1,top:F.g+top,src:'sf'};if(bot!==undefined)o.bot=F.g+bot;blds.push(o);bigSolid(o);};
   const mesh=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.frustumCulled=false;G.add(m);return m;};
@@ -10806,9 +10806,14 @@ function sfBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BI
   try{boatBuild(F,G,Bx,Pt,mesh,sol,sign,anim);}catch(e){console.warn('steamboat',e);}
   try{manBuild(F,G,Bx,Pt,mesh,anim);}catch(e){console.warn('mountain men',e);}
   const mm=Mg.mesh();if(mm){mm.frustumCulled=false;G.add(mm);}G.traverse(o=>{o.frustumCulled=false;});
-  return SF.B={F,G,grp:group,ck,anim};}
+  /* distance culling: the site is ~500 little pieces; small ones vanish at range (layers mask, so anims that toggle .visible are untouched) */
+  const lod=[],_v=new THREE.Vector3();group.updateMatrixWorld(true);for(const c of group.children){if(_pre.has(c))continue;c.traverse(o=>{if(!(o.isMesh||o.isLine||o.isSprite)||o.isInstancedMesh||!o.geometry)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();if(!g.boundingSphere)return;o.getWorldScale(_v);const R=g.boundingSphere.radius*Math.max(_v.x,_v.y,_v.z);if(R>=15)return;lod.push({o,R2:(R<1?60:R<4?170:480)**2,m:o.layers.mask,off:false});});}
+  return SF.B={F,G,grp:group,ck,anim,lod,li:0};}
+function sfLod(B){const L=B.lod;if(!L||!L.length)return;const cp=camera.position,n=Math.min(L.length,60);for(let k=0;k<n;k++){const e=L[B.li=(B.li+1)%L.length],o=e.o,me=o.matrixWorld.elements,dx=me[12]-cp.x,dy=me[13]-cp.y,dz=me[14]-cp.z,far=dx*dx+dy*dy+dz*dz>e.R2;
+  if(far!==e.off){if(far){e.m=o.layers.mask;o.layers.mask=0;}else o.layers.mask=e.m;e.off=far;}}}
 function sfTick(dt){const B=SF.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch||ch.group!==B.grp){SF.B=null;return;}const F=B.F,lx=P.x-F.x,lz=P.z-F.z,d=Math.hypot(lx,lz);const t=performance.now()*.001;
   if(d<1400)for(const f of B.anim)f(t,Math.min(dt,.1));
+  try{sfLod(B);}catch(e){}
   if(!PKT.on&&started&&!SF.told&&d<300){SF.told=1;rideSay('SODA FALLS · POPTASTIC! The visitor centre runs the automated tour of the works.');}
   if(!PKT.on&&started&&mode==='walk'&&SF.door&&performance.now()>PKT.cool){const [dx,dz]=SF.door;if(Math.abs(lx-dx)<1.5&&lz>dz-.9&&lz<dz+.3&&Math.abs(P.y-(F.g+(SF.dy||3)))<2){pktEnter('soda',{x:F.x+dx,z:F.z+dz-5,ry:0,g:F.g+3},[F.x+dx,F.z+dz+4,F.g+(SF.dy||3)+.15]);}}}
 /* ---- the neon: a wobbly pop-art blob (thick black outline, offset shadow, Ben-Day dots), 'Soda Falls' in swirly pink neon script,
@@ -18093,12 +18098,12 @@ function undMake(S){const G=new THREE.Group(),y=groundAt(S.x,S.z,1e5);if(!isFini
   const hole=new THREE.Mesh(new THREE.CircleGeometry(6,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));hole.position.y=.08;G.add(hole);
   /* the torn edge: shards of missing-texture checker, magenta and black, sticking up at angles */const ck=prqCanvas(32,32,(g,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=(i+j)%2?'#ff00ff':'#000000';g.fillRect(i*8,j*8,8,8);}});ck.magFilter=THREE.NearestFilter;
   const cm=new THREE.MeshBasicMaterial({map:ck,side:THREE.DoubleSide});for(let k=0;k<26;k++){const a=k/26*Math.PI*2+hash2(k,3)*.2,r=5.6+hash2(k,5)*.9,t=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-.9,0,0),new THREE.Vector3(.9,0,0),new THREE.Vector3((hash2(k,7)-.5),.4+hash2(k,9)*1.2,0)]),cm);t.geometry.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,.5,1],2));t.position.set(Math.cos(a)*r,.05,Math.sin(a)*r);t.rotation.y=-a+Math.PI/2;t.rotation.x=(hash2(k,11)-.5)*.8;G.add(t);}
-  /* polygons drifting up out of it, and a faint green glow */const NT=40,tm=new THREE.InstancedMesh(new THREE.TetrahedronGeometry(.35),new THREE.MeshBasicMaterial({color:0x3aff8a,transparent:true,opacity:.75,wireframe:true}),NT),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),one=new THREE.Vector3(1,1,1),pr=[];for(let i=0;i<NT;i++)pr.push({a:Math.random()*6.28,r:Math.random()*5,y:Math.random()*10,v:.6+Math.random()*1.4});tm.frustumCulled=false;G.add(tm);
+  /* polygons drifting up out of it, and a faint green glow */const NT=40,tm=new THREE.InstancedMesh(new THREE.TetrahedronGeometry(.35),new THREE.MeshBasicMaterial({color:0x3aff8a,transparent:true,opacity:.75,wireframe:true}),NT),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),one=new THREE.Vector3(1,1,1),pv=new THREE.Vector3(),sv=new THREE.Vector3(),pr=[];for(let i=0;i<NT;i++)pr.push({a:Math.random()*6.28,r:Math.random()*5,y:Math.random()*10,v:.6+Math.random()*1.4});tm.frustumCulled=false;G.add(tm);
   const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:sfMistTex(),color:0x3aff8a,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.set(18,8,1);gl.position.y=2;G.add(gl);
   /* the underside: a bright disc you can see from below, and a shaft of light down into the dark */const ud=new THREE.Mesh(new THREE.CircleGeometry(6.4,40).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:0xc8ffe0}));ud.position.y=-.6;G.add(ud);
   const sh=new THREE.Mesh(new THREE.CylinderGeometry(6,22,160,24,1,true),new THREE.MeshBasicMaterial({color:0x8affc0,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));sh.position.y=-81;G.add(sh);
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.9),prqSign(['DO NOT DIG HERE','(SOMEBODY DID)'],260,96,'#f2efe6','#c8281e',{edge:0}));sg.position.set(8.5,1.4,0);sg.rotation.set(0,-1.3,.12);G.add(sg);const post=new THREE.Mesh(new THREE.BoxGeometry(.1,1.6,.1),new THREE.MeshLambertMaterial({color:0x6a4a2a}));post.position.set(8.5,.6,0);post.rotation.z=.12;G.add(post);
-  G.userData.tick=(t,dt)=>{for(let i=0;i<NT;i++){const p=pr[i];p.y+=p.v*dt;if(p.y>12)p.y=0;e.set(t+i,t*.7+i,0);q.setFromEuler(e);const s=1-p.y/12;tm.setMatrixAt(i,m4.compose(new THREE.Vector3(Math.cos(p.a+t*.2)*p.r,p.y,Math.sin(p.a+t*.2)*p.r),q,one.clone().multiplyScalar(s)));}tm.instanceMatrix.needsUpdate=true;gl.material.opacity=.25+.12*Math.sin(t*3);};
+  G.userData.tick=(t,dt)=>{for(let i=0;i<NT;i++){const p=pr[i];p.y+=p.v*dt;if(p.y>12)p.y=0;e.set(t+i,t*.7+i,0);q.setFromEuler(e);const s=1-p.y/12;pv.set(Math.cos(p.a+t*.2)*p.r,p.y,Math.sin(p.a+t*.2)*p.r);sv.setScalar(s);tm.setMatrixAt(i,m4.compose(pv,q,sv));}tm.instanceMatrix.needsUpdate=true;gl.material.opacity=.25+.12*Math.sin(t*3);};
   scene.add(G);UND.grp=G;}
 function undRender(on){if(on&&!UND.sv){UND.sv={side:terrMat.side,col:terrMat.color.getHex(),ug:ugMat.side,ugc:ugMat.color.getHex(),cv:caveMat.color.getHex(),fog:fog.color.getHex(),near:fog.near,far:fog.far};
     terrMat.side=THREE.BackSide;terrMat.color.setHex(0x8a9ac8);terrMat.needsUpdate=true;ugMat.side=THREE.DoubleSide;ugMat.color.setHex(0x8affff);ugMat.needsUpdate=true;caveMat.color.setHex(0x8affff);
@@ -18109,7 +18114,7 @@ function undEnter(){UND.on=true;undRender(true);Bg.fly=true;Bg.landing=false;Bg.
   rideSay('You fell through the floor of Wanderfield. Down here the world is just a skin. Find the hole again to get back up · E climbs · Q sinks');}
 function undExit(){UND.on=false;undRender(false);const S=UND.site;P.x=S.x+9;P.z=S.z;P.y=(UND.y||P.y)+14;Bg.vy=8;Bg.alt=20;if(UND.fx){UND.fx.style.opacity='1';setTimeout(()=>UND.fx.style.opacity='0',400);}thrHud(null);rideSay('Back on top. Nobody saw. Probably');}
 function undTick(dt){const S=undSite();if(!S)return;const d=Math.hypot(P.x-S.x,P.z-S.z),t=performance.now()/1000;
-  if(!UND.grp&&d<1500&&!PKT.on){try{undMake(S);}catch(e){}}else if(UND.grp&&d>1700&&!UND.on){scene.remove(UND.grp);UND.grp=null;}
+  if(!UND.grp&&d<1500&&!PKT.on){try{undMake(S);}catch(e){}}else if(UND.grp&&d>1700&&!UND.on){scene.remove(UND.grp);UND.grp.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){if(m.map)m.map.dispose();m.dispose();}});UND.grp=null;}
   if(UND.grp&&UND.grp.userData.tick)UND.grp.userData.tick(t,dt);
   if(!UND.on){if(mode==='drive'&&d<5.6&&UND.y!==null&&P.y<UND.y+5)undEnter();return;}
   if(mode!=='drive'){undExit();return;}if(!Bg.fly){Bg.fly=true;Bg.air=true;Bg.landing=false;}if(UND.grid){UND.grid.position.set(Math.round(P.x/50)*50,Math.min(P.y-260,(UND.y||0)-300),Math.round(P.z/50)*50);}
