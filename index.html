@@ -19121,7 +19121,7 @@ function flyUpdate(dt){
   Bg.alt=clamp((Bg.alt||46)+climbIn*14*dt,3,400);
   const tgtY=UND.on?g-Bg.alt:Math.max(g+Bg.alt,Bg.hop&&!Bg.landing?Bg.hop:-1e9),vyT=Bg.landing?-Math.min(25,Math.max(1.4,(P.y-g)*2.3)):clamp((tgtY-P.y)*1.1,-12,Bg.hop?22:14);Bg.vy+=(vyT-Bg.vy)*Math.min(1,dt*(Bg.landing?6:2.5));/* landing: drop fast while high, easing right down for the touch */
   const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),ox=P.x,oz=P.z;P.x+=-sy*Bg.v*dt;P.z+=-cy*Bg.v*dt;P.y+=Bg.vy*dt;
-  if(UND.on){const s2=undSurf(P.x,P.z);if(P.y>s2-3){P.y=s2-3;if(Bg.vy>0)Bg.vy=0;}if(P.y<s2-420)P.y=s2-420;}else{const g2=Math.max(groundAt(P.x,P.z,P.y),FLOAT);if(P.y<g2+.5&&!Bg.landing){P.y=g2+.5;if(Bg.vy<0)Bg.vy=0;}}
+  const g2=UND.on?-1e9:Math.max(groundAt(P.x,P.z,P.y),FLOAT);if(UND.on){const s2=undSurf(P.x,P.z);if(P.y>s2-3){P.y=s2-3;if(Bg.vy>0)Bg.vy=0;}if(P.y<s2-420)P.y=s2-420;}else if(P.y<g2+.5&&!Bg.landing){P.y=g2+.5;if(Bg.vy<0)Bg.vy=0;}
   if(GA_ceil<Infinity&&P.y+2.4>GA_ceil){P.y=GA_ceil-2.4;if(Bg.vy>0)Bg.vy=0;}if(P.y>600){P.y=600;Bg.vy=Math.min(Bg.vy,0);}
   const bx=P.x,bz=P.z;collide(P,P.y,1.6,true);
   {const c2=Math.cos(P.yaw),s2=Math.sin(P.yaw);for(let it=0;it<2;it++)for(const [rx,rz] of [[-1.55,-1.35],[1.55,-1.35],[-1.55,1.4],[1.55,1.4]]){const wx=P.x+rx*c2+rz*s2,wz=P.z-rx*s2+rz*c2,q={x:wx,z:wz};collide(q,P.y+1.2,1.06,false);P.x+=q.x-wx;P.z+=q.z-wz;}}
