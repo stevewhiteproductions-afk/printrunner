@@ -18094,6 +18094,17 @@ function undSite(){if(UND.site)return UND.site;let F=null;try{F=sfSite();}catch(
 /* the top of the world here, from underneath: the land's surface (over tunnels, the surface above them) */
 function undSurf(x,z){const ch=chunks.get(key(Math.floor(x/CS),Math.floor(z/CS)));if(!ch){sample(x,z);return S_h;}const lx=(x-ch.X0)/RES,lz=(z-ch.Z0)/RES,i=Math.min(N-1,lx|0),j=Math.min(N-1,lz|0),fx=lx-i,fz=lz-j,Bw=ch.Bw;
   const tri=A=>{const a=A[(j+1)*Bw+i+1],b=A[(j+1)*Bw+i+2],c=A[(j+2)*Bw+i+1],d=A[(j+2)*Bw+i+2];return fx+fz<1?a+(b-a)*fx+(c-a)*fz:d+(c-d)*(1-fx)+(b-d)*(1-fz);};let g=tri(ch.H);if(ch.O){const o=tri(ch.O);if(o>g)g=o;}return g;}
+/* the lowest thing hanging down at x,z: the terrain sheet (where a road tunnel runs through a hill the sheet is its floor), plus any tunnels, subways,
+   mine galleries underneath (groundAt from far below finds the deepest floor). Leaves groundAt's globals as they were. */
+function undBot(x,z){let b=undSurf(x,z);const ch=chunks.get(key(Math.floor(x/CS),Math.floor(z/CS)));if(ch){const lx=(x-ch.X0)/RES,lz=(z-ch.Z0)/RES,i=Math.min(N-1,lx|0),j=Math.min(N-1,lz|0);
+    if(ch.cap&&ch.cap[j*N+i]){const fx=lx-i,fz=lz-j,Bw=ch.Bw,A=ch.H,a=A[(j+1)*Bw+i+1],bb=A[(j+1)*Bw+i+2],c=A[(j+2)*Bw+i+1],d=A[(j+2)*Bw+i+2];const h=fx+fz<1?a+(bb-a)*fx+(c-a)*fz:d+(c-d)*(1-fx)+(bb-d)*(1-fz);if(h<b)b=h;}}
+  const u=GA_ug,c0=GA_ceil;try{const f=groundAt(x,z,-1e5);if(isFinite(f)&&f<b&&f>b-400)b=f;}catch(e){}GA_ug=u;GA_ceil=c0;
+  /* mine galleries: their floors are the bottom of the world here */try{if(GTC.size)for(const v of gtNear(x,z)){const dx=x-v.x,dz=z-v.z;if(dx*dx+dz*dz>12100)continue;const m=gtMine(v),lx=dx*m.c-dz*m.s,lz=dx*m.s+dz*m.c;
+    for(const q of m.R){if(lx<q.a||lx>q.b||lz<q.c||lz>q.d)continue;const f=mineFl(q,lx)-.6;if(f<b&&f>b-400)b=f;}}}catch(e){}
+  return b;}
+/* the ceiling the car flies under: the lowest underside here and a little way ahead, so it dips under a hanging tunnel before reaching it */
+function undCeil(x,z){const S=UND.site;if(S&&Math.hypot(x-S.x,z-S.z)<9)return undSurf(x,z);const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),v=Math.max(8,Math.abs(Bg.v||0)*.9);let m=undBot(x,z);
+  for(const k of [.5,1,1.6]){const b=undBot(x-sy*v*k,z-cy*v*k);if(b<m)m=b;}return m;}
 function undMake(S){const G=new THREE.Group(),y=groundAt(S.x,S.z,1e5);if(!isFinite(y))return;UND.y=y;G.position.set(S.x,y,S.z);
   const hole=new THREE.Mesh(new THREE.CircleGeometry(6,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));hole.position.y=.08;G.add(hole);
   /* the torn edge: shards of missing-texture checker, magenta and black, sticking up at angles */const ck=prqCanvas(32,32,(g,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=(i+j)%2?'#ff00ff':'#000000';g.fillRect(i*8,j*8,8,8);}});ck.magFilter=THREE.NearestFilter;
@@ -19116,12 +19127,12 @@ function flyUpdate(dt){
   flyAvoid(dt,Math.abs(target));
   const maxV=Math.max(20,Bg.vset*(boost?1.5:1)*1.3),pIn=gas?1:brk?-1:0;Bg.thr=(Bg.thr||0)+(pIn-(Bg.thr||0))*Math.min(1,dt*3);
   if(Bg.thr>.03)Bg.v+=Math.max(20,Bg.vset*.35)*Bg.thr*dt;else if(Bg.thr<-.03)Bg.v-=20*-Bg.thr*dt;else Bg.v-=Bg.v*Math.min(1,.6*dt);Bg.v=clamp(Bg.v,-14,maxV);
-  const g=UND.on?undSurf(P.x,P.z):Math.max(groundAt(P.x,P.z,P.y),FLOAT),climbIn=Bg.landing?-1:clamp((keys.KeyE?1:0)-(keys.KeyQ?1:0)+mouseClimb,-1,1);
+  const g=UND.on?undCeil(P.x,P.z):Math.max(groundAt(P.x,P.z,P.y),FLOAT),climbIn=Bg.landing?-1:clamp((keys.KeyE?1:0)-(keys.KeyQ?1:0)+mouseClimb,-1,1);
   // altitude hold: keep a set height above whatever is below (ground or rooftops); E/Q or mouse up/down change that height
-  Bg.alt=clamp((Bg.alt||46)+climbIn*14*dt,3,400);
+  Bg.alt=clamp((Bg.alt||46)+(UND.on?-climbIn:climbIn)*14*dt,UND.on?4:3,400);/* under the floor alt is depth below the underside: E climbs toward it */
   const tgtY=UND.on?g-Bg.alt:Math.max(g+Bg.alt,Bg.hop&&!Bg.landing?Bg.hop:-1e9),vyT=Bg.landing?-Math.min(25,Math.max(1.4,(P.y-g)*2.3)):clamp((tgtY-P.y)*1.1,-12,Bg.hop?22:14);Bg.vy+=(vyT-Bg.vy)*Math.min(1,dt*(Bg.landing?6:2.5));/* landing: drop fast while high, easing right down for the touch */
   const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),ox=P.x,oz=P.z;P.x+=-sy*Bg.v*dt;P.z+=-cy*Bg.v*dt;P.y+=Bg.vy*dt;
-  const g2=UND.on?-1e9:Math.max(groundAt(P.x,P.z,P.y),FLOAT);if(UND.on){const s2=undSurf(P.x,P.z);if(P.y>s2-3){P.y=s2-3;if(Bg.vy>0)Bg.vy=0;}if(P.y<s2-420)P.y=s2-420;}else if(P.y<g2+.5&&!Bg.landing){P.y=g2+.5;if(Bg.vy<0)Bg.vy=0;}
+  const g2=UND.on?-1e9:Math.max(groundAt(P.x,P.z,P.y),FLOAT);if(UND.on){const s2=undCeil(P.x,P.z);if(P.y>s2-3){P.y=s2-3;if(Bg.vy>0)Bg.vy=0;}if(P.y<s2-420)P.y=s2-420;}else if(P.y<g2+.5&&!Bg.landing){P.y=g2+.5;if(Bg.vy<0)Bg.vy=0;}
   if(GA_ceil<Infinity&&P.y+2.4>GA_ceil){P.y=GA_ceil-2.4;if(Bg.vy>0)Bg.vy=0;}if(P.y>600){P.y=600;Bg.vy=Math.min(Bg.vy,0);}
   const bx=P.x,bz=P.z;collide(P,P.y,1.6,true);
   {const c2=Math.cos(P.yaw),s2=Math.sin(P.yaw);for(let it=0;it<2;it++)for(const [rx,rz] of [[-1.55,-1.35],[1.55,-1.35],[-1.55,1.4],[1.55,1.4]]){const wx=P.x+rx*c2+rz*s2,wz=P.z-rx*s2+rz*c2,q={x:wx,z:wz};collide(q,P.y+1.2,1.06,false);P.x+=q.x-wx;P.z+=q.z-wz;}}
@@ -22052,7 +22063,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     groundAt(P.x,P.z,P.y);const b=biomeAt();$('biome').textContent=b;$('area').textContent=b==='Asheville'?ashPlace(P.x,P.z)+' · © OpenStreetMap':b==='Tunnel'?'Under '+areaName(P.x,P.z):placeName(P.x,P.z)+(MINE_NOW&&MINE_NOW[2]?' · H for a hint':' · seed '+(SEED>>>0));
     if(b!==lastBiome){if(b!==HB.cand){HB.cand=b;HB.n=0;}if(++HB.n>=2){if(lastBiome&&started&&b!==HB.shown)toast(b==='Asheville'?'Welcome to Asheville':b==='Tunnel'?'Into the tunnel':b==='City'?'Entering '+placeName(P.x,P.z):b==='Town'&&lastBiome!=='Downtown'?'Welcome to '+areaName(P.x,P.z):b);HB.shown=lastBiome;lastBiome=b;}}else HB.cand=null;
     let h=((-P.yaw*180/Math.PI)%360+360)%360;$('compass').textContent=DIRS[Math.round(h/45)%8]+' '+String(Math.round(h)).padStart(3,'0')+'°';
-    $('pos').textContent=Math.round(P.x)+', '+Math.round(-P.z);$('alt').textContent=Math.round(P.y-WATER)+' m alt';
+    $('pos').textContent=Math.round(P.x)+', '+Math.round(-P.z);$('alt').textContent=UND.on?Math.round(P.y-undSurf(P.x,P.z))+' m under the floor':Math.round(P.y-WATER)+' m alt';
     $('walked').textContent=(P.walked>1000?(P.walked/1000).toFixed(2)+' km':Math.round(P.walked)+' m')+(mode==='drive'?' driven':' walked');$('spd').textContent=mode==='drive'?' · '+Math.round(Math.abs(Bg.v)*3.6)+' km/h'+(Bg.fly?' · '+Math.round(P.y-groundAt(P.x,P.z,P.y))+' m up':''):'';}
   if(fpsT>1){const f=fpsN/fpsT;$('fps').textContent=Math.round(f)+' fps'+(QL.pr<QL.max-.01?' · '+Math.round(QL.pr*100)+'% res':'');governor(f);fpsN=0;fpsT=0;}
 }
