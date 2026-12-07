@@ -18245,6 +18245,7 @@ function homeStop(){const v=HOME.v;HOME.S=null;HOME.v=null;if(v){try{v.pause();v
 /* ---- the room ---- */
 PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{const C=HOME.cur;if(!C)return '';return 'The '+C.fam+' are out. '+(C.L.tv?'The TV is on anyway':'The projector is running anyway')+' · walk back out the door to leave';},build(K){
   const C=HOME.cur;if(!C)return;const L=C.L,W=L.W,D=L.D,H=2.7,sd=C.h.seed,hh=(a)=>hash2(sd,a);
+  const SOL=[],_sol=K.solid;K.solid=(x0,x1,z0,z1,top,bot)=>{SOL.push([x0,x1,z0,z1,top]);_sol(x0,x1,z0,z1,top,bot);};
   const box=(w,h,d,x,y,z,col,ry=0)=>K.box(w,h,d,x,y,z,col,ry),put=K.put;
   /* frames: a point (lx,lz) relative to a wall's centre, lz pointing into the room */
   const WALLS={B:{x:0,z:-D,ry:0,w:2*W},L:{x:-W,z:-D/2,ry:Math.PI/2,w:D},R:{x:W,z:-D/2,ry:-Math.PI/2,w:D},F:{x:0,z:0,ry:Math.PI,w:2*W}};
@@ -18348,11 +18349,58 @@ PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{cons
     if(F3.beam)F3.beam.material.opacity=.055+.025*Math.abs(Math.sin(t*37))*(.6+.4*Math.sin(t*3.1));
     if(F3.dust){const D2=F3.dust,a=D2.pts.geometry.attributes.position.array;for(let i=0;i<D2.sd2.length;i++){const s=D2.sd2[i];s.f+=dt*s.s*.12;if(s.f>1)s.f=.02;s.a+=dt*.3;const r=s.r*s.f;const o=Math.cos(s.a)*r*D2.sw*.5;a[i*3]=D2.ax+D2.dx*s.f+D2.lat[0]*o;a[i*3+1]=D2.ay+D2.dy*s.f+Math.sin(s.a*1.3)*r*D2.sh*.45;a[i*3+2]=D2.az+D2.dz*s.f+D2.lat[1]*o;}D2.pts.geometry.attributes.position.needsUpdate=true;}
     if(F3.glow)F3.glow.material.opacity=.08+.06*Math.abs(Math.sin(t*5.3)*Math.sin(t*1.7));if(F3.fire){F3.fire.material.opacity=.55+.3*Math.abs(Math.sin(t*9)*Math.sin(t*3.3));F3.fire.scale.y=.9+.2*Math.sin(t*7);}});
+  try{homeCat(K,SOL,W,D,sd);}catch(e){console.warn('home cat',e);}
   homePlay(tv,sd);}};
 /* the room's own light, day or night, and only the room drawn while you are in it */
 function homeLight(){if(PKT.on!=='home'){if(HOME.v||HOME.S)homeStop();if(HOME.seal){camera.layers.mask=HOME.seal;HOME.seal=null;}return;}
   const C=HOME.cur,tv=C&&C.L.tv;hemi.color.setHex(0xffe6c8);hemi.groundColor.setHex(0x3a2a1e);hemi.intensity=tv?.95:.82;sun.color.setHex(0xffe0b8);sun.intensity=tv?.6:.5;fog.color.setHex(0x0c0806);renderer.setClearColor(0x0c0806);
   if(HOME.seal&&HOME.sealG!==PKT.G){camera.layers.mask=HOME.seal;HOME.seal=null;}if(!HOME.seal&&PKT.G){const G=PKT.G;HOME.sealG=G;G.traverse(o=>o.layers.enable(7));try{MAN.traverse(o=>o.layers.enable(7));}catch(e){}scene.traverse(o=>{if(o.isLight)o.layers.enable(7);});HOME.seal=camera.layers.mask;camera.layers.set(7);}}
+
+/* ---- the house cat: wanders the room between the furniture, sits and looks about, and every so often pads over to its bed
+   in a corner, turns round, curls up and washes ---- */
+function homeCat(K,SOL,W,D,sd){const hh=a=>hash2(sd,a);
+  const blocked=(x,z,r)=>{if(x<-W+r||x>W-r||z<-D+r||z>-r-.05)return true;for(const o of SOL){if(o[4]<.12)continue;if(x>o[0]-r&&x<o[1]+r&&z>o[2]-r&&z<o[3]+r)return true;}return false;};
+  const clear=(ax,az,bx,bz)=>{const n=Math.ceil(Math.hypot(bx-ax,bz-az)/.12);for(let i=1;i<=n;i++){const f=i/n;if(blocked(ax+(bx-ax)*f,az+(bz-az)*f,.22))return false;}return true;};
+  const pts=[];for(let x=-W+.35;x<W-.3;x+=.3)for(let z=-D+.35;z<-.5;z+=.3)if(!blocked(x,z,.28))pts.push([x,z]);if(pts.length<4)return;
+  /* the bed: the first corner with room for it, not the one by the door */
+  let bed=null;for(const [bx,bz] of [[-W+.42,-D+.42],[W-.42,-D+.42],[-W+.42,-1.1],[W-.42,-1.1],[-W+.42,-D/2],[W-.42,-D/2]]){if(Math.abs(bx)<1.2&&bz>-1.6)continue;if(!blocked(bx,bz,.36)){bed=[bx,bz];break;}}
+  if(bed){const BC=[0xb8302a,0x2a6a7a,0xd4a017,0x7a8a3a][(hh(120)*4)|0];K.cyl(.34,.07,bed[0],0,bed[1],0x3a2a1e);K.mesh(new THREE.TorusGeometry(.28,.07,8,20),BC,bed[0],.11,bed[1]).rotation.x=Math.PI/2;K.mesh(new THREE.CylinderGeometry(.26,.26,.06,20),0xe8dcc0,bed[0],.09,bed[1]);
+    /* the bed's spot counts as open floor for the cat, and a toy mouse by it */K.put('s',.07,.05,.1,bed[0]+(bed[0]<0?.45:-.45),.03,bed[1]+.1,0x8a8a8a);}
+  /* the cat */
+  const F=[[0xd8823a,0xa8581a,0xf2e2c8],[0x1e1e1e,0x0e0e0e,0x1e1e1e],[0x8a8a8a,0x5e5e5e,0xc8c8c8],[0x1a1a1a,0x0a0a0a,0xf2efe6],[0xf0e6d4,0xc8a070,0xf8f2e8],[0x6a5040,0x3a2a20,0xd8c8b0]][(hh(121)*6)|0];
+  const ML=c=>new THREE.MeshLambertMaterial({color:c}),fur=ML(F[0]),drk=ML(F[1]),wht=ML(F[2]);
+  const G=new THREE.Group();K.G.add(G);const body=new THREE.Group();G.add(body);
+  const bm=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),fur);bm.scale.set(.11,.1,.22);bm.position.set(0,.2,0);body.add(bm);
+  const ch=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),wht);ch.scale.set(.08,.08,.08);ch.position.set(0,.2,.15);body.add(ch);
+  const hd=new THREE.Group();hd.position.set(0,.3,.2);body.add(hd);{const h=new THREE.Mesh(new THREE.SphereGeometry(.085,12,10),fur);h.scale.set(1,.92,.95);hd.add(h);const mz=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),wht);mz.position.set(0,-.025,.065);mz.scale.set(1.2,.8,.9);hd.add(mz);
+    const ns=new THREE.Mesh(new THREE.SphereGeometry(.012,6,4),ML(0xd88a8a));ns.position.set(0,-.01,.1);hd.add(ns);for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.ConeGeometry(.035,.07,4),drk);e.position.set(sx*.045,.075,-.005);e.rotation.z=-sx*.25;hd.add(e);
+      const ey=new THREE.Mesh(new THREE.SphereGeometry(.016,8,6),new THREE.MeshBasicMaterial({color:0x9ac83a}));ey.position.set(sx*.035,.012,.072);hd.add(ey);const pu=new THREE.Mesh(new THREE.SphereGeometry(.009,6,4),new THREE.MeshBasicMaterial({color:0x050505}));pu.position.set(sx*.036,.012,.085);pu.scale.set(.5,1,1);hd.add(pu);}}
+  const legs=[];for(const [x,z] of [[-.055,.13],[.055,.13],[-.055,-.13],[.055,-.13]]){const p=new THREE.Group();p.position.set(x,.18,z);body.add(p);const l=new THREE.Mesh(new THREE.CylinderGeometry(.022,.018,.18,6),fur);l.position.y=-.09;p.add(l);const pw=new THREE.Mesh(new THREE.SphereGeometry(.024,6,4),wht);pw.position.set(0,-.18,.01);pw.scale.set(1,.6,1.3);p.add(pw);legs.push(p);}
+  const tail=[];{let par=body;for(let i=0;i<6;i++){const p=new THREE.Group();if(i===0)p.position.set(0,.24,-.2);else p.position.set(0,0,-.06);par.add(p);const sg=new THREE.Mesh(new THREE.CylinderGeometry(.018-i*.0015,.02-i*.0015,.07,6),i===5?drk:fur);sg.rotation.x=Math.PI/2;sg.position.z=-.03;p.add(sg);tail.push(p);par=p;}}
+  /* behaviour */
+  const pick=(x,z)=>{for(let k=0;k<25;k++){const q=pts[(Math.random()*pts.length)|0];if(Math.hypot(q[0]-x,q[1]-z)>.8&&clear(x,z,q[0],q[1]))return q;}return null;};
+  const st0=pts[(hh(122)*pts.length)|0];const C={x:st0[0],z:st0[1],yaw:hh(123)*6.28,st:'sit',T:1+Math.random()*2,tgt:null,ph:0,lie:0,toBed:false};
+  try{PKT.flags.cat={C,G,bed};}catch(e){}
+  if(bed&&hh(124)<.5){C.x=bed[0];C.z=bed[1];C.st='curl';C.T=6+Math.random()*8;C.lie=1;}
+  K.anim((t,dt)=>{dt=Math.min(dt,.1);C.T-=dt;let spd=0;
+    if(C.st==='walk'){const [tx,tz]=C.tgt,dx=tx-C.x,dz=tz-C.z,d=Math.hypot(dx,dz);const want=Math.atan2(dx,dz);let da=want-C.yaw;da=Math.atan2(Math.sin(da),Math.cos(da));C.yaw+=da*Math.min(1,dt*5);
+      spd=Math.abs(da)>1?.1:.42;const step=Math.min(d,spd*dt);C.x+=Math.sin(C.yaw)*step;C.z+=Math.cos(C.yaw)*step;if(d<.06){if(C.toBed){C.st='turn';C.T=1.4;}else{C.st='sit';C.T=1.5+Math.random()*4;}}}
+    else if(C.st==='turn'){C.yaw+=dt*4.2;if(C.T<=0){C.st='curl';C.T=10+Math.random()*14;}}
+    else if(C.T<=0){if(C.st==='curl'){C.st='sit';C.T=1.5;C.toBed=false;}
+      else{const goBed=bed&&Math.random()<.3;const q=goBed?(clear(C.x,C.z,bed[0],bed[1])||Math.hypot(C.x-bed[0],C.z-bed[1])<.9?bed:null):pick(C.x,C.z);if(q){C.tgt=q;C.st='walk';C.toBed=!!goBed&&q===bed;}else C.T=1;}}
+    C.lie+=((C.st==='curl'?1:0)-C.lie)*Math.min(1,dt*2.2);const sit=C.st==='sit'?1:0;C.sit=(C.sit||0)+(sit-(C.sit||0))*Math.min(1,dt*4);
+    G.position.set(C.x,0,C.z);G.rotation.y=C.yaw;C.ph+=dt*spd*15;
+    /* walking: legs swing in diagonal pairs, a little bob */
+    const sw=spd>.05?Math.sin(C.ph)*.5:0;legs[0].rotation.x=sw;legs[3].rotation.x=sw;legs[1].rotation.x=-sw;legs[2].rotation.x=-sw;
+    /* sitting: haunches down, front legs straight; lying: everything folded, body low and curved */
+    const lie=C.lie,si=C.sit*(1-lie);body.position.y=-lie*.12+Math.abs(sw)*.01;body.rotation.x=-si*.45;bm.scale.set(.11+lie*.03,.1-lie*.02,.22-lie*.05);
+    for(let i=0;i<4;i++){legs[i].visible=lie<.7;if(i>=2)legs[i].rotation.x+=si*1.2;else legs[i].rotation.x+=si*.4;}
+    body.rotation.z=lie*.5;
+    /* the head: looks about when sitting, tucks down and washes when curled (a lick, a lick, a pause) */
+    const groom=C.st==='curl'&&(Math.sin(t*.35)>-.2);const lick=groom?Math.max(0,Math.sin(t*9)):0;
+    hd.rotation.y=si*Math.sin(t*.7)*.6+lie*(groom?.9:.5);hd.rotation.x=si*.35+lie*(groom?.5+lick*.25:.2);hd.position.y=.3-lie*.04;hd.position.z=.2-lie*.04;
+    /* tail: up and curving while walking, sweeping on the floor while sitting, wrapped round when curled */
+    for(let i=0;i<tail.length;i++){const p=tail[i];if(lie>.5){p.rotation.set(.05,.55,0);}else if(si>.5){p.rotation.set(i===0?.9:.05,Math.sin(t*1.6-i*.5)*.25,0);}else{p.rotation.set(i===0?-.9:.18,Math.sin(t*2.2-i*.6)*.12,0);}}});}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
