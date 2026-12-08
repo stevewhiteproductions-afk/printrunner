@@ -12308,7 +12308,7 @@ function mallPager(txt){let el=document.getElementById('hintPager');if(!el){cons
   el.querySelector('.s').textContent=txt;el.hidden=false;try{clawBeep([[1800,0,.08],[1800,.14,.08],[2400,.28,.12]],'square',.02);}catch(e){}clearTimeout(MALL.pgT);MALL.pgT=setTimeout(()=>{el.hidden=true;},9000);}
 function mallActs(lx,lz,ly){const z=MALL.z,A=[],LV=ly>3?1:0,d=(x,y)=>Math.hypot(lx-x,lz-y),near=(p,r)=>p&&(p[2]||0)===LV&&d(p[0],p[1])<r;
   if(!z.A&&near(MALL.P.pad,1.6))A.push({s:0,t:MALL.pad?'TYPE THE CODE ON THE KEYPAD (0-9 · ENTER · BACKSPACE)':'USE THE KEYPAD',f:()=>{MALL.pad=true;MALL.code='';mallPad();mallPadUI(true);}});
-  if(z.A&&!z.B&&near(MALL.P.valve,1.6))A.push({s:0,t:z.vkey?'FIT THE T-KEY AND TURN THE VALVE':'THE VALVE HAS NO HANDLE',f:()=>{if(!z.vkey){try{clawBeep([[220,0,.2]]);}catch(e){}rideSay('The valve has no handle, just a square stub. Somebody took the T-key. The plumbing manual in Banner Books might say where it lives.');return;}z.B=1;MALL.ui.vt=1;try{sfxWhoosh();}catch(e){}mallOpen('B','The valve squeals round. Out in the arcade the water curtain thins, sputters, and stops.');}});
+  if(z.A&&!z.B&&near(MALL.P.valve,1.6))A.push({s:0,t:z.vkey?'FIT THE T-KEY AND TURN THE VALVE':'THE VALVE HAS NO HANDLE',f:()=>{if(!z.vkey){try{clawBeep([[220,0,.2]]);}catch(e){}rideSay('The valve has no handle, just a square stub. Somebody took the T-key. The plumbing manual in Banner Books might say where it lives.');return;}z.B=1;M2.vkT=0;try{sfxTick();}catch(e){}setTimeout(()=>{MALL.ui.vt=1;try{sfxWhoosh();}catch(e){}},700);setTimeout(()=>{mallOpen('B','The T-key bites, the valve squeals round. Out in the arcade the water curtain thins, sputters, and stops.');},2700);}});
   for(const k of ['red','green','blue']){const [x,y]=MALL.P[k];if(!z.C[k]&&near(MALL.P[k],1.6))A.push({s:d(x,y),t:k==='blue'&&!z.wired?'OPEN THE BLUE BREAKER PANEL':'THROW THE '+k.toUpperCase()+' BREAKER',f:()=>{if(k==='blue'&&!z.wired){m2Wire();return;}z.C[k]=1;MALL.ui['brk_'+k].rotation.x=-.5;MALL.ui.lamps[k].material.color.setHex(MALL.ui.lamps[k].userData.c);try{sfxThunk();}catch(e){}
     if(z.C.red&&z.C.green&&z.C.blue){z.Cdone=1;mallOpen('C','CLUNK. Across the Grand Court a heavy door rolls aside: the east gate is open.');}else rideSay(k.toUpperCase()+' breaker on. '+['red','green','blue'].filter(q=>!z.C[q]).length+' to go.');try{MALL.ui['brl_'+k].material.color.setHex(0x5dff7a);}catch(e){}}});}
   for(const k in MALL.ui.f4){const [x,by]=MALL.P.btn[k];if(near(MALL.P.btn[k],1.9))A.push({s:d(x,by),t:'PRESS THE '+k.toUpperCase()+' FOUNTAIN\'S BUTTON',f:()=>{
@@ -19008,6 +19008,7 @@ const ACTN={on:false,t:0,el:null,click:false};
 function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (the keypad, the wiring, the safe…): clicks belong to it */if(typeof MALL!=='undefined'&&MALL.padEl&&!MALL.padEl.hidden)return null;if(typeof mapOpen!=='undefined'&&mapOpen)return null;if(typeof HOME!=='undefined'&&HOME.slotView)return null;
   const vis=id=>{const el=document.getElementById(id);return el&&!el.hidden&&el.getClientRects().length>0&&/>E<\/b>/.test(el.innerHTML);};
   /* ones that only answer to E: a click is turned into E for these */
+  try{if(PKT.on==='mall'&&typeof M2!=='undefined'&&M2.vkT!=null&&M2.vkT<3)return 'own';}catch(e){}/* watching the T-key turn */
   try{if(PKT.on==='mall'&&typeof MALL!=='undefined'&&MALL.act&&!(MALL.padEl&&!MALL.padEl.hidden))return 'E';}catch(e){}
   try{if(typeof SWP!=='undefined'&&SWP.act&&!SWP.menu)return 'E';}catch(e){}
   try{if(typeof PRQ!=='undefined'&&PRQ.near)return 'E';}catch(e){}
@@ -19062,7 +19063,7 @@ function m2Solid(K,s,hw,hd){const p=s;K.solid(p.x-Math.max(hw,hd),p.x+Math.max(h
 function m2Sign(K,s,lines,w,h,a,y,b,bg,fg){const p=m2F(s)(a,b);return K.sign(lines,w,h,p.x,s.y+y,p.z,s.ry,bg||'#15171b',fg||'#f2e8c8');}
 function m2Tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(g&&g.fillRect)draw(g,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;}
 
-function mall2Build(K){M2.sp=[];const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null;M2.lift=null;m2RecStop();z.t2=0;m2Combo(z);
+function mall2Build(K){M2.sp=[];M2.vkClk=0;const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null;M2.lift=null;m2RecStop();z.t2=0;m2Combo(z);
   const PAPER=m2Mat(0xf2ead2),BRS=new THREE.MeshPhongMaterial({color:0xc8a040,shininess:60,specular:0x664411}),DK=m2Mat(0x2a2d33),GLOW=new THREE.MeshBasicMaterial({color:0xffe080});
   /* 1 · Banner Books: the plumbing manual open on a reading stand */
   {const s=MP.manual?null:m2Spot(0,-1,1,{dep:.6});if(s){m2Box(K,.5,1.05,.4,s,0,.52,0,m2Mat(0x6a4a2a));const bk=m2Box(K,.62,.05,.44,s,0,1.08,.03,m2Mat(0x2a4a8a));bk.rotation.x=-.35;
@@ -19121,6 +19122,10 @@ function mall2Build(K){M2.sp=[];const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null
       const hp=m2F(s)(.4,.05);K.mesh(new THREE.TorusGeometry(.12,.02,6,16,Math.PI),DK,hp.x,s.y+1.3,hp.z).rotation.y=s.ry;m2Box(K,.03,.5,.03,s,.4,1.3,-.25,BRS);
       m2Sign(K,s,['LISTENING BOOTH · TRY BEFORE YOU BUY'],1.5,.22,0,1.9,-.3,'#2a9a94','#f2e8c8');M2.recp={rec};m2Solid(K,s,.8,.35);const q=m2F(s)(0,1.05);MP.recb=[q.x,q.z,1];}}
   /* the anim: the things that move */
+  /* the T-key's twin, waiting to be fitted into the valve's hub: it slides in and turns with the wheel */
+  M2.vkT=null;if(MALL.ui.valve){const kg=new THREE.Group(),sh=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.5,8),BRS);sh.rotation.x=Math.PI/2;sh.position.z=.27;kg.add(sh);const sq=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.08),BRS);sq.position.z=.04;kg.add(sq);
+    const tb=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.46,8),BRS);tb.rotation.z=Math.PI/2;tb.position.z=.52;kg.add(tb);for(const s2 of [-1,1]){const kn=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),BRS);kn.position.set(s2*.23,0,.52);kg.add(kn);}
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.1,10),moonMat(0x6a7078));hub.rotation.x=Math.PI/2;hub.position.z=.02;MALL.ui.valve.add(hub);kg.visible=false;kg.traverse(o=>o.frustumCulled=false);MALL.ui.valve.add(kg);M2.vkg=kg;}
   m2GlowBuild(K);M2.glowL=null;
   K.anim((t,dt)=>{try{m2Anim(t,dt);m2GlowTick(t);}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
   m2Inv();}
@@ -19229,6 +19234,7 @@ function m2Lift(){if(M2.up)return;M2.up={t:0};const L=M2.lift;if(L){const [wx,wz
 /* everything that moves */
 function m2Anim(t,dt){const z=MALL.z;if(!z)return;z.t2=(z.t2||0)+dt;
   if(M2.key&&M2.key.visible)M2.key.rotation.y+=dt*.6;
+  if(M2.vkT!=null&&M2.vkg){M2.vkT+=dt;const g=M2.vkg;g.visible=true;const u=Math.min(1,M2.vkT/.6);g.position.z=.55*(1-u)*(1-u);if(u>=1&&!M2.vkClk){M2.vkClk=1;try{clawBeep([[260,0,.06],[180,.05,.08]],'square',.04);}catch(e){}}}
   /* the receipts and the key catch the light now and then */
   for(const k in M2.rc){const m=M2.rc[k];if(m&&m.visible)m.material.color.setScalar(1+.25*Math.max(0,Math.sin(t*2.4)));}
   /* the safe door swings open */
