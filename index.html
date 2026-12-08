@@ -18536,7 +18536,7 @@ function slotTex(){if(HOME.slotTex)return HOME.slotTex;const N=SLOT_SYM.length,S
     g.restore();g.fillStyle='rgba(0,0,0,.18)';g.fillRect(i*S,0,2,S);}
   const t=new THREE.CanvasTexture(c);HOME.slotTex=t;return t;}
 function slotBuild(K,x,z,ry){const G=new THREE.Group();G.position.set(x,0,z);G.rotation.y=ry;K.G.add(G);
-  const BODY=new THREE.MeshPhongMaterial({color:0xd8481e,shininess:70,specular:0x553322}),CHR=new THREE.MeshPhongMaterial({color:0xd8dce2,shininess:120,specular:0xffffff}),DKC=new THREE.MeshPhongMaterial({color:0x8a8e94,shininess:80,specular:0x888888}),BLK=new THREE.MeshLambertMaterial({color:0x141414}),WOOD=new THREE.MeshLambertMaterial({color:0xb08850});
+  const BODY=new THREE.MeshPhongMaterial({color:0xd8481e,shininess:30,specular:0x221208}),CHR=new THREE.MeshPhongMaterial({color:0xd0d4da,shininess:40,specular:0x55585c}),DKC=new THREE.MeshPhongMaterial({color:0x8a8e94,shininess:30,specular:0x333333}),BLK=new THREE.MeshLambertMaterial({color:0x141414}),WOOD=new THREE.MeshLambertMaterial({color:0xb08850});
   const add=(geo,mat,px,py,pz,par=G)=>{const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);par.add(m);return m;};
   /* a box with rounded corners on its front silhouette (and soft edges all round) */
   const rbox=(w,h,d,r,rt,mat,px,py,pz)=>{const s=new THREE.Shape(),x0=-w/2,x1=w/2,y0=0,y1=h,rb=Math.min(r,h/2),tr=Math.min(rt,h/2);s.moveTo(x0+rb,y0);s.lineTo(x1-rb,y0);s.quadraticCurveTo(x1,y0,x1,y0+rb);s.lineTo(x1,y1-tr);s.quadraticCurveTo(x1,y1,x1-tr,y1);s.lineTo(x0+tr,y1);s.quadraticCurveTo(x0,y1,x0,y1-tr);s.lineTo(x0,y0+rb);s.quadraticCurveTo(x0,y0,x0+rb,y0);
@@ -18551,8 +18551,8 @@ function slotBuild(K,x,z,ry){const G=new THREE.Group();G.position.set(x,0,z);G.r
   const F=.2,FU=.19;/* front faces */
   /* lower front: two louvered chrome grilles, the payout cup between, the chrome bar across */
   const lou=cv(64,128,(g,w,h)=>{g.fillStyle='#c8ccd2';g.fillRect(0,0,w,h);g.fillStyle='#e8ecf0';g.fillRect(0,0,w,6);for(let y=14;y<h-10;y+=7){g.fillStyle='#3a3c40';g.fillRect(10,y,w-20,3);g.fillStyle='#f4f6f8';g.fillRect(10,y+3,w-20,1);}});
-  for(const sx of [-1,1]){add(new THREE.BoxGeometry(.15,.25,.012),CHR,sx*.155,Y+.19,F+.006);add(new THREE.PlaneGeometry(.12,.22),new THREE.MeshPhongMaterial({map:lou,shininess:90,specular:0xaaaaaa}),sx*.155,Y+.195,F+.013);}
-  add(new THREE.BoxGeometry(.13,.2,.012),CHR,0,Y+.21,F+.006);add(new THREE.PlaneGeometry(.1,.15),new THREE.MeshPhongMaterial({color:0xb8bcc4,shininess:100,specular:0xffffff}),0,Y+.215,F+.013);add(new THREE.BoxGeometry(.12,.035,.06),DKC,0,Y+.12,F+.03);
+  for(const sx of [-1,1]){add(new THREE.BoxGeometry(.15,.25,.012),CHR,sx*.155,Y+.19,F+.006);add(new THREE.PlaneGeometry(.12,.22),new THREE.MeshPhongMaterial({map:lou,shininess:30,specular:0x333333}),sx*.155,Y+.195,F+.013);}
+  add(new THREE.BoxGeometry(.13,.2,.012),CHR,0,Y+.21,F+.006);add(new THREE.PlaneGeometry(.1,.15),new THREE.MeshPhongMaterial({color:0xb8bcc4,shininess:40,specular:0x444444}),0,Y+.215,F+.013);add(new THREE.BoxGeometry(.12,.035,.06),DKC,0,Y+.12,F+.03);
   {const bar=add(new THREE.CylinderGeometry(.013,.013,.36,12),CHR,0,Y+.085,F+.045);bar.rotation.z=Math.PI/2;for(const sx of [-1,1]){add(new THREE.BoxGeometry(.03,.025,.05),CHR,sx*.17,Y+.085,F+.022);}for(let k=-1;k<=1;k++)add(new THREE.CylinderGeometry(.016,.016,.04,12),CHR,k*.06,Y+.085,F+.045).rotation.z=Math.PI/2;}
   add(new THREE.BoxGeometry(.48,.02,.012),CHR,0,Y+.36,F+.006);
   /* upper front: pay table, reel windows in a chrome bezel, the jackpot window, the name plate, the legend */
@@ -18560,21 +18560,21 @@ function slotBuild(K,x,z,ry){const G=new THREE.Group();G.position.set(x,0,z);G.r
     const T=slotTex().image,S=96;const ic=(i,x,y,sz)=>{g.save();g.translate(x+sz/2,y+sz/2);g.rotate(Math.PI/2);g.drawImage(T,i*S,0,S,S,-sz/2,-sz/2,sz,sz);g.restore();};
     for(let k=0;k<3;k++)ic(0,14+k*34,10,32);g.fillStyle='#1e1e1e';g.font='bold 26px sans-serif';g.fillText('$100',122,36);ic(3,200,8,30);g.font='bold 15px sans-serif';g.fillText('STARES',236,30);
     g.font='bold 13px sans-serif';g.fillStyle='#3a3a3a';g.fillText('ANY OTHER · THANK YOU FOR PLAYING',14,70);g.fillText('ONE PULL IN FIFTY · PROBABLY',14,86);});
-  add(new THREE.PlaneGeometry(.34,.1),new THREE.MeshPhongMaterial({map:pay,shininess:90,specular:0x888888}),0,Y+.47,FU+.006);
+  add(new THREE.PlaneGeometry(.34,.1),new THREE.MeshPhongMaterial({map:pay,shininess:30,specular:0x333333}),0,Y+.47,FU+.006);
   /* the window recess and the reels: big, one symbol showing each */
   add(new THREE.BoxGeometry(.4,.15,.014),CHR,-.0,Y+.6,FU+.004);add(new THREE.PlaneGeometry(.37,.13),BLK,0,Y+.6,FU+.012);
   const reels=[],tex=slotTex();for(let i=0;i<3;i++){const cx=-.135+i*.09;const P2=new THREE.Group();P2.position.set(cx,Y+.6,FU-.075);P2.rotation.z=Math.PI/2;G.add(P2);const r=new THREE.Mesh(new THREE.CylinderGeometry(.092,.092,.086,36),new THREE.MeshLambertMaterial({map:tex}));P2.add(r);reels.push(r);
     if(i<2)add(new THREE.BoxGeometry(.008,.135,.012),CHR,cx+.045,Y+.6,FU+.016);}
-  /* glass with a red pay line across the middle */add(new THREE.PlaneGeometry(.37,.13),new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.08,shininess:200,specular:0xffffff,depthWrite:false}),0,Y+.6,FU+.02);add(new THREE.BoxGeometry(.28,.003,.002),new THREE.MeshBasicMaterial({color:0xc8302a}),-.045,Y+.6,FU+.021);
+  /* glass with a red pay line across the middle */add(new THREE.PlaneGeometry(.37,.13),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.035,depthWrite:false}),0,Y+.6,FU+.02);add(new THREE.BoxGeometry(.28,.003,.002),new THREE.MeshBasicMaterial({color:0xc8302a}),-.045,Y+.6,FU+.021);
   /* the jackpot window on the right: a chrome door with an arrow of fins */
-  {const jp=cv(64,96,(g,w,h)=>{g.fillStyle='#e8ecf0';g.fillRect(0,0,w,h);g.fillStyle='#8a8e94';for(let k=0;k<5;k++){g.beginPath();g.moveTo(8,20+k*12);g.lineTo(44,48);g.lineTo(8,24+k*12);g.fill();}g.beginPath();g.moveTo(40,36);g.lineTo(58,48);g.lineTo(40,60);g.fill();});add(new THREE.PlaneGeometry(.075,.125),new THREE.MeshPhongMaterial({map:jp,shininess:110,specular:0xffffff}),.15,Y+.6,FU+.016);}
+  {const jp=cv(64,96,(g,w,h)=>{g.fillStyle='#e8ecf0';g.fillRect(0,0,w,h);g.fillStyle='#8a8e94';for(let k=0;k<5;k++){g.beginPath();g.moveTo(8,20+k*12);g.lineTo(44,48);g.lineTo(8,24+k*12);g.fill();}g.beginPath();g.moveTo(40,36);g.lineTo(58,48);g.lineTo(40,60);g.fill();});add(new THREE.PlaneGeometry(.075,.125),new THREE.MeshPhongMaterial({map:jp,shininess:40,specular:0x444444}),.15,Y+.6,FU+.016);}
   /* the name plate, and the legend above it */
   const np=cv(384,64,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#f8fafc');gr.addColorStop(.5,'#c8ccd2');gr.addColorStop(1,'#f0f2f4');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#2a2a2a';g.font='bold 40px Georgia,serif';g.textAlign='center';g.fillText('HOT DOG BELL',w/2,46);});
-  add(new THREE.BoxGeometry(.36,.05,.014),CHR,0,Y+.7,FU+.006);add(new THREE.PlaneGeometry(.34,.045),new THREE.MeshPhongMaterial({map:np,shininess:110,specular:0xffffff}),0,Y+.7,FU+.014);
+  add(new THREE.BoxGeometry(.36,.05,.014),CHR,0,Y+.7,FU+.006);add(new THREE.PlaneGeometry(.34,.045),new THREE.MeshPhongMaterial({map:np,shininess:40,specular:0x444444}),0,Y+.7,FU+.014);
   {const lg=cv(256,32,(g,w,h)=>{g.fillStyle='#f8f0e0';g.font='bold 18px sans-serif';g.textAlign='center';g.fillText('ONE DOLLAR · ONE PULL',w/2,22);});add(new THREE.PlaneGeometry(.2,.025),new THREE.MeshBasicMaterial({map:lg,transparent:true}),0,Y+.745,FU+.013);}
   /* top: the coin slot disc with its $ and the round window */
   {const cd=cv(64,64,(g,w,h)=>{g.fillStyle='#d8dce2';g.beginPath();g.arc(32,32,31,0,7);g.fill();g.strokeStyle='#6a6e74';g.lineWidth=3;g.beginPath();g.arc(32,32,24,0,7);g.stroke();g.fillStyle='#2a2a2a';g.font='bold 30px Georgia,serif';g.textAlign='center';g.fillText('$',32,43);});
-    add(new THREE.CircleGeometry(.032,24),new THREE.MeshPhongMaterial({map:cd,shininess:110,specular:0xffffff}),-.12,Y+.81,FU+.01);add(new THREE.TorusGeometry(.03,.008,8,24),CHR,.11,Y+.81,FU+.008);add(new THREE.CircleGeometry(.024,20),BLK,.11,Y+.81,FU+.006);add(new THREE.BoxGeometry(.04,.004,.01),BLK,.11,Y+.81,FU+.012);}
+    add(new THREE.CircleGeometry(.032,24),new THREE.MeshPhongMaterial({map:cd,shininess:40,specular:0x444444}),-.12,Y+.81,FU+.01);add(new THREE.TorusGeometry(.03,.008,8,24),CHR,.11,Y+.81,FU+.008);add(new THREE.CircleGeometry(.024,20),BLK,.11,Y+.81,FU+.006);add(new THREE.BoxGeometry(.04,.004,.01),BLK,.11,Y+.81,FU+.012);}
   /* the lever on the right side: a chrome hub, the arm, a dark knob */
   const lv=new THREE.Group();lv.position.set(.255,Y+.42,-.03);G.add(lv);add(new THREE.CylinderGeometry(.055,.055,.03,20),CHR,-.015,0,0,lv).rotation.z=Math.PI/2;add(new THREE.CylinderGeometry(.03,.03,.05,14),DKC,.02,0,0,lv).rotation.z=Math.PI/2;
   const arm=add(new THREE.CylinderGeometry(.011,.014,.46,10),CHR,.035,.23,-.03,lv);arm.rotation.x=-.12;const knob=add(new THREE.SphereGeometry(.033,14,10),new THREE.MeshPhongMaterial({color:0x3a1e14,shininess:60}),.035,.47,-.06,lv);
@@ -18747,13 +18747,15 @@ const DC={R:{kind:'dog'},me:null,path:null,cars:[],dog:null,u:0};
    down over the rows, a long sweep west and south, east across the bottom of the field, up the east side, and home over the top road */
 const DC_PTS=[[30,9,79],[16,9,79],[2,9.4,79],[-10,10.6,74],[-18,13,62],[-21,21,46],[-22,31,30],[-22,38,17],[-24,34,6],[-30,18,-8],[-38,9,-22],
   [-52,16,-32],[-66,22,-36],[-80,14,-40],[-94,8,-48],[-108,13,-60],[-110,17,-72],[-102,11,-86],[-86,8,-92],
-  [-60,9,-92],[-30,9,-90],[0,9.5,-87],[26,10,-80],[46,11,-66],[60,11,-46],[64,11,-24],[60,11,-4],[52,10.5,12],[40,10,26],[34,10,42],[36,10,56],[44,10,68],[42,9.5,77],[36,9,79.5]];
+  [-60,9,-92],[-30,9,-90],[0,9.5,-87],[30,10,-88],[58,11,-90],
+  [82,14,-92],[106,22,-94],[128,30,-94],[146,33,-88],[157,29,-74],[160,20,-60],[160,10,-48],[160,5.6,-38],[160,5.3,-20],[160,5.6,-3],
+  [158,9,12],[152,12,28],[144,13,42],[130,13,54],[112,12,68],[90,11,73],[66,10,76],[48,9.5,78.5],[38,9,79.5]];
 const DC_RAIL=9,DC_ARM=2.45;
 function dcPath(){if(DC.path)return DC.path;const V=DC_PTS.map(p=>new THREE.Vector3(p[0],p[1],p[2]));const C=new THREE.CatmullRomCurve3(V,true,'centripetal',.5);
   const L=C.getLength(),N=Math.ceil(L/.5),S=[];for(let i=0;i<=N;i++){const t=i/N,p=C.getPointAt(t),tg=C.getTangentAt(t);S.push({p,t:tg,u:t*L});}
   for(let i=0;i<=N;i++){const a=S[(i-1+N)%N].t,b=S[(i+1)%N].t,hz=Math.atan2(b.x,b.z)-Math.atan2(a.x,a.z);S[i].k=Math.atan2(Math.sin(hz),Math.cos(hz))/1;}
   const near=(x,z)=>{let bi=0,bd=1e9;for(let i=0;i<=N;i++){const d=Math.hypot(S[i].p.x-x,S[i].p.z-z);if(d<bd){bd=d;bi=i;}}return S[bi].u;};
-  const P={C,L,N,S,st:near(16,79),lift:[near(-18,62),near(-22,17)],lifts:[[near(-18,62),near(-22,17)]],humps:[near(-66,-36),near(-110,-72)],spins:[[near(-60,-92),near(0,-87)]],home:near(36,79.5)};DC.path=P;return P;}
+  const P={C,L,N,S,st:near(16,79),lift:[near(-18,62),near(-22,17)],lifts:[[near(-18,62),near(-22,17)],[near(82,-92),near(146,-88)]],tun:[near(160,-40),near(160,-1)],humps:[near(-66,-36),near(-110,-72)],spins:[[near(-60,-92),near(0,-87)]],home:near(36,79.5)};DC.path=P;return P;}
 function dcAt(u){const P=dcPath(),L=P.L;u=((u%L)+L)%L;const f=u/L*P.N,i=Math.floor(f),k=f-i,a=P.S[i],b=P.S[Math.min(P.N,i+1)];
   return {p:a.p.clone().lerp(b.p,k),t:a.t.clone().lerp(b.t,k).normalize(),k:a.k+(b.k-a.k)*k,u};}
 const inU=(u,a,b,L)=>{u=((u%L)+L)%L;return a<=b?u>=a&&u<=b:(u>=a||u<=b);};
@@ -18768,10 +18770,19 @@ function dcBuild(F,G,add,M,sol){const P=dcPath();const keep=[];
   /* supports: a steel column off to the inside of each bend, an arm reaching over to carry the track; the columns stand on the vine-row lines, never in a tractor lane */
   {const colG=new THREE.CylinderGeometry(.28,.36,1,8),armG=new THREE.BoxGeometry(1,.4,.4);let side=1;
     for(let u=6;u<P.L-4;u+=10){const a=dcAt(u);if(Math.abs(a.p.x-16)<16&&Math.abs(a.p.z-79)<6)continue;const n=new THREE.Vector3(-a.t.z,0,a.t.x).normalize();if(Math.abs(a.k)>.004)side=a.k>0?1:-1;else side=-side;
-      let cx=a.p.x+n.x*side*3.8,cz=a.p.z+n.z*side*3.8;if(cx>-140&&cx<96&&cz>-98&&cz<58)cz=Math.round((cz+98)/4)*4-98;if(cz>59&&cz<67||Math.abs(cx)<4&&cz>60||(cx>100&&cx<107))continue;
+      let cx=a.p.x+n.x*side*3.8,cz=a.p.z+n.z*side*3.8;if(cx>-140&&cx<96&&cz>-98&&cz<58)cz=Math.round((cz+98)/4)*4-98;if(cz>59&&cz<67||Math.abs(cx)<4&&cz>60||(cx>100&&cx<107)||(cx>110&&cx<144&&cz>-82&&cz<42)||(cx>152&&cx<168&&cz>-44&&cz<4))continue;if(a.p.x>152&&a.p.x<168&&a.p.z>-44&&a.p.z<4)continue;
       const top=a.p.y+.75;const c=mesh(colG,STL,cx,top/2,cz);c.scale.y=top;mesh(new THREE.CylinderGeometry(.55,.65,.4,8),new THREE.MeshLambertMaterial({color:0x8a8a84}),cx,.2,cz);
       const ax=(cx+a.p.x)/2,az=(cz+a.p.z)/2,len=Math.hypot(a.p.x-cx,a.p.z-cz)+.6;const ar=mesh(armG,STL,ax,top,az);ar.scale.x=len;ar.rotation.y=-Math.atan2(a.p.z-cz,a.p.x-cx);mesh(new THREE.BoxGeometry(.3,top-(a.p.y+.55),.3),STL,a.p.x,(top+a.p.y+.55)/2,a.p.z);
       sol(cx-.35,cx+.35,cz-.35,cz+.35,top);}}
+  /* ---- THE BIG DOG: a hot dog in its bun, fifty metres long, lying in the field east of the barns. The track dives in at one end of the frank and out the other ---- */
+  {const TX=160,TZ=-20,LEN=40,R=5;const FR=new THREE.MeshPhongMaterial({color:0xb5482e,shininess:70,specular:0x553322}),IN=new THREE.MeshLambertMaterial({color:0x3a160c,side:THREE.BackSide}),BUN=new THREE.MeshPhongMaterial({color:0xe0a050,shininess:20});
+    const tube=mesh(new THREE.CylinderGeometry(R,R,LEN,28,1,true),FR,TX,R,TZ);tube.rotation.x=Math.PI/2;const tin=mesh(new THREE.CylinderGeometry(R-.15,R-.15,LEN,28,1,true),IN,TX,R,TZ);tin.rotation.x=Math.PI/2;
+    for(const sd of [-1,1]){/* the rounded ends of the frank, with the way in */const cap=mesh(new THREE.RingGeometry(3.4,R,28),FR,TX,R,TZ+sd*LEN/2);if(sd<0)cap.rotation.y=Math.PI;const rim=mesh(new THREE.TorusGeometry(R*.85,R*.18,8,28),FR,TX,R,TZ+sd*(LEN/2+.2));
+      /* the bun halves either side, low and long */const b=mesh(dcCaps(3.6,LEN+2),BUN,TX+sd*5.6,2.6,TZ);b.rotation.x=Math.PI/2;b.scale.set(1,1,.75);sol(TX+sd*5.6-2.8,TX+sd*5.6+2.8,TZ-LEN/2-3,TZ+LEN/2+3,5.2);}
+    for(let k=0;k<14;k++){const z=TZ-LEN/2+2+k*2.8,m=mesh(new THREE.BoxGeometry(.5,.3,3.2),new THREE.MeshLambertMaterial({color:0xf2c21b}),TX+(k%2?.9:-.9),2*R+.05,z);m.rotation.y=k%2?.7:-.7;}
+    /* lights strung inside, so it's dark but not black */for(let z=TZ-LEN/2+3;z<TZ+LEN/2;z+=5)mesh(new THREE.SphereGeometry(.18,8,6),new THREE.MeshBasicMaterial({color:0xffc070}),TX+2.6,7.6,z);
+    /* the track hangs from the frank's ceiling in here */for(let z=TZ-LEN/2+2;z<TZ+LEN/2;z+=4)mesh(new THREE.BoxGeometry(.2,2*R-.4-6.1,.2),new THREE.MeshLambertMaterial({color:0x6a7078}),TX,6.1+(2*R-.4-6.1)/2,z);
+    {const sg=new THREE.Mesh(new THREE.PlaneGeometry(9,1.6),dcSignMat('THE BIG DOG · TUNNEL OF FRANKS',600,110));sg.position.set(TX,2*R+2.2,TZ+LEN/2+1);G.add(sg);mesh(new THREE.BoxGeometry(.2,2,.2),new THREE.MeshLambertMaterial({color:0x6a7078}),TX,2*R+.4,TZ+LEN/2+1);}}
   /* ---- the walkway: in beside the gate, a long railed ramp east, a landing, back west up to the platform ---- */
   {const DK=WD,RL=new THREE.MeshLambertMaterial({color:0xf2efe6}),deck=(x0,x1,z0,z1,h0,h1)=>{const L=Math.abs(x1-x0),w=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2,hm=(h0+h1)/2,ang=Math.atan2(h1-h0,x1-x0);
       const d=mesh(new THREE.BoxGeometry(Math.hypot(L,h1-h0),.14,w),DK,cx,hm-.07,cz);d.rotation.z=ang*(x1>x0?1:-1)*(x1>x0?1:1);d.rotation.z=Math.atan2(h1-h0,x1-x0);
@@ -18846,7 +18857,7 @@ function dcTick(dt){if(dt>0){try{ffnTick();}catch(e){}try{dcSound(Math.min(.1,dt
   M.v+=(-9.8*slope-.0028*M.v*M.v-.08)*dt;if(lift&&M.v<3.6){M.v=3.6;if((M.ck=(M.ck||0)-dt)<=0){M.ck=.2;try{slotClick(.5);}catch(e){}}}/* booster tyres on the flats after the humps keep it moving */if(!lift&&M.v<(M.run>P.L*.45?6:3.2))M.v=M.run>P.L*.45?6:3.2;M.v=Math.min(M.v,24);
   /* home stretch: brakes, then the station */const toSt=((P.st-DC.u)%P.L+P.L)%P.L;if(M.run>P.L*.5&&toSt<40){M.v=Math.max(1.2,Math.min(M.v,toSt*.5+.8));}
   const du=M.v*dt;DC.u+=du;M.run+=du;if(M.run>P.L*.5&&toSt<.6){dcEnd(false);return;}
-  const S=M.said,say=(k,cond,txt)=>{if(cond&&!S[k]){S[k]=1;rideSay(txt);}};say('lift',lift,'Click clack click — 38 metres, and he is right up there at the top!');P.humps.forEach((h,i)=>say('h'+i,inU(DC.u,h-6,h,P.L),['HUMP! · the seat lets go of you for a second','AND AGAIN!'][i]));say('drop',!lift&&M.run>P.lift[1]-P.st+20&&M.run<P.lift[1]-P.st+60,'DOWN!');
+  const S=M.said,say=(k,cond,txt)=>{if(cond&&!S[k]){S[k]=1;rideSay(txt);}};say('lift',lift&&M.run<P.L*.3,'Click clack click — 38 metres, and he is right up there at the top!');say('lift2',lift&&M.run>P.L*.5,'One more climb. The dog is heading for home');say('tun',inU(DC.u,P.tun[0]-14,P.tun[0],P.L),'INTO THE DOG!');P.humps.forEach((h,i)=>say('h'+i,inU(DC.u,h-6,h,P.L),['HUMP! · the seat lets go of you for a second','AND AGAIN!'][i]));say('drop',!lift&&M.run>P.lift[1]-P.st+20&&M.run<P.lift[1]-P.st+60,'DOWN!');
   P.spins.forEach(([s0],i)=>say('sp'+i,inU(DC.u,s0,s0+8,P.L),'SPIN · hang on to your bun'));
   dcPlace(M.v,dt);
   thrHud('<div><b>THE DOG CHASER</b> · '+Math.round(M.v*3.6)+' km/h · '+Math.round(DC.cars[0].B.position.y-DC_ARM)+' m up · the dog: '+(['just ahead','RIGHT THERE','almost…','getting away'][((now*.3)|0)%4])+'</div><div style="opacity:.75">look about with the mouse · X to climb out</div>');}
