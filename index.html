@@ -11673,7 +11673,7 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
   {const e0=cen(cell(0,0,0)),e1=cen(cell(0,0,1));
    K.cyl(3.6,.7,e0.x,0,e0.z,0xb8ae98);K.cyl(3.35,.05,e0.x,.65,e0.z,0x4a8ad8);K.cyl(.6,2.2,e0.x,0,e0.z,WHT);K.cyl(1.5,.22,e0.x,2.2,e0.z,TEA);K.solid(e0.x-3.6,e0.x+3.6,e0.z-3.6,e0.z+3.6,.75,-1);
    const j0=K.mesh(new THREE.CylinderGeometry(1.4,3.2,2,24,1,true),MALL.wm,e0.x,1.3,e0.z);const jet=K.mesh(new THREE.CylinderGeometry(.1,.28,2.8,10,1,true),MALL.wm,e0.x,3.8,e0.z);K.anim(t=>{jet.scale.y=1+Math.sin(t*3)*.15;});
-   const sz=e1.z+A;for(let s=0;s<6;s++)K.box(6,.3*(s+1),.4,0,0,sz-2.2+s*.36,0x8a8f98);K.sign(['↑ STAIRS UP · THE PLAZA'],3.4,.5,0,3.4,sz-.17,Math.PI,'#8a2a1a','#f2e8c8');K.zone(-3,3,sz-1.3,sz,()=>{pktBack('Up the stairs and out onto the plaza. The wheel is still turning.');});
+   const sz=e1.z+A;K.box(6.2,3.6,.12,0,0,sz-.3,0x8a8f98);for(let y=.3;y<3.6;y+=.3)K.box(6.2,.04,.04,0,y,sz-.37,0x6a6e74);K.sign(['THE SHUTTER CAME DOWN BEHIND YOU','the only way out is through · find the Fountainhead'],4.2,.7,0,2.2,sz-.4,Math.PI,'#8a2a1a','#f2e8c8');K.solid(-3.1,3.1,sz-1,sz,4,-1);
    for(const [x,z,r] of [[-5,e1.z-1,Math.PI/2],[5,e1.z-1,-Math.PI/2]])bench(x,z,r);plant(-4.5,e1.z+3.5,1);plant(4.5,e1.z+3.5,1);
    /* the directory: a free-standing two-sided pylon in the middle of the entrance hall, clear of the angled walls */
    {const dz=e1.z-.4;K.box(.9,.12,.5,0,0,dz,DK);K.box(.16,2.9,.16,-1.05,0,dz,DK);K.box(.16,2.9,.16,1.05,0,dz,DK);K.box(2.3,1.9,.2,0,.95,dz,DK);K.box(2.3,.1,.36,0,2.9,dz,0xc8a040);
@@ -11751,7 +11751,7 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
    K.sign(['SWIPE CARD'],.6,.16,rq.x-n.x*.18,1.95,rq.z-n.z*.18,fr,'#15171b','#f2c23a');
    const a1=cen(cell(0,-3,-7)),a2=cen(cell(0,-4,-7)),a3=cen(cell(0,-4,-6)),cx=(a1.x+a2.x+a3.x)/3,cz=(a1.z+a2.z+a3.z)/3;
    K.cyl(5.4,.8,cx,0,cz,0xb8ae98);K.cyl(5.1,.05,cx,.75,cz,0x4a8ad8);K.cyl(1,4.5,cx,0,cz,0xd8d0bc);K.cyl(3,.3,cx,4.5,cz,TEA);K.cyl(.5,2.5,cx,4.8,cz,0xd8d0bc);K.cyl(1.5,.25,cx,7.3,cz,TEA);K.solid(cx-5.4,cx+5.4,cz-5.4,cz+5.4,.85,-1);
-   K.mesh(new THREE.CylinderGeometry(3,5,4.2,32,1,true),MALL.wm,cx,2.6,cz);K.mesh(new THREE.CylinderGeometry(1.5,3,2.8,24,1,true),MALL.wm,cx,6,cz);const top=K.mesh(new THREE.CylinderGeometry(.15,.5,5,12,1,true),MALL.wm,cx,10,cz);K.anim(t2=>{top.scale.y=1+Math.sin(t2*2)*.12;});
+   const fw1=K.mesh(new THREE.CylinderGeometry(3,5,4.2,32,1,true),MALL.wm,cx,2.6,cz),fw2=K.mesh(new THREE.CylinderGeometry(1.5,3,2.8,24,1,true),MALL.wm,cx,6,cz);const top=K.mesh(new THREE.CylinderGeometry(.15,.5,5,12,1,true),MALL.wm,cx,10,cz);MALL.ui.fh={w1:fw1,w2:fw2,top,x:cx,z:cz};K.anim(t2=>{top.scale.y=1+Math.sin(t2*2)*.12;});
    /* the engine on the far wall of the south-west cell */
    {const ec=cell(0,-4,-7),ep=cen(ec),en=nrm(3),W=new THREE.Group(),q=V2(ep.x+en.x*(A-2.2),ep.z+en.z*(A-2.2));W.position.set(q.x,7.6,q.z);W.rotation.y=Math.atan2(en.x,en.z);W.scale.setScalar(.6);K.G.add(W);const rim=new THREE.Mesh(new THREE.TorusGeometry(5,.3,10,48),moonMat(0xc8a040,0x3a2a00));W.add(rim);const arms=[];
     for(let i=0;i<16;i++){const a=i/16*6.2832,sp=new THREE.Mesh(new THREE.BoxGeometry(.16,5,.16),moonMat(0x8a8f98));sp.position.set(Math.sin(a)*2.5,Math.cos(a)*2.5,0);sp.rotation.z=-a;rim.add(sp);const pv=new THREE.Group();pv.position.set(Math.sin(a)*5,Math.cos(a)*5,0);rim.add(pv);const arm=new THREE.Mesh(new THREE.BoxGeometry(.12,1.6,.12),moonMat(0x3a3d42));arm.position.y=-.8;pv.add(arm);const w=new THREE.Mesh(new THREE.SphereGeometry(.36,12,8),moonMat(0xc8a040,0x3a2a00));w.position.y=-1.6;pv.add(w);arms.push({pv,a});}
@@ -11759,8 +11759,8 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
     K.sign(['THE FOUNTAINHEAD ENGINE','POWERING THE CITY SINCE 1955 · NO FUEL · NO MOTOR · NO EXPLANATION'],7.6,1.3,ep.x+en.x*(A-.2),13,ep.z+en.z*(A-.2),Math.atan2(-en.x,-en.z),'#15171b','#f2c23a');
     K.anim((t2,dt)=>{rim.rotation.z-=dt*.3;for(const A2 of arms){const ph=A2.a-rim.rotation.z,right=Math.sin(ph)>0,tb=(right?Math.PI-ph:0)-rim.rotation.z;let d=tb-A2.pv.rotation.z;d=Math.atan2(Math.sin(d),Math.cos(d));A2.pv.rotation.z+=d*Math.min(1,dt*5);}});}
    /* the way out: stairs on the far wall of the north-west cell */
-   {const xc=cell(0,-4,-6),xp=cen(xc),xn=nrm(2),xt=V2(-xn.z,xn.x),ry=Math.atan2(-xt.z,xt.x);for(let s=0;s<8;s++){const q=V2(xp.x+xn.x*(A-4.2+s*.5),xp.z+xn.z*(A-4.2+s*.5));Pt('b',3,.3*(s+1),.5,q.x,.15*(s+1),q.z,0x8a8f98,ry);}
-    const sq=V2(xp.x+xn.x*(A-.2),xp.z+xn.z*(A-.2));K.sign(['↑ WAY OUT · STAIRS TO THE PLAZA'],3.4,.5,sq.x,3.4,sq.z,Math.atan2(-xn.x,-xn.z),'#8a2a1a','#f2e8c8');const tq=V2(xp.x+xn.x*(A-2.2),xp.z+xn.z*(A-2.2));MP.exit=tq;K.trig(tq.x,tq.z,1.6,()=>{if(MALL.z&&!MALL.z.token){m2NoToken(tq);return;}pktBack('Up the back stairs and out into the daylight. Behind you, the engine keeps turning.');});}}
+   {const xc=cell(0,-4,-6),xp=cen(xc),xn=nrm(2),xt=V2(-xn.z,xn.x),ry=Math.atan2(-xt.z,xt.x);
+    const sq=V2(xp.x+xn.x*(A-.2),xp.z+xn.z*(A-.2));K.sign(['THE WAY OUT IS UP · TAKE THE LIFT'],3.4,.5,sq.x,3.4,sq.z,Math.atan2(-xn.x,-xn.z),'#8a2a1a','#f2e8c8');}}
   /* the gallery level: planters and benches along the balconies, globe lamps hung from the ceiling */
   /* ================= the wonder rooms: two loops of strange rooms off the court, and a slide down from the gallery ================= */
   {const doorTo=(c,o)=>{for(const d of c.door||[])if(d[0]===o.q&&d[1]===o.r)return d;const oc=cell(c.lv,o.q,o.r);if(oc)for(const d of oc.door||[])if(d[0]===c.q&&d[1]===c.r)return d;return null;};
@@ -12317,7 +12317,7 @@ function mallActs(lx,lz,ly){const z=MALL.z,A=[],LV=ly>3?1:0,d=(x,y)=>Math.hypot(
       if(z.D){try{clawBeep([[880,0,.1],[1100,.1,.12]],'sine',.02);}catch(e){}MALL.ui.burst[k]=performance.now()+2000;rideSay('The '+k+' fountain gives a cheerful splash. It has already done its bit.');return;}
       if(z.seq.includes(k)){try{clawBeep([[600,0,.06]],'sine',.02);}catch(e){}rideSay('The '+k+' fountain is already up. Which one rises next?');return;}
       if(MALL_ORDER[z.seq.length]===k){z.seq.push(k);try{clawBeep([[520+z.seq.length*180,0,.15]]);}catch(e){}MALL.ui.burst[k]=performance.now()+1500;
-      if(z.seq.length===4){z.D=1;mallOpen('D','All four fountains roar up together, and the Management door slides open.');}else rideSay('The '+k+' fountain rises.');}else{const had=z.seq.length;z.seq=[];try{clawBeep([[200,0,.3]],'sawtooth',.06);}catch(e){}rideSay(had?'The fountains gurgle and drop back down. Wrong order. The painting in the gallery knows the right one.':'The '+k+' fountain spurts, sputters and sinks. Not that one first. The painting in the gallery knows the order.');}}});}
+      if(z.seq.length===4){z.D=1;mallOpen('D','All four fountains roar up together, the Management door slides open, and somewhere beyond the bronze doors something enormous begins to roar.');}else rideSay('The '+k+' fountain rises.');}else{const had=z.seq.length;z.seq=[];try{clawBeep([[200,0,.3]],'sawtooth',.06);}catch(e){}rideSay(had?'The fountains gurgle and drop back down. Wrong order. The painting in the gallery knows the right one.':'The '+k+' fountain spurts, sputters and sinks. Not that one first. The painting in the gallery knows the order.');}}});}
   if(z.D&&z.safeOpen&&!z.card&&near(MALL.P.card,1.9))A.push({s:0,t:'TAKE THE KEYCARD',f:()=>{z.card=1;MALL.ui.card.visible=false;try{sfxTick();}catch(e){}rideSay('A brass-coloured keycard: FOUNTAINHEAD · ALL DOORS.');}});
   if(!z.E&&near(MALL.P.reader,1.8))A.push({s:0,t:z.card?'SWIPE THE KEYCARD':'THE CARD READER BLINKS RED',f:()=>{if(!z.card){try{clawBeep([[220,0,.2]]);}catch(e){}rideSay('ACCESS DENIED. The reader wants a keycard.');return;}z.E=1;MALL.ui.reader.material.color.setHex(0x5dff7a);mallOpen('E','The bronze doors swing inward. Water is roaring somewhere beyond them.');}});
   if(!z.pager&&MALL.P.pager&&near(MALL.P.pager,1.7))A.push({s:0,t:'PICK UP THE HINT-O-MATIC',f:()=>{z.pager=1;z.pgT=0;if(MALL.ui.pager)MALL.ui.pager.visible=false;mallPager('HELLO. I WILL BEEP WHEN YOU LOOK STUCK. '+mallHintText());}});try{m2Acts(A,z,near,d);}catch(e){}
@@ -19063,7 +19063,7 @@ function m2Solid(K,s,hw,hd){const p=s;K.solid(p.x-Math.max(hw,hd),p.x+Math.max(h
 function m2Sign(K,s,lines,w,h,a,y,b,bg,fg){const p=m2F(s)(a,b);return K.sign(lines,w,h,p.x,s.y+y,p.z,s.ry,bg||'#15171b',fg||'#f2e8c8');}
 function m2Tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(g&&g.fillRect)draw(g,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;}
 
-function mall2Build(K){M2.sp=[];M2.invSeen={};M2.invKey=null;M2.strip=null;M2.vkClk=0;const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null;M2.lift=null;m2RecStop();z.t2=0;m2Combo(z);
+function mall2Build(K){M2.fhk=null;M2.sp=[];M2.invSeen={};M2.invKey=null;M2.strip=null;M2.vkClk=0;const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null;M2.lift=null;m2RecStop();z.t2=0;m2Combo(z);
   const PAPER=m2Mat(0xf2ead2),BRS=new THREE.MeshPhongMaterial({color:0xc8a040,shininess:60,specular:0x664411}),DK=m2Mat(0x2a2d33),GLOW=new THREE.MeshBasicMaterial({color:0xffe080});
   /* 1 · Banner Books: the plumbing manual open on a reading stand */
   {const s=MP.manual?null:m2Spot(0,-1,1,{dep:.6});if(s){m2Box(K,.5,1.05,.4,s,0,.52,0,m2Mat(0x6a4a2a));const bk=m2Box(K,.62,.05,.44,s,0,1.08,.03,m2Mat(0x2a4a8a));bk.rotation.x=-.35;
@@ -19139,7 +19139,7 @@ function mall2Build(K){M2.sp=[];M2.invSeen={};M2.invKey=null;M2.strip=null;M2.vk
       const gl=K.mesh(new THREE.PlaneGeometry(5,1.3),new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),a1.x-n.x*.02,4.3,a1.z-n.z*.02);gl.rotation.y=th;
       const tk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.03,24),BRS);const a2=q(.25);tk.position.set(a2.x,5.1,a2.z);tk.rotation.x=Math.PI/2;tk.rotation.y=th;tk.frustumCulled=false;K.G.add(tk);M2.spec={sg,gl,tk};const ap=q(1.3);MP.special=[ap.x,ap.z,0];}}}
   m2GlowBuild(K);M2.glowL=null;
-  K.anim((t,dt)=>{try{m2MzTick();m2FnTick();}catch(e){if(!M2.aerr){M2.aerr=1;console.warn('mall sound',e);}}try{m2Anim(t,dt);m2GlowTick(t);m2CompassTick();}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
+  K.anim((t,dt)=>{try{m2MzTick();m2FnTick();m2FhSound();}catch(e){if(!M2.aerr){M2.aerr=1;console.warn('mall sound',e);}}try{m2Anim(t,dt);m2GlowTick(t);m2CompassTick();}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
   m2Inv();}
 
 /* the extra things you can use, folded into the mall's own list */
@@ -19161,7 +19161,7 @@ function m2Hint(){const z=MALL.z;if(!z)return null;if(z.A&&!z.B&&z.vkey)return '
   if(z.Cdone&&!z.D&&!z.tiles)return 'Someone has cut the Banner Gallery\'s painting into tiles and mixed some up. Swap them back to see the order the fountains rise in.';
   if(z.D&&!z.card&&!z.safeOpen)return (z.rL&&z.rR)?'Dial the manager\'s safe: '+z.combo.map(m2P).join(' - ')+'.':'The keycard is locked in the manager\'s safe. Half a receipt with the combination is in Gail\'s Gourmet; the other half is upstairs in the Atomic Cafe.';
   if(z.E&&!z.token)return 'The way out takes a brass token. Order the Fountainhead Special at the gold-lit stand in the Bun Voyage food court: the token comes taped to the wrapper.';
-  if(z.E&&z.done&&!M2.up)return 'You made it. Ride the brass lift in the hall up through the fountain to the plaza (or take the back stairs).';return null;}
+  if(z.E&&z.done&&!M2.up)return 'You made it. Ride the brass lift in the hall up through the fountain to the plaza.';return null;}
 /* what you're carrying, top left */
 function m2Inv(){let el=document.getElementById('m2Inv');const z=MALL.z,on=PKT.on==='mall'&&z;if(!el){if(!on)return;const st=document.createElement('style');st.textContent='#m2Inv{position:fixed;left:12px;top:84px;z-index:19;width:236px;background:rgba(21,23,27,.84);border:1px solid #c8a040;border-radius:10px;padding:8px 10px 6px;font:600 13px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.03em;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.4)}#m2Inv .h{font-weight:800;color:#e8c060;letter-spacing:.14em;font-size:12px;margin-bottom:4px}#m2Inv .i{display:flex;gap:8px;align-items:center;padding:4px 2px;border-top:1px solid rgba(200,160,64,.18)}#m2Inv .i b{font-size:20px;width:26px;text-align:center}#m2Inv .i span{display:block;line-height:1.15}#m2Inv .i em{display:block;font-style:normal;font-weight:500;color:#c4ccd8;font-size:12px}#m2Inv .i.u{opacity:.45}#m2Inv .i.n{animation:m2new 1.4s ease-out}@keyframes m2new{0%{background:rgba(232,192,96,.55)}100%{background:transparent}}';document.head.appendChild(st);
     el=document.createElement('div');el.id='m2Inv';document.body.appendChild(el);}
@@ -19260,6 +19260,10 @@ function m2Lift(){if(M2.up)return;M2.up={t:0};const L=M2.lift;if(L){const [wx,wz
 /* everything that moves */
 function m2Anim(t,dt){const z=MALL.z;if(!z)return;z.t2=(z.t2||0)+dt;
   if(M2.key&&M2.key.visible)M2.key.rotation.y+=dt*.6;
+  /* the Fountainhead: dry until the four fountains rise in order, then it fills from the top down, tier by tier */
+  {const H=MALL.ui.fh;if(H){const want=z.D?1:0;M2.fhk=M2.fhk==null?want:M2.fhk+Math.sign(want-M2.fhk)*Math.min(Math.abs(want-M2.fhk),dt*.22);const k=M2.fhk,seg=(a,b)=>Math.max(0,Math.min(1,(k-a)/(b-a)));
+    const f3=seg(0,.35),f2=seg(.3,.7),f1=seg(.6,1);H.top.visible=f3>.01;H.top.scale.y=Math.max(.01,f3)*(1+Math.sin(t*2)*.12);H.top.position.y=7.5+5*H.top.scale.y/2;
+    H.w2.visible=f2>.01;H.w2.scale.y=Math.max(.01,f2);H.w2.position.y=7.4-2.8*H.w2.scale.y/2;H.w1.visible=f1>.01;H.w1.scale.y=Math.max(.01,f1);H.w1.position.y=4.7-4.2*H.w1.scale.y/2;}}
   if(M2.vkT!=null&&M2.vkg){M2.vkT+=dt;const g=M2.vkg;g.visible=true;const u=Math.min(1,M2.vkT/.6);g.position.z=.55*(1-u)*(1-u);if(u>=1&&!M2.vkClk){M2.vkClk=1;try{clawBeep([[260,0,.06],[180,.05,.08]],'square',.04);}catch(e){}}}
   /* the receipts and the key catch the light now and then */
   for(const k in M2.rc){const m=M2.rc[k];if(m&&m.visible)m.material.color.setScalar(1+.25*Math.max(0,Math.sin(t*2.4)));}
@@ -19356,20 +19360,30 @@ function m2FnTick(){const a=m2Audio();if(!a||!MALL.ui||!MALL.ui.f4)return;const 
     const [fx,fz]=MALL.ui.f4[k],d=Math.hypot(lx-fx,lz-fz)+Math.abs(ly)*.6,near=1/(1+(d/5)*(d/5));
     if(on&&!S.on){/* the splash as it comes up */try{const sp=a.createBufferSource();sp.buffer=F.buf;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;const gg=a.createGain();gg.gain.setValueAtTime(0,now);gg.gain.linearRampToValueAtTime(.5*Math.max(.15,near),now+.05);gg.gain.exponentialRampToValueAtTime(.001,now+1.2);sp.connect(lp);lp.connect(gg);gg.connect(a.destination);sp.start(now);sp.stop(now+1.3);}catch(e){}}
     S.on=on;const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw),pan=Math.max(-.8,Math.min(.8,((fx-lx)*rx+(fz-lz)*rz)/(d+1)));try{S.g.gain.setTargetAtTime(on?.32*near:0,now,on?.35:.6);if(S.pn)S.pn.pan.setTargetAtTime(pan,now,.2);}catch(e){}}}
+function m2FhSound(){const a=m2Audio(),H=MALL.ui&&MALL.ui.fh,F=M2.fn;if(!a||!H||!F||!F.buf)return;let S=F.fh;if(!S){const src=a.createBufferSource();src.buffer=F.buf;src.loop=true;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const g=a.createGain();g.gain.value=0;src.connect(lp);lp.connect(g);g.connect(a.destination);src.start();S=F.fh={src,g,lp};}
+  const [lx,lz]=ffL(PKT.PK,P.x,P.z),d=Math.hypot(lx-H.x,lz-H.z),near=1/(1+(d/14)*(d/14)),k=M2.fhk||0,z=MALL.z,inside=z.E;/* through the closed bronze doors it is a low rumble */
+  try{S.g.gain.setTargetAtTime(k*near*(inside?.7:.3),a.currentTime,.5);S.lp.frequency.setTargetAtTime(inside?1800:500,a.currentTime,.5);}catch(e){}}
 function m2FnStop(){const F=M2.fn;if(!F)return;for(const k in F){const S=F[k];if(S&&S.src){try{S.g.gain.setTargetAtTime(0,S.g.context.currentTime,.2);const s=S.src;setTimeout(()=>{try{s.stop();}catch(e){}},800);}catch(e){}}}M2.fn=null;}
 /* ---- the HINT COMPASS: a brass pocket compass on the counter at Cameron's Clocks. Pick it up and it rides in the corner of your eye,
    its needle swinging to the next thing you need, with how far and whether it's up or down a floor ---- */
 function m2Next(){const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [Q.pad];const T=m2Targets();if(T.length)return T;if(!z.card){return [Q.card];}if(!z.E)return [Q.reader];if(!z.token&&Q.special)return [Q.special];return [Q.lift||Q.exit&&[Q.exit.x,Q.exit.z,0]].filter(Boolean);}
+const M2_TL={pad:'THE KEYPAD',manual:'PLUMBING MANUAL',vkey:'THE T-KEY',valve:'CURTAIN VALVE',red:'RED BREAKER',green:'GREEN BREAKER',blue:'BLUE BREAKER',paint:'THE PAINTING',rL:'TORN RECEIPT',rR:'TORN RECEIPT',safe:'THE SAFE',card:'THE KEYCARD',reader:'CARD READER',special:'FOUNTAINHEAD SPECIAL',lift:'THE LIFT'};
+const M2_RN={ent:'ENTRANCE',hall:'SOUTH ARCADE',court:'GRAND COURT',uhall:'GALLERY LEVEL',uarc:'ARCADE GALLERY',food:'FOOD COURT',fhall:'TO THE FOOD COURT',svc:'BEHIND PLUMB PERFECT',gal:'BANNER GALLERY',office:"MANAGER'S OFFICE",mgmt:'MANAGEMENT',atr:'THE FOUNTAINHEAD',toy:"TOOHEY'S TRAINS"};
 function m2CompassTick(){const z=MALL.z;let el=document.getElementById('m2Comp');const on=PKT.on==='mall'&&z&&z.comp&&started&&mode==='walk';
-  if(!el){if(!on)return;el=document.createElement('div');el.id='m2Comp';el.style.cssText='position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:19;width:124px;text-align:center;pointer-events:none;font:700 13px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.06em;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))';
-    el.innerHTML='<svg viewBox="-60 -60 120 120" width="124" height="124"><defs><radialGradient id="m2cg"><stop offset="0" stop-color="#f6ecd0"/><stop offset="1" stop-color="#d8c8a0"/></radialGradient></defs><circle r="58" fill="#a87a28"/><circle r="54" fill="#e8c060"/><circle r="48" fill="url(#m2cg)"/>'+
-      [0,1,2,3,4,5,6,7].map(i=>{const a=i*45*Math.PI/180;return '<line x1="'+(Math.sin(a)*40)+'" y1="'+(-Math.cos(a)*40)+'" x2="'+(Math.sin(a)*47)+'" y2="'+(-Math.cos(a)*47)+'" stroke="#5a3a10" stroke-width="'+(i%2?1.5:3)+'"/>';}).join('')+
-      '<g id="m2cn"><polygon points="0,-42 8,0 0,6 -8,0" fill="#c8302a"/><polygon points="0,42 8,0 0,-6 -8,0" fill="#3a3d42"/></g><circle r="6" fill="#a87a28"/><circle r="48" fill="rgba(255,255,255,.08)"/><path d="M-30,-34 A44,44 0 0 1 20,-40" stroke="rgba(255,255,255,.5)" stroke-width="4" fill="none"/></svg><div id="m2ct" style="margin-top:2px;text-shadow:0 1px 2px #000"></div>';document.body.appendChild(el);}
+  if(!el){if(!on)return;el=document.createElement('div');el.id='m2Comp';el.style.cssText='position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:19;width:176px;text-align:center;pointer-events:none;font:700 14px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.06em;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))';
+    el.innerHTML='<svg viewBox="-60 -60 120 120" width="150" height="150" style="display:block;margin:0 auto"><defs><radialGradient id="m2cg"><stop offset="0" stop-color="#fbf3dc"/><stop offset="1" stop-color="#dccca4"/></radialGradient></defs><circle id="m2cr" r="59" fill="#ffd23a" opacity="0"/><circle r="56" fill="#a87a28"/><circle r="52" fill="#e8c060"/><circle r="46" fill="url(#m2cg)"/>'+
+      [0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*30*Math.PI/180;return '<line x1="'+(Math.sin(a)*39)+'" y1="'+(-Math.cos(a)*39)+'" x2="'+(Math.sin(a)*45)+'" y2="'+(-Math.cos(a)*45)+'" stroke="#5a3a10" stroke-width="'+(i%3?1.2:2.6)+'"/>';}).join('')+
+      '<text x="0" y="-27" font-size="10" text-anchor="middle" fill="#8a2a1a" font-weight="700">AHEAD</text><g id="m2cn"><path d="M0,-44 L13,-14 L5,-16 L5,22 L-5,22 L-5,-16 L-13,-14 Z" fill="#c8302a" stroke="#5a1a10" stroke-width="1.5"/><circle r="7" fill="#a87a28" stroke="#5a3a10"/></g><path d="M-32,-30 A44,44 0 0 1 18,-40" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none"/></svg>'+
+      '<div id="m2cw" style="font-size:16px;color:#ffd23a;margin-top:2px;text-shadow:0 1px 3px #000"></div><div id="m2ct" style="font-size:13px;text-shadow:0 1px 3px #000"></div>';document.body.appendChild(el);}
   if(!on){el.style.display='none';return;}el.style.display='block';
-  const T=m2Next().filter(p=>p&&isFinite(p[0]));const [lx,lz]=ffL(PKT.PK,P.x,P.z),ly=P.y-PKT.PK.Y,LV=ly>3?1:0;if(!T.length){el.querySelector('#m2ct').textContent='';return;}
+  const T=m2Next().filter(p=>p&&isFinite(p[0]));const [lx,lz]=ffL(PKT.PK,P.x,P.z),ly=P.y-PKT.PK.Y,LV=ly>3?1:0;if(!T.length){el.querySelector('#m2ct').textContent='';el.querySelector('#m2cw').textContent='';return;}
   T.sort((a,b)=>(Math.hypot(a[0]-lx,a[1]-lz)+((a[2]||0)!==LV?40:0))-(Math.hypot(b[0]-lx,b[1]-lz)+((b[2]||0)!==LV?40:0)));const t=T[0],[wx,wz]=ffW(PKT.PK,t[0],t[1]),d=Math.hypot(wx-P.x,wz-P.z);
-  const b=Math.atan2(-(wx-P.x),-(wz-P.z)),rel=Math.atan2(Math.sin(b-P.yaw),Math.cos(b-P.yaw));M2.cn=(M2.cn==null?rel:M2.cn+Math.atan2(Math.sin(rel-M2.cn),Math.cos(rel-M2.cn))*.15);/* a little lag, like a real needle */
-  el.querySelector('#m2cn').setAttribute('transform','rotate('+(-M2.cn*57.3).toFixed(1)+')');const lv=t[2]||0;el.querySelector('#m2ct').textContent=(d<2.2&&lv===LV?'HERE':Math.round(d)+' m')+(lv>LV?' · UPSTAIRS':lv<LV?' · DOWNSTAIRS':'');}
+  const b=Math.atan2(-(wx-P.x),-(wz-P.z)),rel=Math.atan2(Math.sin(b-P.yaw),Math.cos(b-P.yaw));M2.cn=(M2.cn==null?rel:M2.cn+Math.atan2(Math.sin(rel-M2.cn),Math.cos(rel-M2.cn))*.18);
+  el.querySelector('#m2cn').setAttribute('transform','rotate('+(-M2.cn*57.3).toFixed(1)+')');
+  /* lined up with it: the rim glows */const lined=Math.abs(rel)<.22;el.querySelector('#m2cr').setAttribute('opacity',lined?(.55+.35*Math.sin(performance.now()/180)).toFixed(2):'0');
+  let key='';for(const k in MALL.P)if(MALL.P[k]===t){key=k;break;}const c=mallCellAt(t[0],t[1],(t[2]||0)?5:0),rn=c?(c.name&&c.g!=='shut'?c.name:M2_RN[c.g]||''):'';const lv=t[2]||0;
+  el.querySelector('#m2cw').textContent=(M2_TL[key]||'NEXT STEP');
+  el.querySelector('#m2ct').textContent=(d<2.4&&lv===LV?'RIGHT HERE':(rn?rn+' · ':'')+Math.round(d)+' m')+(lv>LV?' · GO UPSTAIRS':lv<LV?' · GO DOWNSTAIRS':'')+(Math.abs(rel)>2.4&&d>=2.4?' · BEHIND YOU':'');}
 
 function m2NoToken(back){const z=MALL.z,now=performance.now();if(!M2.ntT||now-M2.ntT>3500){M2.ntT=now;try{clawBeep([[220,0,.15],[180,.12,.2]],'square',.03);}catch(e){}rideSay('A brass slot: BUN VOYAGE TOKENS ONLY. The food court\'s Fountainhead Special comes with one.');}
   if(back){/* the stair door won't open: step back off it */const L=MALL.P.lift||[back.x,back.z+3],dx=L[0]-back.x,dz=L[1]-back.z,d=Math.hypot(dx,dz)||1,[wx,wz]=ffW(PKT.PK,back.x+dx/d*2.4,back.z+dz/d*2.4);P.x=wx;P.z=wz;}}
