@@ -11650,7 +11650,7 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
    const wt=moonTex(64,256,g=>{for(let y=0;y<256;y+=8){g.fillStyle=y%32<16?'rgba(200,230,255,.85)':'rgba(130,190,250,.55)';g.fillRect(0,y,64,8);}});wt.wrapS=wt.wrapT=THREE.RepeatWrapping;MALL.wt=wt;const wm=new THREE.MeshBasicMaterial({map:wt,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide});MALL.wm=wm;K.anim(()=>{wt.offset.y-=.03;});
    for(const k in F4){const c=cell(0,F4[k][0],F4[k][1]),p=cen(c),dx=RC.x-p.x,dz=RC.z-p.z,dl=Math.hypot(dx,dz),x=p.x+dx/dl*-.6,z=p.z+dz/dl*-.6;MALL.ui.f4[k]=[x,z];
      K.cyl(2.7,.65,x,0,z,TEA);K.cyl(2.45,.05,x,.6,z,0x4a8ad8);K.cyl(.5,1.2,x,0,z,WHT);K.cyl(1.2,.12,x,1.2,z,TEA);K.solid(x-2.7,x+2.7,z-2.7,z+2.7,.7,-1);
-     const st=K.mesh(k==='swan'?new THREE.SphereGeometry(.55,14,10):k==='fish'?new THREE.ConeGeometry(.42,1.2,12):k==='turtle'?new THREE.SphereGeometry(.65,14,8,0,6.2832,0,Math.PI/2):new THREE.SphereGeometry(.6,14,10),moonMat(col[k]),x,1.95,z);if(k==='fish')st.rotation.z=Math.PI/2;if(k==='frog')st.scale.set(1,.7,1);
+     {let st;try{st=m2Statue(k,col[k]);}catch(e){st=new THREE.Group();console.warn('statue',e);}st.position.set(x,1.32,z);st.rotation.y=Math.atan2(dx,dz);st.scale.setScalar(1.15);K.G.add(st);}
      const bx=x+dx/dl*3.05,bz=z+dz/dl*3.05;MP.btn[k]=[bx,bz,0];Pt('c',.44,.9,.44,bx,.45,bz,0x3a3d42);K.mesh(new THREE.CylinderGeometry(.14,.14,.08,14),moonMat(0xc8a040,0x2a1a00),bx,.95,bz);K.solid(bx-.22,bx+.22,bz-.22,bz+.22,.95,-1);
      K.sign([k.toUpperCase()],1.2,.36,x+dx/dl*.75,3.1,z+dz/dl*.75,Math.atan2(dx,dz),'#3a2a1a','#f2e8c8');
      const jets=[];for(let i=0;i<6;i++){const a=i/6*6.2832;jets.push(K.mesh(new THREE.CylinderGeometry(.05,.13,1,8,1,true),wm,x+Math.cos(a)*1.6,.6,z+Math.sin(a)*1.6));}MALL.ui.jets[k]=jets;}
@@ -19089,8 +19089,7 @@ function mall2Build(K){M2.sp=[];const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null
     if(MALL.ui.card){MALL.ui.card.position.set(sx,.62,sz+.05);MALL.ui.card.rotation.set(-Math.PI/2+.25,0,0);MALL.ui.card.visible=false;}MP.card=[sx,sz+.95,0];}
   /* 5 · the gallery painting, cut into nine tiles and shuffled (one missing, so they can slide) */
   {const mm=MALL.ui.mural;if(mm&&mm.material&&mm.material.map&&mm.material.map.image){const src=mm.material.map.image,cv=document.createElement('canvas');cv.width=src.width;cv.height=src.height;const tex=new THREE.CanvasTexture(cv);M2.tiles={src,cv,tex,mm,orig:mm.material.map};
-      let b=[0,1,2,3,4,5,6,7,8];/* shuffle by legal moves from solved, so it can always be solved */let e=8,last=-1;for(let i=0;i<60;i++){const ex=e%3,ey=(e/3)|0,nb=[];if(ex>0)nb.push(e-1);if(ex<2)nb.push(e+1);if(ey>0)nb.push(e-3);if(ey<2)nb.push(e+3);const c=nb.filter(x=>x!==last);const k=c[(Math.random()*c.length)|0];b[e]=b[k];b[k]=8;last=e;e=k;}
-      if(b.every((v,i)=>v===i)){[b[7],b[8]]=[b[8],b[7]];[b[5],b[8]]=[b[8],b[5]];}M2.tiles.b=b;m2TilesDraw();mm.material=new THREE.MeshBasicMaterial({map:tex});}}
+      let b=[0,1,2,3,4,5,6,7,8];/* a few tiles swapped round: put them back */for(let k=0;k<4;k++){const i=(Math.random()*9)|0;let j=(Math.random()*9)|0;if(j===i)j=(i+4)%9;[b[i],b[j]]=[b[j],b[i]];}if(b.every((v,i)=>v===i))[b[0],b[8]]=[b[8],b[0]];M2.tiles.b=b;m2TilesDraw();mm.material=new THREE.MeshBasicMaterial({map:tex});}}
   /* 6 · the plaque of best escapes, by the way in */
   {const s=m2Spot(0,0,0,{dep:.3,offs:[1.6,-1.6,0,2.8,-2.8]});if(s){const st=mallSt(),T=(st.times||[]).slice(0,5);
     const t=m2Tex(512,640,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#e8c060');gr.addColorStop(.5,'#c8983a');gr.addColorStop(1,'#a87a28');g.fillStyle=gr;g.fillRect(0,0,w,h);g.strokeStyle='#5a3a10';g.lineWidth=10;g.strokeRect(14,14,w-28,h-28);
@@ -19122,7 +19121,8 @@ function mall2Build(K){M2.sp=[];const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null
       const hp=m2F(s)(.4,.05);K.mesh(new THREE.TorusGeometry(.12,.02,6,16,Math.PI),DK,hp.x,s.y+1.3,hp.z).rotation.y=s.ry;m2Box(K,.03,.5,.03,s,.4,1.3,-.25,BRS);
       m2Sign(K,s,['LISTENING BOOTH · TRY BEFORE YOU BUY'],1.5,.22,0,1.9,-.3,'#2a9a94','#f2e8c8');M2.recp={rec};m2Solid(K,s,.8,.35);const q=m2F(s)(0,1.05);MP.recb=[q.x,q.z,1];}}
   /* the anim: the things that move */
-  K.anim((t,dt)=>{try{m2Anim(t,dt);}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
+  m2GlowBuild(K);M2.glowL=null;
+  K.anim((t,dt)=>{try{m2Anim(t,dt);m2GlowTick(t);}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
   m2Inv();}
 
 /* the extra things you can use, folded into the mall's own list */
@@ -19136,10 +19136,10 @@ function m2Acts(A,z,near,d){const MP=MALL.P;
   if(MP.rocket&&near(MP.rocket,1.8))A.push({s:0,t:M2.kid?'GET OFF THE ROCKET':'RIDE THE ROCKET · 25¢',f:()=>m2Kid()});
   if(MP.recb&&near(MP.recb,1.6))A.push({s:0,t:M2.rec?'TAKE THE HEADPHONES OFF':'PUT A RECORD ON',f:()=>M2.rec?m2RecStop(true):m2RecPlay()});
   if(z.done&&MP.lift&&near(MP.lift,1.6))A.push({s:0,t:'RIDE THE LIFT UP TO THE PLAZA',f:()=>m2Lift()});
-  if(MALL.ui.mural&&!z.tiles&&MP.paint&&near(MP.paint,2.6))A.push({s:0,t:'SLIDE THE PAINTING\'S TILES BACK',f:()=>m2Tiles()});}
+  if(MALL.ui.mural&&!z.tiles&&MP.paint&&near(MP.paint,2.6))A.push({s:0,t:'PUT THE PAINTING BACK TOGETHER',f:()=>m2Tiles()});}
 function m2Hint(){const z=MALL.z;if(!z)return null;if(z.A&&!z.B&&z.vkey)return 'You have the brass T-key. The valve is behind Plumb Perfect Hardware, through the STAFF door.';if(z.A&&!z.B&&!z.vkey)return z.manual?'The manual says the curtain valve\'s T-key is kept in the lost-and-found box at Stoddard Shoes, by the way in.':'The valve behind Plumb Perfect Hardware has lost its handle. Banner Books keeps a plumbing manual on a stand: it says where the T-key is kept.';
   if(z.B&&!z.Cdone&&!z.C.blue&&!z.wired&&z.C.red&&z.C.green)return 'The blue breaker in Enright Electronics won\'t hold: its wiring has come loose. Open the panel and join each wire to the terminal of its own colour.';
-  if(z.Cdone&&!z.D&&!z.tiles)return 'Someone has cut the Banner Gallery\'s painting into tiles and shuffled them. Slide them back to see the order the fountains rise in.';
+  if(z.Cdone&&!z.D&&!z.tiles)return 'Someone has cut the Banner Gallery\'s painting into tiles and mixed some up. Swap them back to see the order the fountains rise in.';
   if(z.D&&!z.card&&!z.safeOpen)return (z.rL&&z.rR)?'Dial the manager\'s safe: '+z.combo.map(m2P).join(' - ')+'.':'The keycard is locked in the manager\'s safe. Half a receipt with the combination is in Gail\'s Gourmet; the other half is upstairs in the Atomic Cafe.';
   if(z.E&&z.done&&!M2.up)return 'You made it. Ride the brass lift in the hall up through the fountain to the plaza (or take the back stairs).';return null;}
 /* what you're carrying, top left */
@@ -19190,12 +19190,13 @@ function m2Safe(){const z=MALL.z,C=z.combo;M2.sf=M2.sf||{n:0,seq:[],msg:''};cons
   m2Panel(draw(),click);}
 /* the sliding tiles: the painting's own image, nine squares, one gone */
 function m2TilesDraw(){const T=M2.tiles;if(!T)return;const g=T.cv.getContext('2d'),w=T.cv.width/3,h=T.cv.height/3;g.fillStyle='#2a1a10';g.fillRect(0,0,T.cv.width,T.cv.height);
-  T.b.forEach((v,i)=>{if(v===8&&!MALL.z.tiles)return;const sx=(v%3)*w,sy=((v/3)|0)*h,dx=(i%3)*w,dy=((i/3)|0)*h;g.drawImage(T.src,sx,sy,w,h,dx+2,dy+2,w-4,h-4);});T.tex.needsUpdate=true;}
-function m2Tiles(){const z=MALL.z,T=M2.tiles;if(!T)return;const url=()=>T.cv.toDataURL('image/jpeg',.8);
-  const draw=()=>{let s='<div class="t">"THE RISING" · SLIDE THE TILES</div><div style="display:grid;grid-template-columns:repeat(3,150px);gap:4px;background:#1a1208;padding:4px;border-radius:6px">';const im=T.src.toDataURL?T.src.toDataURL('image/jpeg',.8):'';
-    T.b.forEach((v,i)=>{if(v===8){s+='<div style="width:150px;height:85px;background:#1a1208"></div>';return;}s+='<div data-a="t'+i+'" style="width:150px;height:85px;background:url('+im+');background-size:450px 255px;background-position:-'+((v%3)*150)+'px -'+(((v/3)|0)*85)+'px;border-radius:3px"></div>';});
-    s+='</div><div style="margin-top:8px;font-size:15px;color:#c4ccd8">Click a tile next to the gap to slide it</div>';return s;};
-  M2.im=null;const click=a=>{if(a[0]!=='t')return;const i=+a.slice(1),e=T.b.indexOf(8),ex=e%3,ey=(e/3)|0,ix=i%3,iy=(i/3)|0;if(Math.abs(ex-ix)+Math.abs(ey-iy)!==1)return;T.b[e]=T.b[i];T.b[i]=8;try{clawBeep([[500,0,.03]],'triangle',.02);}catch(e2){}
+  T.b.forEach((v,i)=>{const sx=(v%3)*w,sy=((v/3)|0)*h,dx=(i%3)*w,dy=((i/3)|0)*h;g.drawImage(T.src,sx,sy,w,h,dx+2,dy+2,w-4,h-4);});T.tex.needsUpdate=true;}
+function m2Tiles(){const z=MALL.z,T=M2.tiles;if(!T)return;T.sel=-1;
+  const draw=()=>{let s='<div class="t">"THE RISING" · PUT THE PAINTING BACK TOGETHER</div><div style="display:grid;grid-template-columns:repeat(3,150px);gap:4px;background:#1a1208;padding:4px;border-radius:6px">';const im=T.src.toDataURL?T.src.toDataURL('image/jpeg',.8):'';
+    T.b.forEach((v,i)=>{const sel=T.sel===i,ok=v===i;s+='<div data-a="t'+i+'" style="width:150px;height:85px;background:url('+im+');background-size:450px 255px;background-position:-'+((v%3)*150)+'px -'+(((v/3)|0)*85)+'px;border-radius:3px;box-sizing:border-box;border:'+(sel?'4px solid #f2c23a':'2px solid '+(ok?'rgba(93,255,122,.0)':'rgba(0,0,0,.35)'))+'"></div>';});
+    s+='</div><div style="margin-top:8px;font-size:15px;color:#c4ccd8">Click a tile, then click where it belongs: the two swap places</div>';return s;};
+  const click=a=>{if(a[0]!=='t')return;const i=+a.slice(1);if(T.sel<0){T.sel=i;try{clawBeep([[700,0,.03]],'triangle',.02);}catch(e2){}m2PanelRedraw(draw());return;}
+    if(T.sel!==i){const j=T.sel;[T.b[i],T.b[j]]=[T.b[j],T.b[i]];try{clawBeep([[500,0,.03],[650,.05,.04]],'triangle',.02);}catch(e2){}}T.sel=-1;
     if(T.b.every((v,k)=>v===k)){z.tiles=1;m2TilesDraw();T.mm.material=new THREE.MeshBasicMaterial({map:T.orig});try{sfxBell();}catch(e2){}m2PanelRedraw(draw());setTimeout(()=>{m2PanelClose();rideSay('The last tile clicks home. The painting is whole again: THE WATERS RISE IN THIS ORDER · frog, fish, turtle, swan.');},800);return;}
     m2TilesDraw();m2PanelRedraw(draw());};
   m2Panel(draw(),click);}
@@ -19248,6 +19249,47 @@ function m2Anim(t,dt){const z=MALL.z;if(!z)return;z.t2=(z.t2||0)+dt;
   if((z.t2%.5)<dt)m2Inv();}
 /* leaving the mall: music off, pockets hidden */
 function m2Leave(){m2RecStop();M2.kid=null;M2.up=null;const el=document.getElementById('m2Inv');if(el)el.style.display='none';if(M2.panel&&!M2.panel.hidden)m2PanelClose();}
+/* ---- the shop you need next: its doorway glows gold from the corridor, with a pool of light on the floor outside ---- */
+function m2Targets(){const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [];if(!z.B)return [z.vkey?Q.valve:(z.manual?Q.vkey:Q.manual)];
+  if(!z.Cdone)return ['red','green','blue'].filter(k=>!z.C[k]).map(k=>Q[k]);if(!z.D)return [Q.paint];if(!z.card)return z.safeOpen?[Q.card]:(z.rL&&z.rR?[Q.safe]:[z.rL?null:Q.rL,z.rR?null:Q.rR].filter(Boolean));return [];}
+const M2_OPEN={ent:1,hall:1,court:1,uhall:1,uarc:1,fhall:1,food:1};
+function m2Doors(c){const PL=mallPlan().C,out=[],grp=x=>x&&x.lv===c.lv&&x.g===c.g,seen=new Set();
+  for(const X of Object.values(PL)){if(X.lv!==c.lv)continue;for(const d of X.door||[]){const Y=PL[X.lv+':'+d[0]+','+d[1]];if(!Y)continue;const inX=grp(X),inY=grp(Y);if(inX===inY)continue;const I=inX?X:Y,O=inX?Y:X,k=MALL_DIRS.findIndex(e=>I.q+e[0]===O.q&&I.r+e[1]===O.r);if(k<0)continue;
+      const key=I.q+','+I.r+'>'+O.q+','+O.r;if(seen.has(key))continue;seen.add(key);const a=MALL_DIRS[k][2]*Math.PI/180,n={x:Math.cos(a),z:Math.sin(a)},p=mallHexC(I.q,I.r);out.push({x:p.x+n.x*MALL_A,z:p.z+n.z*MALL_A,n,w:d[2]||2.4,h:d[3]||2.8,lv:c.lv,O});}}return out;}
+function m2GlowBuild(K){M2.glow=[];const pm=new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  for(let i=0;i<4;i++){const G=new THREE.Group();G.visible=false;K.G.add(G);const fr=new THREE.Mesh(new THREE.PlaneGeometry(1,1),pm.clone());G.add(fr);const pool=new THREE.Mesh(new THREE.CircleGeometry(1.6,28),pm.clone());pool.rotation.x=-Math.PI/2;G.add(pool);
+    const arrow=new THREE.Mesh(new THREE.ConeGeometry(.22,.45,4),new THREE.MeshBasicMaterial({color:0xffd060}));arrow.rotation.x=Math.PI;G.add(arrow);G.traverse(o=>{o.frustumCulled=false;o.renderOrder=4;});M2.glow.push({G,fr,pool,arrow});}}
+function m2GlowTick(t){if(!M2.glow)return;const z=MALL.z;if(!M2.glowL||(M2.glowT=(M2.glowT||0)+1)%15===0){const L=[],seen=new Set();
+    for(const p of m2Targets()){if(!p||!isFinite(p[0]))continue;const c=mallCellAt(p[0],p[1],(p[2]||0)?5:0);if(!c||M2_OPEN[c.g])continue;
+      for(const d of m2Doors(c)){if(M2_OPEN[d.O.g]){const k=d.x.toFixed(1)+d.z.toFixed(1);if(!seen.has(k)){seen.add(k);L.push(d);}}else{/* the way in is through another shop: light that shop's front door too, and the inner door */const k=d.x.toFixed(1)+d.z.toFixed(1);if(!seen.has(k)){seen.add(k);L.push(d);}for(const d2 of m2Doors(d.O))if(M2_OPEN[d2.O.g]){const k2=d2.x.toFixed(1)+d2.z.toFixed(1);if(!seen.has(k2)){seen.add(k2);L.push(d2);}}}}}
+    /* not the door of the room you're already standing in */const [lx,lz]=ffL(PKT.PK,P.x,P.z),here=mallCellAt(lx,lz,P.y-PKT.PK.Y);M2.glowL=L.filter(d=>!(here&&d.O!==here&&mallCellAt(d.x-d.n.x*.5,d.z-d.n.z*.5,d.lv?5:0)===here)).slice(0,4);}
+  const pulse=.55+.35*Math.sin(t*3);M2.glow.forEach((g,i)=>{const d=M2.glowL[i];if(!d){g.G.visible=false;return;}g.G.visible=true;const y=d.lv*MALL_L1;g.G.position.set(d.x+d.n.x*.12,y,d.z+d.n.z*.12);g.G.rotation.y=Math.atan2(d.n.x,d.n.z);
+    g.fr.scale.set(d.w+.5,d.h+.4,1);g.fr.position.set(0,(d.h+.4)/2,0);g.fr.material.opacity=.22*pulse;g.pool.position.set(0,.03,1.5);g.pool.material.opacity=.35*pulse;g.arrow.position.set(0,d.h+.75+.15*Math.sin(t*3),.2);g.arrow.rotation.y=t*2;});}
+
+/* ---- the fountain statues: a squatting frog, a leaping carp, a sea turtle, a swan, carved and painted ---- */
+function m2Statue(k,c){const G=new THREE.Group(),M=moonMat(c),D=moonMat(0x15171b),W=moonMat(0xf2f0ea),O=moonMat(0xe0782a),L2=moonMat(new THREE.Color(c).lerp(new THREE.Color(0xf2e8c8),.35).getHex());
+  const sp=(r,m,x,y,z,sx=1,sy=1,sz=1,seg=16)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,seg,Math.max(8,seg*.7|0)),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);G.add(o);return o;};
+  const cy=(r1,r2,h,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,12),m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);G.add(o);return o;};
+  if(k==='frog'){sp(.5,M,0,.42,-.05,1.15,.8,1.25);sp(.36,M,0,.62,.42,1.25,.75,1);sp(.3,L2,0,.42,.38,1.05,.55,.8);/* the wide mouth */const mo=new THREE.Mesh(new THREE.TorusGeometry(.34,.025,6,24,Math.PI),D);mo.position.set(0,.56,.62);mo.rotation.set(Math.PI/2+.2,0,Math.PI);mo.scale.set(1.05,1,.6);G.add(mo);
+    for(const s of [-1,1]){sp(.15,M,s*.24,.88,.42);sp(.1,W,s*.27,.92,.5);sp(.055,D,s*.29,.93,.57);/* folded hind legs and big feet */sp(.22,M,s*.5,.3,-.2,.8,.75,1.5);sp(.15,M,s*.62,.06,.1,1.1,.35,1.6);for(const t of [-1,0,1])sp(.05,M,s*.66+t*.07,.05,.36,1,.5,1.4);
+      /* front legs */cy(.07,.08,.38,M,s*.3,.2,.48,.25,0,s*.15);sp(.1,M,s*.32,.03,.58,1.3,.4,1);}}
+  else if(k==='fish'){/* a carp leaping out of a wave, mouth up, spouting */cy(.22,.32,.6,L2,0,.3,0);const B=new THREE.Group();B.position.set(0,1.05,0);B.rotation.x=-.85;G.add(B);const add=(o)=>{B.add(o);return o;};
+    const body=new THREE.Mesh(new THREE.SphereGeometry(.38,18,12),M);body.scale.set(.75,.95,1.75);add(body);const belly=new THREE.Mesh(new THREE.SphereGeometry(.33,14,10),L2);belly.scale.set(.7,.6,1.5);belly.position.set(0,-.14,.05);add(belly);
+    const tail=new THREE.Mesh(new THREE.ConeGeometry(.42,.6,3),M);tail.rotation.x=Math.PI/2;tail.position.set(0,0,-.88);tail.scale.set(.18,1,1);add(tail);const t2=tail.clone();t2.scale.set(.18,1.2,1);t2.position.z=-1.0;add(t2);
+    const dor=new THREE.Mesh(new THREE.ConeGeometry(.25,.5,3),M);dor.position.set(0,.42,-.1);dor.scale.set(.15,1,1.4);add(dor);for(const s of [-1,1]){const pf=new THREE.Mesh(new THREE.ConeGeometry(.15,.32,3),M);pf.position.set(s*.28,-.12,.25);pf.rotation.set(1.2,0,s*.8);pf.scale.set(.2,1,1);add(pf);
+      const e=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),W);e.position.set(s*.22,.1,.5);add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),D);p.position.set(s*.25,.11,.54);add(p);
+      const wh=new THREE.Mesh(new THREE.CylinderGeometry(.012,.006,.3,5),M);wh.position.set(s*.12,-.12,.66);wh.rotation.set(.9,0,s*.6);add(wh);}
+    const mo=new THREE.Mesh(new THREE.TorusGeometry(.1,.035,8,16),L2);mo.position.set(0,-.02,.66);add(mo);const sc=new THREE.Mesh(new THREE.SphereGeometry(.39,18,12),new THREE.MeshLambertMaterial({color:0x000000,transparent:true,opacity:.12,wireframe:true}));sc.scale.set(.76,.96,1.6);add(sc);
+    /* the wave it leaps from */for(let i=0;i<5;i++){const a=i/5*6.283;sp(.2,L2,Math.cos(a)*.3,.55+Math.sin(i)*.05,Math.sin(a)*.3,1,.6,1);}}
+  else if(k==='turtle'){const sh=sp(.62,M,0,.32,0,1,.62,1.2,20);const ri=new THREE.Mesh(new THREE.TorusGeometry(.62,.06,8,30),L2);ri.rotation.x=Math.PI/2;ri.scale.set(1,1.2,1);ri.position.y=.3;G.add(ri);
+    /* the scutes: plates on the shell */const P2=[[0,.68,0],[0,.62,.38],[0,.62,-.38],[.3,.55,.18],[-.3,.55,.18],[.3,.55,-.2],[-.3,.55,-.2]];for(const q of P2){const pl=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.05,6),L2);pl.position.set(q[0],q[1],q[2]);pl.lookAt(q[0]*2,q[1]*2-.2,q[2]*2);pl.rotateX(Math.PI/2);G.add(pl);}
+    cy(.11,.13,.35,L2,0,.32,.72,1.3);sp(.17,L2,0,.4,.92,1,.85,1.25);for(const s of [-1,1]){sp(.035,D,s*.1,.46,1.03);const fl=sp(.17,L2,s*.6,.2,.45,1.5,.3,.7);fl.rotation.y=s*.6;const bl=sp(.13,L2,s*.5,.18,-.55,1.2,.3,.8);bl.rotation.y=-s*.5;}
+    const tl=new THREE.Mesh(new THREE.ConeGeometry(.06,.25,8),L2);tl.rotation.x=-Math.PI/2;tl.position.set(0,.25,-.82);G.add(tl);}
+  else{/* the swan: body, raised wings, an S of a neck, an orange beak */sp(.42,M,0,.48,-.05,1,.85,1.6);const tl=new THREE.Mesh(new THREE.ConeGeometry(.2,.4,10),M);tl.position.set(0,.62,-.72);tl.rotation.x=-1.9;G.add(tl);
+    for(const s of [-1,1]){const w=sp(.36,M,s*.32,.72,-.15,.35,.7,1.35);w.rotation.set(-.35,0,s*.35);const w2=sp(.28,L2,s*.36,.95,-.35,.2,.55,1);w2.rotation.set(-.6,0,s*.45);}
+    const path=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.68,.45),new THREE.Vector3(0,.95,.62),new THREE.Vector3(0,1.3,.52),new THREE.Vector3(0,1.6,.38),new THREE.Vector3(0,1.82,.5)]);const nk=new THREE.Mesh(new THREE.TubeGeometry(path,20,.085,10,false),M);G.add(nk);
+    sp(.13,M,0,1.86,.55,.9,.85,1.2);const bk=new THREE.Mesh(new THREE.ConeGeometry(.06,.24,10),O);bk.rotation.x=Math.PI/2+.25;bk.position.set(0,1.82,.74);G.add(bk);sp(.05,D,0,1.88,.66);for(const s of [-1,1])sp(.025,D,s*.09,1.9,.6);}
+  G.traverse(o=>{o.frustumCulled=false;});return G;}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
