@@ -23625,7 +23625,7 @@ function radioVoices(){if(typeof speechSynthesis==='undefined')return;let V=[];t
     F=S.filter(fem),M=S.filter(v=>!fem(v)),T=[];while(F.length||M.length){if(M.length)T.push(M.shift());if(F.length)T.push(F.shift());}
   const PT=[1,.8,1.25,.9,1.14,.72,1.38],cast={};RADIO_ROLES.forEach(([r,rate],i)=>{cast[r]={v:T[i%T.length],pitch:PT[Math.floor(i/T.length)%PT.length],rate};});
   {/* guests on the phone and in the studio: some from abroad, speaking English with an accent */const bad=v=>/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Pipe|Superstar|Trinoids|Whisper|Wobble|Zarvox|eSpeak/i.test(v.name);
-    const ac=V.filter(v=>/^(de|fr|it|es|nl|pl|pt|sv|da|nb|fi)/i.test(v.lang)&&!bad(v));if(ac.length)['g3','g5','g6','ad6'].forEach((r,i)=>{if(cast[r]&&Math.random()<.6)cast[r]={v:ac[(i*3+((Math.random()*ac.length)|0))%ac.length],pitch:.8+Math.random()*.5,rate:cast[r].rate};});}
+    const ac=V.filter(v=>/^(de|it|es|nl|sv|da|nb)/i.test(v.lang)&&!/^fr/i.test(v.lang)&&!bad(v));if(ac.length)['g3','g5','g6','ad6'].forEach((r,i)=>{if(cast[r]&&Math.random()<.6)cast[r]={v:ac[(i*3+((Math.random()*ac.length)|0))%ac.length],pitch:.92+Math.random()*.16,rate:cast[r].rate};});}
   cast.rb.pitch=Math.min(cast.rb.pitch,.55);const zv=V.find(v=>/^en/i.test(v.lang)&&/Zarvox|Trinoids/i.test(v.name));if(zv){cast.rb.v=zv;cast.rb.pitch=1;cast.rb.rate=1;}RADIO.cast=cast;RADIO.nv=T.length;}
 if(typeof speechSynthesis!=='undefined'){try{speechSynthesis.addEventListener('voiceschanged',radioVoices);}catch(e){}}
 function radioJingle(kind){const a=audio();if(!a)return;const t=a.currentTime,N=kind==='id'?[392,523,659,523,784]:kind==='off'?[330,220]:kind==='seg'?[659,784,988]:kind==='feat'?[523,587,659,784,659,784]:[880,880,1175];
