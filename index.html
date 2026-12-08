@@ -13819,7 +13819,7 @@ function ffAttractions(F,G,add,M,sol){const A=FF.att={belt:null,towers:[],vis:[]
     for(const x of [X0-1.05,X1+1.05])for(let z=Z0;z<Z1+5;z+=2.2){if(x>X1&&z>DZ0-1.5&&z<DZ1+1.5)continue;const w=madd(FFM.wGeo,GOLD,x,H+.35,z,2.6,2.6,2.6);w.rotation.x=Math.PI/2;}
     /* the entrance hall: a tall glass box with gold mullions, frank-shaped columns either side, the doors */
     {const GL=new THREE.MeshPhongMaterial({color:0xbfe6ff,transparent:true,opacity:.28,shininess:200,specular:0xffffff,depthWrite:false,side:THREE.DoubleSide});const AH=H+2.5;
-     mbox(.06,AH,DZ1-DZ0+.2,GL,AX,0,(DZ0+DZ1)/2);for(const z of [DZ0,DZ1]){mbox(AX-X1,AH,.06,GL,(X1+AX)/2,0,z);sol(X1,AX,z-.15,z+.15,AH);}mbox(AX-X1+.6,.4,DZ1-DZ0+.6,GOLD,(X1+AX)/2,AH,(DZ0+DZ1)/2);
+     /* the glass front, with the doorway left open: panes either side, glass over the top, a gold frame, two glass doors swung out */mbox(.06,AH,78.4-DZ0+.1,GL,AX,0,(DZ0+78.4)/2);mbox(.06,AH,DZ1-81.6+.1,GL,AX,0,(81.6+DZ1)/2);mbox(.06,AH-3.8,3.2,GL,AX,3.8,80);for(const z of [78.35,81.65])mbox(.22,3.8,.16,GOLD,AX,0,z);mbox(.22,.18,3.5,GOLD,AX,3.72,80);for(const sd of [-1,1]){const DG=new THREE.Group();DG.position.set(AX+.05,0,80+sd*1.55);DG.rotation.y=sd*1.25;MG.add(DG);const lf=new THREE.Mesh(new THREE.BoxGeometry(.05,3.5,1.5),GL);lf.position.set(0,1.75,-sd*.75);DG.add(lf);const fr=new THREE.Mesh(new THREE.BoxGeometry(.08,3.56,.08),GOLD);fr.position.set(0,1.78,-sd*1.48);DG.add(fr);const hb=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.9),GOLD);hb.position.set(.08,1.1,-sd*.9);DG.add(hb);}try{const w=ffW(F,AX+.02,80);decoDoorReg(w[0],w[1],F.g,F.ry+Math.PI/2,3.2,3.7);}catch(e){}for(const z of [DZ0,DZ1]){mbox(AX-X1,AH,.06,GL,(X1+AX)/2,0,z);sol(X1,AX,z-.15,z+.15,AH);}mbox(AX-X1+.6,.4,DZ1-DZ0+.6,GOLD,(X1+AX)/2,AH,(DZ0+DZ1)/2);
      for(let z=DZ0;z<=DZ1+.01;z+=2)mbox(.12,AH,.12,GOLD,AX,0,z);for(let x=X1;x<=AX+.01;x+=2.5)for(const z of [DZ0,DZ1])mbox(.12,AH,.12,GOLD,x,0,z);
      sol(AX-.15,AX+.15,DZ0,78.4,AH);sol(AX-.15,AX+.15,81.6,DZ1,AH);/* a 3.2 m doorway in the glass */
      for(const sd of [-1,1]){const cz=sd>0?DZ1+2:DZ0-2,cx=AX+.4;madd(BVM.cyl,M(0xd99a52),cx,0,cz,.75,9,.75);madd(BVM.sph,M(0xd99a52),cx,9,cz,.75,.6,.75);madd(BVM.cyl,M(0xb5482e),cx,-.2,cz,.5,10,.5);madd(BVM.sph,M(0xb5482e),cx,9.8,cz,.5,.5,.5);sol(cx-.8,cx+.8,cz-.8,cz+.8,9);}/* columns that are hot dogs standing on end */
@@ -18187,7 +18187,7 @@ function homeReg(X,Z,g,ry,seed){const c=Math.cos(ry),s=Math.sin(ry),dx=X+(-.8)*c
 function homeNear(x,z,r){const out=[],i0=Math.floor((x-r)/64),i1=Math.floor((x+r)/64),j0=Math.floor((z-r)/64),j1=Math.floor((z+r)/64);for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const L=HOME.grid.get(i+','+j);if(L)for(const h of L)if(Math.abs(h.x-x)<r&&Math.abs(h.z-z)<r)out.push(h);}return out;}
 /* walking up onto the porch and into the door */
 function homeDoors(){if(PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool||THR.on)return false;
-  for(const h of homeNear(P.x,P.z,4)){if(Math.abs(P.y-h.g)>2.2)continue;const c=Math.cos(h.ry),s=Math.sin(h.ry),dx=P.x-h.x,dz=P.z-h.z,lx=dx*c-dz*s,lz=dx*s+dz*c;
+  for(const h of homeNear(P.x,P.z,4)){if(h.kind==='deco'||Math.abs(P.y-h.g)>2.2)continue;const c=Math.cos(h.ry),s=Math.sin(h.ry),dx=P.x-h.x,dz=P.z-h.z,lx=dx*c-dz*s,lz=dx*s+dz*c;
     if(Math.abs(lx)<(h.w||1.1)/2+.55&&lz>.25&&lz<1.8){if(h.kind==='shop')shopGo(h);else homeGo(h);return true;}}return false;}
 function homeGo(h){const lay=(hash2(h.seed,71)*HOME_LAY.length)|0,L=HOME_LAY[lay],fam=HOME_NAMES[(hash2(h.seed,73)*HOME_NAMES.length)|0];
   const c=Math.cos(h.ry),s=Math.sin(h.ry),bx=h.x+s*3.6,bz=h.z+c*3.6;HOME.cur={h,lay,L,fam};
@@ -18438,6 +18438,8 @@ const SHOP_T=[
   {n:'TICK TOCK CLOCKS',w:0x4a3a2a,fl:'wood',fc:[0x4a2e1a],g:'jar',pal:['#c8a04a','#8a6a40','#d8c8a8','#5a3a22'],c:'clocks',k:0xc8a04a}];
 /* where the doors are */
 function shopReg(x,z,g,ry,seed,y,w,h){if(doorBuried(x,z,g,ry))return;const k=Math.floor(x/64)+','+Math.floor(z/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);for(const q of L)if(Math.abs(q.x-x)<.5&&Math.abs(q.z-z)<.5)return;L.push({x,z,g,ry,seed,kind:'shop',y:y==null?g:y,w:w||1,h:h||2.4});}
+/* a door that's simply open (the museum's): it glows green like the others, but you just walk through */
+function decoDoorReg(x,z,g,ry,w,h){const k=Math.floor(x/64)+','+Math.floor(z/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);for(const q of L)if(Math.abs(q.x-x)<.5&&Math.abs(q.z-z)<.5)return;L.push({x,z,g,ry,seed:0,kind:'deco',y:g,w,h});}
 function shopGo(h){const t=(hash2(h.seed,91)*SHOP_T.length)|0,T=SHOP_T[t];const c=Math.cos(h.ry),s=Math.sin(h.ry);HOME.shop={h,t,T};
   pktEnter('shop',{x:h.x,z:h.z,ry:h.ry,g:h.g},[h.x+s*2.6,h.z+c*2.6,h.g+.15]);}
 /* the stock on the shelves: rows of the shop's goods drawn on a canvas */
@@ -18743,15 +18745,15 @@ function doorGlow(){if(!HOME.gp){HOME.gp=[];const c=document.createElement('canv
 const DC={R:{kind:'dog'},me:null,path:null,cars:[],dog:null,u:0};
 /* the course, in farm coordinates (x, height above the farm floor, z): out of the station west, round and up the lift beside the museum road,
    down over the rows, a long sweep west and south, east across the bottom of the field, up the east side, and home over the top road */
-const DC_PTS=[[30,9,79],[16,9,79],[2,9.4,79],[-10,10.6,74],[-18,13,62],[-21,19,46],[-22,26,30],[-22,30,17],[-24,27,4],[-30,17,-11],[-42,11,-25],
-  [-60,11,-33],[-80,12,-36],[-98,15,-44],[-110,19,-60],[-104,21,-80],[-86,18,-90],[-60,13,-91],[-30,11,-89],[0,12,-86],[26,15,-80],[48,20,-66],[62,24,-46],
-  [66,22,-24],[62,18,-4],[52,14,12],[40,12,26],[34,12,42],[36,11,56],[44,10.5,68],[42,9.5,77],[36,9,79.5]];
+const DC_PTS=[[30,9,79],[16,9,79],[2,9.4,79],[-10,10.6,74],[-18,13,62],[-21,21,46],[-22,31,30],[-22,38,17],[-24,34,6],[-30,18,-8],[-38,9,-22],
+  [-52,16,-32],[-66,22,-36],[-80,14,-40],[-94,8,-48],[-108,13,-60],[-110,17,-72],[-102,11,-86],[-86,8,-92],
+  [-60,9,-92],[-30,9,-90],[0,9.5,-87],[26,10,-80],[46,11,-66],[60,11,-46],[64,11,-24],[60,11,-4],[52,10.5,12],[40,10,26],[34,10,42],[36,10,56],[44,10,68],[42,9.5,77],[36,9,79.5]];
 const DC_RAIL=9,DC_ARM=2.45;
 function dcPath(){if(DC.path)return DC.path;const V=DC_PTS.map(p=>new THREE.Vector3(p[0],p[1],p[2]));const C=new THREE.CatmullRomCurve3(V,true,'centripetal',.5);
   const L=C.getLength(),N=Math.ceil(L/.5),S=[];for(let i=0;i<=N;i++){const t=i/N,p=C.getPointAt(t),tg=C.getTangentAt(t);S.push({p,t:tg,u:t*L});}
   for(let i=0;i<=N;i++){const a=S[(i-1+N)%N].t,b=S[(i+1)%N].t,hz=Math.atan2(b.x,b.z)-Math.atan2(a.x,a.z);S[i].k=Math.atan2(Math.sin(hz),Math.cos(hz))/1;}
   const near=(x,z)=>{let bi=0,bd=1e9;for(let i=0;i<=N;i++){const d=Math.hypot(S[i].p.x-x,S[i].p.z-z);if(d<bd){bd=d;bi=i;}}return S[bi].u;};
-  const P={C,L,N,S,st:near(16,79),lift:[near(-18,62),near(-22,17)],lifts:[[near(-18,62),near(-22,17)],[near(26,-80),near(62,-46)]],spins:[[near(-60,-33),near(-98,-44)],[near(-60,-91),near(-1,-86)],[near(52,12),near(34,42)]],home:near(36,79.5)};DC.path=P;return P;}
+  const P={C,L,N,S,st:near(16,79),lift:[near(-18,62),near(-22,17)],lifts:[[near(-18,62),near(-22,17)]],humps:[near(-66,-36),near(-110,-72)],spins:[[near(-60,-92),near(0,-87)]],home:near(36,79.5)};DC.path=P;return P;}
 function dcAt(u){const P=dcPath(),L=P.L;u=((u%L)+L)%L;const f=u/L*P.N,i=Math.floor(f),k=f-i,a=P.S[i],b=P.S[Math.min(P.N,i+1)];
   return {p:a.p.clone().lerp(b.p,k),t:a.t.clone().lerp(b.t,k).normalize(),k:a.k+(b.k-a.k)*k,u};}
 const inU=(u,a,b,L)=>{u=((u%L)+L)%L;return a<=b?u>=a&&u<=b:(u>=a||u<=b);};
@@ -18841,11 +18843,11 @@ function dcTick(dt){if(!DC.cars.length)return;const now=performance.now()/1000;d
   if(!M){dcPlace(0,dt);return;}
   if(M.ph==='board'){M.t+=dt;if(M.t>1.6){M.ph='run';M.v=5;rideSay('Here we go — after that dog!');}dcPlace(0,dt);return;}
   const a=dcAt(DC.u),slope=a.t.y/Math.max(.2,Math.hypot(a.t.x,a.t.z)),lift=P.lifts.some(([a,b])=>inU(DC.u,a,b,P.L));
-  M.v+=(-9.8*slope-.0028*M.v*M.v-.08)*dt;if(lift&&M.v<3.6){M.v=3.6;if((M.ck=(M.ck||0)-dt)<=0){M.ck=.2;try{slotClick(.5);}catch(e){}}}if(M.v<3.2&&!lift)M.v=3.2;M.v=Math.min(M.v,24);
+  M.v+=(-9.8*slope-.0028*M.v*M.v-.08)*dt;if(lift&&M.v<3.6){M.v=3.6;if((M.ck=(M.ck||0)-dt)<=0){M.ck=.2;try{slotClick(.5);}catch(e){}}}/* booster tyres on the flats after the humps keep it moving */if(!lift&&M.v<(M.run>P.L*.45?6:3.2))M.v=M.run>P.L*.45?6:3.2;M.v=Math.min(M.v,24);
   /* home stretch: brakes, then the station */const toSt=((P.st-DC.u)%P.L+P.L)%P.L;if(M.run>P.L*.5&&toSt<40){M.v=Math.max(1.2,Math.min(M.v,toSt*.5+.8));}
   const du=M.v*dt;DC.u+=du;M.run+=du;if(M.run>P.L*.5&&toSt<.6){dcEnd(false);return;}
-  const S=M.said,say=(k,cond,txt)=>{if(cond&&!S[k]){S[k]=1;rideSay(txt);}};say('lift',lift&&M.run<P.L*.4,'Click clack click — he is right up there at the top!');say('lift2',lift&&M.run>P.L*.5,'Up again. The dog is getting tired. So is the chain');say('drop',!lift&&M.run>P.lift[1]-P.st+20&&M.run<P.lift[1]-P.st+60,'DOWN!');
-  P.spins.forEach(([s0],i)=>say('sp'+i,inU(DC.u,s0,s0+8,P.L),['SPIN ONE · over the rows','SPIN TWO · the long run east','SPIN THREE · hang on to your bun'][i]));
+  const S=M.said,say=(k,cond,txt)=>{if(cond&&!S[k]){S[k]=1;rideSay(txt);}};say('lift',lift,'Click clack click — 38 metres, and he is right up there at the top!');P.humps.forEach((h,i)=>say('h'+i,inU(DC.u,h-6,h,P.L),['HUMP! · the seat lets go of you for a second','AND AGAIN!'][i]));say('drop',!lift&&M.run>P.lift[1]-P.st+20&&M.run<P.lift[1]-P.st+60,'DOWN!');
+  P.spins.forEach(([s0],i)=>say('sp'+i,inU(DC.u,s0,s0+8,P.L),'SPIN · hang on to your bun'));
   dcPlace(M.v,dt);
   thrHud('<div><b>THE DOG CHASER</b> · '+Math.round(M.v*3.6)+' km/h · '+Math.round(DC.cars[0].B.position.y-DC_ARM)+' m up · the dog: '+(['just ahead','RIGHT THERE','almost…','getting away'][((now*.3)|0)%4])+'</div><div style="opacity:.75">look about with the mouse · X to climb out</div>');}
 
