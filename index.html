@@ -11760,7 +11760,7 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
     K.anim((t2,dt)=>{rim.rotation.z-=dt*.3;for(const A2 of arms){const ph=A2.a-rim.rotation.z,right=Math.sin(ph)>0,tb=(right?Math.PI-ph:0)-rim.rotation.z;let d=tb-A2.pv.rotation.z;d=Math.atan2(Math.sin(d),Math.cos(d));A2.pv.rotation.z+=d*Math.min(1,dt*5);}});}
    /* the way out: stairs on the far wall of the north-west cell */
    {const xc=cell(0,-4,-6),xp=cen(xc),xn=nrm(2),xt=V2(-xn.z,xn.x),ry=Math.atan2(-xt.z,xt.x);for(let s=0;s<8;s++){const q=V2(xp.x+xn.x*(A-4.2+s*.5),xp.z+xn.z*(A-4.2+s*.5));Pt('b',3,.3*(s+1),.5,q.x,.15*(s+1),q.z,0x8a8f98,ry);}
-    const sq=V2(xp.x+xn.x*(A-.2),xp.z+xn.z*(A-.2));K.sign(['↑ WAY OUT · STAIRS TO THE PLAZA'],3.4,.5,sq.x,3.4,sq.z,Math.atan2(-xn.x,-xn.z),'#8a2a1a','#f2e8c8');const tq=V2(xp.x+xn.x*(A-2.2),xp.z+xn.z*(A-2.2));MP.exit=tq;K.trig(tq.x,tq.z,1.6,()=>{pktBack('Up the back stairs and out into the daylight. Behind you, the engine keeps turning.');});}}
+    const sq=V2(xp.x+xn.x*(A-.2),xp.z+xn.z*(A-.2));K.sign(['↑ WAY OUT · STAIRS TO THE PLAZA'],3.4,.5,sq.x,3.4,sq.z,Math.atan2(-xn.x,-xn.z),'#8a2a1a','#f2e8c8');const tq=V2(xp.x+xn.x*(A-2.2),xp.z+xn.z*(A-2.2));MP.exit=tq;K.trig(tq.x,tq.z,1.6,()=>{if(MALL.z&&!MALL.z.token){m2NoToken(tq);return;}pktBack('Up the back stairs and out into the daylight. Behind you, the engine keeps turning.');});}}
   /* the gallery level: planters and benches along the balconies, globe lamps hung from the ceiling */
   /* ================= the wonder rooms: two loops of strange rooms off the court, and a slide down from the gallery ================= */
   {const doorTo=(c,o)=>{for(const d of c.door||[])if(d[0]===o.q&&d[1]===o.r)return d;const oc=cell(c.lv,o.q,o.r);if(oc)for(const d of oc.door||[])if(d[0]===c.q&&d[1]===c.r)return d;return null;};
@@ -12172,7 +12172,7 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
    const spark=new THREE.Mesh(new THREE.OctahedronGeometry(.09,0),new THREE.MeshBasicMaterial({color:0x8ad8ff,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));spark.visible=false;spark.frustumCulled=false;K.G.add(spark);
    const gc=cell(0,3,-7);let paintP=null;if(gc){const j=dirTo(gc,2,-7),n=nrm((j+3)%6),p=cen(gc);paintP=[p.x+n.x*(A-1.8),p.z+n.z*(A-1.8),0];}
    const targets=()=>{const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [Q.pad];if(!z.B)return [z.vkey?Q.valve:(z.manual?Q.vkey:Q.manual)];if(!z.Cdone)return ['red','green','blue'].filter(k=>!z.C[k]).map(k=>Q[k]);
-     if(!z.D){if(!z.sawPaint||!z.tiles)return [paintP];return [Q.btn&&Q.btn[MALL_ORDER[z.seq.length]]];}if(!z.card)return z.safeOpen?[Q.card]:(z.rL&&z.rR?[Q.safe]:[z.rL?null:Q.rL,z.rR?null:Q.rR].filter(Boolean));if(!z.E)return [Q.reader];return [Q.lift||(Q.exit&&Q.exit.x!==undefined?[Q.exit.x,Q.exit.z,0]:Q.exit)];};
+     if(!z.D){if(!z.sawPaint||!z.tiles)return [paintP];return [Q.btn&&Q.btn[MALL_ORDER[z.seq.length]]];}if(!z.card)return z.safeOpen?[Q.card]:(z.rL&&z.rR?[Q.safe]:[z.rL?null:Q.rL,z.rR?null:Q.rR].filter(Boolean));if(!z.E)return [Q.reader];return [!z.token&&Q.special?Q.special:(Q.lift||(Q.exit&&Q.exit.x!==undefined?[Q.exit.x,Q.exit.z,0]:Q.exit))];};
    K.anim((t,dt)=>{const z=MALL.z;if(z&&MALL.room&&MALL.room.g==='gal')z.sawPaint=1;const T=targets().filter(p=>p&&isFinite(p[0]));
      B.forEach((b,i)=>{const p=T[i];if(!p){b.g.visible=false;return;}b.g.visible=true;b.g.position.set(p[0],(p[2]?L1:0)+.02,p[1]);const k=.75+.25*Math.sin(t*3+i);b.col.material.opacity=.55*k;b.ring.material.opacity=.7*k;b.ring.scale.setScalar(1+.12*Math.sin(t*3+i));b.dia.rotation.y=t*2;b.dia.position.y=2.7+Math.sin(t*2+i)*.12;});
      /* the nearest pokeable within 6 m on your level */
@@ -19133,6 +19133,11 @@ function mall2Build(K){M2.sp=[];M2.invSeen={};M2.invKey=null;M2.strip=null;M2.vk
   /* ceiling speakers over the halls: the entrance, the arcade, the court (both floors), the food court */
   {const R=MP.RC||mallHexC(0,-7),h=(q,r)=>mallHexC(q,r);M2.spk=[{...h(0,0),y:0},{...h(0,-2),y:0},{...h(0,-4),y:0},{x:R.x,z:R.z,y:0},{x:R.x,z:R.z,y:MALL_L1},{...h(-2,-9),y:MALL_L1},{...h(2,-5),y:MALL_L1},{...h(2,-15),y:0}];}
   m2FnStop();m2MzStop();setTimeout(()=>{if(PKT.on==='mall')m2MzStart();},600);
+  /* the food court's FOUNTAINHEAD SPECIAL: one stand, lit gold; the order comes with the brass token the way out takes */
+  {const F=MALL.food;if(F&&F.stands&&F.stands.length){const ent=mallHexC(1,-12);let best=null,bd=1e9;for(const S of F.stands){const p={x:S.e.m.x+S.e.ni.x*(S.front+1.2),z:S.e.m.z+S.e.ni.z*(S.front+1.2)},d=Math.hypot(p.x-ent.x,p.z-ent.z);if(d<bd){bd=d;best=S;}}
+    if(best){const n=best.e.ni,q=(o,y)=>({x:best.e.m.x+n.x*(best.front+o),z:best.e.m.z+n.z*(best.front+o)}),th=Math.atan2(n.x,n.z),a1=q(.35),sg=K.sign(['★ THE FOUNTAINHEAD SPECIAL ★','a dog, a soda, and the way out · $3'],4.2,.8,a1.x,4.3,a1.z,th,'#c8102e','#ffd23a');
+      const gl=K.mesh(new THREE.PlaneGeometry(5,1.3),new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),a1.x-n.x*.02,4.3,a1.z-n.z*.02);gl.rotation.y=th;
+      const tk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.03,24),BRS);const a2=q(.25);tk.position.set(a2.x,5.1,a2.z);tk.rotation.x=Math.PI/2;tk.rotation.y=th;tk.frustumCulled=false;K.G.add(tk);M2.spec={sg,gl,tk};const ap=q(1.3);MP.special=[ap.x,ap.z,0];}}}
   m2GlowBuild(K);M2.glowL=null;
   K.anim((t,dt)=>{try{m2MzTick();m2FnTick();}catch(e){if(!M2.aerr){M2.aerr=1;console.warn('mall sound',e);}}try{m2Anim(t,dt);m2GlowTick(t);m2CompassTick();}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
   m2Inv();}
@@ -19144,21 +19149,24 @@ function m2Acts(A,z,near,d){const MP=MALL.P;
   for(const k of ['rL','rR'])if(!z[k]&&MP[k]&&near(MP[k],1.5))A.push({s:0,t:'PICK UP THE TORN RECEIPT',f:()=>{z[k]=1;if(M2.rc[k])M2.rc[k].visible=false;try{sfxTick();}catch(e){}const C=z.combo;
     rideSay(k==='rL'?'Half a receipt: "SAFE: '+m2P(C[0])+' - '+m2P(C[1])+' -"… the rest is torn off.':'The other half of a receipt: "… '+m2P(C[2])+'  THANK YOU".');if(z.rL&&z.rR)setTimeout(()=>rideSay('Put together, the receipt reads SAFE: '+C.map(m2P).join(' - ')+'.'),2600);m2Inv();}});
   if(!z.comp&&MP.comp&&near(MP.comp,1.5))A.push({s:0,t:'PICK UP THE HINT COMPASS',f:()=>{z.comp=1;if(M2.compass)M2.compass.visible=false;try{sfxTick();clawBeep([[880,0,.08],[1320,.09,.12]],'sine',.03);}catch(e){}rideSay('A brass pocket compass, warm from the window. Its needle ignores north entirely and swings round to point at whatever you ought to do next.');m2Inv();}});
+  if(!z.token&&MP.special&&near(MP.special,2.2))A.push({s:-1,t:'ORDER THE FOUNTAINHEAD SPECIAL · $3',f:()=>{if(GAME.money-3<-1000){rideSay('No credit left.');return;}GAME.money-=3;GAME.food=Math.min(100,GAME.food+35);GAME.foodWarn=0;GAME.starveT=0;z.token=1;try{gameSave();sfxBell();}catch(e){}if(M2.spec)M2.spec.tk.visible=false;rideSay('One Fountainhead Special: a dog, a soda, and taped to the wrapper a brass token stamped LIFT · FOUNTAINHEAD. "You\'ll want that on the way out, hon."');m2Inv();}});
   if(z.D&&!z.safeOpen&&MP.safe&&near(MP.safe,1.7))A.push({s:0,t:'TRY THE SAFE\'S DIAL',f:()=>m2Safe()});
   if(MP.booth&&near(MP.booth,1.4))A.push({s:0,t:'TAKE A STRIP OF PHOTOS · $1',f:()=>m2Photo()});
   if(MP.rocket&&near(MP.rocket,1.8))A.push({s:0,t:M2.kid?'GET OFF THE ROCKET':'RIDE THE ROCKET · 25¢',f:()=>m2Kid()});
   if(MP.recb&&near(MP.recb,1.6))A.push({s:0,t:M2.rec?'TAKE THE HEADPHONES OFF':'PUT A RECORD ON',f:()=>M2.rec?m2RecStop(true):m2RecPlay()});
-  if(z.done&&MP.lift&&near(MP.lift,1.6))A.push({s:0,t:'RIDE THE LIFT UP TO THE PLAZA',f:()=>m2Lift()});
+  if(z.done&&MP.lift&&near(MP.lift,1.6))A.push({s:0,t:z.token?'DROP THE TOKEN IN AND RIDE THE LIFT UP':'THE LIFT WANTS A TOKEN',f:()=>{if(!z.token){m2NoToken();return;}m2Lift();}});
   if(MALL.ui.mural&&!z.tiles&&MP.paint&&near(MP.paint,2.6))A.push({s:0,t:'PUT THE PAINTING BACK TOGETHER',f:()=>m2Tiles()});}
 function m2Hint(){const z=MALL.z;if(!z)return null;if(z.A&&!z.B&&z.vkey)return 'You have the brass T-key. The valve is behind Plumb Perfect Hardware, through the STAFF door.';if(z.A&&!z.B&&!z.vkey)return z.manual?'The manual says the curtain valve\'s T-key is kept in the lost-and-found box at Stoddard Shoes, by the way in.':'The valve behind Plumb Perfect Hardware has lost its handle. Banner Books keeps a plumbing manual on a stand: it says where the T-key is kept.';
   if(z.B&&!z.Cdone&&!z.C.blue&&!z.wired&&z.C.red&&z.C.green)return 'The blue breaker in Enright Electronics won\'t hold: its wiring has come loose. Open the panel and join each wire to the terminal of its own colour.';
   if(z.Cdone&&!z.D&&!z.tiles)return 'Someone has cut the Banner Gallery\'s painting into tiles and mixed some up. Swap them back to see the order the fountains rise in.';
   if(z.D&&!z.card&&!z.safeOpen)return (z.rL&&z.rR)?'Dial the manager\'s safe: '+z.combo.map(m2P).join(' - ')+'.':'The keycard is locked in the manager\'s safe. Half a receipt with the combination is in Gail\'s Gourmet; the other half is upstairs in the Atomic Cafe.';
+  if(z.E&&!z.token)return 'The way out takes a brass token. Order the Fountainhead Special at the gold-lit stand in the Bun Voyage food court: the token comes taped to the wrapper.';
   if(z.E&&z.done&&!M2.up)return 'You made it. Ride the brass lift in the hall up through the fountain to the plaza (or take the back stairs).';return null;}
 /* what you're carrying, top left */
 function m2Inv(){let el=document.getElementById('m2Inv');const z=MALL.z,on=PKT.on==='mall'&&z;if(!el){if(!on)return;const st=document.createElement('style');st.textContent='#m2Inv{position:fixed;left:12px;top:84px;z-index:19;width:236px;background:rgba(21,23,27,.84);border:1px solid #c8a040;border-radius:10px;padding:8px 10px 6px;font:600 13px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.03em;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.4)}#m2Inv .h{font-weight:800;color:#e8c060;letter-spacing:.14em;font-size:12px;margin-bottom:4px}#m2Inv .i{display:flex;gap:8px;align-items:center;padding:4px 2px;border-top:1px solid rgba(200,160,64,.18)}#m2Inv .i b{font-size:20px;width:26px;text-align:center}#m2Inv .i span{display:block;line-height:1.15}#m2Inv .i em{display:block;font-style:normal;font-weight:500;color:#c4ccd8;font-size:12px}#m2Inv .i.u{opacity:.45}#m2Inv .i.n{animation:m2new 1.4s ease-out}@keyframes m2new{0%{background:rgba(232,192,96,.55)}100%{background:transparent}}';document.head.appendChild(st);
     el=document.createElement('div');el.id='m2Inv';document.body.appendChild(el);}
   if(!on){el.style.display='none';return;}const C=z.combo,L=[];
+  if(z.token)L.push(['token','🪙','Lift token','LIFT · FOUNTAINHEAD · the way out',false]);
   if(z.comp)L.push(['comp','🧭','Hint compass','points to your next step',false]);
   if(z.manual)L.push(['manual','📖','Plumbing manual',z.vkey?'✓ it told you where the T-key was':'T-key: lost & found, Stoddard Shoes',z.vkey]);
   if(z.vkey)L.push(['vkey','🔑','Brass T-key',z.B?'✓ fitted in the curtain valve':'opens the curtain valve, behind Plumb Perfect',z.B]);
@@ -19351,7 +19359,7 @@ function m2FnTick(){const a=m2Audio();if(!a||!MALL.ui||!MALL.ui.f4)return;const 
 function m2FnStop(){const F=M2.fn;if(!F)return;for(const k in F){const S=F[k];if(S&&S.src){try{S.g.gain.setTargetAtTime(0,S.g.context.currentTime,.2);const s=S.src;setTimeout(()=>{try{s.stop();}catch(e){}},800);}catch(e){}}}M2.fn=null;}
 /* ---- the HINT COMPASS: a brass pocket compass on the counter at Cameron's Clocks. Pick it up and it rides in the corner of your eye,
    its needle swinging to the next thing you need, with how far and whether it's up or down a floor ---- */
-function m2Next(){const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [Q.pad];const T=m2Targets();if(T.length)return T;if(!z.card){return [Q.card];}if(!z.E)return [Q.reader];return [Q.lift||Q.exit&&[Q.exit.x,Q.exit.z,0]].filter(Boolean);}
+function m2Next(){const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [Q.pad];const T=m2Targets();if(T.length)return T;if(!z.card){return [Q.card];}if(!z.E)return [Q.reader];if(!z.token&&Q.special)return [Q.special];return [Q.lift||Q.exit&&[Q.exit.x,Q.exit.z,0]].filter(Boolean);}
 function m2CompassTick(){const z=MALL.z;let el=document.getElementById('m2Comp');const on=PKT.on==='mall'&&z&&z.comp&&started&&mode==='walk';
   if(!el){if(!on)return;el=document.createElement('div');el.id='m2Comp';el.style.cssText='position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:19;width:124px;text-align:center;pointer-events:none;font:700 13px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.06em;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))';
     el.innerHTML='<svg viewBox="-60 -60 120 120" width="124" height="124"><defs><radialGradient id="m2cg"><stop offset="0" stop-color="#f6ecd0"/><stop offset="1" stop-color="#d8c8a0"/></radialGradient></defs><circle r="58" fill="#a87a28"/><circle r="54" fill="#e8c060"/><circle r="48" fill="url(#m2cg)"/>'+
@@ -19362,6 +19370,9 @@ function m2CompassTick(){const z=MALL.z;let el=document.getElementById('m2Comp')
   T.sort((a,b)=>(Math.hypot(a[0]-lx,a[1]-lz)+((a[2]||0)!==LV?40:0))-(Math.hypot(b[0]-lx,b[1]-lz)+((b[2]||0)!==LV?40:0)));const t=T[0],[wx,wz]=ffW(PKT.PK,t[0],t[1]),d=Math.hypot(wx-P.x,wz-P.z);
   const b=Math.atan2(-(wx-P.x),-(wz-P.z)),rel=Math.atan2(Math.sin(b-P.yaw),Math.cos(b-P.yaw));M2.cn=(M2.cn==null?rel:M2.cn+Math.atan2(Math.sin(rel-M2.cn),Math.cos(rel-M2.cn))*.15);/* a little lag, like a real needle */
   el.querySelector('#m2cn').setAttribute('transform','rotate('+(-M2.cn*57.3).toFixed(1)+')');const lv=t[2]||0;el.querySelector('#m2ct').textContent=(d<2.2&&lv===LV?'HERE':Math.round(d)+' m')+(lv>LV?' · UPSTAIRS':lv<LV?' · DOWNSTAIRS':'');}
+
+function m2NoToken(back){const z=MALL.z,now=performance.now();if(!M2.ntT||now-M2.ntT>3500){M2.ntT=now;try{clawBeep([[220,0,.15],[180,.12,.2]],'square',.03);}catch(e){}rideSay('A brass slot: BUN VOYAGE TOKENS ONLY. The food court\'s Fountainhead Special comes with one.');}
+  if(back){/* the stair door won't open: step back off it */const L=MALL.P.lift||[back.x,back.z+3],dx=L[0]-back.x,dz=L[1]-back.z,d=Math.hypot(dx,dz)||1,[wx,wz]=ffW(PKT.PK,back.x+dx/d*2.4,back.z+dz/d*2.4);P.x=wx;P.z=wz;}}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
