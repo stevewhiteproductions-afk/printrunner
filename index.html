@@ -18370,7 +18370,7 @@ PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{cons
   try{homeCat(K,SOL,W,D,sd);}catch(e){console.warn('home cat',e);}
   homePlay(tv,sd);}};
 /* the room's own light, day or night, and only the room drawn while you are in it */
-function homeLight(){try{doorGlow();}catch(e){}try{vendTick();}catch(e){if(!VEND.err){VEND.err=1;console.warn('vend',e);}}const inn=PKT.on==='home'||PKT.on==='shop';
+function homeLight(){try{actTick();}catch(e){if(!ACTN.err){ACTN.err=1;console.warn('act',e);}}try{doorGlow();}catch(e){}try{vendTick();}catch(e){if(!VEND.err){VEND.err=1;console.warn('vend',e);}}const inn=PKT.on==='home'||PKT.on==='shop';
   if(PKT.on!=='shop'&&HOME.slot){HOME.slot=null;HOME.slotView=false;try{slotCursor(false);slotHint(false);if(HOME.slotUI)HOME.slotUI.style.display='none';}catch(e){}}
   if(!inn){if(HOME.v||HOME.S)homeStop();if(HOME.seal){camera.layers.mask=HOME.seal;HOME.seal=null;}return;}
   if(PKT.on==='shop'&&(HOME.v||HOME.S))homeStop();
@@ -19000,6 +19000,36 @@ addEventListener('mousedown',e=>{if(PKT.on)return;if(HOME.mach&&HOME.slotView){i
   if(e.button===0&&document.pointerLockElement&&VEND.near){e.preventDefault();e.stopImmediatePropagation();vendEnter(VEND.near);}},true);
 addEventListener('keydown',e=>{if(PKT.on)return;if(HOME.mach&&HOME.slotView){if(e.code==='Escape'||e.code==='KeyE'){e.preventDefault();e.stopImmediatePropagation();vendExit();}else if(/^(Key[WASDQ]|Arrow|Space)/.test(e.code))e.stopImmediatePropagation();return;}
   if(e.code==='KeyE'&&!e.repeat&&VEND.near&&mode==='walk'){e.preventDefault();e.stopImmediatePropagation();vendEnter(VEND.near);}},true);
+
+/* ---- CLICK TO USE: whenever you are standing at something you can use, a hand appears in the middle of the screen, the camera
+   steps into your own eyes (so you see what you are touching, not the back of your head), and a left click does what E does.
+   Walk away and the camera drops back behind you. ---- */
+const ACTN={on:false,t:0,el:null,click:false};
+function actNear(){if(!started||mode!=='walk')return null;if(typeof mapOpen!=='undefined'&&mapOpen)return null;if(typeof HOME!=='undefined'&&HOME.slotView)return null;
+  const vis=id=>{const el=document.getElementById(id);return el&&!el.hidden&&el.getClientRects().length>0&&/>E<\/b>/.test(el.innerHTML);};
+  /* ones that only answer to E: a click is turned into E for these */
+  try{if(PKT.on==='mall'&&typeof MALL!=='undefined'&&MALL.act&&!(MALL.padEl&&!MALL.padEl.hidden))return 'E';}catch(e){}
+  try{if(typeof SWP!=='undefined'&&SWP.act&&!SWP.menu)return 'E';}catch(e){}
+  try{if(typeof PRQ!=='undefined'&&PRQ.near)return 'E';}catch(e){}
+  try{if(PKT.on==='moon'&&typeof MOON!=='undefined'&&MOON.act)return 'E';}catch(e){}
+  try{if(PKT.on==='lost'&&typeof LOST!=='undefined'&&LOST.act&&!LOST.raft)return 'E';}catch(e){}
+  try{if(vis('thrHud')||vis('prqPrompt'))return 'E';}catch(e){}
+  /* ones that already take a click of their own: the hand and the view, but the click is left to them */
+  try{if(typeof VEND!=='undefined'&&VEND.near&&!PKT.on)return 'own';}catch(e){}
+  try{if(PKT.on==='shop'&&HOME.slot&&HOME.slot.near)return 'own';}catch(e){}
+  try{if(typeof ARC!=='undefined'&&!ARC.open&&arcTarget())return 'own';}catch(e){}
+  try{if(hdWindow())return 'own';}catch(e){}
+  try{if(MINE_NOW&&pyActs())return 'own';}catch(e){}
+  return null;}
+function actTick(){const now=performance.now(),k=actNear();ACTN.click=k==='E';
+  if(k){ACTN.t=now;ACTN.on=true;}else if(ACTN.on&&now-ACTN.t>450)ACTN.on=false;/* a short grace, so stepping along a counter doesn't flick the view */
+  let el=ACTN.el;const show=!!k&&!!document.pointerLockElement;
+  if(!el){if(!show)return;el=ACTN.el=document.createElement('div');el.id='actHand';el.style.cssText='position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-8px 0 0 -12px;pointer-events:none;z-index:8;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))';
+    el.innerHTML='<svg viewBox="0 0 32 32" width="46" height="46" aria-hidden="true"><path fill="#fff" stroke="#14213d" stroke-width="1.6" stroke-linejoin="round" d="M11 15V5.2a1.9 1.9 0 0 1 3.8 0V13V3.6a1.9 1.9 0 0 1 3.8 0V13V4.8a1.9 1.9 0 0 1 3.8 0V14V7.6a1.9 1.9 0 0 1 3.8 0V19c0 5.5-3.6 9.6-9 9.6c-4 0-6.2-1.8-8.4-5.2L4.6 17.6a1.9 1.9 0 0 1 3-2.3z"/></svg>';document.body.appendChild(el);}
+  el.style.display=show?'block':'none';}
+/* the click: only for the ones that wait for E (the others handle their own click) */
+addEventListener('mousedown',e=>{if(e.button!==0||!started||mode!=='walk'||!ACTN.click)return;if(!(document.pointerLockElement||e.target===canvas))return;
+  e.preventDefault();e.stopImmediatePropagation();const o={key:'e',code:'KeyE',keyCode:69,which:69,bubbles:true,cancelable:true};document.dispatchEvent(new KeyboardEvent('keydown',o));setTimeout(()=>document.dispatchEvent(new KeyboardEvent('keyup',o)),60);},true);
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
@@ -22956,7 +22986,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
       const U=MAN.userData;if(U.legs){U.hips.position.y=.9;U.hips.rotation.set(0,0,0);U.waist.rotation.set(.06,0,0);U.cans.visible=false;U.head.rotation.set(-.05,-(Bg.steer||0)*.3,0);
         U.legs.forEach((L,k)=>{L.th.rotation.set(1.45,0,(k?-1:1)*.08);L.kn.rotation.x=-1.35;L.an.rotation.x=.1;});
         U.arms.forEach((A2,k)=>{A2.sh.rotation.set(1.15,0,(k?-1:1)*.1);A2.el.rotation.set(.45,0,0);A2.wr.rotation.set(0,0,0);});}}}
-  else{const third=!MINE_NOW&&GA_ceil===Infinity&&GA_ug===0&&!indoors()&&!(typeof MALL!=='undefined'&&MALL.slide&&MALL.slide.on);MAN.visible=third;// down the mine you see through your own eyes, always (the chase camera would sit in the rock)
+  else{const third=!(typeof ACTN!=='undefined'&&ACTN.on)&&!MINE_NOW&&GA_ceil===Infinity&&GA_ug===0&&!indoors()&&!(typeof MALL!=='undefined'&&MALL.slide&&MALL.slide.on);MAN.visible=third;// down the mine you see through your own eyes, always (the chase camera would sit in the rock)
     if(Bg.park){buggy.position.set(Bg.park.x,Bg.park.y,Bg.park.z);buggy.rotation.set(0,Bg.park.yaw,0);}
     if(third){const U=MAN.userData,sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),fx=-sy,fz=-cy,rx=cy,rz=-sy,cp=Math.cos(P.pitch),spp=Math.sin(P.pitch);
       const vel=(P.bob-(MAN.userData.lb??P.bob))/1.25/Math.max(dt,1e-3);MAN.userData.lb=P.bob;MAN.userData.v=(MAN.userData.v||0)+(vel-(MAN.userData.v||0))*Math.min(1,dt*10);
