@@ -18839,7 +18839,7 @@ function dcEnd(early){if(MM.ride!==DC.R)return;MM.ride=null;const M=DC.me;DC.me=
   const F=ffSite();if(F){const w=ffW(F,14.5,81.6);P.x=w[0];P.z=w[1];P.y=F.g+5.65;P.vy=0;P.yaw=F.ry+Math.PI/2;}rideSay(early?'You climb out. The dog gets away':'The dog got away. It always does. Ride again?');}
 function dcCam(){if(!DC.me)return;try{dcTick(0);}catch(e){}const M=DC.me;if(!M)return;const s=DC.cars[0].seats[0];if(!s)return;DC.cars[0].B.updateMatrixWorld(true);const e=s.localToWorld(new THREE.Vector3(-.05,1.05,.16)),t=s.localToWorld(new THREE.Vector3(0,.7,8));camera.position.copy(e);const d=t.sub(e);
   camera.rotation.set(Math.atan2(d.y,Math.hypot(d.x,d.z))+MM.pitch,Math.atan2(-d.x,-d.z)+MM.yaw,0,'YXZ');MAN.visible=false;}
-function dcTick(dt){if(!DC.cars.length)return;const now=performance.now()/1000;dt=Math.min(.1,DC.lt?now-DC.lt:dt)*(window.__dcFast||1);DC.lt=now;const P=dcPath(),M=DC.me;
+function dcTick(dt){if(dt>0){try{ffnTick();}catch(e){}try{dcSound(Math.min(.1,dt));}catch(e){}}if(!DC.cars.length)return;const now=performance.now()/1000;dt=Math.min(.1,DC.lt?now-DC.lt:dt)*(window.__dcFast||1);DC.lt=now;const P=dcPath(),M=DC.me;
   if(!M){dcPlace(0,dt);return;}
   if(M.ph==='board'){M.t+=dt;if(M.t>1.6){M.ph='run';M.v=5;rideSay('Here we go — after that dog!');}dcPlace(0,dt);return;}
   const a=dcAt(DC.u),slope=a.t.y/Math.max(.2,Math.hypot(a.t.x,a.t.z)),lift=P.lifts.some(([a,b])=>inU(DC.u,a,b,P.L));
@@ -18850,6 +18850,45 @@ function dcTick(dt){if(!DC.cars.length)return;const now=performance.now()/1000;d
   P.spins.forEach(([s0],i)=>say('sp'+i,inU(DC.u,s0,s0+8,P.L),'SPIN · hang on to your bun'));
   dcPlace(M.v,dt);
   thrHud('<div><b>THE DOG CHASER</b> · '+Math.round(M.v*3.6)+' km/h · '+Math.round(DC.cars[0].B.position.y-DC_ARM)+' m up · the dog: '+(['just ahead','RIGHT THERE','almost…','getting away'][((now*.3)|0)%4])+'</div><div style="opacity:.75">look about with the mouse · X to climb out</div>');}
+/* ---- the museum's guide: a pleasant English voice with a remark for every room. Said once each visit. ---- */
+const FFN={said:{},inside:false,voice:null};
+const FFN_LINES={
+  hall:"Good afternoon, and welcome to the Frank Farms Heritage Museum. The whole story, vine to bun, in seven rooms. Do mind the mustard stripe. It's freshly painted. It has been freshly painted since nineteen seventy-four.",
+  s0:"Forty thousand years ago, Ug, and his cousin, also Ug, found the very first wild frank vine. You'll notice there's no bun. Historians call this the Dark Ages. Ug called it lunch.",
+  s1:"Ancient Egypt. The pharaohs worshipped the Golden Wiener, and mustard was strictly for royalty. Everyone else simply looked at it, longingly, for about three thousand years.",
+  s2:"Bavaria, thirteen forty-seven. The Knights of the Order of the Link guarded the vines against bandits, dragons and geese. The geese, I'm told, were the real problem.",
+  s3:"California, eighteen forty-nine. Prospectors panned the creeks for franks. Most found beans. One found a bratwurst, and was never quite the same again.",
+  s4:"Ohio, nineteen twenty-three. The Frank-O-Tron Mark One picked two acres an hour and exploded only twice a week. Do stay behind the rope. It remembers.",
+  s5:"Nineteen sixty-two. The first wiener vine on the Moon, eleven feet tall in the low gravity. The relish, sadly, floated off. It's still up there.",
+  s6:"And today: robot pickers, laser bird defence, and not one human hand. Frankly, I find that a bit sad. Moving on.",
+  sky:"The Sky Tube. Five hundred feet of glass straight up. Step on the disc if you're feeling brave. And please don't lick the glass. We've had to put up a sign.",
+  gift:"And here we are, the gift shop, where every great journey through history ends. The plush frank is not edible. We have checked.",
+  bye:"Thank you for visiting the Heritage Museum. Mind the step on your way out. And the geese."};
+function ffnVoice(){if(FFN.voice)return FFN.voice;try{const V=speechSynthesis.getVoices();if(!V.length)return null;const pick=re=>V.find(v=>re.test(v.name)&&/en[-_]GB/i.test(v.lang));
+  FFN.voice=pick(/Sonia|Libby|Maisie|Hazel|Susan|Female|Serena|Kate|Stephanie|Martha/i)||V.find(v=>/en[-_]GB/i.test(v.lang)&&!/male/i.test(v.name.replace(/female/i,'')))||V.find(v=>/en[-_]GB/i.test(v.lang))||null;}catch(e){}return FFN.voice;}
+function ffnSay(k){if(FFN.said[k])return;FFN.said[k]=1;const t=FFN_LINES[k];try{rideSay(t);}catch(e){}
+  try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=ffnVoice();if(v)u.voice=v;u.lang='en-GB';u.rate=.96;u.pitch=1.08;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+function ffnTick(){const F=(()=>{try{return ffSite();}catch(e){return null;}})();if(!F||mode!=='walk'||PKT.on)return;const [lx,lz]=ffL(F,P.x,P.z);const inM=lx>-118&&lx<-34&&lz>66&&lz<90&&P.y<F.g+9;
+  if(!inM){if(FFN.inside&&lx>-34&&lx<-20&&lz>70&&lz<90&&Object.keys(FFN.said).length>1)ffnSay('bye');if(FFN.inside&&(lx>-15||lx<-130||lz<60||lz>100)){FFN.inside=false;FFN.said={};}return;}
+  FFN.inside=true;if(FFN.said.bye)delete FFN.said.bye;
+  if(lx>-42)return ffnSay('hall');
+  const ST=[[-108,70.6,1],[-96,70.6,1],[-84,70.6,1],[-72,70.6,1],[-60,70.6,1],[-100,78.2,2],[-64,78.2,2]];
+  for(let i=0;i<ST.length;i++){const [sx,sz,f]=ST[i],cz=f===1?sz+2.6:sz+1.2;if(Math.hypot(lx-sx,lz-cz)<(f===1?3.4:3.6)){ffnSay('s'+i);return;}}
+  if(Math.hypot(lx+81,lz-79)<4.2)return ffnSay('sky');if(lx<-103&&lz>81)return ffnSay('gift');}
+try{speechSynthesis.onvoiceschanged=()=>{FFN.voice=null;ffnVoice();};}catch(e){}
+/* ---- the Dog Chaser's noise: from the foot of the ramp you hear it working (chain clatter, a train roaring past, someone whooping);
+   on board the rumble and the wind grow with speed ---- */
+function dcAudioInit(){if(DC.au)return DC.au;let a=null;try{a=audio();}catch(e){}if(!a)return null;const len=a.sampleRate*2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const mk=(type,f,q)=>{const s=a.createBufferSource();s.buffer=buf;s.loop=true;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=a.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(a.destination);s.start();return {g,fl};};
+  DC.au={a,rum:mk('lowpass',110,.8),wind:mk('bandpass',900,.5),ph:Math.random()*30,ck:0,wh:12+Math.random()*10};return DC.au;}
+function dcSound(dt){const F=(()=>{try{return ffSite();}catch(e){return null;}})();let near=0;if(F){const [lx,lz]=ffL(F,P.x,P.z);const d=Math.min(Math.hypot(lx-5,lz-89.5),Math.hypot(lx-16,lz-83));near=d<90?Math.max(0,1-d/90):0;}
+  if(!near&&!DC.me){if(DC.au){DC.au.rum.g.gain.value=0;DC.au.wind.g.gain.value=0;}return;}const A=dcAudioInit();if(!A)return;const t=A.a.currentTime;
+  if(DC.me){const v=DC.me.v||0;A.rum.g.gain.setTargetAtTime(.04+v*.006,t,.1);A.rum.fl.frequency.setTargetAtTime(70+v*6,t,.1);A.wind.g.gain.setTargetAtTime(Math.max(0,v-4)*.0035,t,.15);A.wind.fl.frequency.setTargetAtTime(500+v*45,t,.2);return;}
+  /* nobody on board: the sound of a train somewhere out over the fields, on a loop */
+  A.ph=(A.ph+dt)%34;const ph=A.ph,v=near*near;let rum=0,wind=0;if(ph<7){A.ck-=dt;if(A.ck<=0){A.ck=.16;try{const o=A.a.createOscillator(),g=A.a.createGain();o.type='square';o.frequency.value=140+Math.random()*30;g.gain.setValueAtTime(.05*v,t);g.gain.exponentialRampToValueAtTime(.0005,t+.05);o.connect(g);g.connect(A.a.destination);o.start(t);o.stop(t+.06);}catch(e){}}}
+  else if(ph<17){const k=Math.sin((ph-7)/10*Math.PI);rum=k*.09;wind=k*.03;}
+  A.rum.g.gain.setTargetAtTime(rum*v,t,.3);A.wind.g.gain.setTargetAtTime(wind*v,t,.3);
+  /* a whoop from the riders, now and then, near the drop */A.wh-=dt;if(A.wh<=0){A.wh=18+Math.random()*16;if(ph>7&&ph<14&&near>.25)try{if(!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(['Wheeee!','Woo-hoo!','Aaaaah!','Get that dog!','Whoaaa!'][(Math.random()*5)|0]);u.volume=.25*v;u.pitch=1.4+Math.random()*.5;u.rate=1.1;speechSynthesis.speak(u);}}catch(e){}}}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
