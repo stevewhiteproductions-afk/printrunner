@@ -19073,6 +19073,10 @@ function mall2Build(K){M2.sp=[];M2.invSeen={};M2.invKey=null;M2.strip=null;M2.vk
   {const s=m2Spot(0,-1,0,{dep:.7});if(s){m2Box(K,.75,.5,.55,s,0,.25,0,m2Mat(0xb08850));m2Box(K,.77,.04,.57,s,0,.51,0,m2Mat(0x9a7440));m2Sign(K,s,['LOST & FOUND'],.6,.14,0,.3,.29,'#f2ead2','#3a2a1a');
     const key=new THREE.Group();const p=m2F(s)(.05,.05);key.position.set(p.x,s.y+.56,p.z);key.rotation.y=s.ry;K.G.add(key);const a=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.42,8),BRS);a.rotation.z=Math.PI/2;key.add(a);const b=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.3,8),BRS);b.rotation.x=Math.PI/2;b.position.z=.15;key.add(b);
     const tip=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.06),BRS);tip.position.z=.3;key.add(tip);key.traverse(o=>o.frustumCulled=false);M2.key=key;m2Solid(K,s,.4,.3);const q=m2F(s)(0,.95);MP.vkey=[q.x,q.z,0];}}
+  /* 2b · Cameron's Clocks: the hint compass on a little stand */
+  {const s=m2Spot(0,1,0,{dep:.5});if(s){m2Box(K,.45,1,.45,s,0,.5,0,m2Mat(0x5a3a1a));m2Box(K,.5,.04,.5,s,0,1.02,0,m2Mat(0xe8e0cc));const G=new THREE.Group(),p=m2F(s)(0,0);G.position.set(p.x,s.y+1.06,p.z);K.G.add(G);
+    const cs=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.05,24),BRS);G.add(cs);const fc=new THREE.Mesh(new THREE.CircleGeometry(.11,24),new THREE.MeshBasicMaterial({map:m2Tex(128,128,(g,w,h)=>{g.fillStyle='#f6ecd0';g.fillRect(0,0,w,h);g.fillStyle='#5a3a10';g.font='bold 18px Georgia';g.textAlign='center';g.fillText('N',64,26);g.fillText('S',64,116);g.fillText('E',112,70);g.fillText('W',16,70);g.fillStyle='#c8302a';g.beginPath();g.moveTo(64,30);g.lineTo(72,64);g.lineTo(56,64);g.fill();g.fillStyle='#3a3d42';g.beginPath();g.moveTo(64,98);g.lineTo(72,64);g.lineTo(56,64);g.fill();})}));fc.rotation.x=-Math.PI/2;fc.position.y=.027;G.add(fc);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,12),BRS);ring.position.set(0,0,-.15);ring.rotation.x=Math.PI/2;G.add(ring);G.traverse(o=>o.frustumCulled=false);M2.compass=G;m2Sign(K,s,['HINT COMPASS · NOT FOR SALE · TAKE ONE'],.8,.13,0,1.32,0,'#3a2a1a','#f2e8c8');m2Solid(K,s,.25,.25);const q=m2F(s)(0,.9);MP.comp=[q.x,q.z,0];}}
   /* 3 · the torn receipt: left half in Gail's Gourmet, right half upstairs in the Atomic Cafe, each on a little cafe table */
   const C=z.combo;M2.rc={};
   for(const [k,lv,q,r,txt] of [['rL',0,-1,-4,['GAIL\'S GOURMET · 1955','1 x COFFEE  .10','SAFE: '+m2P(C[0])+' - '+m2P(C[1])+' -']],['rR',1,-4,-4,['… ATOMIC CAFE','… 1 x PIE  .15','… '+m2P(C[2])+'  THANK YOU']]]){const s=m2Spot(lv,q,r,{mid:true,rad:.8});if(!s)continue;
@@ -19130,7 +19134,7 @@ function mall2Build(K){M2.sp=[];M2.invSeen={};M2.invKey=null;M2.strip=null;M2.vk
   {const R=MP.RC||mallHexC(0,-7),h=(q,r)=>mallHexC(q,r);M2.spk=[{...h(0,0),y:0},{...h(0,-2),y:0},{...h(0,-4),y:0},{x:R.x,z:R.z,y:0},{x:R.x,z:R.z,y:MALL_L1},{...h(-2,-9),y:MALL_L1},{...h(2,-5),y:MALL_L1},{...h(2,-15),y:0}];}
   m2FnStop();m2MzStop();setTimeout(()=>{if(PKT.on==='mall')m2MzStart();},600);
   m2GlowBuild(K);M2.glowL=null;
-  K.anim((t,dt)=>{try{m2MzTick();m2FnTick();}catch(e){if(!M2.aerr){M2.aerr=1;console.warn('mall sound',e);}}try{m2Anim(t,dt);m2GlowTick(t);}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
+  K.anim((t,dt)=>{try{m2MzTick();m2FnTick();}catch(e){if(!M2.aerr){M2.aerr=1;console.warn('mall sound',e);}}try{m2Anim(t,dt);m2GlowTick(t);m2CompassTick();}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
   m2Inv();}
 
 /* the extra things you can use, folded into the mall's own list */
@@ -19139,6 +19143,7 @@ function m2Acts(A,z,near,d){const MP=MALL.P;
   if(!z.vkey&&MP.vkey&&near(MP.vkey,1.6))A.push({s:0,t:'LOOK IN THE LOST & FOUND',f:()=>{z.vkey=1;if(M2.key)M2.key.visible=false;try{sfxTick();}catch(e){}rideSay('One glove, a yo-yo, somebody\'s teeth, and a brass T-key on a tag: CURTAIN VALVE · PLUMB PERFECT.');m2Inv();}});
   for(const k of ['rL','rR'])if(!z[k]&&MP[k]&&near(MP[k],1.5))A.push({s:0,t:'PICK UP THE TORN RECEIPT',f:()=>{z[k]=1;if(M2.rc[k])M2.rc[k].visible=false;try{sfxTick();}catch(e){}const C=z.combo;
     rideSay(k==='rL'?'Half a receipt: "SAFE: '+m2P(C[0])+' - '+m2P(C[1])+' -"… the rest is torn off.':'The other half of a receipt: "… '+m2P(C[2])+'  THANK YOU".');if(z.rL&&z.rR)setTimeout(()=>rideSay('Put together, the receipt reads SAFE: '+C.map(m2P).join(' - ')+'.'),2600);m2Inv();}});
+  if(!z.comp&&MP.comp&&near(MP.comp,1.5))A.push({s:0,t:'PICK UP THE HINT COMPASS',f:()=>{z.comp=1;if(M2.compass)M2.compass.visible=false;try{sfxTick();clawBeep([[880,0,.08],[1320,.09,.12]],'sine',.03);}catch(e){}rideSay('A brass pocket compass, warm from the window. Its needle ignores north entirely and swings round to point at whatever you ought to do next.');m2Inv();}});
   if(z.D&&!z.safeOpen&&MP.safe&&near(MP.safe,1.7))A.push({s:0,t:'TRY THE SAFE\'S DIAL',f:()=>m2Safe()});
   if(MP.booth&&near(MP.booth,1.4))A.push({s:0,t:'TAKE A STRIP OF PHOTOS · $1',f:()=>m2Photo()});
   if(MP.rocket&&near(MP.rocket,1.8))A.push({s:0,t:M2.kid?'GET OFF THE ROCKET':'RIDE THE ROCKET · 25¢',f:()=>m2Kid()});
@@ -19154,6 +19159,7 @@ function m2Hint(){const z=MALL.z;if(!z)return null;if(z.A&&!z.B&&z.vkey)return '
 function m2Inv(){let el=document.getElementById('m2Inv');const z=MALL.z,on=PKT.on==='mall'&&z;if(!el){if(!on)return;const st=document.createElement('style');st.textContent='#m2Inv{position:fixed;left:12px;top:84px;z-index:19;width:236px;background:rgba(21,23,27,.84);border:1px solid #c8a040;border-radius:10px;padding:8px 10px 6px;font:600 13px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.03em;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.4)}#m2Inv .h{font-weight:800;color:#e8c060;letter-spacing:.14em;font-size:12px;margin-bottom:4px}#m2Inv .i{display:flex;gap:8px;align-items:center;padding:4px 2px;border-top:1px solid rgba(200,160,64,.18)}#m2Inv .i b{font-size:20px;width:26px;text-align:center}#m2Inv .i span{display:block;line-height:1.15}#m2Inv .i em{display:block;font-style:normal;font-weight:500;color:#c4ccd8;font-size:12px}#m2Inv .i.u{opacity:.45}#m2Inv .i.n{animation:m2new 1.4s ease-out}@keyframes m2new{0%{background:rgba(232,192,96,.55)}100%{background:transparent}}';document.head.appendChild(st);
     el=document.createElement('div');el.id='m2Inv';document.body.appendChild(el);}
   if(!on){el.style.display='none';return;}const C=z.combo,L=[];
+  if(z.comp)L.push(['comp','🧭','Hint compass','points to your next step',false]);
   if(z.manual)L.push(['manual','📖','Plumbing manual',z.vkey?'✓ it told you where the T-key was':'T-key: lost & found, Stoddard Shoes',z.vkey]);
   if(z.vkey)L.push(['vkey','🔑','Brass T-key',z.B?'✓ fitted in the curtain valve':'opens the curtain valve, behind Plumb Perfect',z.B]);
   if(z.rL||z.rR)L.push(['rc','🧾',z.rL&&z.rR?'Receipt, both halves':'Torn receipt, half','SAFE: '+(z.rL?m2P(C[0])+' - '+m2P(C[1]):'?? - ??')+' - '+(z.rR?m2P(C[2]):'??')+(z.safeOpen?' ✓ opened':''),z.safeOpen]);
@@ -19266,7 +19272,7 @@ function m2Anim(t,dt){const z=MALL.z;if(!z)return;z.t2=(z.t2||0)+dt;
   if(M2.recp&&M2.rec){M2.recp.rec.rotation.y-=dt*3.5;try{cinePianoRun();}catch(e){}const q=MALL.P.recb;if(q){const [lx,lz]=ffL(PKT.PK,P.x,P.z);if(Math.hypot(lx-q[0],lz-q[1])>3.5)m2RecStop(true);}}
   if((z.t2%.5)<dt)m2Inv();}
 /* leaving the mall: music off, pockets hidden */
-function m2Leave(){m2RecStop();m2MzStop();m2FnStop();M2.kid=null;M2.up=null;const el=document.getElementById('m2Inv');if(el)el.style.display='none';if(M2.panel&&!M2.panel.hidden)m2PanelClose();}
+function m2Leave(){m2RecStop();try{const c=document.getElementById('m2Comp');if(c)c.style.display='none';}catch(e){}m2MzStop();m2FnStop();M2.kid=null;M2.up=null;const el=document.getElementById('m2Inv');if(el)el.style.display='none';if(M2.panel&&!M2.panel.hidden)m2PanelClose();}
 /* ---- the shop you need next: its doorway glows gold from the corridor, with a pool of light on the floor outside ---- */
 function m2Targets(){const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [];if(!z.B)return [z.vkey?Q.valve:(z.manual?Q.vkey:Q.manual)];
   if(!z.Cdone)return ['red','green','blue'].filter(k=>!z.C[k]).map(k=>Q[k]);if(!z.D)return [Q.paint];if(!z.card)return z.safeOpen?[Q.card]:(z.rL&&z.rR?[Q.safe]:[z.rL?null:Q.rL,z.rR?null:Q.rR].filter(Boolean));return [];}
@@ -19343,6 +19349,19 @@ function m2FnTick(){const a=m2Audio();if(!a||!MALL.ui||!MALL.ui.f4)return;const 
     if(on&&!S.on){/* the splash as it comes up */try{const sp=a.createBufferSource();sp.buffer=F.buf;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;const gg=a.createGain();gg.gain.setValueAtTime(0,now);gg.gain.linearRampToValueAtTime(.5*Math.max(.15,near),now+.05);gg.gain.exponentialRampToValueAtTime(.001,now+1.2);sp.connect(lp);lp.connect(gg);gg.connect(a.destination);sp.start(now);sp.stop(now+1.3);}catch(e){}}
     S.on=on;const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw),pan=Math.max(-.8,Math.min(.8,((fx-lx)*rx+(fz-lz)*rz)/(d+1)));try{S.g.gain.setTargetAtTime(on?.32*near:0,now,on?.35:.6);if(S.pn)S.pn.pan.setTargetAtTime(pan,now,.2);}catch(e){}}}
 function m2FnStop(){const F=M2.fn;if(!F)return;for(const k in F){const S=F[k];if(S&&S.src){try{S.g.gain.setTargetAtTime(0,S.g.context.currentTime,.2);const s=S.src;setTimeout(()=>{try{s.stop();}catch(e){}},800);}catch(e){}}}M2.fn=null;}
+/* ---- the HINT COMPASS: a brass pocket compass on the counter at Cameron's Clocks. Pick it up and it rides in the corner of your eye,
+   its needle swinging to the next thing you need, with how far and whether it's up or down a floor ---- */
+function m2Next(){const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [Q.pad];const T=m2Targets();if(T.length)return T;if(!z.card){return [Q.card];}if(!z.E)return [Q.reader];return [Q.lift||Q.exit&&[Q.exit.x,Q.exit.z,0]].filter(Boolean);}
+function m2CompassTick(){const z=MALL.z;let el=document.getElementById('m2Comp');const on=PKT.on==='mall'&&z&&z.comp&&started&&mode==='walk';
+  if(!el){if(!on)return;el=document.createElement('div');el.id='m2Comp';el.style.cssText='position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:19;width:124px;text-align:center;pointer-events:none;font:700 13px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.06em;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))';
+    el.innerHTML='<svg viewBox="-60 -60 120 120" width="124" height="124"><defs><radialGradient id="m2cg"><stop offset="0" stop-color="#f6ecd0"/><stop offset="1" stop-color="#d8c8a0"/></radialGradient></defs><circle r="58" fill="#a87a28"/><circle r="54" fill="#e8c060"/><circle r="48" fill="url(#m2cg)"/>'+
+      [0,1,2,3,4,5,6,7].map(i=>{const a=i*45*Math.PI/180;return '<line x1="'+(Math.sin(a)*40)+'" y1="'+(-Math.cos(a)*40)+'" x2="'+(Math.sin(a)*47)+'" y2="'+(-Math.cos(a)*47)+'" stroke="#5a3a10" stroke-width="'+(i%2?1.5:3)+'"/>';}).join('')+
+      '<g id="m2cn"><polygon points="0,-42 8,0 0,6 -8,0" fill="#c8302a"/><polygon points="0,42 8,0 0,-6 -8,0" fill="#3a3d42"/></g><circle r="6" fill="#a87a28"/><circle r="48" fill="rgba(255,255,255,.08)"/><path d="M-30,-34 A44,44 0 0 1 20,-40" stroke="rgba(255,255,255,.5)" stroke-width="4" fill="none"/></svg><div id="m2ct" style="margin-top:2px;text-shadow:0 1px 2px #000"></div>';document.body.appendChild(el);}
+  if(!on){el.style.display='none';return;}el.style.display='block';
+  const T=m2Next().filter(p=>p&&isFinite(p[0]));const [lx,lz]=ffL(PKT.PK,P.x,P.z),ly=P.y-PKT.PK.Y,LV=ly>3?1:0;if(!T.length){el.querySelector('#m2ct').textContent='';return;}
+  T.sort((a,b)=>(Math.hypot(a[0]-lx,a[1]-lz)+((a[2]||0)!==LV?40:0))-(Math.hypot(b[0]-lx,b[1]-lz)+((b[2]||0)!==LV?40:0)));const t=T[0],[wx,wz]=ffW(PKT.PK,t[0],t[1]),d=Math.hypot(wx-P.x,wz-P.z);
+  const b=Math.atan2(-(wx-P.x),-(wz-P.z)),rel=Math.atan2(Math.sin(b-P.yaw),Math.cos(b-P.yaw));M2.cn=(M2.cn==null?rel:M2.cn+Math.atan2(Math.sin(rel-M2.cn),Math.cos(rel-M2.cn))*.15);/* a little lag, like a real needle */
+  el.querySelector('#m2cn').setAttribute('transform','rotate('+(-M2.cn*57.3).toFixed(1)+')');const lv=t[2]||0;el.querySelector('#m2ct').textContent=(d<2.2&&lv===LV?'HERE':Math.round(d)+' m')+(lv>LV?' · UPSTAIRS':lv<LV?' · DOWNSTAIRS':'');}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
