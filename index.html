@@ -17949,6 +17949,17 @@ function goldMake(V){const G=new THREE.Group(),c=Math.cos(V.ry),sn=Math.sin(V.ry
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:chuGlowTex(),color:0xffd870,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(2.2,2.2,1);glow.position.y=.6;R.add(glow);
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.5),new THREE.MeshLambertMaterial({map:prqCanvas(256,116,(q,w,h)=>{q.fillStyle='#c8a040';q.fillRect(0,0,w,h);q.strokeStyle='#5a3a10';q.lineWidth=6;q.strokeRect(4,4,w-8,h-8);q.fillStyle='#3a2408';q.textAlign='center';q.font='700 19px Georgia,serif';q.fillText('THE DAY THE CLOWN CRIED',w/2,38);q.font='italic 15px Georgia,serif';q.fillText('Jerry Lewis · the only copy',w/2,62);q.font='700 13px Georgia,serif';q.fillText('PROPERTY OF WANDERFIELD PICTURES',w/2,88);})}));
   pl.position.set(-.61,-.67,0);pl.rotation.y=-Math.PI/2;G.add(pl);G.traverse(o=>o.frustumCulled=false);scene.add(G);GOLDF.mesh=R;GOLDF.grp=G;GOLDF.glow=glow;}
+function goldDrop(x,z,S){if(x==null){if(GOLDF.bc){scene.remove(GOLDF.bc);GOLDF.bc=null;}if(GOLDF.routed){GOLDF.routed=0;try{if(NAV.dest&&NAV.dest.gold)clearRoute();}catch(e){}}return;}
+  if(!GOLDF.bc){const G=new THREE.Group(),gold=0xffc830;
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,90,16,1,true),new THREE.MeshBasicMaterial({color:gold,transparent:true,opacity:.42,depthWrite:false,side:THREE.DoubleSide}));beam.position.y=45;G.add(beam);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.12,8,40),new THREE.MeshBasicMaterial({color:gold}));ring.rotation.x=Math.PI/2;ring.position.y=.15;G.add(ring);
+    const pad=new THREE.Mesh(new THREE.CircleGeometry(2.6,40),new THREE.MeshBasicMaterial({color:gold,transparent:true,opacity:.22,depthWrite:false}));pad.rotation.x=-Math.PI/2;pad.position.y=.1;G.add(pad);
+    const reel=new THREE.Mesh(new THREE.TorusGeometry(.7,.16,10,28),new THREE.MeshBasicMaterial({color:gold}));reel.position.y=3.2;G.add(reel);GOLDF.reel=reel;
+    const cv=document.createElement('canvas');cv.width=512;cv.height=96;const g=cv.getContext('2d');g.fillStyle='rgba(40,28,6,.85)';g.fillRect(0,0,512,96);g.strokeStyle='#ffc830';g.lineWidth=5;g.strokeRect(4,4,504,88);g.fillStyle='#ffc830';g.font='bold 34px Georgia,serif';g.textAlign='center';g.fillText('DELIVER THE GOLD FILM HERE',256,60);
+    const sg=new THREE.Mesh(new THREE.PlaneGeometry(4.4,.82),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,side:THREE.DoubleSide,depthTest:false}));sg.position.y=4.6;sg.renderOrder=5;G.add(sg);GOLDF.sign=sg;
+    G.traverse(o=>o.frustumCulled=false);scene.add(G);GOLDF.bc=G;}
+  const G=GOLDF.bc;let gy=0;try{gy=groundAt(x,z,(S&&S.g!=null?S.g:P.y)+6);}catch(e){gy=S&&S.g||0;}G.position.set(x,gy,z);G.visible=!PKT.on;const t=performance.now()*.001;if(GOLDF.reel)GOLDF.reel.rotation.y=t*1.5;if(GOLDF.sign)GOLDF.sign.lookAt(camera.position.x,G.position.y+4.6,camera.position.z);
+  if(!GOLDF.routed&&!GAME.job&&!NAV.dest){GOLDF.routed=1;try{setDestination(x,z,'Wanderfield Pictures · front office');if(NAV.dest)NAV.dest.gold=1;}catch(e){}}}
 function goldTick(dt){goldLoad();const t=performance.now()*.001;
   /* no church chosen yet: the first ghost-town church you come near gets it */
   if(!GOLDF.key&&!GOLDF.have&&!GOLDF.done&&!PKT.on){for(const v of gtNear(P.x,P.z)){if(v.kind==='pyr')continue;const ax=v.x+CHU_ALTAR[0]*Math.cos(v.ry),az=v.z-CHU_ALTAR[0]*Math.sin(v.ry);if(Math.hypot(P.x-ax,P.z-az)<160){GOLDF.key=v.key;GOLDF.v=v;goldSave();break;}}}
@@ -17958,8 +17969,8 @@ function goldTick(dt){goldLoad();const t=performance.now()*.001;
   if(V&&!GOLDF.have&&mode==='walk'){const c=Math.cos(V.ry),sn=Math.sin(V.ry),ax=V.x+CHU_ALTAR[0]*c,az=V.z-CHU_ALTAR[0]*sn,d=Math.hypot(P.x-ax,P.z-az);
     if(d<40&&t-GOLDF.said>60){GOLDF.said=t;rideSay('Something glints inside the old church. Gold.');}
     if(d<1.7&&Math.abs(P.y-(V.g+.6))<2.2){GOLDF.have=true;goldSave();if(GOLDF.grp){scene.remove(GOLDF.grp);GOLDF.grp=null;GOLDF.mesh=null;}try{sfxBell();}catch(e){}rideSay('THE DAY THE CLOWN CRIED · Jerry Lewis · solid gold, the only copy. Wanderfield Pictures pays $150,000 to get it back. Take it to the studio\'s front office.');}}
-  if(GOLDF.have&&!GOLDF.done){let el=GOLDF.el;if(!el){el=GOLDF.el=document.createElement('div');el.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:30;background:rgba(40,28,6,.88);border:2px solid #ffc830;border-radius:8px;padding:6px 14px;color:#ffe6a0;font:700 13px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;text-align:center';document.body.appendChild(el);}
-    const S=studioSite();let tx='';if(S){const T2=studioT(S),[ox,oz]=T2(48,113),d=Math.hypot(P.x-ox,P.z-oz);tx=' · studio '+fmtD(d);if(d<7){GOLDF.have=false;GOLDF.done=true;goldSave();GAME.money+=150000;try{gameSave();}catch(e){}try{sfxTill();}catch(e){}el.remove();GOLDF.el=null;
+  if(GOLDF.have&&!GOLDF.done){let el=GOLDF.el;if(!el){el=GOLDF.el=document.createElement('div');el.style.cssText='position:fixed;left:50%;top:100px;transform:translateX(-50%);z-index:30;background:rgba(40,28,6,.88);border:2px solid #ffc830;border-radius:8px;padding:6px 14px;color:#ffe6a0;font:700 13px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;text-align:center';document.body.appendChild(el);}
+    const S=studioSite();let tx='';if(S){const T2=studioT(S),[ox,oz]=T2(48,113),d=Math.hypot(P.x-ox,P.z-oz);{const b=Math.atan2(-(ox-P.x),-(oz-P.z)),rel=Math.atan2(Math.sin(b-P.yaw),Math.cos(b-P.yaw));tx=' · <span style="display:inline-block;transform:rotate('+(-rel*57.3).toFixed(0)+'deg)">▲</span> studio front office '+fmtD(d);}try{goldDrop(ox,oz,S);}catch(e){}if(d<7){GOLDF.have=false;GOLDF.done=true;goldSave();GAME.money+=150000;try{gameSave();}catch(e){}try{sfxTill();}catch(e){}el.remove();GOLDF.el=null;try{goldDrop(null);}catch(e){}
         rideSay('Wanderfield Pictures has its gold film back. "We\'ll never show it, but we\'re thrilled to own it." +$150,000');return;}}
     el.innerHTML='🎞 THE DAY THE CLOWN CRIED · SOLID GOLD · $150,000 on delivery'+tx;el.style.display=(PKT&&PKT.on)?'none':'block';}}
 
@@ -20164,7 +20175,7 @@ const K=.07,GL=[.16,.19,.24];// tyre black, glass
 function keiGeo(){return carMerge(keiParts());}
 function keiParts(){const parts=[];
   const prof=(pts,w,col,bev=.06,x0=0)=>{const s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const p=pts[i];if(p.length===4)s.quadraticCurveTo(p[0],p[1],p[2],p[3]);else s.lineTo(p[0],p[1]);}
-    const g=new THREE.ExtrudeGeometry(s,{depth:w-2*bev,bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:8}).toNonIndexed();g.translate(0,0,-(w-2*bev)/2);g.rotateY(-Math.PI/2);g.translate(x0,0,0);parts.push([g,col]);};
+    let g=new THREE.ExtrudeGeometry(s,{depth:w-2*bev,bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:8});if(g.index)g=g.toNonIndexed();g.translate(0,0,-(w-2*bev)/2);g.rotateY(-Math.PI/2);g.translate(x0,0,0);parts.push([g,col]);};
   const box=(w,h,d,x,y,z,col)=>{const g=new THREE.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);parts.push([g,col]);};
   const cyl=(r,l,x,y,z,col,seg=14)=>{const g=new THREE.CylinderGeometry(r,r,l,seg).toNonIndexed();g.rotateZ(Math.PI/2);g.translate(x,y,z);parts.push([g,col]);};
   const P=[1,1,1],DK=[.08,.08,.09],GLc=[.16,.2,.26],TR=[.32,.32,.34],LT=[1.15,1.15,1.15];
@@ -20199,7 +20210,7 @@ const KEIC=[[.93,.89,.76],[.62,.76,.86],[.62,.84,.72],[.93,.55,.48],[.95,.85,.5]
    lamps out on the front wings, a split rear window, a ridge down the nose. Front is -z. */
 function bugGeo(){const parts=[];
   const prof=(pts,w,col,bev,x0=0)=>{const s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const p=pts[i];if(p.length===4)s.quadraticCurveTo(p[0],p[1],p[2],p[3]);else s.lineTo(p[0],p[1]);}
-    const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,w-2*bev),bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:10}).toNonIndexed();g.translate(0,0,-Math.max(.001,w-2*bev)/2);g.rotateY(-Math.PI/2);g.translate(x0,0,0);parts.push([g,col]);};
+    let g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,w-2*bev),bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:10});if(g.index)g=g.toNonIndexed();g.translate(0,0,-Math.max(.001,w-2*bev)/2);g.rotateY(-Math.PI/2);g.translate(x0,0,0);parts.push([g,col]);};
   const box=(w,h,d,x,y,z,col,rx=0)=>{const g=new THREE.BoxGeometry(w,h,d).toNonIndexed();if(rx)g.rotateX(rx);g.translate(x,y,z);parts.push([g,col]);};
   const cyl=(r,l,x,y,z,col,seg=16)=>{const g=new THREE.CylinderGeometry(r,r,l,seg).toNonIndexed();g.rotateZ(Math.PI/2);g.translate(x,y,z);parts.push([g,col]);};
   const P=[1,1,1],DK=[.07,.07,.08],GLc=[.15,.18,.23],TR=[.7,.71,.73],RB=[.12,.12,.13];
