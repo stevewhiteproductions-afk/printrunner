@@ -7871,7 +7871,7 @@ function pktMake(id,back,spawn){const def=PKT_DEF[id],PK=PKT.PK,site=PKT.site,G=
     trig:(x,z,r,fn)=>PKT.trig.push({x,z,r,fn}),zone:(x0,x1,z0,z1,fn)=>PKT.trig.push({x0,x1,z0,z1,fn}),anim:fn=>PKT.anim.push(fn)};
   try{def.build(K);}catch(e){console.warn('secret place',e);}const m=Mg.mesh();if(m){m.frustumCulled=false;G.add(m);}scene.add(G);
   const sp=spawn||def.spawn,w=ffW(PK,sp[0],sp[1]);P.x=w[0];P.z=w[1];P.y=PK.Y+.05;P.vy=0;pktFace(sp[2],sp[3]);try{rbxTint(def.tint[0],def.tint[1]);sfxWhoosh();}catch(e){}const hl=typeof def.hello==='function'?def.hello():def.hello;if(hl)rideSay(hl);if(id==='splice'||id==='backway'||id==='goo')pktFound(id);}
-function pktLeave(wx,wz,say,wy){pktClear();if(SUB.menu||SUB.run||SUB.pad){SUB.menu=null;SUB.run=null;SUB.pad=null;thrHud(null);}PKT.on=null;PKT.ride=false;PKT.cool=performance.now()+3000;try{rbxTint('#000',0);sfxWhoosh();}catch(e){}
+function pktLeave(wx,wz,say,wy){try{if(PKT.on==='mall')m2Leave();}catch(e){}pktClear();if(SUB.menu||SUB.run||SUB.pad){SUB.menu=null;SUB.run=null;SUB.pad=null;thrHud(null);}PKT.on=null;PKT.ride=false;PKT.cool=performance.now()+3000;try{rbxTint('#000',0);sfxWhoosh();}catch(e){}
   P.x=wx;P.z=wz;P.vy=0;let g=0;try{sample(wx,wz);g=S_h;}catch(e){}P.y=wy!=null?wy:g+.3;if(say)rideSay(say);}
 function pktBack(say){const b=PKT.back;pktLeave(b[0],b[1],say,b[2]);}
 function pktTick(dt){const now=performance.now();
@@ -11709,7 +11709,7 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
    clock:S=>{stock(S,'radio',{back:3});for(let i=0;i<9;i++){const yy=1.2+Math.floor(i/3)*.95,v=-1.2+(i%3)*1.2;const f=S.mesh(new THREE.CircleGeometry(.42,28),new THREE.MeshBasicMaterial({map:moonTex(128,128,g=>{g.fillStyle=['#f2ead2','#e8dcc0','#fff8e8'][i%3];g.beginPath();g.arc(64,64,62,0,7);g.fill();g.strokeStyle='#3a2a1a';g.lineWidth=5;g.stroke();g.fillStyle='#3a2a1a';g.font='700 13px Georgia';g.textAlign='center';g.textBaseline='middle';for(let k=1;k<=12;k++){const a=k/12*6.2832;g.fillText(String(k),64+Math.sin(a)*48,64-Math.cos(a)*48);}
       g.lineCap='round';g.lineWidth=6;const ha=(4+17/60)/12*6.2832;g.beginPath();g.moveTo(64,64);g.lineTo(64+Math.sin(ha)*28,64-Math.cos(ha)*28);g.stroke();g.lineWidth=4;const ma=17/60*6.2832;g.beginPath();g.moveTo(64,64);g.lineTo(64+Math.sin(ma)*44,64-Math.cos(ma)*44);g.stroke();})}),A-.2,yy,v,Math.PI);MALL.ui.clockFaces.push(f);S.box(.06,.95,.95,A-.16,yy-.47,v,WAL,0,true);}
      S.sign(['ALL OUR CLOCKS AGREE'],3.2,.45,A-.2,4,0,Math.PI,'#3a2a1a','#f2e8c8');for(const v of [-2.6,2.6])S.box(.6,2.6,.8,A-.6,0,v,0x5a3a1a);},
-   books:S=>{stock(S,'bigfoot',{gh:2.6});S.box(.6,1.1,.8,A-.8,0,0,0x5a3a1a);const q=S.P(A-.8,0),pg=K.sign(['PLUMBING OF THE UNDERGROUND','The arcade water curtain is fed from','the valve behind PLUMB PERFECT HARDWARE.'],.9,.5,q.x,1.18,q.z,0,'#f2ead2','#2a2a2a');pg.rotation.set(-Math.PI/2.6,S.ry-Math.PI/2,0,'YXZ');K.lamp(q.x,1.9,q.z,0xfff2c8);},
+   books:S=>{stock(S,'bigfoot',{gh:2.6});S.box(.6,1.1,.8,A-.8,0,0,0x5a3a1a);const q=S.P(A-.8,0);MALL.P.manual=[q.x,q.z,0];const pg=K.sign(['PLUMBING OF THE UNDERGROUND','The arcade water curtain is fed from','the valve behind PLUMB PERFECT HARDWARE.','(T-key: lost & found, STODDARD SHOES)'],.9,.5,q.x,1.18,q.z,0,'#f2ead2','#2a2a2a');pg.rotation.set(-Math.PI/2.6,S.ry-Math.PI/2,0,'YXZ');K.lamp(q.x,1.9,q.z,0xfff2c8);},
    gift:S=>{stock(S,'gift');S.counter(A-1.5,0);},shoe:S=>{stock(S,'shoe',{noGond:1});for(const v of [-2.6,2.6])S.box(4,.45,.8,0,0,v,ORG);S.counter(A-1.5,0);},
    hard:S=>{stock(S,'tool');for(let k=0;k<4;k++)S.box(.12,.12,2.6,A-1.5+k*.0,.8+k*.4,-2,0x8a8f98,0,true);},
    sculp:S=>{S.sides('gift');for(const [u,v,s] of [[-2,-2.8,1],[1,-2.8,1.2],[4,-2.8,.9],[-2,2.8,1.1],[1,2.8,.8],[4,2.8,1.3]]){S.box(1,1,1,u,0,v,WHT);S.box(.35*s,1.6*s,.35*s,u,1,v,0xe8e0cc,s);}},
@@ -11737,7 +11737,7 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
    const gc=cell(0,3,-7),gp=cen(gc),bn=n;const mu=moonTex(768,432,g2=>{const gr=g2.createLinearGradient(0,0,0,432);gr.addColorStop(0,'#e8d8b0');gr.addColorStop(1,'#c8b088');g2.fillStyle=gr;g2.fillRect(0,0,768,432);g2.fillStyle='#3a2a1a';g2.font='700 30px Georgia';g2.textAlign='center';g2.fillText('THE WATERS RISE IN THIS ORDER',384,44);
      const AC={frog:'#4a8a32',fish:'#d86a2a',turtle:'#2a6a5a',swan:'#f2f0ea'};MALL_ORDER.forEach((k,i)=>{const x=110+i*183,y=250;g2.fillStyle='#6a8ab0';g2.beginPath();g2.ellipse(x,y+60,72,22,0,0,7);g2.fill();g2.fillStyle='rgba(200,230,255,.85)';for(let jj=0;jj<=i;jj++){g2.fillRect(x-4-jj*10,y-90+jj*8,8,150-jj*8);g2.fillRect(x-4+jj*10,y-90+jj*8,8,150-jj*8);}
        g2.fillStyle=AC[k];g2.beginPath();g2.arc(x,y+20,30,0,7);g2.fill();g2.fillStyle='#3a2a1a';g2.font='700 24px Georgia';g2.fillText((i+1)+'. '+k.toUpperCase(),x,y+120);});});
-   const mq=V2(gp.x+bn.x*(A-.2),gp.z+bn.z*(A-.2));const mm=K.mesh(new THREE.PlaneGeometry(6.4,3.6),new THREE.MeshBasicMaterial({map:mu}),mq.x,2.4,mq.z);mm.rotation.y=Math.atan2(-bn.x,-bn.z);K.sign(['"THE RISING" · ANONYMOUS, 1955'],2.6,.3,mq.x-bn.x*.02,.45,mq.z-bn.z*.02,Math.atan2(-bn.x,-bn.z),'#3a2a1a','#e8dcc0');
+   const mq=V2(gp.x+bn.x*(A-.2),gp.z+bn.z*(A-.2));const mm=K.mesh(new THREE.PlaneGeometry(6.4,3.6),new THREE.MeshBasicMaterial({map:mu}),mq.x,2.4,mq.z);mm.rotation.y=Math.atan2(-bn.x,-bn.z);MALL.ui.mural=mm;MP.paint=[mq.x-bn.x*1.8,mq.z-bn.z*1.8,0];K.sign(['"THE RISING" · ANONYMOUS, 1955'],2.6,.3,mq.x-bn.x*.02,.45,mq.z-bn.z*.02,Math.atan2(-bn.x,-bn.z),'#3a2a1a','#e8dcc0');
    for(const [a,r] of [[Math.PI/2,3.2],[5.76,3.2],[2.62,3.2]]){const x=gp.x+Math.cos(a)*r,z=gp.z+Math.sin(a)*r;K.box(1,1,1,x,0,z,0xe8e0cc);K.solid(x-.5,x+.5,z-.5,z+.5,1.9,-1);K.mesh(new THREE.TorusKnotGeometry(.32,.1,48,8),moonMat(0xc8a040),x,1.6,z);}}
   /* gate D, management and the office */
   {const ge=MALL.ui.gateEdges.D;slab('D',ge.V0,ge.V1,ge.w,0x8a9098);const mc=cen(cell(0,0,-10)),oc=cen(cell(0,0,-11));K.sign(['MANAGEMENT · LOCKED'],2.4,.38,(ge.V0.x+ge.V1.x)/2,3.75,(ge.V0.z+ge.V1.z)/2+.18,0,'#3a3a3a','#f2e8c8');
@@ -12171,8 +12171,8 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
      const dia=new THREE.Mesh(new THREE.OctahedronGeometry(.17,0),new THREE.MeshBasicMaterial({color:0xffe080}));dia.position.y=2.7;dia.scale.y=1.5;g.add(dia);g.traverse(o=>{o.frustumCulled=false;o.renderOrder=5;});B.push({g,col,ring,dia});}
    const spark=new THREE.Mesh(new THREE.OctahedronGeometry(.09,0),new THREE.MeshBasicMaterial({color:0x8ad8ff,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));spark.visible=false;spark.frustumCulled=false;K.G.add(spark);
    const gc=cell(0,3,-7);let paintP=null;if(gc){const j=dirTo(gc,2,-7),n=nrm((j+3)%6),p=cen(gc);paintP=[p.x+n.x*(A-1.8),p.z+n.z*(A-1.8),0];}
-   const targets=()=>{const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [Q.pad];if(!z.B)return [Q.valve];if(!z.Cdone)return ['red','green','blue'].filter(k=>!z.C[k]).map(k=>Q[k]);
-     if(!z.D){if(!z.sawPaint)return [paintP];return [Q.btn&&Q.btn[MALL_ORDER[z.seq.length]]];}if(!z.card)return [Q.card];if(!z.E)return [Q.reader];return [Q.exit&&Q.exit.x!==undefined?[Q.exit.x,Q.exit.z,0]:Q.exit];};
+   const targets=()=>{const z=MALL.z,Q=MALL.P;if(!z||!Q)return [];if(!z.A)return [Q.pad];if(!z.B)return [z.vkey?Q.valve:(z.manual?Q.vkey:Q.manual)];if(!z.Cdone)return ['red','green','blue'].filter(k=>!z.C[k]).map(k=>Q[k]);
+     if(!z.D){if(!z.sawPaint||!z.tiles)return [paintP];return [Q.btn&&Q.btn[MALL_ORDER[z.seq.length]]];}if(!z.card)return z.safeOpen?[Q.card]:(z.rL&&z.rR?[Q.safe]:[z.rL?null:Q.rL,z.rR?null:Q.rR].filter(Boolean));if(!z.E)return [Q.reader];return [Q.lift||(Q.exit&&Q.exit.x!==undefined?[Q.exit.x,Q.exit.z,0]:Q.exit)];};
    K.anim((t,dt)=>{const z=MALL.z;if(z&&MALL.room&&MALL.room.g==='gal')z.sawPaint=1;const T=targets().filter(p=>p&&isFinite(p[0]));
      B.forEach((b,i)=>{const p=T[i];if(!p){b.g.visible=false;return;}b.g.visible=true;b.g.position.set(p[0],(p[2]?L1:0)+.02,p[1]);const k=.75+.25*Math.sin(t*3+i);b.col.material.opacity=.55*k;b.ring.material.opacity=.7*k;b.ring.scale.setScalar(1+.12*Math.sin(t*3+i));b.dia.rotation.y=t*2;b.dia.position.y=2.7+Math.sin(t*2+i)*.12;});
      /* the nearest pokeable within 6 m on your level */
@@ -12293,13 +12293,13 @@ function mallInterior(K){const Z=MALL.z={A:0,B:0,C:{red:0,green:0,blue:0},Cdone:
     const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(AP,3));mg.setAttribute('normal',new THREE.BufferAttribute(AN,3));mg.setAttribute('uv',new THREE.BufferAttribute(AU,2));mg.setAttribute('color',new THREE.BufferAttribute(AC,3));
     K.G.add(new THREE.Mesh(mg,new THREE.MeshLambertMaterial({map:ptx,vertexColors:true})));}
   K.G.traverse(o=>{o.frustumCulled=false;});}
-PKT_DEF.mall={off:[0,0],spawn:[0,mallHexC(0,1).z+3.5,0,-1],tint:['#fff2d8',.03],hello:()=>{const b=mallSt().best;return 'THE FOUNTAINHEAD UNDERGROUND · find your way to the Fountainhead. H for a hint.'+(b?' Best escape: '+mallFmt(b)+'.':'');},build:K=>mallInterior(K)};
+PKT_DEF.mall={off:[0,0],spawn:[0,mallHexC(0,1).z+3.5,0,-1],tint:['#fff2d8',.03],hello:()=>{const b=mallSt().best;return 'THE FOUNTAINHEAD UNDERGROUND · find your way to the Fountainhead. H for a hint.'+(b?' Best escape: '+mallFmt(b)+'.':'');},build:K=>{mallInterior(K);try{mall2Build(K);}catch(e){console.warn('mall2',e);}}};
 
 function mallFmt(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function mallPad(){const C=MALL.ui&&MALL.ui.padc;if(!C)return;const g=C.g;g.fillStyle='#0a140a';g.fillRect(0,0,256,96);g.fillStyle=MALL.z&&MALL.z.A?'#5dff7a':'#f2c23a';g.font='700 56px "Courier New",monospace';g.textAlign='center';g.fillText(MALL.z&&MALL.z.A?'OPEN':(MALL.code+'____').slice(0,4).split('').join(' '),128,68);C.tx.needsUpdate=true;try{mallPadShow();}catch(e){}}
 function mallOpen(k,msg){const D=MALL.ui.doors[k];if(!D)return;for(const o of D.sols)o.top=-1e9;D.open=1;if(D.water)D.m.visible=false;try{sfxBoom();}catch(e){}if(msg)rideSay(msg);}
 function mallHint(){rideSay('HINT · '+mallHintText());}
-function mallHintText(){const z=MALL.z;let h;if(!z.A)h='The keypad by the South Arcade wants four digits. Every clock in Cameron\'s Clocks stopped at the same time.';else if(!z.B)h='A curtain of water blocks the arcade. Banner Books has the plumbing manual; the valve is behind Plumb Perfect Hardware, through the STAFF door.';
+function mallHintText(){try{const h2=m2Hint();if(h2)return h2;}catch(e){}const z=MALL.z;let h;if(!z.A)h='The keypad by the South Arcade wants four digits. Every clock in Cameron\'s Clocks stopped at the same time.';else if(!z.B)h='A curtain of water blocks the arcade. Banner Books has the plumbing manual; the valve is behind Plumb Perfect Hardware, through the STAFF door.';
   else if(!z.Cdone)h='The east gate in the Grand Court needs three breakers on: blue in Enright Electronics on the ground floor, and upstairs (take an escalator) red in Toohey\'s Toys and green in the Dominique Florist.';else if(!z.D)h='Through the east gate, the Banner Gallery\'s painting shows the order the waters rise. Press the fountains\' brass buttons in that order.';
   else if(!z.card)h='Management is open. The keycard is on the manager\'s desk.';else if(!z.E)h='Take the keycard to the bronze doors on the Grand Court\'s south-west wall: THE FOUNTAINHEAD.';else h='You made it. The stairs at the back of the hall lead up to the plaza.';return h;}
 /* the Hint-O-Matic: a beep and a little screen with the next hint */
@@ -12308,8 +12308,8 @@ function mallPager(txt){let el=document.getElementById('hintPager');if(!el){cons
   el.querySelector('.s').textContent=txt;el.hidden=false;try{clawBeep([[1800,0,.08],[1800,.14,.08],[2400,.28,.12]],'square',.02);}catch(e){}clearTimeout(MALL.pgT);MALL.pgT=setTimeout(()=>{el.hidden=true;},9000);}
 function mallActs(lx,lz,ly){const z=MALL.z,A=[],LV=ly>3?1:0,d=(x,y)=>Math.hypot(lx-x,lz-y),near=(p,r)=>p&&(p[2]||0)===LV&&d(p[0],p[1])<r;
   if(!z.A&&near(MALL.P.pad,1.6))A.push({s:0,t:MALL.pad?'TYPE THE CODE ON THE KEYPAD (0-9 · ENTER · BACKSPACE)':'USE THE KEYPAD',f:()=>{MALL.pad=true;MALL.code='';mallPad();mallPadUI(true);}});
-  if(z.A&&!z.B&&near(MALL.P.valve,1.6))A.push({s:0,t:'TURN THE CURTAIN VALVE',f:()=>{z.B=1;MALL.ui.vt=1;try{sfxWhoosh();}catch(e){}mallOpen('B','The valve squeals round. Out in the arcade the water curtain thins, sputters, and stops.');}});
-  for(const k of ['red','green','blue']){const [x,y]=MALL.P[k];if(!z.C[k]&&near(MALL.P[k],1.6))A.push({s:d(x,y),t:'THROW THE '+k.toUpperCase()+' BREAKER',f:()=>{z.C[k]=1;MALL.ui['brk_'+k].rotation.x=-.5;MALL.ui.lamps[k].material.color.setHex(MALL.ui.lamps[k].userData.c);try{sfxThunk();}catch(e){}
+  if(z.A&&!z.B&&near(MALL.P.valve,1.6))A.push({s:0,t:z.vkey?'FIT THE T-KEY AND TURN THE VALVE':'THE VALVE HAS NO HANDLE',f:()=>{if(!z.vkey){try{clawBeep([[220,0,.2]]);}catch(e){}rideSay('The valve has no handle, just a square stub. Somebody took the T-key. The plumbing manual in Banner Books might say where it lives.');return;}z.B=1;MALL.ui.vt=1;try{sfxWhoosh();}catch(e){}mallOpen('B','The valve squeals round. Out in the arcade the water curtain thins, sputters, and stops.');}});
+  for(const k of ['red','green','blue']){const [x,y]=MALL.P[k];if(!z.C[k]&&near(MALL.P[k],1.6))A.push({s:d(x,y),t:k==='blue'&&!z.wired?'OPEN THE BLUE BREAKER PANEL':'THROW THE '+k.toUpperCase()+' BREAKER',f:()=>{if(k==='blue'&&!z.wired){m2Wire();return;}z.C[k]=1;MALL.ui['brk_'+k].rotation.x=-.5;MALL.ui.lamps[k].material.color.setHex(MALL.ui.lamps[k].userData.c);try{sfxThunk();}catch(e){}
     if(z.C.red&&z.C.green&&z.C.blue){z.Cdone=1;mallOpen('C','CLUNK. Across the Grand Court a heavy door rolls aside: the east gate is open.');}else rideSay(k.toUpperCase()+' breaker on. '+['red','green','blue'].filter(q=>!z.C[q]).length+' to go.');try{MALL.ui['brl_'+k].material.color.setHex(0x5dff7a);}catch(e){}}});}
   for(const k in MALL.ui.f4){const [x,by]=MALL.P.btn[k];if(near(MALL.P.btn[k],1.9))A.push({s:d(x,by),t:'PRESS THE '+k.toUpperCase()+' FOUNTAIN\'S BUTTON',f:()=>{
       /* every press answers: a clunk, a splash, a word */MALL.ui.burst=MALL.ui.burst||{};MALL.ui.burst[k]=performance.now()+700;
@@ -12318,9 +12318,9 @@ function mallActs(lx,lz,ly){const z=MALL.z,A=[],LV=ly>3?1:0,d=(x,y)=>Math.hypot(
       if(z.seq.includes(k)){try{clawBeep([[600,0,.06]],'sine',.02);}catch(e){}rideSay('The '+k+' fountain is already up. Which one rises next?');return;}
       if(MALL_ORDER[z.seq.length]===k){z.seq.push(k);try{clawBeep([[520+z.seq.length*180,0,.15]]);}catch(e){}MALL.ui.burst[k]=performance.now()+1500;
       if(z.seq.length===4){z.D=1;mallOpen('D','All four fountains roar up together, and the Management door slides open.');}else rideSay('The '+k+' fountain rises.');}else{const had=z.seq.length;z.seq=[];try{clawBeep([[200,0,.3]],'sawtooth',.06);}catch(e){}rideSay(had?'The fountains gurgle and drop back down. Wrong order. The painting in the gallery knows the right one.':'The '+k+' fountain spurts, sputters and sinks. Not that one first. The painting in the gallery knows the order.');}}});}
-  if(z.D&&!z.card&&near(MALL.P.card,1.9))A.push({s:0,t:'TAKE THE KEYCARD',f:()=>{z.card=1;MALL.ui.card.visible=false;try{sfxTick();}catch(e){}rideSay('A brass-coloured keycard: FOUNTAINHEAD · ALL DOORS.');}});
+  if(z.D&&z.safeOpen&&!z.card&&near(MALL.P.card,1.9))A.push({s:0,t:'TAKE THE KEYCARD',f:()=>{z.card=1;MALL.ui.card.visible=false;try{sfxTick();}catch(e){}rideSay('A brass-coloured keycard: FOUNTAINHEAD · ALL DOORS.');}});
   if(!z.E&&near(MALL.P.reader,1.8))A.push({s:0,t:z.card?'SWIPE THE KEYCARD':'THE CARD READER BLINKS RED',f:()=>{if(!z.card){try{clawBeep([[220,0,.2]]);}catch(e){}rideSay('ACCESS DENIED. The reader wants a keycard.');return;}z.E=1;MALL.ui.reader.material.color.setHex(0x5dff7a);mallOpen('E','The bronze doors swing inward. Water is roaring somewhere beyond them.');}});
-  if(!z.pager&&MALL.P.pager&&near(MALL.P.pager,1.7))A.push({s:0,t:'PICK UP THE HINT-O-MATIC',f:()=>{z.pager=1;z.pgT=0;if(MALL.ui.pager)MALL.ui.pager.visible=false;mallPager('HELLO. I WILL BEEP WHEN YOU LOOK STUCK. '+mallHintText());}});
+  if(!z.pager&&MALL.P.pager&&near(MALL.P.pager,1.7))A.push({s:0,t:'PICK UP THE HINT-O-MATIC',f:()=>{z.pager=1;z.pgT=0;if(MALL.ui.pager)MALL.ui.pager.visible=false;mallPager('HELLO. I WILL BEEP WHEN YOU LOOK STUCK. '+mallHintText());}});try{m2Acts(A,z,near,d);}catch(e){}
   A.sort((p,q)=>p.s-q.s);return A[0]||null;}
 function mallKey(k){const z=MALL.z;if(!z||z.A)return;MALL.pad=true;const K2=(MALL.ui.keys||[]).find(q=>q.lab===k);if(K2){K2.kb.position.z=.125;K2.pl.position.z=.152;setTimeout(()=>{K2.kb.position.z=.145;K2.pl.position.z=.172;},140);}
   if(k==='CLR'){MALL.code='';mallPad();try{sfxTick();}catch(e){}return;}if(k==='←'){MALL.code=MALL.code.slice(0,-1);mallPad();try{sfxTick();}catch(e){}return;}
@@ -12337,7 +12337,7 @@ function mallPadUI(on){let el=MALL.padEl;if(!el){const st=document.createElement
   if(on){el.hidden=false;const cu=el.querySelector('.cur'),lk=!!document.pointerLockElement;cu.hidden=!lk;el.style.cursor=lk?'none':'';if(lk){MALL.padCur=null;MALL.padMove(0,0);}else{try{document.exitPointerLock();}catch(e){}}}else{const was=!el.hidden;el.hidden=true;MALL.pad=false;if(was&&started&&!document.pointerLockElement&&!('ontouchstart' in window)){try{canvas.focus();const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}mallPadShow();}
 function mallPadShow(){const el=MALL.padEl;if(!el)return;el.querySelector('.d').textContent=MALL.z&&MALL.z.A?'OPEN':(MALL.code+'____').slice(0,4);el.querySelector('.d').style.color=MALL.z&&MALL.z.A?'#5dff7a':'#f2c23a';}
 addEventListener('mousedown',e=>{if(e.button!==0||PKT.on!=='mall'||mode!=='walk'||!document.pointerLockElement||MALL.act||!MALL.poke)return;if(MALL.padEl&&!MALL.padEl.hidden)return;try{MALL.poke.fn();}catch(err){console.warn('mall poke',err);}},true);
-addEventListener('keydown',e=>{if(PKT.on!=='mall'||mode!=='walk')return;
+addEventListener('keydown',e=>{if(PKT.on!=='mall'||mode!=='walk')return;if(M2.panel&&!M2.panel.hidden)return;
   if(MALL.pad&&!MALL.z.A){const k=e.key;if(/^[0-9]$/.test(k)){e.preventDefault();e.stopImmediatePropagation();mallKey(k);return;}
     if(k==='Backspace'){e.preventDefault();e.stopImmediatePropagation();mallKey('←');return;}if(k==='Escape'){mallPadUI(false);return;}}
   if(e.code==='KeyH'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();mallHint();return;}
@@ -12352,7 +12352,7 @@ function mallTick(dt){if(PKT.on!=='mall'){if(MALL.hud){thrHud(null);MALL.hud=fal
   for(const e of MALL.esc||[]){const dx=lx-e.p.x,dz=lz-e.p.z,u=dx*e.n.x+dz*e.n.z,v=dx*e.t.x+dz*e.t.z;if(u>e.u0-.2&&u<e.u1&&Math.abs(v)<e.W/2&&ly>-.2){const w=ffW(PKT.PK,lx+e.n.x*dt*1.1,lz+e.n.z*dt*1.1);P.x=w[0];P.z=w[1];}}
   if(MALL.pad&&!(Math.hypot(lx-MALL.P.pad[0],lz-MALL.P.pad[1])<2.2))mallPadUI(false);
   for(const k in MALL.ui.doors){const D=MALL.ui.doors[k];if(D.open&&!D.water&&D.m.position.y<D.y0+3.2)D.m.position.y+=dt*1.6;}if(MALL.ui.vt&&MALL.ui.valve){MALL.ui.valve.rotation.z+=dt*6;MALL.ui.vt+=dt;if(MALL.ui.vt>2)MALL.ui.vt=0;}
-  if(rm&&rm.g==='atr'&&!z.done){z.done=1;const s=(performance.now()-z.t0)/1000,st=mallSt(),first=!st.esc;st.esc=(st.esc||0)+1;const best=!st.best||s<st.best;if(best)st.best=s;mallSave();const pay=first?500:50;GAME.money+=pay;try{sfxTill();sfxBell();gameSave();leisEvent('mall');}catch(e){}
+  if(rm&&rm.g==='atr'&&!z.done){z.done=1;const s=(performance.now()-z.t0)/1000,st=mallSt(),first=!st.esc;st.esc=(st.esc||0)+1;const best=!st.best||s<st.best;if(best)st.best=s;st.times=(st.times||[]).concat([[Math.round(s),Date.now()]]).sort((a,b)=>a[0]-b[0]).slice(0,5);mallSave();const pay=first?500:50;GAME.money+=pay;try{sfxTill();sfxBell();gameSave();leisEvent('mall');}catch(e){}
     rideSay('YOU ESCAPED THE FOUNTAINHEAD UNDERGROUND in '+mallFmt(s)+(best?' · NEW BEST':'· best '+mallFmt(st.best))+' · '+money(pay)+'. And there it is: the engine that runs the whole city. Nobody has ever explained it.');}
   MALL.act=mallActs(lx,lz,ly);
   {const now=performance.now();MALL.tw=(MALL.tw||[]).filter(w=>{const u=Math.min(1,(now-w.t0)/1000/w.dur);try{w.f(u);}catch(e){}if(u>=1){try{w.done&&w.done();}catch(e){}return false;}return true;});}
@@ -19030,6 +19030,224 @@ function actTick(){const now=performance.now(),k=actNear();ACTN.click=k==='E';
 /* the click: only for the ones that wait for E (the others handle their own click) */
 addEventListener('mousedown',e=>{if(e.button!==0||!started||mode!=='walk'||!ACTN.click)return;if(!(document.pointerLockElement||e.target===canvas))return;
   e.preventDefault();e.stopImmediatePropagation();const o={key:'e',code:'KeyE',keyCode:69,which:69,bubbles:true,cancelable:true};document.dispatchEvent(new KeyboardEvent('keydown',o));setTimeout(()=>document.dispatchEvent(new KeyboardEvent('keyup',o)),60);},true);
+
+/* ---- THE FOUNTAINHEAD UNDERGROUND, part two. Things to find in the shops (a plumbing manual, the valve's T-key in the lost and found,
+   a torn receipt in two halves), puzzles you work with your hands (the blue breaker's loose wiring, the gallery painting cut into sliding
+   tiles, the manager's dial safe), a finale (the engine wakes, a lift carries you up through the fountain into the plaza, a brass plaque
+   of best times by the entrance), and things to do for fun: a photo booth, a coin-op rocket ride, a listening booth at Orbit Records. ---- */
+const M2={panel:null,cur:null,kid:null,rec:null,fin:null,lift:null};
+/* the game already treats the keypad as "a panel is open" in a dozen places (mouse look, pause on unlock, clicks): our panels ride on that */
+{let _pad=MALL.padEl||null;Object.defineProperty(MALL,'padEl',{configurable:true,get(){if(_pad&&!_pad.hidden)return _pad;if(M2.panel&&!M2.panel.hidden)return M2.panel;return _pad;},set(v){_pad=v;}});}
+function m2Combo(z){if(!z.combo){const r=()=>(Math.random()*40)|0;let a=r(),b=r(),c=r();while(Math.abs(a-b)<6)b=r();while(Math.abs(b-c)<6)c=r();z.combo=[a,b,c];}return z.combo;}
+const m2P=n=>String(n).padStart(2,'0');
+/* a free spot against a wall of a hexagonal room: not in front of a door or an opening, and clear of anything solid */
+function m2Spot(lv,q,r,o={}){const R_=m2Spot0(lv,q,r,o);if(R_)(M2.sp=M2.sp||[]).push(R_);return R_;}
+function m2Spot0(lv,q,r,o={}){const PL=mallPlan(),C=PL.C,c=C[lv+':'+q+','+r];if(!c)return null;const p=mallHexC(q,r),A=MALL_A,fy=PKT.PK.Y+lv*MALL_L1,rad=o.rad||.7,dep=o.dep||.6;
+  const nrm=k=>{const a=MALL_DIRS[k][2]*Math.PI/180;return {x:Math.cos(a),z:Math.sin(a)};};const bad=new Set();
+  for(let k=0;k<6;k++){const d=MALL_DIRS[k],nq=q+d[0],nr=r+d[1],nc=C[lv+':'+nq+','+nr];if((c.door||[]).some(e=>e[0]===nq&&e[1]===nr))bad.add(k);if(nc&&((nc.door||[]).some(e=>e[0]===q&&e[1]===r)||mallOpenPair(c.g,nc.g)))bad.add(k);}
+  const sol=BIGSOL.filter(b=>b.src==='pkt'&&b.top>fy+.25&&b.bot<fy+1.8);
+  const free=(x,z,R0)=>{const R1=R0==null?rad:R0;for(let i=0;i<9;i++){const a=i/8*6.283,rr=i?R1:0,[wx,wz]=ffW(PKT.PK,x+Math.cos(a)*rr,z+Math.sin(a)*rr);if(sol.some(b=>wx>b.x0-.05&&wx<b.x1+.05&&wz>b.z0-.05&&wz<b.z1+.05))return false;}return true;};
+  const order=o.dirs||[0,1,2,3,4,5];
+  if(o.mid){for(const rr of [0,1.5,2.5,3.2])for(let i=0;i<8;i++){const a=i/8*6.283,x=p.x+Math.cos(a)*rr,z=p.z+Math.sin(a)*rr;if(free(x,z))return {x,z,y:lv*MALL_L1,ry:0,n:{x:0,z:1},lv};}}
+  const hitAt=(x,z)=>{const [wx,wz]=ffW(PKT.PK,x,z);return sol.some(b=>wx>b.x0-.05&&wx<b.x1+.05&&wz>b.z0-.05&&wz<b.z1+.05);};
+  for(const k of order){if(bad.has(k))continue;const n=nrm(k),t={x:-n.z,z:n.x};for(const off of o.offs||[0,1.4,-1.4,2.6,-2.6]){/* march out to the first fixture or the wall, and stand just in front of it */let dm=A-.1;for(let dd=3.2;dd<A+.5;dd+=.1){let h=false;for(const w of [-.5,0,.5]){const xx=p.x+n.x*dd+t.x*(off+w),zz=p.z+n.z*dd+t.z*(off+w);if(hitAt(xx,zz)){h=true;break;}}if(h){dm=dd;break;}}
+    const D=dm-dep/2-.18,x=p.x+n.x*D+t.x*off,z=p.z+n.z*D+t.z*off;if(D<3)continue;
+    if(free(x,z,Math.min(rad,dep/2))&&free(x-n.x*(dep/2+.9),z-n.z*(dep/2+.9),.45))return {x,z,y:lv*MALL_L1,ry:Math.atan2(-n.x,-n.z),n,lv};}}
+  return null;}
+/* a local frame on a spot: (side, up, out) → pocket coords */
+function m2F(s){const f={x:-s.n.x,z:-s.n.z},t={x:f.z,z:-f.x};return (a,b)=>({x:s.x+t.x*a+f.x*b,z:s.z+t.z*a+f.z*b});}
+function m2Mat(c,e){return new THREE.MeshLambertMaterial(e?{color:c,emissive:e}:{color:c});}
+function m2Box(K,w,h,d,s,a,y,b,mat,par){const p=m2F(s)(a,b),m=K.mesh(new THREE.BoxGeometry(w,h,d),mat,p.x,s.y+y,p.z,par);m.rotation.y=s.ry;return m;}
+function m2Solid(K,s,hw,hd){const p=s;K.solid(p.x-Math.max(hw,hd),p.x+Math.max(hw,hd),p.z-Math.max(hw,hd),p.z+Math.max(hw,hd),s.y+1.8,s.y-1);}
+function m2Sign(K,s,lines,w,h,a,y,b,bg,fg){const p=m2F(s)(a,b);return K.sign(lines,w,h,p.x,s.y+y,p.z,s.ry,bg||'#15171b',fg||'#f2e8c8');}
+function m2Tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(g&&g.fillRect)draw(g,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;}
+
+function mall2Build(K){M2.sp=[];const z=MALL.z,MP=MALL.P;M2.kid=null;M2.fin=null;M2.lift=null;m2RecStop();z.t2=0;m2Combo(z);
+  const PAPER=m2Mat(0xf2ead2),BRS=new THREE.MeshPhongMaterial({color:0xc8a040,shininess:60,specular:0x664411}),DK=m2Mat(0x2a2d33),GLOW=new THREE.MeshBasicMaterial({color:0xffe080});
+  /* 1 · Banner Books: the plumbing manual open on a reading stand */
+  {const s=MP.manual?null:m2Spot(0,-1,1,{dep:.6});if(s){m2Box(K,.5,1.05,.4,s,0,.52,0,m2Mat(0x6a4a2a));const bk=m2Box(K,.62,.05,.44,s,0,1.08,.03,m2Mat(0x2a4a8a));bk.rotation.x=-.35;
+    const pg=m2Box(K,.56,.012,.38,s,0,1.115,.05,PAPER);pg.rotation.x=-.35;m2Sign(K,s,['PLUMBING MANUAL · REFERENCE ONLY'],.9,.16,0,1.35,.02,'#2a4a8a','#f2e8c8');m2Solid(K,s,.3,.25);
+    const p=m2F(s)(0,.95);MP.manual=[p.x,p.z,0];}}
+  /* 2 · Stoddard Shoes: the lost-and-found box, the T-key on top */
+  {const s=m2Spot(0,-1,0,{dep:.7});if(s){m2Box(K,.75,.5,.55,s,0,.25,0,m2Mat(0xb08850));m2Box(K,.77,.04,.57,s,0,.51,0,m2Mat(0x9a7440));m2Sign(K,s,['LOST & FOUND'],.6,.14,0,.3,.29,'#f2ead2','#3a2a1a');
+    const key=new THREE.Group();const p=m2F(s)(.05,.05);key.position.set(p.x,s.y+.56,p.z);key.rotation.y=s.ry;K.G.add(key);const a=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.42,8),BRS);a.rotation.z=Math.PI/2;key.add(a);const b=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.3,8),BRS);b.rotation.x=Math.PI/2;b.position.z=.15;key.add(b);
+    const tip=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.06),BRS);tip.position.z=.3;key.add(tip);key.traverse(o=>o.frustumCulled=false);M2.key=key;m2Solid(K,s,.4,.3);const q=m2F(s)(0,.95);MP.vkey=[q.x,q.z,0];}}
+  /* 3 · the torn receipt: left half in Gail's Gourmet, right half upstairs in the Atomic Cafe, each on a little cafe table */
+  const C=z.combo;M2.rc={};
+  for(const [k,lv,q,r,txt] of [['rL',0,-1,-4,['GAIL\'S GOURMET · 1955','1 x COFFEE  .10','SAFE: '+m2P(C[0])+' - '+m2P(C[1])+' -']],['rR',1,-4,-4,['… ATOMIC CAFE','… 1 x PIE  .15','… '+m2P(C[2])+'  THANK YOU']]]){const s=m2Spot(lv,q,r,{mid:true,rad:.8});if(!s)continue;
+    K.cyl(.38,.04,s.x,s.y+.74,s.z,0xf2ece0);K.cyl(.05,.74,s.x,s.y,s.z,0x3a3d42);K.cyl(.25,.03,s.x,s.y,s.z,0x3a3d42);K.solid(s.x-.4,s.x+.4,s.z-.4,s.z+.4,s.y+.8,s.y-1);
+    const t=m2Tex(256,160,(g,w,h)=>{g.fillStyle='#f6f0dc';g.beginPath();g.moveTo(0,0);g.lineTo(w,0);for(let y=0;y<=h;y+=12)g.lineTo(w-(k==='rL'?0:0)-(y%24?8:0),y);g.lineTo(0,h);g.closePath();g.fill();g.fillStyle='#2a2a2a';g.font='bold 20px "Courier New",monospace';txt.forEach((l,i)=>g.fillText(l,10,34+i*40));});
+    const m=K.mesh(new THREE.PlaneGeometry(.3,.19),new THREE.MeshBasicMaterial({map:t}),s.x,s.y+.79,s.z);m.rotation.x=-Math.PI/2;m.rotation.z=.4;M2.rc[k]=m;MP[k]=[s.x,s.z,lv];
+    if(k==='rL')K.cyl(.04,.09,s.x+.2,s.y+.76,s.z-.12,0xf2ece0);else{K.cyl(.11,.02,s.x-.18,s.y+.76,s.z+.1,0xf2ece0);K.cyl(.09,.04,s.x-.18,s.y+.78,s.z+.1,0xd8a830);}}
+  /* 4 · the manager's safe: the dark cabinet in the office gets a door, a dial and a handle; the keycard moves inside */
+  {const oc=mallHexC(0,-11),sx=oc.x+4,sz=oc.z-3.5,G2=new THREE.Group();G2.position.set(sx-.5,0,sz+.03);K.G.add(G2);
+    K.mesh(new THREE.PlaneGeometry(.9,1.15),new THREE.MeshBasicMaterial({color:0x0c0c0e}),sx,.8,sz+.012);
+    const door=new THREE.Mesh(new THREE.BoxGeometry(1,1.3,.07),new THREE.MeshPhongMaterial({color:0x4a4e56,shininess:40,specular:0x333333}));door.position.set(.5,.8,0);G2.add(door);
+    const dial=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.05,24),BRS);dial.rotation.x=Math.PI/2;dial.position.set(.5,1.0,.06);G2.add(dial);const tick=new THREE.Mesh(new THREE.BoxGeometry(.02,.06,.02),DK);tick.position.set(.5,1.15,.06);G2.add(tick);
+    const hd=new THREE.Mesh(new THREE.BoxGeometry(.3,.05,.05),BRS);hd.position.set(.5,.65,.07);G2.add(hd);const pl=new THREE.Mesh(new THREE.PlaneGeometry(.5,.1),new THREE.MeshBasicMaterial({map:m2Tex(256,52,(g,w,h)=>{g.fillStyle='#c8a040';g.fillRect(0,0,w,h);g.fillStyle='#2a1a00';g.font='bold 30px Georgia';g.textAlign='center';g.fillText('MOSLER · 1955',w/2,38);})}));pl.position.set(.5,1.33,.04);G2.add(pl);
+    G2.traverse(o=>o.frustumCulled=false);M2.safe={G2,dial};MP.safe=[sx,sz+.95,0];
+    if(MALL.ui.card){MALL.ui.card.position.set(sx,.62,sz+.05);MALL.ui.card.rotation.set(-Math.PI/2+.25,0,0);MALL.ui.card.visible=false;}MP.card=[sx,sz+.95,0];}
+  /* 5 · the gallery painting, cut into nine tiles and shuffled (one missing, so they can slide) */
+  {const mm=MALL.ui.mural;if(mm&&mm.material&&mm.material.map&&mm.material.map.image){const src=mm.material.map.image,cv=document.createElement('canvas');cv.width=src.width;cv.height=src.height;const tex=new THREE.CanvasTexture(cv);M2.tiles={src,cv,tex,mm,orig:mm.material.map};
+      let b=[0,1,2,3,4,5,6,7,8];/* shuffle by legal moves from solved, so it can always be solved */let e=8,last=-1;for(let i=0;i<60;i++){const ex=e%3,ey=(e/3)|0,nb=[];if(ex>0)nb.push(e-1);if(ex<2)nb.push(e+1);if(ey>0)nb.push(e-3);if(ey<2)nb.push(e+3);const c=nb.filter(x=>x!==last);const k=c[(Math.random()*c.length)|0];b[e]=b[k];b[k]=8;last=e;e=k;}
+      if(b.every((v,i)=>v===i)){[b[7],b[8]]=[b[8],b[7]];[b[5],b[8]]=[b[8],b[5]];}M2.tiles.b=b;m2TilesDraw();mm.material=new THREE.MeshBasicMaterial({map:tex});}}
+  /* 6 · the plaque of best escapes, by the way in */
+  {const s=m2Spot(0,0,0,{dep:.3,offs:[1.6,-1.6,0,2.8,-2.8]});if(s){const st=mallSt(),T=(st.times||[]).slice(0,5);
+    const t=m2Tex(512,640,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#e8c060');gr.addColorStop(.5,'#c8983a');gr.addColorStop(1,'#a87a28');g.fillStyle=gr;g.fillRect(0,0,w,h);g.strokeStyle='#5a3a10';g.lineWidth=10;g.strokeRect(14,14,w-28,h-28);
+      g.fillStyle='#3a2408';g.textAlign='center';g.font='bold 34px Georgia';g.fillText('THE FOUNTAINHEAD',w/2,84);g.font='bold 26px Georgia';g.fillText('UNDERGROUND',w/2,120);g.font='italic 24px Georgia';g.fillText('fastest escapes',w/2,168);
+      g.fillRect(70,186,w-140,3);g.font='bold 40px Georgia';if(!T.length){g.font='italic 28px Georgia';g.fillText('no one has escaped yet',w/2,300);g.fillText('be the first',w/2,344);}
+      T.forEach((e,i)=>{const y=250+i*70;g.textAlign='left';g.fillText((i+1)+'.',90,y);g.textAlign='right';g.fillText(mallFmt(e[0]),w-90,y);g.textAlign='center';g.font='20px Georgia';try{g.fillText(new Date(e[1]).toLocaleDateString(),w/2,y+26);}catch(_){}g.font='bold 40px Georgia';});
+      g.font='bold 22px Georgia';g.textAlign='center';g.fillText('ESCAPES: '+(st.esc||0),w/2,h-46);});
+    const p=m2F(s)(0,.02);const m=K.mesh(new THREE.PlaneGeometry(1.1,1.375),new THREE.MeshPhongMaterial({map:t,shininess:50,specular:0x443311}),p.x,s.y+1.7,p.z);m.rotation.y=s.ry;m2Box(K,1.2,1.48,.05,s,0,1.7,-.02,m2Mat(0x3a2a1a));}}
+  /* 7 · the lift in the Fountainhead's hall: a brass disc, rails, a lamp; it wakes when the engine does */
+  {const s=m2Spot(0,-4,-6,{mid:true,rad:1.5})||m2Spot(0,-4,-7,{mid:true,rad:1.5});if(s){const G=new THREE.Group();G.position.set(s.x,0,s.z);K.G.add(G);
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,.12,32),BRS);disc.position.y=.06;G.add(disc);for(let i=0;i<4;i++){const a=i/4*6.283+.4,po=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.05,8),BRS);po.position.set(Math.cos(a)*1.1,.6,Math.sin(a)*1.1);G.add(po);}
+    const rail=new THREE.Mesh(new THREE.TorusGeometry(1.1,.03,6,40),BRS);rail.rotation.x=Math.PI/2;rail.position.y=1.1;G.add(rail);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0x553300}));lamp.position.set(0,1.25,1.1);G.add(lamp);
+    const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.3),new THREE.MeshBasicMaterial({map:m2Tex(512,96,(g,w,h)=>{g.fillStyle='#2a1a00';g.fillRect(0,0,w,h);g.fillStyle='#f2c860';g.font='bold 40px Georgia';g.textAlign='center';g.fillText('LIFT · TO THE PLAZA',w/2,62);}),side:THREE.DoubleSide}));sg.position.set(0,2.2,0);G.add(sg);
+    G.traverse(o=>o.frustumCulled=false);M2.lift={G,lamp,sg,s,y:0};MP.lift=[s.x,s.z,0];}}
+  /* 8 · fun: the photo booth at Skyline Photo, the rocket ride at Toohey's Trains, the listening booth at Orbit Records */
+  {const s=m2Spot(1,2,-1,{dep:1.2,rad:.8});if(s){const b1=m2Box(K,1.3,2.2,1.1,s,0,1.1+0,-.05,m2Mat(0xc8402a)),b2=m2Box(K,1.32,.3,1.12,s,0,2.35,-.05,m2Mat(0xf2e8c8)),b3=m2Sign(K,s,['PHOTOS · 4 POSES · $1'],1.2,.24,0,2.35,.52,'#f2e8c8','#c8402a');
+      const cu=m2Box(K,1.1,1.7,.04,s,0,1.15,.52,m2Mat(0x2a4a8a));cu.position.y=s.y+1.3;
+      /* inside: a pleated backdrop, only ever seen by the camera */const bp=m2F(s)(0,-.5),bd=K.mesh(new THREE.PlaneGeometry(2.4,2.6),new THREE.MeshBasicMaterial({map:m2Tex(256,256,(g,w,h)=>{for(let x=0;x<w;x+=16){const gr=g.createLinearGradient(x,0,x+16,0);gr.addColorStop(0,'#5a1a2a');gr.addColorStop(.5,'#a8384a');gr.addColorStop(1,'#5a1a2a');g.fillStyle=gr;g.fillRect(x,0,16,h);}})}),bp.x,s.y+1.4,bp.z);bd.rotation.y=s.ry;bd.visible=false;
+      M2.booth={s,hide:[b1,b2,b3,cu],bd};K.solid(s.x-.7,s.x+.7,s.z-.7,s.z+.7,s.y+2.4,s.y-1);const p=m2F(s)(0,1.15);MP.booth=[p.x,p.z,1];}}
+  {const s=m2Spot(1,3,-4,{mid:true,rad:1})||m2Spot(1,2,-4,{mid:true,rad:1});if(s){const G=new THREE.Group();G.position.set(s.x,s.y,s.z);K.G.add(G);const R=new THREE.Group();R.position.y=.35;G.add(R);
+      const base=new THREE.Mesh(new THREE.CylinderGeometry(.75,.85,.35,24),m2Mat(0x2a6ad4));base.position.y=.17;G.add(base);const coin=new THREE.Mesh(new THREE.BoxGeometry(.25,.3,.12),BRS);coin.position.set(0,.3,.8);G.add(coin);
+      const body=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.5,20),m2Mat(0xf2ece0));body.rotation.x=Math.PI/2;body.position.set(0,.55,0);R.add(body);const nose=new THREE.Mesh(new THREE.ConeGeometry(.42,.8,20),m2Mat(0xd8352a));nose.rotation.x=-Math.PI/2;nose.position.set(0,.55,-1.15);R.add(nose);
+      for(let i=0;i<3;i++){const a=i/3*6.283,fin=new THREE.Mesh(new THREE.BoxGeometry(.04,.5,.45),m2Mat(0xd8352a));fin.position.set(Math.sin(a)*.5,.55+Math.cos(a)*.5,.6);fin.rotation.z=-a;R.add(fin);}
+      const seat=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,.5),m2Mat(0xd8352a));seat.position.set(0,.98,.25);R.add(seat);const win=new THREE.Mesh(new THREE.SphereGeometry(.16,12,8),new THREE.MeshBasicMaterial({color:0x8ad8ff}));win.position.set(.36,.6,-.4);R.add(win);const win2=win.clone();win2.position.x=-.36;R.add(win2);
+      const sgn=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.26),new THREE.MeshBasicMaterial({map:m2Tex(512,110,(g,w,h)=>{g.fillStyle='#2a6ad4';g.fillRect(0,0,w,h);g.fillStyle='#ffd23a';g.font='900 46px Impact,sans-serif';g.textAlign='center';g.fillText('ROCKET RIDE · 25¢',w/2,72);}),side:THREE.DoubleSide}));sgn.position.set(0,2.3,0);G.add(sgn);
+      G.traverse(o=>o.frustumCulled=false);M2.rocket={G,R,sgn,s};MP.rocket=[s.x,s.z,1];K.solid(s.x-.6,s.x+.6,s.z-.6,s.z+.6,s.y+.4,s.y-1);}}
+  {const s=m2Spot(1,-1,-10,{dep:.8,rad:.8});if(s){m2Box(K,1.6,1,.7,s,0,.5,0,m2Mat(0x6a4a2a));m2Box(K,1.66,.05,.76,s,0,1.02,0,m2Mat(0x3a2a1a));m2Box(K,.5,.08,.45,s,-.3,1.08,0,DK);
+      const p=m2F(s)(-.3,0);const rec=K.mesh(new THREE.CylinderGeometry(.2,.2,.01,32),new THREE.MeshLambertMaterial({map:m2Tex(128,128,(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h);g.strokeStyle='#333';for(let r=20;r<62;r+=4){g.beginPath();g.arc(64,64,r,0,7);g.stroke();}g.fillStyle='#d8352a';g.beginPath();g.arc(64,64,18,0,7);g.fill();})}),p.x,s.y+1.13,p.z);
+      const hp=m2F(s)(.4,.05);K.mesh(new THREE.TorusGeometry(.12,.02,6,16,Math.PI),DK,hp.x,s.y+1.3,hp.z).rotation.y=s.ry;m2Box(K,.03,.5,.03,s,.4,1.3,-.25,BRS);
+      m2Sign(K,s,['LISTENING BOOTH · TRY BEFORE YOU BUY'],1.5,.22,0,1.9,-.3,'#2a9a94','#f2e8c8');M2.recp={rec};m2Solid(K,s,.8,.35);const q=m2F(s)(0,1.05);MP.recb=[q.x,q.z,1];}}
+  /* the anim: the things that move */
+  K.anim((t,dt)=>{try{m2Anim(t,dt);}catch(e){if(!M2.err){M2.err=1;console.warn('mall2',e);}}});
+  m2Inv();}
+
+/* the extra things you can use, folded into the mall's own list */
+function m2Acts(A,z,near,d){const MP=MALL.P;
+  if(!z.manual&&MP.manual&&near(MP.manual,1.6))A.push({s:0,t:'READ THE PLUMBING MANUAL',f:()=>{z.manual=1;try{sfxTick();}catch(e){}rideSay('PLUMBING MANUAL, p.112: "The arcade curtain valve is opened with the brass T-key. The key is NOT to be left in the valve. It is kept in the lost-and-found box at STODDARD SHOES."');m2Inv();}});
+  if(!z.vkey&&MP.vkey&&near(MP.vkey,1.6))A.push({s:0,t:'LOOK IN THE LOST & FOUND',f:()=>{z.vkey=1;if(M2.key)M2.key.visible=false;try{sfxTick();}catch(e){}rideSay('One glove, a yo-yo, somebody\'s teeth, and a brass T-key on a tag: CURTAIN VALVE · PLUMB PERFECT.');m2Inv();}});
+  for(const k of ['rL','rR'])if(!z[k]&&MP[k]&&near(MP[k],1.5))A.push({s:0,t:'PICK UP THE TORN RECEIPT',f:()=>{z[k]=1;if(M2.rc[k])M2.rc[k].visible=false;try{sfxTick();}catch(e){}const C=z.combo;
+    rideSay(k==='rL'?'Half a receipt: "SAFE: '+m2P(C[0])+' - '+m2P(C[1])+' -"… the rest is torn off.':'The other half of a receipt: "… '+m2P(C[2])+'  THANK YOU".');if(z.rL&&z.rR)setTimeout(()=>rideSay('Put together, the receipt reads SAFE: '+C.map(m2P).join(' - ')+'.'),2600);m2Inv();}});
+  if(z.D&&!z.safeOpen&&MP.safe&&near(MP.safe,1.7))A.push({s:0,t:'TRY THE SAFE\'S DIAL',f:()=>m2Safe()});
+  if(MP.booth&&near(MP.booth,1.4))A.push({s:0,t:'TAKE A STRIP OF PHOTOS · $1',f:()=>m2Photo()});
+  if(MP.rocket&&near(MP.rocket,1.8))A.push({s:0,t:M2.kid?'GET OFF THE ROCKET':'RIDE THE ROCKET · 25¢',f:()=>m2Kid()});
+  if(MP.recb&&near(MP.recb,1.6))A.push({s:0,t:M2.rec?'TAKE THE HEADPHONES OFF':'PUT A RECORD ON',f:()=>M2.rec?m2RecStop(true):m2RecPlay()});
+  if(z.done&&MP.lift&&near(MP.lift,1.6))A.push({s:0,t:'RIDE THE LIFT UP TO THE PLAZA',f:()=>m2Lift()});
+  if(MALL.ui.mural&&!z.tiles&&MP.paint&&near(MP.paint,2.6))A.push({s:0,t:'SLIDE THE PAINTING\'S TILES BACK',f:()=>m2Tiles()});}
+function m2Hint(){const z=MALL.z;if(!z)return null;if(z.A&&!z.B&&z.vkey)return 'You have the brass T-key. The valve is behind Plumb Perfect Hardware, through the STAFF door.';if(z.A&&!z.B&&!z.vkey)return z.manual?'The manual says the curtain valve\'s T-key is kept in the lost-and-found box at Stoddard Shoes, by the way in.':'The valve behind Plumb Perfect Hardware has lost its handle. Banner Books keeps a plumbing manual on a stand: it says where the T-key is kept.';
+  if(z.B&&!z.Cdone&&!z.C.blue&&!z.wired&&z.C.red&&z.C.green)return 'The blue breaker in Enright Electronics won\'t hold: its wiring has come loose. Open the panel and join each wire to the terminal of its own colour.';
+  if(z.Cdone&&!z.D&&!z.tiles)return 'Someone has cut the Banner Gallery\'s painting into tiles and shuffled them. Slide them back to see the order the fountains rise in.';
+  if(z.D&&!z.card&&!z.safeOpen)return (z.rL&&z.rR)?'Dial the manager\'s safe: '+z.combo.map(m2P).join(' - ')+'.':'The keycard is locked in the manager\'s safe. Half a receipt with the combination is in Gail\'s Gourmet; the other half is upstairs in the Atomic Cafe.';
+  if(z.E&&z.done&&!M2.up)return 'You made it. Ride the brass lift in the hall up through the fountain to the plaza (or take the back stairs).';return null;}
+/* what you're carrying, top left */
+function m2Inv(){let el=document.getElementById('m2Inv');const z=MALL.z,on=PKT.on==='mall'&&z;if(!el){if(!on)return;el=document.createElement('div');el.id='m2Inv';el.style.cssText='position:fixed;left:12px;top:84px;z-index:19;background:rgba(21,23,27,.82);border:1px solid #c8a040;border-radius:8px;padding:6px 10px;font:600 13px "Barlow Condensed",sans-serif;color:#f2e8c8;letter-spacing:.04em;pointer-events:none;max-width:300px';document.body.appendChild(el);}
+  if(!on){el.style.display='none';return;}const L=[];if(z.manual&&!z.B)L.push('📖 read the plumbing manual');if(z.vkey&&!z.B)L.push('🔑 brass T-key');if(z.rL||z.rR){const C=z.combo;L.push('🧾 receipt: '+(z.rL?m2P(C[0])+' - '+m2P(C[1]):'?? - ??')+' - '+(z.rR?m2P(C[2]):'??'));}if(z.card&&!z.E)L.push('💳 keycard');
+  el.innerHTML=L.length?'<b style="color:#e8c060">POCKETS</b><br>'+L.join('<br>'):'';el.style.display=L.length?'block':'none';}
+
+/* ---- the panels: one box in the middle of the screen; the mouse stays captured and moves a pointer of our own inside it ---- */
+function m2Panel(html,onClick,onClose){let el=M2.panel;if(!el){const st=document.createElement('style');st.textContent='#m2Pan{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:45;background:#2a2d33;border:3px solid #c8a040;border-radius:14px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6);font:700 18px "Barlow Condensed",sans-serif;color:#f2e8c8;text-align:center;user-select:none;cursor:none}#m2Pan[hidden]{display:none}#m2Pan .t{font-size:22px;letter-spacing:.08em;margin-bottom:10px;color:#e8c060}#m2Pan .x{margin-top:12px;font-size:14px;color:#c4ccd8}#m2Pan .x.hv{color:#f2c23a}#m2Pan .cur{position:absolute;left:0;top:0;width:22px;height:22px;margin:-3px 0 0 -3px;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}#m2Pan [data-a]{cursor:none}#m2Pan .hv{filter:brightness(1.25)}#m2Pan button{font:700 18px "Barlow Condensed",sans-serif;background:#e8e0cc;color:#15171b;border:0;border-bottom:4px solid #9a9080;border-radius:8px;padding:8px 16px;margin:4px}#m2Pan button.hv{background:#fff6d8;outline:3px solid #f2c23a;filter:none}';document.head.appendChild(st);
+    el=document.createElement('div');el.id='m2Pan';el.hidden=true;document.body.appendChild(el);M2.panel=el;
+    const hit=()=>{const r=el.getBoundingClientRect(),c=M2.cur||[r.width/2,r.height/2],cu=el.querySelector('.cur');if(cu)cu.style.visibility='hidden';const t=document.elementFromPoint(r.left+c[0],r.top+c[1]);if(cu)cu.style.visibility='';return t;};
+    M2.hov=()=>{el.querySelectorAll('.hv').forEach(q=>q.classList.remove('hv'));const t=hit(),b=t&&t.closest('[data-a]');if(b&&el.contains(b))b.classList.add('hv');};
+    M2.move=(dx,dy)=>{const r=el.getBoundingClientRect(),c=M2.cur||[r.width/2,r.height/2];c[0]=Math.max(4,Math.min(r.width-6,c[0]+dx));c[1]=Math.max(4,Math.min(r.height-6,c[1]+dy));M2.cur=c;const cu=el.querySelector('.cur');if(cu)cu.style.transform='translate('+c[0]+'px,'+c[1]+'px)';M2.hov();};
+    addEventListener('mousemove',e=>{if(el.hidden)return;if(document.pointerLockElement)M2.move(e.movementX||0,e.movementY||0);},true);
+    const act=t=>{const b=t&&t.closest('[data-a]');if(!b||!el.contains(b))return;const a=b.dataset.a;if(a==='close'){m2PanelClose();return;}try{M2.onClick&&M2.onClick(a,b);}catch(err){console.warn('m2',err);}};
+    addEventListener('mousedown',e=>{if(el.hidden||e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();if(document.pointerLockElement)act(hit());else act(e.target);},true);
+    addEventListener('keydown',e=>{if(el.hidden)return;if(e.code==='Escape'||e.code==='KeyE'){e.preventDefault();e.stopImmediatePropagation();m2PanelClose();return;}if(/^(Key|Arrow|Space|Digit)/.test(e.code)){e.stopImmediatePropagation();try{M2.onKey&&M2.onKey(e);}catch(err){}}},true);}
+  M2.onClick=onClick;M2.onClose=onClose;M2.onKey=null;el.innerHTML=html+'<div class="x" data-a="close">ESC or click here to step away</div><svg class="cur" viewBox="0 0 22 22"><path d="M2 2 L2 18 L7 13.5 L10.5 20.5 L13.5 19 L10 12 L17 12 Z" fill="#f2e8c8" stroke="#15171b" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  el.hidden=false;const lk=!!document.pointerLockElement;el.querySelector('.cur').style.display=lk?'':'none';el.style.cursor=lk?'none':'default';if(!M2.keepCur)M2.cur=null;M2.keepCur=false;M2.move(0,0);return el;}
+function m2PanelRedraw(html){const el=M2.panel;if(!el||el.hidden)return;M2.keepCur=true;m2Panel(html,M2.onClick,M2.onClose);}
+function m2PanelClose(){const el=M2.panel;if(!el||el.hidden)return;el.hidden=true;try{M2.onClose&&M2.onClose();}catch(e){}if(started&&!document.pointerLockElement&&!('ontouchstart' in window)){try{canvas.focus();const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
+
+/* the blue breaker's wiring: four wires on the left, four terminals on the right, in a different order; join each to its own colour */
+function m2Wire(){const z=MALL.z;const COL=[['#d8352a','RED'],['#f2c23a','YELLOW'],['#4a8a32','GREEN'],['#2a5ad8','BLUE']];if(!M2.wire){const L=[0,1,2,3],R=[0,1,2,3];for(const a of [L,R])for(let i=3;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}if(L.join()===R.join())[R[0],R[1]]=[R[1],R[0]];M2.wire={L,R,link:{},sel:-1};}
+  const W=M2.wire,draw=()=>{let s='<div class="t">BLUE BREAKER · BUS WIRING</div><div style="font-size:15px;color:#c4ccd8;margin-bottom:8px">Click a wire on the left, then the terminal of the same colour on the right</div><svg viewBox="0 0 360 260" width="360" height="260" style="background:#1a1c20;border-radius:8px">';
+    for(const [li,ri] of Object.entries(W.link)){const y1=40+li*60,y2=40+ri*60,c=COL[W.L[li]][0];s+='<path d="M60,'+y1+' C180,'+y1+' 180,'+y2+' 300,'+y2+'" stroke="'+c+'" stroke-width="7" fill="none" stroke-linecap="round"/>';}
+    W.L.forEach((c,i)=>{s+='<g data-a="L'+i+'"><rect x="10" y="'+(24+i*60)+'" width="56" height="32" rx="6" fill="'+COL[c][0]+'" stroke="'+(W.sel===i?'#fff':'#15171b')+'" stroke-width="'+(W.sel===i?4:2)+'"/><circle cx="66" cy="'+(40+i*60)+'" r="7" fill="#c8a040"/></g>';});
+    W.R.forEach((c,i)=>{s+='<g data-a="R'+i+'"><circle cx="300" cy="'+(40+i*60)+'" r="12" fill="#c8a040" stroke="#15171b" stroke-width="2"/><rect x="318" y="'+(28+i*60)+'" width="34" height="24" rx="4" fill="'+COL[c][0]+'"/><text x="335" y="'+(45+i*60)+'" font-size="10" text-anchor="middle" fill="#15171b">'+COL[c][1][0]+'</text></g>';});
+    s+='</svg><div style="margin-top:8px;font-size:16px;min-height:20px;color:#e8c060">'+(W.msg||'')+'</div>';return s;};
+  const click=a=>{if(a[0]==='L'){W.sel=+a.slice(1);W.msg='';try{sfxTick();}catch(e){}}else if(a[0]==='R'&&W.sel>=0){const ri=+a.slice(1);for(const k in W.link)if(W.link[k]===ri)delete W.link[k];W.link[W.sel]=ri;W.sel=-1;try{clawBeep([[700,0,.05]],'square',.02);}catch(e){}
+      if(Object.keys(W.link).length===4){const ok=Object.entries(W.link).every(([li,ri])=>W.L[li]===W.R[ri]);if(ok){z.wired=1;W.msg='HUMMMM · the bus is live';try{sfxThunk();}catch(e){}m2PanelRedraw(draw());setTimeout(()=>{m2PanelClose();rideSay('The wires seat with a fat blue spark. The blue breaker will hold now: throw it.');},900);return;}
+        W.msg='BZZT! Sparks. Something is crossed.';W.link={};try{clawBeep([[110,0,.4]],'sawtooth',.07);}catch(e){}}}
+    m2PanelRedraw(draw());};
+  m2Panel(draw(),click);}
+/* the safe: click a number on the dial to turn to it, SET to lock it in, three numbers, then the handle */
+function m2Safe(){const z=MALL.z,C=z.combo;M2.sf=M2.sf||{n:0,seq:[],msg:''};const S=M2.sf;
+  const draw=()=>{let s='<div class="t">MOSLER SAFE · MANAGER\'S OFFICE</div><svg viewBox="-130 -130 260 260" width="300" height="300"><circle r="122" fill="#3a3d42" stroke="#c8a040" stroke-width="6"/><g transform="rotate('+(-S.n*9)+')">';
+    for(let i=0;i<40;i++){const a=(i*9-90)*Math.PI/180,r1=i%5?100:94;s+='<line x1="'+(Math.cos(a)*r1)+'" y1="'+(Math.sin(a)*r1)+'" x2="'+(Math.cos(a)*112)+'" y2="'+(Math.sin(a)*112)+'" stroke="#e8dcc0" stroke-width="'+(i%5?1.5:3)+'"/>';if(i%5===0)s+='<text x="'+(Math.cos(a)*80)+'" y="'+(Math.sin(a)*80+6)+'" font-size="17" fill="#e8dcc0" text-anchor="middle">'+i+'</text>';
+      s+='<circle data-a="n'+i+'" cx="'+(Math.cos(a)*106)+'" cy="'+(Math.sin(a)*106)+'" r="9" fill="rgba(255,255,255,.01)"/>';}
+    s+='</g><polygon points="0,-128 -9,-142 9,-142" fill="#f2c23a"/><circle r="40" fill="#c8a040"/><text y="10" font-size="32" text-anchor="middle" fill="#2a1a00">'+m2P(S.n)+'</text></svg>';
+    s+='<div style="font:700 26px Courier New,monospace;color:#f2c23a;letter-spacing:.2em;margin:6px 0">'+[0,1,2].map(i=>S.seq[i]!=null?m2P(S.seq[i]):'__').join(' - ')+'</div>';
+    s+='<div><button data-a="m1">◀ 1</button><button data-a="p1">1 ▶</button><button data-a="set">SET</button><button data-a="clr">CLEAR</button><button data-a="open">PULL THE HANDLE</button></div><div style="margin-top:6px;font-size:15px;color:#c4ccd8;min-height:20px">'+(S.msg||'Click a number on the dial to turn to it')+'</div>';return s;};
+  const click=a=>{if(a[0]==='n'){S.n=+a.slice(1);try{clawBeep([[1400,0,.02],[1200,.04,.02]],'square',.015);}catch(e){}S.msg='';}else if(a==='m1'||a==='p1'){S.n=(S.n+(a==='p1'?1:39))%40;try{clawBeep([[1400,0,.02]],'square',.015);}catch(e){}}
+    else if(a==='set'){if(S.seq.length<3){S.seq.push(S.n);S.msg='Set '+m2P(S.n);try{sfxTick();}catch(e){}}}else if(a==='clr'){S.seq=[];S.msg='';}
+    else if(a==='open'){if(S.seq.length===3&&S.seq.every((v,i)=>v===C[i])){z.safeOpen=1;S.msg='CLICK. CLUNK.';try{sfxThunk();}catch(e){}m2PanelRedraw(draw());setTimeout(()=>{m2PanelClose();if(MALL.ui.card)MALL.ui.card.visible=true;M2.safeT=0;rideSay('The safe door swings open. Inside, on a velvet tray: the brass keycard.');},700);return;}
+      S.msg=S.seq.length<3?'Three numbers first (SET each one)':'The handle won\'t budge. Wrong combination.';S.seq=[];try{clawBeep([[160,0,.2]],'square',.04);}catch(e){}}
+    if(M2.safe)M2.safe.dial.rotation.y=-S.n/40*6.283;m2PanelRedraw(draw());};
+  m2Panel(draw(),click);}
+/* the sliding tiles: the painting's own image, nine squares, one gone */
+function m2TilesDraw(){const T=M2.tiles;if(!T)return;const g=T.cv.getContext('2d'),w=T.cv.width/3,h=T.cv.height/3;g.fillStyle='#2a1a10';g.fillRect(0,0,T.cv.width,T.cv.height);
+  T.b.forEach((v,i)=>{if(v===8&&!MALL.z.tiles)return;const sx=(v%3)*w,sy=((v/3)|0)*h,dx=(i%3)*w,dy=((i/3)|0)*h;g.drawImage(T.src,sx,sy,w,h,dx+2,dy+2,w-4,h-4);});T.tex.needsUpdate=true;}
+function m2Tiles(){const z=MALL.z,T=M2.tiles;if(!T)return;const url=()=>T.cv.toDataURL('image/jpeg',.8);
+  const draw=()=>{let s='<div class="t">"THE RISING" · SLIDE THE TILES</div><div style="display:grid;grid-template-columns:repeat(3,150px);gap:4px;background:#1a1208;padding:4px;border-radius:6px">';const im=T.src.toDataURL?T.src.toDataURL('image/jpeg',.8):'';
+    T.b.forEach((v,i)=>{if(v===8){s+='<div style="width:150px;height:85px;background:#1a1208"></div>';return;}s+='<div data-a="t'+i+'" style="width:150px;height:85px;background:url('+im+');background-size:450px 255px;background-position:-'+((v%3)*150)+'px -'+(((v/3)|0)*85)+'px;border-radius:3px"></div>';});
+    s+='</div><div style="margin-top:8px;font-size:15px;color:#c4ccd8">Click a tile next to the gap to slide it</div>';return s;};
+  M2.im=null;const click=a=>{if(a[0]!=='t')return;const i=+a.slice(1),e=T.b.indexOf(8),ex=e%3,ey=(e/3)|0,ix=i%3,iy=(i/3)|0;if(Math.abs(ex-ix)+Math.abs(ey-iy)!==1)return;T.b[e]=T.b[i];T.b[i]=8;try{clawBeep([[500,0,.03]],'triangle',.02);}catch(e2){}
+    if(T.b.every((v,k)=>v===k)){z.tiles=1;m2TilesDraw();T.mm.material=new THREE.MeshBasicMaterial({map:T.orig});try{sfxBell();}catch(e2){}m2PanelRedraw(draw());setTimeout(()=>{m2PanelClose();rideSay('The last tile clicks home. The painting is whole again: THE WATERS RISE IN THIS ORDER · frog, fish, turtle, swan.');},800);return;}
+    m2TilesDraw();m2PanelRedraw(draw());};
+  m2Panel(draw(),click);}
+/* the photo booth: four flashes, four poses, a strip to keep */
+function m2Photo(){if(M2.snap)return;if(GAME.money-1<-1000){rideSay('No credit left.');return;}GAME.money-=1;try{gameSave();}catch(e){}const s=M2.booth.s,F=m2F(s),seat=F(0,.1),lens=F(0,1.75);
+  const [wx,wz]=ffW(PKT.PK,seat.x,seat.z),[lx,lz]=ffW(PKT.PK,lens.x,lens.z),fy=PKT.PK.Y+s.y;M2.snap={n:0,shots:[],t:performance.now()};
+  const flash=document.createElement('div');flash.style.cssText='position:fixed;inset:0;background:#fff;z-index:46;opacity:0;pointer-events:none;transition:opacity .35s';document.body.appendChild(flash);
+  const cam=new THREE.PerspectiveCamera(36,1,.05,60),yaw=Math.atan2(-(lx-wx),-(lz-wz));rideSay('Look at the little window. Smile! Four flashes…');
+  const poses=[[0,0],[.35,.05],[-.35,-.05],[0,.12]];
+  const one=()=>{const k=M2.snap.n,[dy,tilt]=poses[k];try{MAN.visible=true;MAN.position.set(wx,fy,wz);MAN.rotation.set(0,yaw+dy,tilt);const U=MAN.userData;if(U&&U.head)U.head.rotation.set(tilt*2,dy*.8,0);
+      cam.layers.mask=camera.layers.mask;cam.position.set(lx,fy+1.45,lz);cam.lookAt(wx,fy+1.3,wz);cam.updateMatrixWorld();const B=M2.booth;for(const m of B.hide)m.visible=false;B.bd.visible=true;renderer.render(scene,cam);for(const m of B.hide)m.visible=true;B.bd.visible=false;const src=renderer.domElement,S=Math.min(src.width,src.height),c=document.createElement('canvas');c.width=c.height=320;
+      const g=c.getContext('2d');g.drawImage(src,(src.width-S)/2,(src.height-S)/2,S,S,0,0,320,320);const id=g.getImageData(0,0,320,320),d=id.data;for(let i=0;i<d.length;i+=4){const v=.3*d[i]+.59*d[i+1]+.11*d[i+2];d[i]=Math.min(255,v*1.08+18);d[i+1]=Math.min(255,v*1.02+8);d[i+2]=v*.9;}g.putImageData(id,0,0);M2.snap.shots.push(c);if(U&&U.head)U.head.rotation.set(0,0,0);}catch(e){console.warn('booth',e);}
+    flash.style.transition='none';flash.style.opacity='1';void flash.offsetWidth;flash.style.transition='opacity .5s';flash.style.opacity='0';try{clawBeep([[2600,0,.03],[1200,.05,.15]],'square',.02);}catch(e){}
+    M2.snap.n++;if(M2.snap.n<4)setTimeout(one,1300);else setTimeout(done,900);};
+  const done=()=>{flash.remove();const c=document.createElement('canvas');c.width=360;c.height=1400;const g=c.getContext('2d');g.fillStyle='#f6f0e0';g.fillRect(0,0,360,1400);M2.snap.shots.forEach((s2,i)=>g.drawImage(s2,20,20+i*335,320,320));g.fillStyle='#5a4a3a';g.font='italic 22px Georgia';g.textAlign='center';g.fillText('Skyline Photo · Fountainhead · '+new Date().toLocaleDateString(),180,1388);
+    const url=c.toDataURL('image/png');M2.snap=null;M2.strip=url;m2Panel('<div class="t">YOUR PHOTO STRIP</div><img src="'+url+'" style="height:min(62vh,560px);border:6px solid #f6f0e0;border-radius:3px;box-shadow:0 4px 20px rgba(0,0,0,.6)"><div><button data-a="save">SAVE IT</button></div>',a=>{if(a==='save'){const l=document.createElement('a');l.href=url;l.download='photobooth.png';document.body.appendChild(l);l.click();l.remove();}});};
+  setTimeout(one,900);}
+/* the rocket ride: a coin, a jingle, twenty seconds of gentle rocking */
+function m2Kid(){if(M2.kid){M2.kid=null;rideSay('You climb down. The rocket sways to a stop.');return;}if(GAME.money-.25<-1000){rideSay('No credit left.');return;}GAME.money-=.25;try{gameSave();}catch(e){}M2.kid={t:0,s:M2.rocket.s};rideSay('Clink. The rocket hums, the lights chase, and off you go. Next stop: the Moon.');}
+const M2_TUNE=[[72,.3],[76,.3],[79,.3],[84,.6],[79,.3],[84,.9],[81,.3],[77,.3],[81,.3],[86,.6],[81,.3],[86,.9],[84,.3],[79,.3],[76,.3],[72,.6],[74,.3],[76,.3],[72,1]];
+function m2Jingle(){let t=0;const L=[];for(const [m,d] of M2_TUNE){L.push([440*Math.pow(2,(m-69)/12),t,d*.9]);t+=d;}try{clawBeep(L,'square',.025);}catch(e){}return t;}
+/* the listening booth: the house pianist plays you a record, with a little surface noise */
+function m2RecPlay(){try{cinePiano('rec');const PN=CINE_PIANO;if(PN.g)PN.g.gain.setTargetAtTime(.2,PN.a.currentTime,.3);M2.rec={t:0};let n='';try{n=cpDecode(CP_ALL[PN.pi]).n||'';}catch(e){}rideSay('The needle drops. Crackle, then: '+(n||'a piano record')+'. Orbit Records thanks you for listening.');
+  const a=PN.a,len=a.sampleRate*2,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()<.0009?(Math.random()-.5)*.9:(Math.random()-.5)*.03;const src=a.createBufferSource();src.buffer=b;src.loop=true;const g=a.createGain();g.gain.value=.12;src.connect(g);g.connect(a.destination);src.start();M2.rec.noise=src;}catch(e){console.warn('rec',e);}}
+function m2RecStop(say){if(!M2.rec)return;try{if(CINE_PIANO.S==='rec')cinePianoStop();}catch(e){}try{M2.rec.noise&&M2.rec.noise.stop();}catch(e){}M2.rec=null;if(say)rideSay('You hang the headphones back on the hook.');}
+/* the lift: up through the fountain into the daylight */
+function m2Lift(){if(M2.up)return;M2.up={t:0};const L=M2.lift;if(L){const [wx,wz]=ffW(PKT.PK,L.s.x,L.s.z);P.x=wx;P.z=wz;}try{sfxWhoosh();clawBeep([[220,0,.5],[277,.5,.5],[330,1,.5],[440,1.5,.8]],'triangle',.03);}catch(e){}rideSay('The brass lift shudders, then rises: up the shaft, through the middle of the fountain, into the light.');
+  const f=document.createElement('div');f.style.cssText='position:fixed;inset:0;background:#fff8e0;z-index:46;opacity:0;pointer-events:none;transition:opacity 2.4s';document.body.appendChild(f);void f.offsetWidth;setTimeout(()=>f.style.opacity='1',600);
+  setTimeout(()=>{try{M2.up=null;pktBack('Up through the fountain and out onto the plaza, soaked to the knees. Behind you, the engine keeps turning.');}catch(e){}f.style.transition='opacity 1.5s';f.style.opacity='0';setTimeout(()=>f.remove(),1600);},3400);}
+/* everything that moves */
+function m2Anim(t,dt){const z=MALL.z;if(!z)return;z.t2=(z.t2||0)+dt;
+  if(M2.key&&M2.key.visible)M2.key.rotation.y+=dt*.6;
+  /* the receipts and the key catch the light now and then */
+  for(const k in M2.rc){const m=M2.rc[k];if(m&&m.visible)m.material.color.setScalar(1+.25*Math.max(0,Math.sin(t*2.4)));}
+  /* the safe door swings open */
+  if(z.safeOpen&&M2.safe){M2.safeT=Math.min(1,(M2.safeT||0)+dt*.8);M2.safe.G2.rotation.y=-1.7*(1-Math.pow(1-M2.safeT,3));}
+  /* the lift lamp: dark until the engine wakes, then a slow amber pulse */
+  if(M2.lift){M2.lift.lamp.material.color.setHex(z.done?(Math.sin(t*4)>0?0xffc040:0x885500):0x332200);M2.lift.sg.visible=!!z.done;if(M2.up){M2.up.t+=dt;M2.lift.G.position.y=Math.min(4,M2.up.t*1.3);P.y=PKT.PK.Y+M2.lift.G.position.y+.05;P.vy=0;const [wx,wz]=ffW(PKT.PK,M2.lift.s.x,M2.lift.s.z);P.x=wx;P.z=wz;}}
+  /* the finale: the engine wakes — the floor trembles, steam, a whistle */
+  if(z.done&&!M2.fin){M2.fin={t:0,puffs:[]};try{clawBeep([[392,0,.7],[523,.15,1.1],[659,.3,1.4]],'sine',.05);}catch(e){}}
+  if(M2.fin&&M2.fin.t<9){const F=M2.fin;F.t+=dt;if(F.t<3.2){const k=(3.2-F.t)/3.2*.012;camera.position.x+=(Math.random()-.5)*k;camera.position.y+=(Math.random()-.5)*k;}
+    if(M2.lift&&Math.random()<dt*14){const m=new THREE.Mesh(new THREE.SphereGeometry(.35+Math.random()*.3,8,6),new THREE.MeshBasicMaterial({color:0xf2f2f2,transparent:true,opacity:.55,depthWrite:false}));const a=Math.random()*6.283,r=2+Math.random()*3;m.position.set(M2.lift.s.x+Math.cos(a)*r,1+Math.random(),M2.lift.s.z+Math.sin(a)*r);m.frustumCulled=false;PKT.G.add(m);F.puffs.push({m,v:1.2+Math.random(),l:0});}}
+  if(M2.fin)M2.fin.puffs=M2.fin.puffs.filter(p=>{p.l+=dt;p.m.position.y+=p.v*dt;p.m.scale.multiplyScalar(1+dt*.5);p.m.material.opacity=.55*(1-p.l/3);if(p.l>3){p.m.parent&&p.m.parent.remove(p.m);p.m.geometry.dispose();p.m.material.dispose();return false;}return true;});
+  /* the rocket */
+  if(M2.rocket){const R=M2.rocket.R,K2=M2.kid;if(K2){K2.t+=dt;R.rotation.x=Math.sin(K2.t*2.2)*.12;R.rotation.z=Math.sin(K2.t*1.7)*.08;R.position.y=.35+Math.abs(Math.sin(K2.t*2.2))*.06;
+      const s=K2.s,p=m2F(s)(0,.25),[wx,wz]=ffW(PKT.PK,p.x,p.z);P.x=wx;P.z=wz;P.vy=0;if(!K2.j||K2.t>K2.j){K2.j=K2.t+m2Jingle()+.6;}if(K2.t>20){M2.kid=null;rideSay('The rocket sighs to a stop. Another quarter for another trip.');}}
+    else{R.rotation.x*=.9;R.rotation.z*=.9;R.position.y=.35;}M2.rocket.sgn.material.color.setScalar(K2&&Math.sin(t*10)>0?1.4:1);}
+  /* the record spins while you listen; walk off and it stops */
+  if(M2.recp&&M2.rec){M2.recp.rec.rotation.y-=dt*3.5;try{cinePianoRun();}catch(e){}const q=MALL.P.recb;if(q){const [lx,lz]=ffL(PKT.PK,P.x,P.z);if(Math.hypot(lx-q[0],lz-q[1])>3.5)m2RecStop(true);}}
+  if((z.t2%.5)<dt)m2Inv();}
+/* leaving the mall: music off, pockets hidden */
+function m2Leave(){m2RecStop();M2.kid=null;M2.up=null;const el=document.getElementById('m2Inv');if(el)el.style.display='none';if(M2.panel&&!M2.panel.hidden)m2PanelClose();}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
