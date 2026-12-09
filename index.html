@@ -13902,10 +13902,10 @@ function ffAttractions(F,G,add,M,sol){const A=FF.att={belt:null,towers:[],vis:[]
         A.anim.push(t=>{arm.rotation.y=Math.PI/2+Math.sin(t*.7)*.6;s1.rotation.z=.4+Math.sin(t*1.1)*.25;s2.rotation.z=.9+Math.sin(t*1.3+1)*.35;});
         for(const sd of [-1,1]){const sc=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.9),new THREE.MeshBasicMaterial({map:ffBackdrop('lab')}));sc.position.set(sd*2.3,2.6,-1.6);sc.rotation.y=-sd*.4;SG.add(sc);}}
       if(face===2)sol(sx-2.9,sx+2.9,sz-2.1,sz+1.3,1);else sol(sx-2.9,sx+2.9,sz-(face===1?2.2:1.2),sz+(face===-1?2.2:1.2),1);});
-    /* THE CENTERING JIG: a precision hot-dog centering jig, blown up to sculpture size (about 7 m across), against the north wall facing the
+    /* THE CENTERING JIG: a precision hot-dog centering jig, blown up to sculpture size (about 7 m across), under the viewing gallery ramp, facing the
        aisle. Blue cast-iron base, steel bed, a frank in a checked paper boat, two V-yokes that come down and shove the frank dead centre while the
        brass knob turns and the dial needle settles on zero. Every nine seconds, forever. */
-    {const JG=new THREE.Group();JG.position.set(-80,.12,85.4);JG.rotation.y=Math.PI;MG.add(JG);keep.add(JG);const ja=(geo,mat,x,y,z,sx=1,sy=1,sz=1,ry=0,par=JG)=>add(geo,mat,x,y,z,sx,sy,sz,ry,par),jb=(w,h,d,mat,x,y,z,par=JG)=>ja(unitBox,mat,x,y+h/2,z,w,h,d,0,par);/* y is the bottom */
+    {const JG=new THREE.Group();JG.position.set(-68,.12,83.6);JG.rotation.y=Math.PI;MG.add(JG);keep.add(JG);const ja=(geo,mat,x,y,z,sx=1,sy=1,sz=1,ry=0,par=JG)=>add(geo,mat,x,y,z,sx,sy,sz,ry,par),jb=(w,h,d,mat,x,y,z,par=JG)=>ja(unitBox,mat,x,y+h/2,z,w,h,d,0,par);/* y is the bottom */
      const BLUE=new THREE.MeshLambertMaterial({color:0x3a62a8}),BLUED=new THREE.MeshLambertMaterial({color:0x2a4a82}),STL=new THREE.MeshPhongMaterial({color:0xb9c0c8,shininess:90,specular:0x888888}),STD=new THREE.MeshPhongMaterial({color:0x7a8088,shininess:60,specular:0x444444}),
        BRS=new THREE.MeshPhongMaterial({color:0xc9a23a,shininess:110,specular:0xffe8a0}),BLK=new THREE.MeshLambertMaterial({color:0x1c1e22}),CHIP=new THREE.MeshLambertMaterial({color:0x9aa0a6}),RUST=new THREE.MeshLambertMaterial({color:0x8a5a3a});
      const cyl=(r,h,x,y,z,mat,ax,seg=20,par=JG)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat);m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;else if(ax==='z')m.rotation.x=Math.PI/2;par.add(m);return m;};
@@ -13963,16 +13963,46 @@ function ffAttractions(F,G,add,M,sol){const A=FF.att={belt:null,towers:[],vis:[]
       const lb=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.1),new THREE.MeshBasicMaterial({map:ffCanvas(340,220,(g)=>{g.fillStyle='#1d1f24';g.fillRect(0,0,340,220);g.strokeStyle='#d9b85a';g.lineWidth=4;g.strokeRect(6,6,328,208);g.fillStyle='#d9b85a';g.font='800 24px "Arial Narrow",sans-serif';g.textAlign='center';g.fillText('8 · THE CENTERING JIG',170,42);
         g.fillStyle='#f2e8c8';g.font='italic 15px Georgia,serif';g.fillText('1958 · DETROIT',170,66);g.font='14px Georgia,serif';const L=['Before 1958, one frank in nine sat off-centre in','its bun. Engineer Dolores Kluck fixed it with a','jig true to two thousandths of an inch.','Mustard goes on after centering. Never before.','(Shown at 28 times actual size.)'];L.forEach((t,i)=>g.fillText(t,170,98+i*22));})}));
       lb.position.set(-3.2,1.35,3.05);lb.rotation.x=-.5;JG.add(lb);cyl(.04,1.1,-3.2,.55,3.0,BRS,null,8);}
-     sol(-84.6,-75.4,82.4,88.2,2.3);
+     sol(-72.6,-63.4,81,85.8,2.3);
      /* the cycle: yokes down, knob turning, frank shoved to centre, needle settles on zero; hold; yokes up; a new frank, a little off */
      const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);let off=.22,cyc=-1;
      A.anim.push(t=>{const T=9,c=Math.floor(t/T),u=(t%T)/T;if(c!==cyc){cyc=c;off=(c%2?-1:1)*(.14+((c*37)%5)*.03);}
        const dn=u<.12?0:u<.5?ease((u-.12)/.38):u<.8?1:1-ease((u-.8)/.17),cz=u<.12?off:u<.5?off*(1-ease((u-.2)/.3)):u<.8?0:off*ease((u-.85)/.15);
        for(const Y of YK)Y.position.y=.55*(1-dn);FK.position.z=cz;KN.rotation.x=-dn*Math.PI*4;
        const ofs=cz/10+(u>.5&&u<.62?Math.sin((u-.5)*60)*.0012*(1-(u-.5)/.12):0);ND.rotation.z=-clamp(ofs/.02,-1.15,1.15)*1.25;});}
+    /* THE VIEWING GALLERY: an upper platform along the north wall, 4.4 m up, reached by a long gentle ramp that rises from the east end
+       past the Centering Jig; glass balustrade with a gold rail, slim gold columns, coin binoculars aimed at the exhibits, benches, a few visitors */
+    {const GY=4.4,GZ0=85.9,GZ1=88.65,RX0=-57.5,RX1=-94,GX0=-116.4,ZM=(GZ0+GZ1)/2,DW=GZ1-GZ0;
+     const STN=new THREE.MeshPhongMaterial({color:0xece4d4,shininess:40,specular:0x333333}),GLS=new THREE.MeshPhongMaterial({color:0xbfe6ff,transparent:true,opacity:.22,shininess:200,specular:0xffffff,depthWrite:false,side:THREE.DoubleSide});
+     const bx=(w,h,d,mat,x,yc,z,rz=0)=>{const m=new THREE.Mesh(unitBox,mat);m.scale.set(w,h,d);m.position.set(x,yc,z);m.rotation.z=rz;MG.add(m);return m;};
+     /* the gallery slab, its gold fascia, its soffit */
+     bx(RX1-GX0,.36,DW,STN,(GX0+RX1)/2,GY-.18,ZM);bx(RX1-GX0,.3,.08,GOLD,(GX0+RX1)/2,GY-.2,GZ0-.04);sol(GX0,RX1,GZ0,GZ1,GY,GY-.4);
+     /* the ramp: one sloped slab from the floor at the east end up to the gallery */
+     const RL=RX0-RX1,ang=Math.atan2(GY,RL),RLen=Math.hypot(RL,GY),ry=x=>.12+(GY-.12)*clamp((RX0-x)/RL,0,1);
+     bx(RLen,.3,DW,STN,(RX0+RX1)/2,(.12+GY)/2-.15,ZM,-ang);bx(RLen,.26,.08,GOLD,(RX0+RX1)/2,(.12+GY)/2-.17,GZ0-.04,-ang);
+     for(let x=RX0;x>RX1;x-=1){const y=ry(x-.5);sol(x-1,x,GZ0,GZ1,y,-.5);}
+     /* the balustrade: glass panes, gold posts, a gold handrail, down the ramp and along the gallery; open at the foot of the ramp */
+     const rail=(x0,y0,x1,y1)=>{const L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0),mx=(x0+x1)/2,my=(y0+y1)/2;bx(L,1,.04,GLS,mx,my+.55,GZ0+.06,a);bx(L+.04,.07,.12,GOLD,mx,my+1.08,GZ0+.06,a);bx(L,.05,.06,GOLD,mx,my+.06,GZ0+.06,a);
+       const n=Math.max(1,Math.round(L/2));for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;bx(.07,1.1,.07,GOLD,x,y+.55,GZ0+.06);}};
+     rail(RX0,.12,RX1,GY);rail(RX1,GY,GX0,GY);
+     for(let x=RX0;x>GX0;x-=1){const y=x>RX1?ry(x-.5):GY;sol(x-1,x,GZ0-.02,GZ0+.14,y+1.1,y-.4);}
+     bx(.12,1.1,DW,GOLD,GX0+.06,GY+.55,ZM);/* the west end */
+     /* slim gold columns under the front edge */
+     for(const x of [-112,-105,-98,-91,-84]){const top=x>RX1?ry(x):GY;madd(BVM.cyl,GOLD,x,.12,GZ0+.35,.16,top-.5,.16);madd(BVM.cyl,GOLD,x,.12,GZ0+.35,.28,.12,.28);madd(BVM.cyl,GOLD,x,top-.5,GZ0+.35,.26,.14,.26);sol(x-.2,x+.2,GZ0+.15,GZ0+.55,top-.4);}
+     /* signs at the foot of the ramp and up top */
+     {const sg=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.8),gtSignMat('VIEWING GALLERY · UP THE RAMP'));sg.position.set(RX0-1.2,2.6,GZ0-.2);sg.rotation.y=Math.PI;MG.add(sg);const sb=sg.clone();sb.rotation.y=0;sb.position.z=GZ0-.22;MG.add(sb);
+      for(const x of [RX0-3.2,RX0+.8])madd(BVM.cyl,GOLD,x,.12,GZ0-.21,.04,2.1,.04);
+      const sh=new THREE.Mesh(new THREE.PlaneGeometry(5,.8),gtSignMat('THE VIEWING GALLERY'));sh.position.set(-106,GY+2.6,GZ1-.35);MG.add(sh);}
+     /* up top: coin binoculars aimed across the hall, two benches, a few people taking it in */
+     const bino=(x)=>{const z=GZ0+.7;madd(BVM.cyl,M(0x2a4a7a),x,GY,z,.09,1.05,.09);madd(BVM.cyl,M(0x2a4a7a),x,GY,z,.24,.08,.24);const h=new THREE.Group();h.position.set(x,GY+1.15,z);h.rotation.x=.18;MG.add(h);
+       const bd=new THREE.Mesh(unitBox,M(0x2a4a7a));bd.scale.set(.55,.34,.42);h.add(bd);for(const sx of [-.13,.13]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.36,12),M(0x1c2a44));t.rotation.x=Math.PI/2;t.position.set(sx,.02,-.36);h.add(t);const e=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.12,10),M(0x111111));e.rotation.x=Math.PI/2;e.position.set(sx,.04,.26);h.add(e);}
+       const cs=new THREE.Mesh(unitBox,GOLD);cs.scale.set(.2,.08,.04);cs.position.set(0,.2,.12);h.add(cs);keep.add(h);sol(x-.3,x+.3,z-.3,z+.3,GY+1.3,GY);};
+      for(const x of [-112,-101.5,-96.5])bino(x);
+     for(const x of [-108,-99]){madd(unitBox,M(0x7a4a2a),x,GY+.22,GZ1-.65,3,.45,.8);madd(unitBox,GOLD,x,GY+.47,GZ1-.65,3,.06,.85);sol(x-1.5,x+1.5,GZ1-1.05,GZ1-.25,GY+.5,GY);}
+     for(const [x,r,pal] of [[-103.5,0,{jack:0x3a6a8a,jean:0x2a2a30,shirt:0xf4f0e6,hair:0x2a1a10,skin:0xe0b08a}],[-110.2,.3,{jack:0xc8743a,jean:0x4a4a52,shirt:0xffffff,hair:0xd9b26f,skin:0xf0c8a0,cap:0x2a4a9a}],[-93,-.2,{jack:0x6a4a8a,jean:0x2d4f7c,shirt:0xf4f0e6,hair:0x111111,skin:0x8d5a3b}]]){const f=new THREE.Group();buildFigure(f,pal);if(f.userData.cans)f.userData.cans.visible=false;f.position.set(x,GY,GZ0+.75);f.rotation.y=Math.PI+r;MG.add(f);keep.add(f);}}
     /* the visitors: a school group behind their teacher, and the seniors taking their time */
     const route=[[-53.5,86],[-58,77],[-62,78.4],[-68,78.4],[-74,78.4],[-80,78.4],[-86,78.4],[-92,78.4],[-98,78.4],[-104,78.4],[-106,78.4],[-100,79],[-90,79.4],[-78,79.4],[-66,79.4],[-58,79.4],[-53.5,86],[-53.5,96],[-30,94],[-53.5,96]];
-    const stops=[[-50,80.2],[-59.5,80.2],...[4,3,2,1,0,5,6].map(i=>{const [sx,sz,face]=ST[i];return face===1?[sx,sz+4.2]:[sx+3.2,sz+3.3];}),[-77,82.2]];/* in at the east door, round the stair well, along the back wall, then the two in the middle *//* in at the east door, along the back wall, then the two in the middle */
+    const stops=[[-50,80.2],[-59.5,80.2],...[4,3,2,1,0,5,6].map(i=>{const [sx,sz,face]=ST[i];return face===1?[sx,sz+4.2]:[sx+3.2,sz+3.3];}),[-67,80.7]];/* in at the east door, round the stair well, along the back wall, then the two in the middle *//* in at the east door, along the back wall, then the two in the middle */
     const teacher=new THREE.Group();buildFigure(teacher,{jack:0x7a4ab0,jean:0x2a2a30,shirt:0xf4f0e6,hair:0x5a3a20,skin:0xe0b08a});MG.add(teacher);keep.add(teacher);
     const kids=[];for(let k=0;k<9;k++){const f=new THREE.Group();buildFigure(f,{jack:[0xe63946,0xffd23f,0x2ec4b6,0x3a86ff,0xff8a3a][k%5],jean:[0x2d4f7c,0x3a3a40,0x6a4a2a][k%3],shirt:0xffffff,hair:[0x2a1c12,0xd9b26f,0x111111,0x8a5a30][k%4],skin:[0xe0b08a,0x8d5a3b,0xc68e64,0xf0c8a0][k%4],cap:[0xc8102e,0x2a4a9a,0xf2c21b][k%3]});f.scale.setScalar(.66);MG.add(f);keep.add(f);kids.push(f);}
     teacher.position.set(-30,0,80);kids.forEach((k,i)=>k.position.set(-29+Math.floor(i/3),0,80+(i%3-1)*.6));A.vis.push({kind:'group',lead:teacher,kids,stop:0,t:0,wait:0,stops});
