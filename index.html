@@ -7610,11 +7610,11 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
     if(ks){K.wheel=clamp(K.wheel+ks*dt*2.4,-1,1);K.kb=1;}K.wheel*=Math.exp(-(ks?0:K.kb?2.2:.3)*dt);/* mouse steering stays put through a corner; keys spring back */
     const fx=Math.sin(K.a),fz=Math.cos(K.a);let vf=K.vx*fx+K.vz*fz,vl=K.vx*fz-K.vz*fx;
     const t0=K.T[K.ix],n2=(K.ix+1)%K.N,gr=(K.P[n2].y-K.P[K.ix].y)/K.SL[K.ix]*(fx*t0[0]+fz*t0[1]);
-    K.sw=(K.sw||0)+(K.wheel-(K.sw||0))*Math.min(1,dt*7);/* the front wheels follow the wheel, not instantly */const sa=K.sw*.4/(1+Math.abs(vf)*.05),yr=vf*Math.tan(sa)/1.15,lat=Math.abs(yr*vf),grip=(K.grip||11.5)+9.8*Math.abs(K.BK[K.ix]||0)*.8,slide=lat>grip?1-grip/lat:0;
-    K.a+=yr*(1-slide*.35)*dt+(K.kick||0)*dt;K.kick=(K.kick||0)*Math.exp(-5*dt);
+    K.sw=(K.sw||0)+(K.wheel-(K.sw||0))*Math.min(1,dt*7);/* the front wheels follow the wheel, not instantly */const sa=K.sw*.4/(1+Math.abs(vf)*.05),yr=vf*Math.tan(sa)/1.15,lat=Math.abs(yr*vf),grip=(K.grip||13)+9.8*Math.abs(K.BK[K.ix]||0)*.8,slide=lat>grip?1-grip/lat:0;
+    K.a+=yr*(1-slide*.2)*dt+(K.kick||0)*dt;K.kick=(K.kick||0)*Math.exp(-5*dt);
     K.bst=(K.bst||0)-dt;const vmax=19+(K.bst>0?4:0);
     vf+=((gas&&vf<vmax?8.2*(1-Math.max(0,vf)/(vmax*1.1)):0)-(brk?(vf>.3?17*brk:vf>-3.5?2.5*brk:0):0)-9.8*gr*.85)*dt;vf*=Math.exp(-(gas?.08:.45)*dt);if(K.bst>0)vf+=7*dt;
-    vl*=Math.exp(-(slide>0?4.5:14)*dt);if(slide>0)vl+=-Math.sign(yr)*slide*Math.abs(vf)*.6*dt;
+    vl*=Math.exp(-(slide>0?8:22)*dt);if(slide>0)vl+=-Math.sign(yr)*slide*Math.abs(vf)*.3*dt;
     {const tt=K.T[K.ix],ta=Math.atan2(tt[0],tt[1]),d=Math.atan2(Math.sin(ta-K.a),Math.cos(ta-K.a));if(Math.abs(d)<.55&&vf>3)K.a+=d*(K.assist||.6)*dt;}/* the kart wants to follow the track: a gentle pull toward its direction */vf=clamp(vf,-4,vmax+1.5);
     K.slip=Math.max(slide*1.4,Math.abs(vl)/5,brk&&vf>8?.35:0);
     K.vx=fx*vf+fz*vl;K.vz=fz*vf-fx*vl;K.x+=K.vx*dt;K.z+=K.vz*dt;
@@ -24527,8 +24527,8 @@ function lktBuild(v){const G=new THREE.Group(),src=v.key,Mg=prqMerger(),B=Mg.box
   const ghosts=[['SPARKY',15.4,0xffe08a],['THUMBS McGEE',16,0x9ae07a],['GRANDMA GLADYS',16.6,0xff9ac0]].map(([nm,vm,cl],i)=>{const g=thrMini((i+1)%5,cl,i+3,.42);g.visible=false;G.add(g);return {g,nm,vm,d:0,o:0,v:0,ix:0};});
   const idle=[];for(let q=0;q<3;q++){const g=thrMini((q*2+1)%5,[0xb8301f,0x2a7ad0,0xf2c21b][q],q+5,.42);g.position.set(p0.x+nx*(W+2.4)+t0[0]*(2.5+q*2.2),.06,p0.z+nz*(W+2.4)+t0[1]*(2.5+q*2.2));g.rotation.y=Math.atan2(t0[0],t0[1]);G.add(g);idle.push(g);}
   const S={v,G,lkt:1,fans,pad,src};
-  S.kt={pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,laps:3,bkey:'wf_kart_lkt',grip:12.5,assist:1.5,x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,
-    exit:[pad.x,pad.z-.2,.05,0,-1],
+  S.kt={pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,laps:3,bkey:'wf_kart_lkt',grip:15,assist:1.2,x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,
+    exit:[pad.x+5.5,pad.z,.05,0,-1],/* back on the walkway, a few steps clear of the pad */
     intro:'BIG TABLE RACEWAY · three laps of a slot-car set the size of a lake, against Sparky, Thumbs McGee and Grandma Gladys. Mouse to steer, left click go, right click stop, double-click for a turbo',
     doneTx:'three laps, '+Math.round(L*3)+' m of grey plastic over the lake',
     finSay:pl=>pl===1?'FIRST! Grandma Gladys says she let you win. She did not. $60 purse':pl===2?'Second. Gladys sends her regards, from ahead. $20':pl===3?'Third. Sparky is pretending he was not trying':'Fourth of four. Thumbs McGee is blowing on his thumb',
