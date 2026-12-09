@@ -21352,7 +21352,8 @@ const PLACE_KINDS=[
  ['The Hot-Dog Hologram',()=>{const B=bvInfo();return B&&B.holo?[{x:B.holo.x,z:B.holo.z-20,lx:B.holo.x,lz:B.holo.z,name:'Frankfurt · The Hot-Dog Hologram'}]:[];}],
  ['Float-in',()=>floatList(P.x,P.z,Math.min(20000,PLR)).map(v=>{const c=Math.cos(v.ry),s2=Math.sin(v.ry),lz=v.zs+8;return {x:v.x+lz*s2,z:v.z+lz*c,lx:v.x,lz:v.z,name:v.name};})],
  ['Bun Voyage',()=>hdList(P.x,P.z,Math.min(9000,PLR)).filter(st=>!st.sky).map(st=>({x:st.x+st.rx*14,z:st.z+st.rz*14,lx:st.x,lz:st.z,name:'Bun Voyage'}))],
- ['Gas station',()=>gasList(P.x,P.z,Math.min(6000,PLR)).map(st=>({x:st.x,z:st.z,name:gasName(st)}))],
+ ['Fishing pier',()=>pierFind(P.x,P.z,Math.min(4000,PLR))],
+  ['Gas station',()=>gasList(P.x,P.z,Math.min(6000,PLR)).map(st=>({x:st.x,z:st.z,name:gasName(st)}))],
  ['Amusement park',()=>arcList(P.x,P.z,Math.min(20000,PLR)).map(v=>{const c=Math.cos(v.ry),s2=Math.sin(v.ry);return {x:v.x+50*s2,z:v.z+50*c,lx:v.x,lz:v.z,name:v.name};})],
  ['Pyramid',()=>gtList(P.x,P.z,Math.min(16000,PLR)).filter(v=>v.kind==='pyr').map(v=>{const c=Math.cos(v.ry),s2=Math.sin(v.ry);return {x:v.x-30*c,z:v.z+30*s2,lx:v.x,lz:v.z,name:v.name};})],
  ['Ghost town & gold mine',()=>gtList(P.x,P.z,Math.min(12000,PLR)).filter(v=>v.kind!=='pyr').map(v=>{const c=Math.cos(v.ry),s2=Math.sin(v.ry);return {x:v.x-44*c+10*s2,z:v.z+44*s2+10*c,lx:v.x-60*c+10*s2,lz:v.z+60*s2+10*c,name:v.name};})],
@@ -23495,6 +23496,7 @@ function findPlace(q){q=(q||'').trim().toLowerCase();if(!q)return null;let hit=n
   const tryN=(name,x,z,extra)=>{const n=name.toLowerCase(),k=score(n);if(k<0)return;const sc=k*1000+n.length+extra;if(sc<hs){hs=sc;hit=[x,z,name];}};
   for(const t of theaterList(P.x,P.z,9000)){tryN(t.name+' '+t.city,t.fx,t.fz,0);tryN(t.name,t.fx,t.fz,50);}
   for(const x of exchList(P.x,P.z,9000)){tryN(x.name,x.x,x.z,0);tryN(x.name.replace(' Film Exchange',''),x.x,x.z,0);}
+  try{for(const v of pierFind(P.x,P.z,4000))tryN(v.name,v.x,v.z,80+Math.hypot(v.x-P.x,v.z-P.z)/100);}catch(e){}
   for(const st of driveInList(P.x,P.z,6000))tryN(diName(st.key),st.x,st.z,100+Math.hypot(st.x-P.x,st.z-P.z)/100);
   for(const c of catTownList(P.x,P.z,12000))tryN(c.name+' (cat town)',c.x,c.z,60+Math.hypot(c.x-P.x,c.z-P.z)/100);
   for(const c of robotTownList(P.x,P.z,12000))tryN(c.name+' (robot town)',c.x,c.z,60+Math.hypot(c.x-P.x,c.z-P.z)/100);
@@ -23755,17 +23757,18 @@ function fbrTick(dt){const now=performance.now();if(!started||now<FBR.t)return;F
   for(const [k,B] of FBR.cells){const [i,j]=k.split(':').map(Number);if(Math.abs(i-ci)>2||Math.abs(j-cj)>2){if(B)fbrDrop(B);FBR.cells.delete(k);}}}
 function fbrList(){const out=[];for(const B of FBR.cells.values())if(B&&B.S)out.push({x:B.S.cx,z:B.S.cz,name:FBR_COL[B.S.k][1]});return out;}
 
-/* ---------- FISHING PIERS: long wooden piers running straight out into the lakes, 60 to 180 m (200–600 ft) long and 6 m wide.
+/* ---------- FISHING PIERS: wooden piers running straight out into the lakes, 30 to 75 m (100–250 ft) long and 6 m wide; common wherever a shore allows.
    Fishermen along both rails, lines in the water — mostly cats (cats like fish), with a few people and a robot or two.
    Every so often a bobber ducks, a rod comes up, and a fish goes into a bucket. ---------- */
 const PIER={cells:new Map(),t:0,list:[]};
 const PIER_N=['WHISKER WHARF','PURR POINT PIER','SARDINE LANDING','TUNA TOWN PIER','THE BOBBER','MUDCAT PIER','KIPPER QUAY','NINE LIVES LANDING','CATFISH PIER','THE LONG WAIT'];
-function pierSite(ci,cj){const C=700;
+const PIER_SC=new Map();function pierSite(ci,cj){const k=ci+':'+cj;if(PIER_SC.has(k))return PIER_SC.get(k);let v=null;try{v=pierSite0(ci,cj);}catch(e){}PIER_SC.set(k,v);return v;}
+function pierSite0(ci,cj){const C=500;
   for(let q=0;q<10;q++){const x=ci*C+80+hash2(ci*13+q,cj*3-q)*(C-160),z=cj*C+80+hash2(cj*17-q,ci*7+q*5)*(C-160);sample(x,z);if(!(S_h<WATER-1.2&&S_rv<.3))continue;
     /* the nearest shore along the four compass lines */let best=null;for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){for(let d=4;d<260;d+=3){sample(x+dx*d,z+dz*d);if(S_rv>.3)break;if(S_h>WATER+.3){if(!best||d<best.d)best={d,dx,dz};break;}}}
     if(!best)continue;const ux=-best.dx,uz=-best.dz;/* the pier runs from the shore out toward (and past) the sample point */
     /* step back onto dry land a little, where the ground is low enough to walk straight on */let ex=x+best.dx*best.d,ez=z+best.dz*best.d;sample(ex,ez);let g=S_h;for(let k=0;k<6&&g<WATER+.5;k++){ex+=best.dx;ez+=best.dz;sample(ex,ez);g=S_h;}if(g>WATER+3.2||g<WATER+.3)continue;
-    const L=61+Math.floor(hash2(ci*29+q,cj*31)*122);let ok=true;/* water all the way out, with room either side */
+    const L=30+Math.floor(hash2(ci*29+q,cj*31)*46);let ok=true;/* water all the way out, with room either side */
     for(let s=5;s<=L+4&&ok;s+=3)for(const o of [-6,0,6]){const px=ex+ux*s+uz*o,pz=ez+uz*s-ux*o;sample(px,pz);if(!(S_h<WATER-.6)||S_rv>.3){ok=false;break;}}
     if(!ok)continue;sample(ex,ez);if(T_d<4)continue;/* not straight off a road */
     try{if(floatList(ex+ux*L/2,ez+uz*L/2,L/2+120).length)continue;}catch(e){}
@@ -23824,12 +23827,15 @@ function pierAnim(B,dt,t){const WY=WATER-B.Y+.02,tw=new THREE.Vector3(),inv=new 
     const p=q.lg.attributes.position;p.setXYZ(0,tw.x,tw.y,tw.z);p.setXYZ(1,q.bob.position.x,q.bob.position.y,q.bob.position.z);p.needsUpdate=true;
     /* the cats twitch their tails; everyone shifts about a bit */const U=q.who.userData;if(U.tail)U.tail.rotation.y=Math.sin(t*2.2+q.ph)*.5;if(U.head&&U.head.rotation)U.head.rotation.y=Math.sin(t*.4+q.ph)*.25+(q.st>=2?.3*q.sd:0);}}
 function pierTick(dt){const now=performance.now();PIER.dt=Math.min(.1,(now-(PIER.lt||now))/1000);PIER.lt=now;if(!started)return;
-  if(now>PIER.t){PIER.t=now+1000;const C=700,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;
+  if(now>PIER.t){PIER.t=now+1000;const C=500,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;
     for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++){const k=i+':'+j;if(PIER.cells.has(k)||built)continue;let S=null;try{S=pierSite(i,j);}catch(e){}let B=null;if(S){try{B=pierBuild(S);}catch(e){console.warn('pier',e);}}PIER.cells.set(k,B);built++;}
     for(const [k,B] of PIER.cells){const [i,j]=k.split(':').map(Number);if(Math.abs(i-ci)>2||Math.abs(j-cj)>2){if(B)pierDrop(B);PIER.cells.delete(k);}}}
   const t=now/1000;for(const B of PIER.cells.values()){if(!B)continue;const S=B.S,mx=S.x+S.ux*S.L/2,mz=S.z+S.uz*S.L/2;if(Math.hypot(P.x-mx,P.z-mz)>S.L/2+260)continue;try{pierAnim(B,PIER.dt,t);}catch(e){if(!PIER.err){PIER.err=1;console.warn('pier anim',e);}}
     /* a word as you step on */const lx=(P.x-S.x)*S.ux+(P.z-S.z)*S.uz,lz=-(P.x-S.x)*S.uz+(P.z-S.z)*S.ux;if(lx>1&&lx<6&&Math.abs(lz)<3&&mode==='walk'&&!B.said){B.said=1;rideSay(S.name+' · '+Math.round(S.L*3.28)+' ft of planks and patience. Mostly cats. Cats like fish.');}}}
 function pierList(){const out=[];for(const B of PIER.cells.values())if(B&&B.S)out.push({x:B.S.x+B.S.ux*B.S.L/2,z:B.S.z+B.S.uz*B.S.L/2,name:B.S.name});return out;}
+
+/* every pier within r of (x,z), for the place menu (O) and the search */
+function pierFind(x,z,r){const C=500,out=[],R=Math.min(14,Math.ceil(r/C)),ci=Math.floor(x/C),cj=Math.floor(z/C);for(let i=ci-R;i<=ci+R;i++)for(let j=cj-R;j<=cj+R;j++){const S=pierSite(i,j);if(S){const mx=S.x+S.ux*S.L/2,mz=S.z+S.uz*S.L/2;if(Math.hypot(mx-x,mz-z)<r)out.push({x:S.x-S.ux*6,z:S.z-S.uz*6,lx:mx,lz:mz,name:S.name+' · fishing pier'});}}return out;}
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
