@@ -19665,6 +19665,7 @@ function sweNear(){if(mode!=='walk'||MM.ride||!SWE.G||!SWE.F)return null;const F
 function sweStart(){MM.ride=SWE.R;MM.yaw=0;MM.pitch=0;SWE.me={t:0,ph:'board'};SWE.said={};MAN.visible=false;try{mmEl().hidden=true;}catch(e){}if(SWE.pod0)SWE.pod0.visible=false;
   sweSay("Welcome aboard Spaceship Wanderfield. Please keep your arms inside the pod. We are going back to the very beginning.");try{sfxBell();}catch(e){}sweMusic(true);}
 function sweEnd(early){if(MM.ride!==SWE.R)return;MM.ride=null;SWE.me=null;MAN.visible=true;sweMusic(false);if(SWE.pod0)SWE.pod0.visible=true;try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+  if(!early&&sweHallEnter()){sweMusic(true);return;}
   const F=SWE.F,C=SWE.C;if(F){const w=ffW(F,C.x+4,C.z+10.5);P.x=w[0];P.z=w[1];P.y=F.g+.1;P.vy=0;P.yaw=F.ry-Math.PI/2;}rideSay(early?'You climb out of the pod. The stars carry on without you.':'Thank you for travelling with Spaceship Wanderfield. Mind the step, and the drones.');}
 function sweSay(t){try{rideSay(t);}catch(e){}try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=ffnVoice();if(v)u.voice=v;u.lang='en-GB';u.rate=.95;u.pitch=1.05;u.volume=.95;speechSynthesis.speak(u);}catch(e){}}
 /* the timetable: board 3 s, rise 5 s, climb 11 scenes x 11 s, the planet 16 s, the descent 14 s */
@@ -19686,10 +19687,108 @@ function sweCam(){const M=SWE.me;if(!M||!SWE.G)return;SWE.G.updateMatrixWorld(tr
     /* round the planet, not through it, then straight down the middle, facing up at it */p=f<.25?top.clone().lerp(side,e3(f/.25)):f<.45?side.clone().lerp(mid,e3((f-.25)/.2)):f<.92?mid.clone().lerp(low,e3((f-.45)/.47)):low.clone().lerp(bot,e3((f-.92)/.08));look=new THREE.Vector3(0,SWE_CY+5.5,0);if(p.distanceTo(look)<4)look=p.clone().add(new THREE.Vector3(0,6,.01));}
   const e=S.localToWorld(p.clone()),l=S.localToWorld(look.clone()),d=l.sub(e);camera.position.copy(e);camera.rotation.set(Math.atan2(d.y,Math.hypot(d.x,d.z))+MM.pitch,Math.atan2(-d.x,-d.z)+MM.yaw,0,'YXZ');MAN.visible=false;}
 /* a soft, slow theme: an arpeggio over held chords, while you ride */
-function sweMusic(on){const A2=(()=>{try{return audio();}catch(e){return null;}})();if(!A2)return;if(!on){if(SWE.mu){try{SWE.mu.g.gain.setTargetAtTime(0,A2.currentTime,.6);const g=SWE.mu.g;setTimeout(()=>{try{g.disconnect();}catch(e){}},3000);}catch(e){}clearInterval(SWE.mu.iv);SWE.mu=null;}return;}
-  if(SWE.mu)return;const g=A2.createGain();g.gain.value=0;g.gain.setTargetAtTime(.05,A2.currentTime,1.5);const lp=A2.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;g.connect(lp);lp.connect(A2.destination);
-  const prog=[[48,55,64,67,72],[45,52,60,64,69],[41,48,57,60,65],[43,50,59,62,67]];let step=0,t0=A2.currentTime+.2;const note=(m,t,d,v,type)=>{const o=A2.createOscillator(),gg=A2.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(v,t+.04);gg.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(gg);gg.connect(g);o.start(t);o.stop(t+d+.05);};
-  const sched=()=>{while(t0<A2.currentTime+1){const ch=prog[Math.floor(step/8)%4];if(step%8===0)for(const m of ch.slice(0,3))note(m,t0,3.4,.35,'sine');note(ch[(step*2)%5]+12,t0,1.2,.22,'triangle');t0+=.45;step++;}};sched();SWE.mu={g,iv:setInterval(sched,300)};}
+function sweMusic(on){const A2=(()=>{try{return audio();}catch(e){return null;}})();if(!A2)return;if(!on){if(SWE.mu){try{SWE.mu.g.gain.cancelScheduledValues(A2.currentTime);SWE.mu.g.gain.setTargetAtTime(0,A2.currentTime,1.2);const g=SWE.mu.g;setTimeout(()=>{try{g.disconnect();}catch(e){}},7000);}catch(e){}clearInterval(SWE.mu.iv);SWE.mu=null;}return;}
+  if(SWE.mu)return;const g=A2.createGain();g.gain.value=0;g.gain.setTargetAtTime(.09,A2.currentTime,2.5);
+  /* long airy reverb from a decaying noise impulse */
+  const sr=A2.sampleRate,len=Math.floor(sr*5.5),ir=A2.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+  const rv=A2.createConvolver();rv.buffer=ir;const wet=A2.createGain();wet.gain.value=.85;const dry=A2.createGain();dry.gain.value=.35;const lp=A2.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+  const bus=A2.createGain();bus.connect(dry);bus.connect(rv);rv.connect(wet);dry.connect(lp);wet.connect(lp);lp.connect(g);g.connect(A2.destination);
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  /* slow-swelling detuned pads */
+  const pad=(m,t,d,v)=>{for(const det of[-7,0,6]){const o=A2.createOscillator(),gg=A2.createGain(),f=A2.createBiquadFilter();o.type=det?'triangle':'sine';o.frequency.value=hz(m);o.detune.value=det;f.type='lowpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1400,t+d*.5);f.frequency.linearRampToValueAtTime(600,t+d);gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(v/3,t+d*.4);gg.gain.linearRampToValueAtTime(0,t+d);o.connect(f);f.connect(gg);gg.connect(bus);o.start(t);o.stop(t+d+.1);}};
+  /* soft glassy chimes */
+  const chime=(m,t,v)=>{for(const[r,k]of[[1,1],[2.01,.25],[3.98,.08]]){const o=A2.createOscillator(),gg=A2.createGain();o.type='sine';o.frequency.value=hz(m)*r;gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(v*k,t+.02);gg.gain.exponentialRampToValueAtTime(.0003,t+4/r);o.connect(gg);gg.connect(bus);o.start(t);o.stop(t+4.2);}};
+  const prog=[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]];const BAR=8;let bar=0,tb=A2.currentTime+.3,tc=tb+1.5;
+  const sched=()=>{const now=A2.currentTime;
+    while(tb<now+2){const ch=prog[bar%4];pad(ch[0]-12,tb,BAR+3,.16);for(const m of ch.slice(1,4))pad(m,tb+Math.random()*.8,BAR+3,.11);bar++;tb+=BAR;}
+    while(tc<now+2){const ch=prog[Math.max(0,bar-1)%4];const m=ch[1+Math.floor(Math.random()*4)]+12+(Math.random()<.35?12:0);chime(m,tc,.05);tc+=1.6+Math.random()*2.6;}
+    /* duck under the narrator */
+    let sp=false;try{sp=speechSynthesis.speaking;}catch(e){}g.gain.setTargetAtTime(sp?.06:.1,now,.8);};
+  sched();SWE.mu={g,iv:setInterval(sched,400)};}
+/* the exit: Wanderfield Futures, a vast hall under the sphere — a geodesic dome of light, banks of displays,
+   photo booths on big screens, kids playing a wave-your-arms game, and one obvious way out */
+function sweCv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const tx=new THREE.CanvasTexture(c);return {c,g:c.getContext('2d'),tx};}
+function sweHall(K){const G=K.G,R=28,HY=.55,FUT={t:0,cv:{}};SWE.hall=FUT;
+  const BM=(c,o)=>Object.assign(new THREE.MeshBasicMaterial({color:c,fog:false}),o||{});
+  /* floor, a ring of light, the dome */
+  K.floor(-R,R,-R,R,0,0x1a2130);
+  const dg=new THREE.IcosahedronGeometry(R,3),pa=dg.attributes.position,cols=[];for(let i=0;i<pa.count;i++){const k=Math.max(0,pa.getY(i)/R);cols.push(.02+.03*k,.04+.06*k,.09+.12*k);}dg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+  const dome=new THREE.Mesh(dg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false}));dome.scale.y=HY;dome.frustumCulled=false;G.add(dome);
+  const ed=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(R-.15,3),1),new THREE.LineBasicMaterial({color:0x7fd8ff,transparent:true,opacity:.55,fog:false}));ed.scale.y=HY;ed.frustumCulled=false;G.add(ed);
+  for(let i=0;i<64;i++){const a=i/64*Math.PI*2,m=K.mesh(new THREE.BoxGeometry(.5,.04,.14),BM(0x5fc8ff),Math.cos(a)*12,.02,Math.sin(a)*12);m.rotation.y=-a+Math.PI/2;}
+  for(let i=0;i<48;i++){const a=i/48*Math.PI*2,x=Math.cos(a)*26.5,z=Math.sin(a)*26.5;if(z>0&&Math.abs(x)<3.2)continue;K.solid(x-2,x+2,z-2,z+2,8,-1);}
+  K.sign(['WANDERFIELD FUTURES'],10,1.2,0,5,-24,0,'#061020','#7fd8ff');
+  /* hanging geodesic globes */
+  for(const [x,y,z] of [[0,11,0],[-11,9.5,-9],[11,9.5,9],[-10,9,10],[10,9,-11]]){const ico=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.3,1)),new THREE.LineBasicMaterial({color:0xffffff,fog:false}));ico.position.set(x,y,z);G.add(ico);K.mesh(new THREE.SphereGeometry(.7,16,12),BM(0xbfe8ff),x,y,z);K.mesh(new THREE.CylinderGeometry(.02,.02,14-y,4),BM(0x3a4a5a),x,y+(14-y)/2+.6,z);K.anim(t=>{ico.rotation.y=t*.25;ico.rotation.x=t*.1;});}
+  /* a tensegrity mast: struts that never touch, held up by wires */
+  {const g=new THREE.Group();g.position.set(9,0,-9);G.add(g);K.cyl(1.6,.5,9,0,-9,0x2a3040);const tops=[],bots=[];
+   for(let lv=0;lv<3;lv++){const y0=.5+lv*2.6,rot=lv*.5;for(let i=0;i<3;i++){const a0=i/3*Math.PI*2+rot,a1=a0+2.2,b=new THREE.Vector3(Math.cos(a0)*1.1,y0,Math.sin(a0)*1.1),t2=new THREE.Vector3(Math.cos(a1)*1.1,y0+3.2,Math.sin(a1)*1.1),d=t2.clone().sub(b),s=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,d.length(),6),new THREE.MeshLambertMaterial({color:0xd8dde4}));s.position.copy(b).add(t2).multiplyScalar(.5);s.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());g.add(s);tops.push(t2);bots.push(b);}}
+   const pts=[];for(let i=0;i<tops.length;i++){pts.push(tops[i],tops[(i+1)%3+Math.floor(i/3)*3]);pts.push(bots[i],bots[(i+1)%3+Math.floor(i/3)*3]);if(i+3<bots.length)pts.push(tops[i],bots[i+3]);}
+   g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x9fe0ff,fog:false})));K.anim(t=>{g.rotation.y=t*.08;});}
+  /* the canvases */
+  const data=sweCv(512,256),glob=sweCv(512,256),game=sweCv(768,432),pho=[0,1,2].map(()=>sweCv(320,200));FUT.cv={data,glob,game,pho};
+  const scr=(cv,w,h,x,y,z,ry)=>{const m=K.mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:cv.tx,fog:false}),x,y,z);m.rotation.y=ry;return m;};
+  const face=(x,z)=>Math.atan2(-x,-z);
+  /* a column wrapped in scrolling data */
+  {const c=K.mesh(new THREE.CylinderGeometry(1.7,1.7,7,32,1,true),new THREE.MeshBasicMaterial({map:data.tx,fog:false,side:THREE.DoubleSide}),-9,4,-8);data.tx.wrapS=THREE.RepeatWrapping;data.tx.repeat.set(3,1);K.cyl(1.9,.5,-9,0,-8,0x2a3040);K.cyl(1.9,.4,-9,7.5,-8,0x2a3040);K.solid(-11,-7,-10,-6,8,-1);}
+  /* monoliths of displays in an arc, people at them */
+  [186,203,220,237].forEach((deg,i)=>{const a=deg*Math.PI/180,x=Math.cos(a)*19,z=Math.sin(a)*19,ry=face(x,z);const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;G.add(g);
+    const fr=new THREE.Mesh(new THREE.BoxGeometry(3.4,4.6,.4),new THREE.MeshLambertMaterial({color:0x2a3040}));fr.position.y=2.6;g.add(fr);const s=new THREE.Mesh(new THREE.PlaneGeometry(3,2.6),new THREE.MeshBasicMaterial({map:(i%2?glob:data).tx,fog:false}));s.position.set(0,3.2,.21);g.add(s);
+    const s2=new THREE.Mesh(new THREE.PlaneGeometry(3,1.1),new THREE.MeshBasicMaterial({map:(i%2?data:glob).tx,fog:false}));s2.position.set(0,1.25,.21);g.add(s2);K.solid(x-1.6,x+1.6,z-1.6,z+1.6,5,-1);
+    const fx=Math.cos(a)*16.4,fz=Math.sin(a)*16.4;const f=K.fig(fx,0,fz,Math.atan2(-(x-fx),-(z-fz)),[{jack:0x3a5a8a,jean:0x2a2a34,hair:0x2a1a10},{jack:0xe8e4da,jean:0x444a58,hair:0x6a4a20},{jack:0x8a3a4a,jean:0x2d4f7c,cap:0x1a1a1a},{jack:0x4a7a5a,jean:0x333333,hair:0x111111}][i]);
+    const ar=f.userData.arms;if(ar){ar[1].sh.rotation.x=-1.1;K.anim(t=>{ar[1].sh.rotation.x=-1.1+Math.sin(t*1.3+i)*.25;ar[1].el.rotation.x=-.4;});}});
+  /* the big game screen and the kids waving at it */
+  {scr(game,9,5.06,-21,5.1,5,Math.PI/2);K.box(.4,5.6,9.6,-21.3,2.3,5,0x2a3040);K.sign(['WAVE TO PLAY · STARCATCHER'],7,.7,-20.8,8.1,5,Math.PI/2,'#061020','#ffd23a');
+    FUT.kids=[[-14.6,2.2],[-15.2,5.2],[-14.4,8]].map(([x,z],i)=>{const f=K.fig(x,0,z,Math.PI/2,[{jack:0xf2c21b,jean:0x2d4f7c,hair:0x5a3a1a},{jack:0xe04a6a,jean:0x3a3a4a,hair:0x1a1a1a},{jack:0x3aa0e0,jean:0x2a2a2a,cap:0xd02a2a}][i]);f.scale.setScalar(.62);return {f,ph:i*1.7};});
+    K.anim(t=>{for(const k of FUT.kids){const u=k.f.userData,a=u.arms;if(!a)continue;const w=Math.sin(t*5+k.ph);a[0].sh.rotation.z=-(1.9+.9*w);a[1].sh.rotation.z=1.9+.9*Math.sin(t*5+k.ph+1.2);a[0].el.rotation.z=-.4*w;a[1].el.rotation.z=.4*w;k.f.position.y=Math.max(0,Math.sin(t*2.6+k.ph))**8*.25;if(u.hips)u.hips.rotation.y=Math.sin(t*1.5+k.ph)*.25;}});}
+  /* three photo booths, each with its big screen up on the dome wall */
+  [-10,-2,6].forEach((z,i)=>{const x=18.5;K.box(1.8,2.5,2.4,x+.6,0,z,0x2a3040);K.box(.06,2.1,1.6,x-.32,.2,z,[0xd03a3a,0x3a7ad0,0xe0a020][i]);K.solid(x-.4,x+1.6,z-1.3,z+1.3,2.6,-1);
+    K.sign(['PHOTO'],1.4,.4,x-.33,2.2,z,-Math.PI/2,'#061020','#ffffff');scr(pho[i],4.4,2.75,22.2,4.3+((i===1)?.4:0),z,-Math.PI/2);K.box(.3,3.1,4.8,22.5,2.8+((i===1)?.4:0),z,0x2a3040);
+    const f=K.fig(16.8,0,z+.2,-Math.PI/2,[{jack:0x6a3a8a,jean:0x2a2a34,hair:0xa07030},{jack:0x2a2a2a,jean:0x5a6a80,cap:0x3a7a3a},{jack:0xe8e4da,jean:0x2d4f7c,hair:0x3a2010}][i]);
+    if(i===1){const f2=K.fig(16.6,0,z-.75,-Math.PI/2,{jack:0xd06a2a,jean:0x333344,hair:0x111111});const a2=f2.userData.arms;if(a2)a2[0].sh.rotation.z=-2.6;}
+    const a=f.userData.arms;if(a)K.anim(t=>{const k=(t*.25+i*.33)%1;a[1].sh.rotation.z=k<.5?2.7:.3;a[1].sh.rotation.x=k<.5?-.2:0;});});
+  /* the way out: lights down the middle, a bright door, a sign you cannot miss */
+  const GR=BM(0x3dff8a);for(let z=-19;z<=22;z+=2.4){for(const sd of[-1,1]){const m=K.mesh(new THREE.BoxGeometry(.12,.03,.7),GR,sd*.35,.03,z);m.rotation.y=sd*.7;}K.mesh(new THREE.BoxGeometry(.08,.03,.4),BM(0x1d7a44),-2.4,.03,z);K.mesh(new THREE.BoxGeometry(.08,.03,.4),BM(0x1d7a44),2.4,.03,z);}
+  {const z=25.4;K.box(5.6,.6,.8,0,4.2,z,0xe8ecf2);K.box(.6,4.2,.8,-2.6,0,z,0xe8ecf2);K.box(.6,4.2,.8,2.6,0,z,0xe8ecf2);K.solid(-3.2,-2.2,z-.4,z+.4,6,-1);K.solid(2.2,3.2,z-.4,z+.4,6,-1);K.solid(-3,3,z+.2,z+1.6,6,-1);
+    const lt=K.mesh(new THREE.PlaneGeometry(4.6,4.2),BM(0xf4fbff),0,2.1,z+.3);lt.rotation.y=Math.PI;
+    for(let s=0;s<7;s++)K.box(4,.12,.5,0,s*.3,z-2.6+s*.35,0x8a96a6);
+    K.sign(['EXIT  ·  TO DAYLIGHT'],7,1.2,0,5.6,z-.45,Math.PI,'#0a3a1a','#ffffff');
+    const ar=K.sign(['▲'],1.2,1.2,0,7.3,z-.45,Math.PI,'#0a3a1a','#3dff8a');K.anim(t=>{ar.position.y=7.3+Math.sin(t*3)*.15;});
+    K.zone(-2.2,2.2,z-1.4,z+1,()=>{sweHallLeave();});}
+  /* the pod that brought you down */
+  try{const pod=sweePod();pod.position.set(5,0,-22.5);G.add(pod);}catch(e){}
+  /* a word as you pass each corner */
+  const once=(k,txt)=>()=>{if(PKT.flags[k])return;PKT.flags[k]=1;rideSay(txt);};
+  K.trig(-12,5,4.5,once('kids','Three kids are flailing at a giant screen, catching falling stars with their whole bodies. They are winning. Probably.'));
+  K.trig(15,-2,5,once('pho','The photo booths put your face on the dome wall for everyone to see. Somebody is already pulling faces.'));
+  K.trig(-14,-12,5,once('dat','Banks of displays tick over with every delivery ever made in Wanderfield. The numbers never quite stop.'));
+  K.anim((t,dt)=>sweHallDraw(t));}
+function sweHallLeave(){const b=PKT.back;try{sweMusic(false);}catch(e){}pktBack('Up the escalator and out into the daylight. Spaceship Wanderfield hums away behind you.');}
+function sweHallDraw(t){const H=SWE.hall;if(!H||!H.cv.data)return;if(t-(H.lt||-1)<.12)return;H.lt=t;const {data,glob,game,pho}=H.cv;
+  {const g=data.g;g.fillStyle='#03101a';g.fillRect(0,0,512,256);g.font='14px monospace';for(let r=0;r<16;r++){const y=14+r*16,s=Math.floor(t*4)+r;g.fillStyle=r%5===0?'#ffd23a':'#3dd8ff';let line='';for(let c=0;c<6;c++)line+=((s*7919+c*104729+r*31)%99991).toString(16).toUpperCase().padStart(5,'0')+' ';g.fillText(line,8,y);}
+   g.strokeStyle='#3dff8a';g.lineWidth=2;g.beginPath();for(let x=0;x<512;x+=4){const y=200+Math.sin(x*.04+t*3)*20+Math.sin(x*.11-t*5)*8;x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();data.tx.needsUpdate=true;}
+  {const g=glob.g;g.fillStyle='#020812';g.fillRect(0,0,512,256);const cx=150,cy=128,r=100;g.strokeStyle='#5fc8ff';g.lineWidth=1.2;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+   for(let k=0;k<8;k++){const ph=(k/8*Math.PI+t*.4)%Math.PI,w=Math.cos(ph)*r;g.beginPath();g.ellipse(cx,cy,Math.abs(w),r,0,0,7);g.stroke();}for(let k=-3;k<=3;k++){const y=cy+k*r/4,w=Math.sqrt(r*r-(k*r/4)**2);g.beginPath();g.ellipse(cx,y,w,w*.15,0,0,7);g.stroke();}
+   g.fillStyle='#ffd23a';g.font='bold 26px sans-serif';g.fillText('WANDERFIELD',290,70);g.fillStyle='#3dd8ff';g.font='18px monospace';['DELIVERIES  '+(10233+Math.floor(t*3)),'TOWNS       '+(41+(Math.floor(t/9)%3)),'FILMS       '+(882+Math.floor(t/2)),'SODA FALLS  OK'].forEach((s,i)=>g.fillText(s,290,110+i*28));glob.tx.needsUpdate=true;}
+  {const g=game.g,W=768,Hh=432;const gr=g.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,'#0a0630');gr.addColorStop(1,'#1a2a6a');g.fillStyle=gr;g.fillRect(0,0,W,Hh);
+   for(let i=0;i<40;i++){g.fillStyle='rgba(255,255,255,.6)';g.fillRect((i*137)%W,(i*71+t*20)%Hh,2,2);}
+   H.stars=H.stars||[];if(!H.ns||t>H.ns){H.ns=t+.5;H.stars.push({x:80+Math.random()*(W-160),y:-20,v:90+Math.random()*80});}H.sc=H.sc||0;
+   const kx=[180,384,588];H.stars=H.stars.filter(s=>{s.y+=s.v*.12;for(const x of kx)if(Math.abs(s.x-x)<110&&s.y>230&&s.y<300){H.sc++;H.pop=[s.x,s.y,t];return false;}return s.y<Hh+20;});
+   g.fillStyle='#ffd23a';for(const s of H.stars){g.save();g.translate(s.x,s.y);g.rotate(t*2);g.beginPath();for(let k=0;k<10;k++){const r=k%2?8:20,a=k*Math.PI/5;g.lineTo(Math.cos(a)*r,Math.sin(a)*r);}g.fill();g.restore();}
+   if(H.pop&&t-H.pop[2]<.5){g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(H.pop[0],H.pop[1],20+(t-H.pop[2])*120,0,7);g.stroke();}
+   (H.kids||[]).forEach((k,i)=>{const x=kx[i],w=Math.sin(t*5+k.ph),w2=Math.sin(t*5+k.ph+1.2);g.strokeStyle=['#ffd23a','#ff6a9a','#6ad0ff'][i];g.lineWidth=10;g.lineCap='round';const y0=330,j=Math.max(0,Math.sin(t*2.6+k.ph))**8*30;
+     g.beginPath();g.arc(x,y0-70-j,24,0,7);g.stroke();g.beginPath();g.moveTo(x,y0-46-j);g.lineTo(x,y0+30-j);g.moveTo(x,y0+30-j);g.lineTo(x-25,y0+90-j);g.moveTo(x,y0+30-j);g.lineTo(x+25,y0+90-j);
+     const s1=1.9+.9*w,s2=1.9+.9*w2;g.moveTo(x,y0-30-j);g.lineTo(x+Math.sin(s2)*70,y0-30-j-(-Math.cos(s2))*70);g.moveTo(x,y0-30-j);g.lineTo(x-Math.sin(s1)*70,y0-30-j+Math.cos(s1)*-70*-1);g.stroke();});
+   g.fillStyle='#fff';g.font='bold 34px sans-serif';g.fillText('STARS '+H.sc,24,46);game.tx.needsUpdate=true;}
+  pho.forEach((p,i)=>{const g=p.g,k=(t*.25+i*.33)%1;g.fillStyle='#0a1830';g.fillRect(0,0,320,200);
+    g.strokeStyle='#2a5a8a';g.lineWidth=1;g.beginPath();g.arc(160,240,170,0,7);g.stroke();for(let q=0;q<6;q++){g.beginPath();g.ellipse(160,240,Math.abs(170*Math.cos(q/6*Math.PI+t*.2)),170,0,0,7);g.stroke();}
+    if(k<.5){g.fillStyle='#ffd23a';g.font='bold 64px sans-serif';g.textAlign='center';g.fillText(k<.17?'3':k<.33?'2':'1',160,120);g.font='bold 22px sans-serif';g.fillText('SMILE!',160,170);g.textAlign='left';}
+    else{const c=['#6a3a8a','#2a2a2a','#e8e4da'][i];g.fillStyle='#e0b08a';g.beginPath();g.arc(140,92,30,0,7);g.fill();if(i===1){g.beginPath();g.arc(205,100,26,0,7);g.fill();}g.fillStyle=c;g.fillRect(100,128,80,72);if(i===1){g.fillStyle='#d06a2a';g.fillRect(172,130,66,70);}
+      g.fillStyle='#ffd23a';g.font='bold 16px sans-serif';g.fillText('GREETINGS FROM WANDERFIELD',30,24);if(k<.56){g.fillStyle='rgba(255,255,255,'+(1-(k-.5)/.06)+')';g.fillRect(0,0,320,200);}}
+    p.tx.needsUpdate=true;});}
+function sweHallEnter(){const F=SWE.F,C=SWE.C;if(!F)return false;
+  if(!PKT_DEF.swe)PKT_DEF.swe={off:[0,0],spawn:[0,-20,0,1],tint:['#5fc8ff',.04],hello:'WANDERFIELD FUTURES · the pod glides down beneath the sphere into a hall of light. The way out is straight ahead: follow the green lights to the EXIT.',build:K=>sweHall(K)};
+  PKT_DEF.swe.off=[C.x,C.z];const w=ffW(F,C.x+4,C.z+10.5);try{pktEnter('swe',F,[w[0],w[1],F.g+.1]);}catch(e){console.warn('futures hall',e);return false;}return PKT.on==='swe';}
 
 /* the lifts: stand in the cage and it carries you up to the shack; they never go down */
 function liftTick(dt){try{if(sodaLift(dt))return;}catch(e){SODA.tour=null;Bg.lift=null;}try{if(swpLift(dt))return;}catch(e){SWP.desc=null;Bg.lift=null;}try{if(ctwLift(dt))return;}catch(e){if(!CTW.err){CTW.err=1;console.warn('cat tree lift',e);}}if(mode!=='walk'){Bg.lift=null;return;}const q=MINE_NOW&&MINE_NOW[3];
