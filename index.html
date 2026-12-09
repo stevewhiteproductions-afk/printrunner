@@ -23802,30 +23802,46 @@ function pierBuild(S){const G=new THREE.Group(),src='pier'+S.key,Mg=prqMerger(),
       else{who=robotMesh(Math.floor(rnd()*2),[0x9aa0a8,0x6a8ab0,0xc8a040][Math.floor(rnd()*3)]);who.scale.setScalar(.9);who.userData.k='bot';}
       f.add(who);
       /* the rod over the rail, the line, the bobber, a bucket at their feet */
-      const rod=new THREE.Group();rod.position.set(.15,.95,-.2);f.add(rod);const rm=new THREE.Mesh(new THREE.CylinderGeometry(.012,.022,2.6,6),new THREE.MeshLambertMaterial({color:0x3a2a1a}));rm.position.y=1.3;rod.add(rm);rod.rotation.x=-1.05;
-      const tip=new THREE.Object3D();tip.position.y=2.6;rod.add(tip);
-      const lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe8e8e8}));line.frustumCulled=false;G.add(line);
+      const rod=new THREE.Group();rod.rotation.order='YXZ';rod.position.set(.15,.95,-.2);f.add(rod);const rm=new THREE.Mesh(new THREE.CylinderGeometry(.012,.024,3.25,6),new THREE.MeshLambertMaterial({color:0x3a2a1a}));rm.position.y=1.625;rod.add(rm);rod.rotation.x=-1.05;
+      const rl=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.08,10),new THREE.MeshLambertMaterial({color:0x9aa0a8}));rl.rotation.z=Math.PI/2;rl.position.set(.04,.45,0);rod.add(rl);
+      const tip=new THREE.Object3D();tip.position.y=3.25;rod.add(tip);
+      const lg=new THREE.BufferGeometry().setFromPoints(Array.from({length:16},()=>new THREE.Vector3())),line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe8e8e8}));line.frustumCulled=false;G.add(line);
       const bob=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshLambertMaterial({color:0xd8261a}));G.add(bob);
-      const bk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.15,.3,10),new THREE.MeshLambertMaterial({color:0x8a9098}));bk.position.set(-.45,.15,.1);f.add(bk);
+      const bk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.15,.3,10),new THREE.MeshLambertMaterial({color:0x8a9098}));bk.position.set(-1.4,.15,.3);f.add(bk);
       const fish=new THREE.Group();const fb=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshLambertMaterial({color:rnd()<.5?0xb8c4cc:0xd88a3a}));fb.scale.set(1,.55,2.1);fish.add(fb);const ft=new THREE.Mesh(new THREE.ConeGeometry(.1,.16,4),fb.material);ft.rotation.x=Math.PI/2;ft.position.z=.3;fish.add(ft);fish.visible=false;G.add(fish);
       const bx2=x,bz=sd*(HW+3.2+rnd()*2.5);F.push({f,who,rod,tip,line,lg,bob,fish,bx:bx2,bz,sd,next:8+rnd()*50,st:0,t:0,ph:rnd()*6});n++;}
   G.traverse(o=>o.frustumCulled=false);
   return {G,src,F,S,Y};}
 function pierDrop(B){scene.remove(B.G);B.G.traverse(o=>{if(o.geometry&&o.geometry.dispose)o.geometry.dispose();});for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src===B.src)BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src===B.src)ch.cols.b.splice(i,1);}
-/* the fishing: bobbers ride the swell; now and then one ducks, the rod comes up and a fish is swung in to the bucket */
-function pierAnim(B,dt,t){const WY=WATER-B.Y+.02,tw=new THREE.Vector3(),inv=new THREE.Matrix4().copy(B.G.matrixWorld).invert();B.G.updateMatrixWorld(true);
-  for(const q of B.F){q.t+=dt;let lift=0,dip=0;
+/* the fishing: the line hangs in a curve from the rod tip down to the bobber. A bite ducks the bobber; the fish is reeled up the line to the tip,
+   the rod swings round over the bucket, the fish drops in, the rod swings back and the line is cast out again */
+const PIER_V=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
+function pierAnim(B,dt,t){const WY=WATER+.02,[tw,bk,tmp,hang]=PIER_V,inv=new THREE.Matrix4();B.G.updateMatrixWorld(true);inv.copy(B.G.matrixWorld).invert();
+  const e3=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);},PIV=1.88;
+  for(const q of B.F){q.t+=dt;let tilt=-1.05,yaw=0,dip=0;
     if(q.st===0){if(q.t>q.next){q.st=1;q.t=0;}}
-    else if(q.st===1){dip=Math.sin(Math.min(1,q.t/.25)*Math.PI)*.25*(q.t<.9?1:0);if(q.t>.9){q.st=2;q.t=0;q.fish.visible=true;try{if(Math.hypot(P.x-B.G.position.x,P.z-B.G.position.z)<B.S.L+40)clawBeep([[520,0,.05],[780,.06,.07]],'sine',.015);}catch(e){}}}
-    else if(q.st===2){lift=Math.min(1,q.t/1.2);if(q.t>1.6){q.st=3;q.t=0;}}
-    else if(q.st===3){lift=1-Math.min(1,q.t/1);if(q.t>1.1){q.st=0;q.t=0;q.fish.visible=false;q.next=15+Math.random()*55;}}
-    q.rod.rotation.x=-1.05+lift*.75+Math.sin(t*.7+q.ph)*.03;q.rod.rotation.z=Math.sin(t*.5+q.ph)*.04;
-    const by=WY+Math.sin(t*1.8+q.ph)*.04-dip;q.bob.position.set(q.bx+Math.sin(t*.3+q.ph)*.2,by,q.bz);
+    else if(q.st===1){dip=(q.t<.9?1:0)*Math.abs(Math.sin(q.t*9))*.22;tilt=-1.05+Math.min(1,q.t/.9)*.1;if(q.t>.9){q.st=2;q.t=0;q.fish.visible=true;try{if(Math.hypot(P.x-B.G.position.x,P.z-B.G.position.z)<B.S.L+40)clawBeep([[520,0,.05],[780,.06,.07]],'sine',.015);}catch(e){}}}
+    else if(q.st===2){tilt=-.95+e3(q.t/2)*.35;if(q.t>2){q.st=3;q.t=0;}}/* reeling in */
+    else if(q.st===3){tilt=-.6+e3(q.t/1.3)*.06;yaw=e3(q.t/1.3)*PIV;if(q.t>1.5){q.st=4;q.t=0;}}/* swinging over the bucket */
+    else if(q.st===4){tilt=-.54;yaw=PIV;if(q.t>.9){q.st=5;q.t=0;q.fish.visible=false;}}/* the drop */
+    else if(q.st===5){const k=e3(q.t/1.4);tilt=-.54-k*.51;yaw=PIV*(1-k);if(q.t>1.4){q.st=6;q.t=0;}}/* back round */
+    else if(q.st===6){tilt=-1.05-Math.sin(Math.min(1,q.t/.8)*Math.PI)*.35;if(q.t>1.1){q.st=0;q.t=0;q.next=15+Math.random()*55;}}/* and cast */
+    q.rod.rotation.y=yaw;q.rod.rotation.x=tilt+Math.sin(t*.7+q.ph)*.025;q.rod.rotation.z=0;
     q.tip.getWorldPosition(tw);tw.applyMatrix4(inv);
-    if(q.st>=2){/* the fish rides the line up toward the rod tip, flapping, then drops into the bucket */const u=q.st===2?Math.min(1,q.t/1.2):1,a=q.bob.position.clone().lerp(tw,u*.92);if(q.st===3){const bkw=new THREE.Vector3();q.f.localToWorld(bkw.set(-.45,.45,.1));bkw.applyMatrix4(inv);a.lerp(bkw,Math.min(1,q.t/.8));}
-      q.fish.position.copy(a);q.fish.rotation.set(Math.sin(t*22)*.6,0,Math.PI/2+Math.sin(t*17)*.4);q.bob.position.copy(a).add(new THREE.Vector3(0,.15,0));}
-    const p=q.lg.attributes.position;p.setXYZ(0,tw.x,tw.y,tw.z);p.setXYZ(1,q.bob.position.x,q.bob.position.y,q.bob.position.z);p.needsUpdate=true;
-    /* the cats twitch their tails; everyone shifts about a bit */const U=q.who.userData;if(U.tail)U.tail.rotation.y=Math.sin(t*2.2+q.ph)*.5;if(U.head&&U.head.rotation)U.head.rotation.y=Math.sin(t*.4+q.ph)*.25+(q.st>=2?.3*q.sd:0);}}
+    const water=tmp.set(q.bx+Math.sin(t*.3+q.ph)*.2,WY+Math.sin(t*1.8+q.ph)*.04-dip,q.bz);
+    let end,sag;
+    if(q.st<=1){end=water;sag=.22;}
+    else if(q.st===2){/* the fish comes up the line, the line getting shorter */const u=e3(q.t/2);hang.set(tw.x,tw.y-.55,tw.z);end=water.clone().lerp(hang,u);sag=.22*(1-u);}
+    else if(q.st===3||q.st===4&&q.t<.35){end=hang.set(tw.x,tw.y-.55,tw.z);sag=0;}
+    else if(q.st===4){end=hang.set(tw.x,tw.y-.55,tw.z);sag=0;q.f.localToWorld(bk.set(-1.4,.32,.3));bk.applyMatrix4(inv);const u=Math.min(1,(q.t-.35)/.45);q.fish.position.copy(end).lerp(bk,u*u);q.fish.position.x=end.x+(bk.x-end.x)*u;q.fish.position.z=end.z+(bk.z-end.z)*u;}
+    else if(q.st===5){end=hang.set(tw.x,tw.y-.55,tw.z);sag=0;}
+    else{/* the cast: the bobber flies out in an arc */const u=e3(q.t/1.1);hang.set(tw.x,tw.y-.55,tw.z);end=hang.clone().lerp(water,u);end.y+=Math.sin(u*Math.PI)*1.2;sag=.22*u;}
+    if(q.st>=2&&q.st<=3||q.st===4&&q.t<.35){q.fish.position.set(end.x,end.y-.2,end.z);q.fish.rotation.set(Math.PI/2,0,Math.sin(t*20)*.5);}
+    else if(q.st===4){q.fish.rotation.set(Math.PI/2,0,Math.sin(t*20)*.5);}
+    q.bob.position.copy(end);if(q.st>=2&&q.st<=5)q.bob.position.y+=.05;
+    /* the line: a hanging curve, tip to bobber */const p=q.lg.attributes.position,n=p.count,d=Math.hypot(end.x-tw.x,end.z-tw.z)+Math.abs(end.y-tw.y);
+    for(let i=0;i<n;i++){const u=i/(n-1),x=tw.x+(end.x-tw.x)*u,z=tw.z+(end.z-tw.z)*u,y=tw.y+(end.y-tw.y)*(u*u*.35+u*.65)-sag*d*4*u*(1-u)*.5;p.setXYZ(i,x,y,z);}p.needsUpdate=true;q.lg.computeBoundingSphere();
+    const U=q.who.userData;if(U.tail)U.tail.rotation.y=Math.sin(t*2.2+q.ph)*.5;if(U.head&&U.head.rotation)U.head.rotation.y=Math.sin(t*.4+q.ph)*.25+(q.st>=3&&q.st<=5?.5:0);}}
 function pierTick(dt){const now=performance.now();PIER.dt=Math.min(.1,(now-(PIER.lt||now))/1000);PIER.lt=now;if(!started)return;
   if(now>PIER.t){PIER.t=now+1000;const C=500,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;
     for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++){const k=i+':'+j;if(PIER.cells.has(k)||built)continue;let S=null;try{S=pierSite(i,j);}catch(e){}let B=null;if(S){try{B=pierBuild(S);}catch(e){console.warn('pier',e);}}PIER.cells.set(k,B);built++;}
