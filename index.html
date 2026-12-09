@@ -7607,14 +7607,15 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
     kartSnd(true,0,(THR.hold||k.KeyW)?1:0,0);if(K.t<=0){K.ph='race';K.tot=0;K.cp=0;}}
   else if(K.ph==='race'||K.ph==='done'){const race=K.ph==='race';K.tot+=race?dt:0;
     let gas=race&&(THR.hold||k.KeyW||k.ArrowUp)?1:0,brk=race?((K.rmb||k.KeyS||k.ArrowDown)?1:0):.5;const ks=((k.KeyA||k.ArrowLeft)?1:0)-((k.KeyD||k.ArrowRight)?1:0);
-    if(ks)K.wheel=clamp(K.wheel+ks*dt*2.4,-1,1);K.wheel*=Math.exp(-(ks?0:1.15)*dt);
+    if(ks){K.wheel=clamp(K.wheel+ks*dt*2.4,-1,1);K.kb=1;}K.wheel*=Math.exp(-(ks?0:K.kb?2.2:.3)*dt);/* mouse steering stays put through a corner; keys spring back */
     const fx=Math.sin(K.a),fz=Math.cos(K.a);let vf=K.vx*fx+K.vz*fz,vl=K.vx*fz-K.vz*fx;
     const t0=K.T[K.ix],n2=(K.ix+1)%K.N,gr=(K.P[n2].y-K.P[K.ix].y)/K.SL[K.ix]*(fx*t0[0]+fz*t0[1]);
-    const sa=K.wheel*.45/(1+Math.abs(vf)*.03),yr=vf*Math.tan(sa)/1.15,lat=Math.abs(yr*vf),grip=9.5,slide=lat>grip?1-grip/lat:0;
-    K.a+=yr*(1-slide*.6)*dt+(K.kick||0)*dt;K.kick=(K.kick||0)*Math.exp(-5*dt);
+    const sa=K.wheel*.45/(1+Math.abs(vf)*.03),yr=vf*Math.tan(sa)/1.15,lat=Math.abs(yr*vf),grip=(K.grip||11.5)+9.8*Math.abs(K.BK[K.ix]||0)*.8,slide=lat>grip?1-grip/lat:0;
+    K.a+=yr*(1-slide*.35)*dt+(K.kick||0)*dt;K.kick=(K.kick||0)*Math.exp(-5*dt);
     K.bst=(K.bst||0)-dt;const vmax=19+(K.bst>0?4:0);
     vf+=((gas&&vf<vmax?8.2*(1-Math.max(0,vf)/(vmax*1.1)):0)-(brk?(vf>.3?17*brk:vf>-3.5?2.5*brk:0):0)-9.8*gr*.85)*dt;vf*=Math.exp(-(gas?.08:.45)*dt);if(K.bst>0)vf+=7*dt;
-    vl*=Math.exp(-(slide>0?2.4:11)*dt);if(slide>0)vl+=-Math.sign(yr)*slide*Math.abs(vf)*.9*dt;vf=clamp(vf,-4,vmax+1.5);
+    vl*=Math.exp(-(slide>0?4.5:14)*dt);if(slide>0)vl+=-Math.sign(yr)*slide*Math.abs(vf)*.6*dt;
+    {const tt=K.T[K.ix],ta=Math.atan2(tt[0],tt[1]),d=Math.atan2(Math.sin(ta-K.a),Math.cos(ta-K.a));if(Math.abs(d)<.55&&vf>3)K.a+=d*(K.assist||.9)*dt;}/* the kart wants to follow the track: a gentle pull toward its direction */vf=clamp(vf,-4,vmax+1.5);
     K.slip=Math.max(slide*1.4,Math.abs(vl)/5,brk&&vf>8?.35:0);
     K.vx=fx*vf+fz*vl;K.vz=fz*vf-fx*vl;K.x+=K.vx*dt;K.z+=K.vz*dt;
     let off=kartNear(K,K);const lim=K.W-.6;if(Math.abs(off)>lim){const t=K.T[K.ix],nx=t[1]*Math.sign(off),nz=-t[0]*Math.sign(off),ex=Math.abs(off)-lim;K.x-=nx*ex;K.z-=nz*ex;const vn=K.vx*nx+K.vz*nz;
@@ -7669,7 +7670,7 @@ function thrCam(){if(XR_K[THR.on]){xrCam();return;}const S=THR.S;if(!S||!THR.on)
   if(THR.on==='bump'||THR.on==='kart'){const c=THR.on==='bump'?S.bp.cars[0]:S.kt,bk=THR.on==='bump'?3.1:3.5,up=THR.on==='bump'?1.9:1.55;THR.ca=THR.ca==null?c.a:THR.ca+Math.atan2(Math.sin(c.a-THR.ca),Math.cos(c.a-THR.ca))*.18;const a=THR.ca,fx=Math.sin(a),fz=Math.cos(a);const cy0=c.y||0;THR.cy=THR.cy==null?cy0:THR.cy+(cy0-THR.cy)*.3;camera.position.copy(G.localToWorld(v.set(c.x-fx*bk,up+THR.cy,c.z-fz*bk)));camera.lookAt(G.localToWorld(v2.set(c.x+fx*4,.5+THR.cy,c.z+fz*4)));return;}
   if(THR.on==='bowl'){if(camera.fov!==34){THR.fov0=THR.fov0||camera.fov;camera.fov=34;camera.updateProjectionMatrix();}const W=S.bw,b=W.B,fol=(W.ph==='roll'||W.ph==='settle')?clamp(b.on?b.u-3.2:THR.cu||0,-1.7,13):-1.7;THR.cu=(THR.cu==null?-1.7:THR.cu)+(fol-(THR.cu==null?-1.7:THR.cu))*.1;const wv=W.ph==='aim'?W.st*.6:0;camera.position.copy(G.localToWorld(v.set(W.x0+THR.cu,1.4,wv)));camera.lookAt(G.localToWorld(v2.set(W.x0+W.HP,.75,0)));}}
 function thrFov(){if(THR.fov0){camera.fov=THR.fov0;camera.updateProjectionMatrix();THR.fov0=0;}}
-function thrLook(dx,dy){if(XR_K[THR.on]){xrLook(dx,dy);return;}if(THR.on==='kart'&&THR.S){const K=THR.S.kt;if(K.ph==='race'||K.ph==='count')K.wheel=clamp(K.wheel-dx*.0026,-1,1);return;}if(THR.on==='coaster'){THR.ly=clamp(THR.ly-dx*.003,-2.4,2.4);THR.lp=clamp(THR.lp-dy*.003,-.9,1.1);}else if(THR.on==='bowl'&&THR.S&&THR.S.bw.ph==='aim')THR.S.bw.aim=clamp(THR.S.bw.aim+dx*.00045,-.11,.11);}
+function thrLook(dx,dy){if(XR_K[THR.on]){xrLook(dx,dy);return;}if(THR.on==='kart'&&THR.S){const K=THR.S.kt;if(K.ph==='race'||K.ph==='count')K.wheel=clamp(K.wheel-dx*.0026,-1,1);K.kb=0;return;}if(THR.on==='coaster'){THR.ly=clamp(THR.ly-dx*.003,-2.4,2.4);THR.lp=clamp(THR.lp-dy*.003,-.9,1.1);}else if(THR.on==='bowl'&&THR.S&&THR.S.bw.ph==='aim')THR.S.bw.aim=clamp(THR.S.bw.aim+dx*.00045,-.11,.11);}
 addEventListener('mouseup',()=>{THR.hold=false;});addEventListener('keyup',e=>{THR.k[e.code]=false;if(e.code==='Space')THR.hold=false;});
 function thrPlaces(gx,gz,ax,az,nm){return arcList(P.x,P.z,Math.min(20000,PLR)).map(thrSiteOf).filter(Boolean).map(v=>{const [x,z]=ffW(v,gx,gz),[lx,lz]=ffW(v,ax,az);return {x,z,lx,lz,name:nm+' · Thrill Row, '+v.park};});}
 /* ---------- extras: Lou on the next lane, the golden car, honk, souvenir photo, the wristband ---------- */
@@ -24424,7 +24425,7 @@ function bkyTick(){if(!started)return;const F=FUL.site;if(!F)return;const [wx,wz
 /* ---------- BIG TABLE RACEWAY: behind the pavilion arcades, out on the lake, a 1960s slot-car layout blown up to go-kart size.
    A huge green table on pilings, a model village in the infields, four-lane grey track with silver rails, a figure eight with an overpass
    and a raised, fenced hairpin on white trestles. Three laps against three regulars, on the Sprocket Speedway kart engine. ---------- */
-const LKT_CL=[[0,4.6,0],[2.13,4.6,-2.13],[4.27,4.6,-4.27],[6.4,4.56,-6.4],[8.54,4.44,-8.54],[10.67,4.25,-10.67],[12.97,4.0,-12.79],[15.99,3.67,-14.25],[19.32,3.3,-14.62],[22.32,2.94,-14.62],[25.32,2.56,-14.62],[28.32,2.18,-14.62],[31.32,1.8,-14.62],[34.35,1.42,-14.2],[37.22,1.07,-13.15],[39.81,0.75,-11.53],[42.01,0.48,-9.41],[43.72,0.26,-6.87],[44.87,0.1,-4.04],[45.4,0.01,-1.03],[45.29,0.0,2.03],[44.55,0.0,5.0],[43.21,0.0,7.74],[41.33,0.0,10.15],[38.99,0.0,12.12],[36.29,0.0,13.55],[33.35,0.0,14.4],[30.3,0.0,14.61],[27.3,0.0,14.61],[24.3,0.0,14.61],[21.3,0.0,14.61],[18.3,0.0,14.61],[15.03,0.0,13.86],[12.19,0.0,12.08],[9.98,0.0,9.86],[7.84,0.0,7.73],[5.71,0.0,5.6],[3.58,0.0,3.46],[1.44,0.0,1.33],[-0.69,0,-0.81],[-2.83,0,-2.94],[-4.96,0,-5.07],[-7.09,0.01,-7.21],[-9.23,0.11,-9.34],[-11.36,0.32,-11.47],[-13.66,0.62,-13.6],[-16.68,1.0,-15.05],[-20.01,1.43,-15.43],[-23.13,1.83,-15.18],[-26.19,2.21,-14.22],[-28.94,2.55,-12.59],[-31.81,2.81,-11.17],[-34.93,2.97,-10.45],[-38.08,3.0,-10.26],[-40.99,3.0,-9.38],[-43.52,3.0,-7.69],[-45.45,3.0,-5.34],[-46.61,3.0,-2.53],[-46.91,3.0,0.5],[-46.32,3.0,3.48],[-44.88,3.0,6.17],[-42.73,3.0,8.32],[-40.05,3.0,9.75],[-37.06,3.0,10.35],[-33.92,3.02,10.59],[-30.87,3.12,11.55],[-28.12,3.28,13.19],[-25.25,3.49,14.6],[-22.13,3.72,15.33],[-18.99,3.95,15.41],[-15.73,4.19,14.66],[-12.89,4.39,12.88],[-10.67,4.53,10.66],[-8.54,4.59,8.53],[-6.4,4.6,6.4],[-4.27,4.6,4.26],[-2.14,4.6,2.13]];/* x, height, z: a figure eight, the high branch crossing the low one at the origin; +z is the shore */
+const LKT_CL=[[0,5.0,0],[2.13,5.0,-2.13],[4.27,5.0,-4.27],[6.4,5.0,-6.4],[8.54,5.0,-8.54],[10.67,4.95,-10.67],[12.97,4.82,-12.79],[15.99,4.58,-14.25],[19.32,4.27,-14.62],[22.32,3.95,-14.62],[25.32,3.58,-14.62],[28.32,3.19,-14.62],[31.32,2.78,-14.62],[34.35,2.36,-14.2],[37.22,1.94,-13.15],[39.81,1.53,-11.53],[42.01,1.15,-9.41],[43.72,0.81,-6.87],[44.87,0.51,-4.04],[45.4,0.27,-1.03],[45.29,0.1,2.03],[44.55,0.01,5.0],[43.21,0.0,7.74],[41.33,0.0,10.15],[38.99,0.0,12.12],[36.29,0.0,13.55],[33.35,0.0,14.4],[30.3,0.0,14.61],[27.3,0.0,14.61],[24.3,0.0,14.61],[21.3,0.0,14.61],[18.3,0.0,14.61],[15.03,0.0,13.86],[12.19,0.0,12.08],[9.98,0.0,9.86],[7.84,0.0,7.73],[5.71,0.0,5.6],[3.58,0.0,3.46],[1.44,0.0,1.33],[-0.69,0,-0.81],[-2.83,0,-2.94],[-4.96,0,-5.07],[-7.09,0.01,-7.21],[-9.23,0.11,-9.34],[-11.36,0.32,-11.47],[-13.66,0.62,-13.6],[-16.68,1.0,-15.05],[-20.01,1.43,-15.43],[-23.13,1.83,-15.18],[-26.19,2.21,-14.22],[-28.94,2.55,-12.59],[-31.81,2.81,-11.17],[-34.93,2.97,-10.45],[-38.08,3.0,-10.26],[-40.99,3.0,-9.38],[-43.52,3.0,-7.69],[-45.45,3.0,-5.34],[-46.61,3.0,-2.53],[-46.91,3.0,0.5],[-46.32,3.0,3.48],[-44.88,3.0,6.17],[-42.73,3.0,8.32],[-40.05,3.0,9.75],[-37.06,3.0,10.35],[-33.92,3.03,10.59],[-30.87,3.17,11.55],[-28.12,3.39,13.19],[-25.25,3.68,14.6],[-22.13,3.99,15.33],[-18.99,4.3,15.41],[-15.73,4.6,14.66],[-12.89,4.84,12.88],[-10.67,4.97,10.66],[-8.54,5.0,8.53],[-6.4,5.0,6.4],[-4.27,5.0,4.26],[-2.14,5.0,2.13]];/* x, height, z: a figure eight, the high branch crossing the low one at the origin; +z is the shore */
 const LKT={sites:new Map(),built:new Map(),t:0,lt:0};
 const LKT_W=3.2,LKT_TX=52,LKT_TZ=24,LKT_RIM=3;/* track half-width; the table's half size; the walkway round it */
 function lktSite(A){if(!A)return null;if(LKT.sites.has(A.key))return LKT.sites.get(A.key);let v=null;try{v=lktSite0(A);}catch(e){v=null;}LKT.sites.set(A.key,v);return v;}
@@ -24470,7 +24471,12 @@ function lktBuild(v){const G=new THREE.Group(),src=v.key,Mg=prqMerger(),B=Mg.box
   const T=P.map((p,i)=>{const b=P[(i+1)%N],dx=b.x-p.x,dz=b.z-p.z,h=Math.hypot(dx,dz)||1;return [dx/h,dz/h];}),SL=P.map((p,i)=>Math.hypot(P[(i+1)%N].x-p.x,P[(i+1)%N].z-p.z)||.01);
   let BK=[];for(let i=0;i<N;i++){const a=T[(i+N-4)%N],b=T[(i+4)%N];let d=Math.atan2(b[0],b[1])-Math.atan2(a[0],a[1]);d=Math.atan2(Math.sin(d),Math.cos(d));BK.push(clamp(-d*1.6,-.3,.3));}
   for(let q=0;q<10;q++){const b2=BK.slice();for(let i=0;i<N;i++)BK[i]=(b2[(i+N-1)%N]+2*b2[i]+b2[(i+1)%N])/4;}
-  for(let i=0;i<N;i++)if(P[i].y<1.5)P[i].y=Math.max(P[i].y,Math.abs(BK[i])*(W+.3)*(1-P[i].y/1.5)+P[i].y);
+  /* the ribbon's rise and fall: lift the low banked corners clear of the felt, then smooth the whole height profile with a wide rolling
+     average (about 20 m, three passes) so every climb eases in and out with no kinks; the overpass keeps its clearance */
+  {const sm=(Y,h,pass)=>{for(let q=0;q<pass;q++){const Z=Y.slice();for(let i=0;i<N;i++){let a=0;for(let k=-h;k<=h;k++)a+=Z[(i+k+N)%N];Y[i]=a/(2*h+1);}}return Y;};
+    const req=sm(P.map((p,i)=>Math.abs(BK[i])*(W+.3)),6,2);let Y=P.map((p,i)=>Math.max(p.y,req[i]));Y=sm(Y,12,3);
+    for(let it=0;it<8;it++){for(let i=0;i<N;i++)Y[i]=Math.max(Y[i],req[i]);Y=sm(Y,8,1);}/* settle into a smooth envelope over the banked corners */
+    for(let i=0;i<N;i++)P[i].y=Y[i];}
   const VC=[];for(let i=0;i<N;i++){const a=T[(i+N-3)%N],b=T[(i+3)%N];let d=Math.atan2(b[0],b[1])-Math.atan2(a[0],a[1]);d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));VC.push(d>1e-3?Math.sqrt(8.2*(6*ds/d)):40);}
   for(let r=0;r<3;r++)for(let i=N-1;i>=0;i--){const n=(i+1)%N;VC[i]=Math.min(VC[i],Math.sqrt(VC[n]*VC[n]+2*8*ds));}
   {const prof=[[-W-.2,-.32,LIPD],[-W-.2,.2,LIP],[-W,.2,LIP],[-W,0,TRK]];for(const c of [-2.4,-.8,.8,2.4])prof.push([c-.12,0,RAIL],[c-.035,0,SLOT],[c+.035,0,RAIL],[c+.12,0,TRK]);prof.push([W,0,LIP],[W,.2,LIP],[W+.2,.2,LIPD],[W+.2,-.32,0x9a9da4],[-W-.2,-.32,0]);
@@ -24519,7 +24525,7 @@ function lktBuild(v){const G=new THREE.Group(),src=v.key,Mg=prqMerger(),B=Mg.box
   const ghosts=[['SPARKY',15.4,0xffe08a],['THUMBS McGEE',16,0x9ae07a],['GRANDMA GLADYS',16.6,0xff9ac0]].map(([nm,vm,cl],i)=>{const g=thrMini((i+1)%5,cl,i+3,.42);g.visible=false;G.add(g);return {g,nm,vm,d:0,o:0,v:0,ix:0};});
   const idle=[];for(let q=0;q<3;q++){const g=thrMini((q*2+1)%5,[0xb8301f,0x2a7ad0,0xf2c21b][q],q+5,.42);g.position.set(pad.x+t0[0]*(4+q*2.2)+nx*.3,.06,pad.z+t0[1]*(4+q*2.2)+nz*.3);g.rotation.y=Math.atan2(t0[0],t0[1]);G.add(g);idle.push(g);}
   const S={v,G,lkt:1,fans,pad,src};
-  S.kt={pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,laps:3,bkey:'wf_kart_lkt',x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,
+  S.kt={pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,laps:3,bkey:'wf_kart_lkt',grip:12.5,assist:1.5,x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,
     exit:[pad.x+nx*.2,pad.z+nz*.2,.05,-nx,-nz],
     intro:'BIG TABLE RACEWAY · three laps of a slot-car set the size of a lake, against Sparky, Thumbs McGee and Grandma Gladys. Mouse to steer, left click go, right click stop, double-click for a turbo',
     doneTx:'three laps, '+Math.round(L*3)+' m of grey plastic over the lake',
