@@ -19565,7 +19565,7 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    Fountainhead, W N D R, the living rooms), up to the planetarium at the top where Wanderfield turns overhead, then back down,
    facing the stars. A British narrator tells it. Free. ---- */
 const SWE={G:null,F:null,me:null,R:{kind:'swe',free:true},C:null,planet:null,scenes:[],anim:[],said:{}};
-const SWE_RS=15,SWE_RO=30,SWE_CY=34;/* SWE_RO: the outer skin, big enough to hide every chamber *//* sphere radius, centre height */
+const SWE_RS=15,SWE_RO=32,SWE_CY=36;/* SWE_RO: the outer skin, big enough to hide every chamber *//* sphere radius, centre height */
 function sweCentre(F){const R=F.R||100;return {x:-R-50,z:-R+20};}
 function sweBuild(F,G,sol){SWE.F=F;SWE.anim=[];SWE.scenes=[];const C=sweCentre(F);SWE.C=C;const S=new THREE.Group();S.position.set(C.x,0,C.z);G.add(S);SWE.G=S;
   const M=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c},o)),B=c=>new THREE.MeshBasicMaterial({color:c}),add=(geo,mat,x,y,z,par=S)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);par.add(m);return m;};
@@ -19620,7 +19620,8 @@ function sweBuild(F,G,sol){SWE.F=F;SWE.anim=[];SWE.scenes=[];const C=sweCentre(F
     SWE.anim.push((t,dt)=>{pl.rotation.y+=dt*.12;});}
   /* inside the sphere there is no weather: nothing in it takes the fog */S.traverse(o=>{o.frustumCulled=false;if(o.material){for(const m of [].concat(o.material))m.fog=false;}});}
 /* ---- the layout: one helix of track; rooms strung along it like beads, short black tunnels between ---- */
-const SWE_L={Rh:12,ROOM:14,TUN:4.5,LEAD:4,P:9/(2*Math.PI),Y0:SWE_CY-15,RI:8,RX:23,CEIL:8,TR:2.2,SC:1.8};
+/* each turn of the helix climbs 11.9 m, so a room's ceiling always clears the floor of the room above it (P*(2pi-2*roomAngle) > CEIL) */
+const SWE_L={Rh:12,ROOM:14,TUN:4.5,LEAD:4,P:1.9,Y0:SWE_CY-17,RI:8,RX:22.5,CEIL:7,TR:2.2,SC:1.7};
 function sweLay(){if(SWE.lay)return SWE.lay;const L=SWE_L,N=SWE_SC.length,k=Math.hypot(L.Rh,L.P),rooms=[];let s=L.LEAD;for(let i=0;i<N;i++){rooms.push({i,s0:s,s1:s+L.ROOM});s+=L.ROOM+(i<N-1?L.TUN:L.LEAD);}SWE.lay={k,S:s,rooms};return SWE.lay;}
 function sweAt(s){const L=SWE_L,a=s/sweLay().k;return {x:Math.cos(a)*L.Rh,y:L.Y0+a*L.P,z:Math.sin(a)*L.Rh,a};}
 function sweSpiral(u){const p=sweAt(u*sweLay().S);p.rr=SWE_L.Rh;return p;}
@@ -19688,7 +19689,7 @@ function sweScenes(S,add,box,M,B){const N=SWE_SC.length;
   const label=(txt,par)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.5),prqSign([txt],512,80,'#0a0c12','#f2c860',{edge:0}));m.position.set(0,3.1,0);par.add(m);return m;};
   const glow=(par,w)=>{const c=new THREE.Mesh(new THREE.ConeGeometry(w,5,24,1,true),new THREE.MeshBasicMaterial({color:0xfff2c8,transparent:true,opacity:.035,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));c.position.set(0,2.6,0);par.add(c);const f=new THREE.Mesh(new THREE.CircleGeometry(w,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x2a2a30}));f.position.y=.02;par.add(f);};
   const fig=(par,x,z,ry,pal)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;par.add(g);try{buildFigure(g,pal);}catch(e){}g.scale.setScalar(.8);return g;};
-  SWE_SC.forEach((sc,i)=>{const lay=sweLay(),rm=lay.rooms[i],ac=(rm.s0+rm.s1)/2/lay.k,yb=sweAt(rm.s0).y-1.25,R0=18.5,G=new THREE.Group();G.position.set(Math.cos(ac)*R0,yb+.02,Math.sin(ac)*R0);G.rotation.y=Math.atan2(-Math.cos(ac),-Math.sin(ac));G.scale.setScalar(SWE_L.SC);S.add(G);SWE.scenes.push({G,u:i,sc,c:new THREE.Vector3(Math.cos(ac)*R0,yb+2.4+(i===5?1.6:0),Math.sin(ac)*R0)});
+  SWE_SC.forEach((sc,i)=>{const lay=sweLay(),rm=lay.rooms[i],ac=(rm.s0+rm.s1)/2/lay.k,yb=sweAt(rm.s0).y-1.25,R0=18,G=new THREE.Group();G.position.set(Math.cos(ac)*R0,yb+.02,Math.sin(ac)*R0);G.rotation.y=Math.atan2(-Math.cos(ac),-Math.sin(ac));G.scale.setScalar(SWE_L.SC);S.add(G);SWE.scenes.push({G,u:i,sc,c:new THREE.Vector3(Math.cos(ac)*R0,yb+2.4+(i===5?1.6:0),Math.sin(ac)*R0)});
     glow(G,2.6);label(sc.t,G);const a=(geo,mat,x,y,z)=>add(geo,mat,x,y,z,G);
     if(i===0){/* a dark plain, one road lighting up, the seed sign */const road=a(new THREE.BoxGeometry(.8,.03,4.6),B(0x3a3d42),0,.05,0);const dash=[];for(let k=0;k<6;k++)dash.push(a(new THREE.BoxGeometry(.08,.04,.4),B(0xf2e8c8),0,.08,-2+k*.8));SWE.anim.push(t=>{dash.forEach((d,k)=>{d.visible=((t*2)%7)>k;});});
       const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.5),prqSign(['SEED 1955'],256,90,'#1d2b3a','#f2e8c8',{edge:0}));sg.position.set(1.2,.9,0);sg.rotation.y=0;G.add(sg);a(new THREE.BoxGeometry(.06,.7,.06),M(0x3a3d42),1.2,.35,0);}
@@ -19864,7 +19865,7 @@ function sweTick(dt){if(!SWE.G)return;const now=performance.now()/1000;dt=Math.m
   if(M.j!==j){M.j=j;M.hold=0;if(g.k==='room')sweSay(SWE_SC[g.i].say);
     else if(g.k==='top')sweSay("And here we are, at the top of it all. Look up. That is Wanderfield, every road and town and falls of it, turning in the dark. A whole world, built one piece at a time. This is our Spaceship Wanderfield.");
     else if(g.k==='down')sweSay("Now we turn for home, facing the stars. Somewhere down there, a theatre is waiting for a print. It is never too late to make the next delivery.");}}
-const SWE_PL=SWE_CY+21,SWE_PR=3.6;
+const SWE_PL=SWE_CY+25,SWE_PR=3.6;
 function sweCam(){const M=SWE.me;if(!M||!SWE.G)return;SWE.G.updateMatrixWorld(true);const S=SWE.G,lay=sweLay(),[g,f]=sweSeg(M.t),e3=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};let p,look;
   const pod=s=>{const q=sweAt(s);return new THREE.Vector3(q.x,q.y+1.5,q.z);},ahead=s=>{const q=sweAt(s+4);return new THREE.Vector3(q.x,q.y+1.4,q.z);},PLN=new THREE.Vector3(0,SWE_PL,0);
   const L=SWE_L,top0=pod(lay.S),aE=lay.S/lay.k,top1=new THREE.Vector3(Math.cos(aE)*4,top0.y+1,Math.sin(aE)*4);
