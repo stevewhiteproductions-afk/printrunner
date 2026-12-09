@@ -23755,9 +23755,85 @@ function fbrTick(dt){const now=performance.now();if(!started||now<FBR.t)return;F
   for(const [k,B] of FBR.cells){const [i,j]=k.split(':').map(Number);if(Math.abs(i-ci)>2||Math.abs(j-cj)>2){if(B)fbrDrop(B);FBR.cells.delete(k);}}}
 function fbrList(){const out=[];for(const B of FBR.cells.values())if(B&&B.S)out.push({x:B.S.cx,z:B.S.cz,name:FBR_COL[B.S.k][1]});return out;}
 
+/* ---------- FISHING PIERS: long wooden piers running straight out into the lakes, 60 to 180 m (200–600 ft) long and 6 m wide.
+   Fishermen along both rails, lines in the water — mostly cats (cats like fish), with a few people and a robot or two.
+   Every so often a bobber ducks, a rod comes up, and a fish goes into a bucket. ---------- */
+const PIER={cells:new Map(),t:0,list:[]};
+const PIER_N=['WHISKER WHARF','PURR POINT PIER','SARDINE LANDING','TUNA TOWN PIER','THE BOBBER','MUDCAT PIER','KIPPER QUAY','NINE LIVES LANDING','CATFISH PIER','THE LONG WAIT'];
+function pierSite(ci,cj){const C=700;
+  for(let q=0;q<10;q++){const x=ci*C+80+hash2(ci*13+q,cj*3-q)*(C-160),z=cj*C+80+hash2(cj*17-q,ci*7+q*5)*(C-160);sample(x,z);if(!(S_h<WATER-1.2&&S_rv<.3))continue;
+    /* the nearest shore along the four compass lines */let best=null;for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){for(let d=4;d<260;d+=3){sample(x+dx*d,z+dz*d);if(S_rv>.3)break;if(S_h>WATER+.3){if(!best||d<best.d)best={d,dx,dz};break;}}}
+    if(!best)continue;const ux=-best.dx,uz=-best.dz;/* the pier runs from the shore out toward (and past) the sample point */
+    /* step back onto dry land a little, where the ground is low enough to walk straight on */let ex=x+best.dx*best.d,ez=z+best.dz*best.d;sample(ex,ez);let g=S_h;for(let k=0;k<6&&g<WATER+.5;k++){ex+=best.dx;ez+=best.dz;sample(ex,ez);g=S_h;}if(g>WATER+3.2||g<WATER+.3)continue;
+    const L=61+Math.floor(hash2(ci*29+q,cj*31)*122);let ok=true;/* water all the way out, with room either side */
+    for(let s=5;s<=L+4&&ok;s+=3)for(const o of [-6,0,6]){const px=ex+ux*s+uz*o,pz=ez+uz*s-ux*o;sample(px,pz);if(!(S_h<WATER-.6)||S_rv>.3){ok=false;break;}}
+    if(!ok)continue;sample(ex,ez);if(T_d<4)continue;/* not straight off a road */
+    try{if(floatList(ex+ux*L/2,ez+uz*L/2,L/2+120).length)continue;}catch(e){}
+    return {x:ex,z:ez,ux,uz,L,g,key:ci+':'+cj,name:PIER_N[Math.floor(hash2(ci*3+7,cj*11)*PIER_N.length)]};}return null;}
+function pierBuild(S){const G=new THREE.Group(),src='pier'+S.key,Mg=prqMerger(),ry=Math.atan2(-S.uz,S.ux);G.position.set(S.x,0,S.z);G.rotation.y=ry;scene.add(G);
+  let sd0=0;for(const ch of S.key)sd0=(sd0*31+ch.charCodeAt(0))|0;const rnd=()=>{sd0=(sd0+0x6D2B79F5)|0;let t=Math.imul(sd0^sd0>>>15,1|sd0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const L=S.L,HW=3,Y=S.g+.12,c=Math.cos(ry),s=Math.sin(ry),W=(x,z)=>[S.x+x*c+z*s,S.z-x*s+z*c],R=k=>hash2(S.x*.37+k*13.1,S.z*.71-k*7.3);
+  const box=(x0,x1,z0,z1,top,bot,curb)=>{const a=W(x0,z0),b=W(x1,z1),o={x0:Math.min(a[0],b[0]),x1:Math.max(a[0],b[0]),z0:Math.min(a[1],b[1]),z1:Math.max(a[1],b[1]),top,src};if(bot!==undefined)o.bot=bot;if(curb)o.curb=1;bigSolid(o);};
+  /* the deck: weathered planks across, two tones, stringers under, pilings down into the lake */
+  const PL=[0x8a6e4e,0x7e6446,0x94785a,0x76603f];for(let x=0;x<L;x+=.5)Mg.put('b',.46,.1,HW*2,x+.25,Y-.05,0,PL[Math.floor(R(x)*4)]);
+  for(const z of [-HW+.3,0,HW-.3])Mg.put('b',L,.3,.22,L/2,Y-.27,z,0x4a3a28);
+  for(let x=2;x<=L;x+=4)for(const z of [-HW+.15,HW-.15]){const h=Y-(WATER-6);Mg.put('c',.32,h,.32,x,WATER-6+h/2,z,0x5a4632);}
+  /* the rails: posts, a top rail and a mid rail, both sides; open at the shore end */
+  for(const z of [-HW+.08,HW-.08]){for(let x=1;x<=L;x+=2.5)Mg.put('b',.14,1.05,.14,x,Y+.52,z,0x6a5238);Mg.put('b',L-1,.1,.16,L/2+.5,Y+1.02,z,0x7a6042);Mg.put('b',L-1,.08,.1,L/2+.5,Y+.55,z,0x6a5238);}
+  Mg.put('b',.14,1.05,HW*2,L,Y+.52,0,0x6a5238);Mg.put('b',.16,.1,HW*2,L,Y+1.02,0,0x7a6042);
+  /* the shore end: a bait shack, the name over an arch, lamps down the pier, bollards so cars stay off */
+  Mg.put('b',.3,3.6,.3,.2,Y+1.8,-HW,0x5a4632);Mg.put('b',.3,3.6,.3,.2,Y+1.8,HW,0x5a4632);Mg.put('b',.4,.5,HW*2+.6,.2,Y+3.5,0,0x5a4632);
+  {const sg=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.8),prqSign([S.name,'FISHING · ALL WELCOME'],560,90,'#2a1e14','#f2e0b0',{edge:0}));sg.position.set(-.05,Y+3.5,0);sg.rotation.y=-Math.PI/2;G.add(sg);const sg2=sg.clone();sg2.position.x=.45;sg2.rotation.y=Math.PI/2;G.add(sg2);}
+  {const bx=-4,bz=HW+4.5;sample(...W(bx,bz));const by=S_h;Mg.put('b',3.2,2.4,2.6,bx,by+1.2,bz,0x6a7a5a);Mg.put('b',3.6,.2,3,bx,by+2.5,bz,0x3a2a1c);Mg.put('b',1.2,.9,.05,bx-.4,by+1.3,bz-1.31,0x2a2a2a);
+    const bs=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.5),prqSign(['BAIT & TACKLE'],400,72,'#f2e0b0','#3a2a1c',{edge:0}));bs.position.set(bx,by+2.05,bz-1.32);bs.rotation.y=Math.PI;G.add(bs);box(bx-1.6,bx+1.6,bz-1.3,bz+1.3,by+2.5,by-1);}
+  for(const z of [-2,0,2]){Mg.put('c',.2,.9,.2,-1.2,S.g+.45,z,0xf2c21b);box(-1.35,-1.05,z-.15,z+.15,S.g+.9,S.g-1,true);}box(-1.4,-1,-HW,HW,S.g+.3,S.g-1,true);
+  for(let x=12;x<L;x+=24){Mg.put('c',.08,3.4,.08,x,Y+1.7,-HW+.08,0x2a2c30);const l=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),new THREE.MeshBasicMaterial({color:0xffe6a0}));l.position.set(x,Y+3.45,-HW+.08);G.add(l);}
+  const mm=Mg.mesh();if(mm){mm.frustumCulled=false;G.add(mm);}
+  /* underfoot: one deck (the pier runs on a compass line, so one box covers it), rails as walls */
+  box(0,L,-HW,HW,Y,Y-1.2);box(1,L,-HW-.1,-HW+.2,Y+1.1,Y-.3);box(1,L,HW-.2,HW+.1,Y+1.1,Y-.3);box(L-.2,L+.2,-HW,HW,Y+1.1,Y-.3);
+  /* the fishermen */
+  const F=[],CATC=[[0xe08a3a,0x3a6aa8],[0x3a3a3a,0xc8102e],[0xf2efe6,0x2a7a4a],[0x8a6a4a,0xf2c21b],[0xb0b0b0,0x6a3a8a],[0xd8b080,0x2a4a7a],[0x2a2a2a,0xe8e4d8],[0xc86a2a,0x7a2a1a]];
+  let n=0;for(const sd of [-1,1])for(let x=6+rnd()*4;x<L-2;x+=5+rnd()*7){if(n>=26)break;const r=rnd(),f=new THREE.Group();f.position.set(x,Y,sd*(HW-.75));f.rotation.y=sd>0?Math.PI:0;G.add(f);let who;
+      if(r<.72){const cc=CATC[Math.floor(rnd()*CATC.length)];who=ctvCat({fur:cc[0],cos:cc[1],s:1.15+rnd()*.3,hat:rnd()<.2?'band':undefined,band:0xf2c21b});who.userData.k='cat';}
+      else if(r<.9){who=new THREE.Group();try{buildFigure(who,{jack:[0x3a6a9a,0x8a3a2a,0x4a6a3a,0xc8a040][Math.floor(rnd()*4)],hair:0x3a2a1a});}catch(e){}who.scale.setScalar(.95);who.userData.k='man';}
+      else{who=robotMesh(Math.floor(rnd()*2),[0x9aa0a8,0x6a8ab0,0xc8a040][Math.floor(rnd()*3)]);who.scale.setScalar(.9);who.userData.k='bot';}
+      f.add(who);
+      /* the rod over the rail, the line, the bobber, a bucket at their feet */
+      const rod=new THREE.Group();rod.position.set(.15,.95,-.2);f.add(rod);const rm=new THREE.Mesh(new THREE.CylinderGeometry(.012,.022,2.6,6),new THREE.MeshLambertMaterial({color:0x3a2a1a}));rm.position.y=1.3;rod.add(rm);rod.rotation.x=-1.05;
+      const tip=new THREE.Object3D();tip.position.y=2.6;rod.add(tip);
+      const lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe8e8e8}));line.frustumCulled=false;G.add(line);
+      const bob=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshLambertMaterial({color:0xd8261a}));G.add(bob);
+      const bk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.15,.3,10),new THREE.MeshLambertMaterial({color:0x8a9098}));bk.position.set(-.45,.15,.1);f.add(bk);
+      const fish=new THREE.Group();const fb=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshLambertMaterial({color:rnd()<.5?0xb8c4cc:0xd88a3a}));fb.scale.set(1,.55,2.1);fish.add(fb);const ft=new THREE.Mesh(new THREE.ConeGeometry(.1,.16,4),fb.material);ft.rotation.x=Math.PI/2;ft.position.z=.3;fish.add(ft);fish.visible=false;G.add(fish);
+      const bx2=x,bz=sd*(HW+3.2+rnd()*2.5);F.push({f,who,rod,tip,line,lg,bob,fish,bx:bx2,bz,sd,next:8+rnd()*50,st:0,t:0,ph:rnd()*6});n++;}
+  G.traverse(o=>o.frustumCulled=false);
+  return {G,src,F,S,Y};}
+function pierDrop(B){scene.remove(B.G);B.G.traverse(o=>{if(o.geometry&&o.geometry.dispose)o.geometry.dispose();});for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src===B.src)BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src===B.src)ch.cols.b.splice(i,1);}
+/* the fishing: bobbers ride the swell; now and then one ducks, the rod comes up and a fish is swung in to the bucket */
+function pierAnim(B,dt,t){const WY=WATER-B.Y+.02,tw=new THREE.Vector3(),inv=new THREE.Matrix4().copy(B.G.matrixWorld).invert();B.G.updateMatrixWorld(true);
+  for(const q of B.F){q.t+=dt;let lift=0,dip=0;
+    if(q.st===0){if(q.t>q.next){q.st=1;q.t=0;}}
+    else if(q.st===1){dip=Math.sin(Math.min(1,q.t/.25)*Math.PI)*.25*(q.t<.9?1:0);if(q.t>.9){q.st=2;q.t=0;q.fish.visible=true;try{if(Math.hypot(P.x-B.G.position.x,P.z-B.G.position.z)<B.S.L+40)clawBeep([[520,0,.05],[780,.06,.07]],'sine',.015);}catch(e){}}}
+    else if(q.st===2){lift=Math.min(1,q.t/1.2);if(q.t>1.6){q.st=3;q.t=0;}}
+    else if(q.st===3){lift=1-Math.min(1,q.t/1);if(q.t>1.1){q.st=0;q.t=0;q.fish.visible=false;q.next=15+Math.random()*55;}}
+    q.rod.rotation.x=-1.05+lift*.75+Math.sin(t*.7+q.ph)*.03;q.rod.rotation.z=Math.sin(t*.5+q.ph)*.04;
+    const by=WY+Math.sin(t*1.8+q.ph)*.04-dip;q.bob.position.set(q.bx+Math.sin(t*.3+q.ph)*.2,by,q.bz);
+    q.tip.getWorldPosition(tw);tw.applyMatrix4(inv);
+    if(q.st>=2){/* the fish rides the line up toward the rod tip, flapping, then drops into the bucket */const u=q.st===2?Math.min(1,q.t/1.2):1,a=q.bob.position.clone().lerp(tw,u*.92);if(q.st===3){const bkw=new THREE.Vector3();q.f.localToWorld(bkw.set(-.45,.45,.1));bkw.applyMatrix4(inv);a.lerp(bkw,Math.min(1,q.t/.8));}
+      q.fish.position.copy(a);q.fish.rotation.set(Math.sin(t*22)*.6,0,Math.PI/2+Math.sin(t*17)*.4);q.bob.position.copy(a).add(new THREE.Vector3(0,.15,0));}
+    const p=q.lg.attributes.position;p.setXYZ(0,tw.x,tw.y,tw.z);p.setXYZ(1,q.bob.position.x,q.bob.position.y,q.bob.position.z);p.needsUpdate=true;
+    /* the cats twitch their tails; everyone shifts about a bit */const U=q.who.userData;if(U.tail)U.tail.rotation.y=Math.sin(t*2.2+q.ph)*.5;if(U.head&&U.head.rotation)U.head.rotation.y=Math.sin(t*.4+q.ph)*.25+(q.st>=2?.3*q.sd:0);}}
+function pierTick(dt){const now=performance.now();PIER.dt=Math.min(.1,(now-(PIER.lt||now))/1000);PIER.lt=now;if(!started)return;
+  if(now>PIER.t){PIER.t=now+1000;const C=700,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;
+    for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++){const k=i+':'+j;if(PIER.cells.has(k)||built)continue;let S=null;try{S=pierSite(i,j);}catch(e){}let B=null;if(S){try{B=pierBuild(S);}catch(e){console.warn('pier',e);}}PIER.cells.set(k,B);built++;}
+    for(const [k,B] of PIER.cells){const [i,j]=k.split(':').map(Number);if(Math.abs(i-ci)>2||Math.abs(j-cj)>2){if(B)pierDrop(B);PIER.cells.delete(k);}}}
+  const t=now/1000;for(const B of PIER.cells.values()){if(!B)continue;const S=B.S,mx=S.x+S.ux*S.L/2,mz=S.z+S.uz*S.L/2;if(Math.hypot(P.x-mx,P.z-mz)>S.L/2+260)continue;try{pierAnim(B,PIER.dt,t);}catch(e){if(!PIER.err){PIER.err=1;console.warn('pier anim',e);}}
+    /* a word as you step on */const lx=(P.x-S.x)*S.ux+(P.z-S.z)*S.uz,lz=-(P.x-S.x)*S.uz+(P.z-S.z)*S.ux;if(lx>1&&lx<6&&Math.abs(lz)<3&&mode==='walk'&&!B.said){B.said=1;rideSay(S.name+' · '+Math.round(S.L*3.28)+' ft of planks and patience. Mostly cats. Cats like fish.');}}}
+function pierList(){const out=[];for(const B of PIER.cells.values())if(B&&B.S)out.push({x:B.S.x+B.S.ux*B.S.L/2,z:B.S.z+B.S.uz*B.S.L/2,name:B.S.name});return out;}
+
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
