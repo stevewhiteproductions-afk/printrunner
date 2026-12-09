@@ -20778,7 +20778,7 @@ function pedTick(dt){let best=null,bd=400;for(const d of diBuilt.values()){const
    Each leg: hip swings forward and back; the knee flexes a little as the heel strikes and a lot in swing; the foot stays level in
    stance, toes up to clear in swing, rolls onto the toe at push-off. Pelvis rises over each stance leg (two bobs a stride), tilts
    and turns a touch; shoulders counter-turn; arms swing opposite the legs with the elbow bending as each comes forward. */
-function manPose(v,dt,carry,FIG=MAN){const U=FIG.userData,sc=U.sc||1,run=sm(3.2,7.5,v),move=sm(.15,1,v);
+function manPose(v,dt,carry,FIG=MAN){const U=FIG.userData;if(!isFinite(v))v=0;if(!isFinite(dt))dt=0;if(!isFinite(U.mv))U.mv=0;if(!isFinite(U.ph))U.ph=0;if(FIG===MAN&&!isFinite(U.v))U.v=0;const sc=U.sc||1,run=sm(3.2,7.5,v),move=sm(.15,1,v);
   const stride=(1.3+run*1.1)*sc;U.ph+=dt*(v>.15?v/stride*2:0);U.mv=(U.mv??0)+(move-(U.mv??0))*Math.min(1,dt*8);const m=U.mv;
   const p=U.ph*Math.PI,s1=Math.sin(p),c1=Math.cos(p),t=performance.now()/1000,A=(.42+run*.32)*m;
   U.legs.forEach((L,k)=>{const q=p+(k?Math.PI:0),sq=Math.sin(q),cq=Math.cos(q);
