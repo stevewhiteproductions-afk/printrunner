@@ -24240,7 +24240,7 @@ function bkyBuild(F){const G=new THREE.Group(),Mg=prqMerger(),[wx,wz]=bkyW(F,BKY
   const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);G.add(m);return m;};
   const L=c=>bkyMat('L'+c,()=>new THREE.MeshLambertMaterial({color:c})),B=c=>bkyMat('B'+c,()=>new THREE.MeshBasicMaterial({color:c}));
   const glass=bkyMat('glass',()=>new THREE.MeshPhongMaterial({color:0x9ac8e0,transparent:true,opacity:.25,shininess:90,side:THREE.DoubleSide,depthWrite:false}));
-  const terr=bkyMat('terr',()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#e8e0d0';g.fillRect(0,0,512,512);for(let i=0;i<5000;i++){g.fillStyle=['#b8a890','#8a7a6a','#d8c8a8','#c89a6a','#6a7a8a','#f2f0e8'][i%6];const s=1+Math.random()*3;g.fillRect(Math.random()*512,Math.random()*512,s,s);}
+  const terr=bkyMat('terr',()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#b4aa98';g.fillRect(0,0,512,512);for(let i=0;i<5000;i++){g.fillStyle=['#b8a890','#8a7a6a','#d8c8a8','#c89a6a','#6a7a8a','#f2f0e8'][i%6];const s=1+Math.random()*3;g.fillRect(Math.random()*512,Math.random()*512,s,s);}
     g.strokeStyle='#c8a060';g.lineWidth=3;for(let r=40;r<260;r+=60){g.beginPath();g.arc(256,256,r,0,7);g.stroke();}for(let k=0;k<12;k++){const a=k/12*Math.PI*2;g.beginPath();g.moveTo(256,256);g.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250);g.stroke();}const t=new THREE.CanvasTexture(c);return new THREE.MeshLambertMaterial({map:t});});
   /* ===== OUTSIDE ===== */
   /* the round base, sixteen feet of it, open at the front for the glass lobby wall */
@@ -24256,15 +24256,15 @@ function bkyBuild(F){const G=new THREE.Group(),Mg=prqMerger(),[wx,wz]=bkyW(F,BKY
     const ig=bkyHoney(Rs-.7,yc,BH+.2,.9,0x1a2236,true);G.add(new THREE.Mesh(ig,bkyMat('honeyIn',()=>new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))));
     const jg=add(new THREE.SphereGeometry(Rs-.55,48,24,0,Math.PI*2,0,th),bkyMat('gold',()=>new THREE.MeshBasicMaterial({color:0x8a6a2a,side:THREE.BackSide})),0,yc,0);}
   /* the marquee: a long low canopy over the box office, the reader board, chaser bulbs, and the name on top */
-  const MZ=R+1.2,MZ1=R+7.5;P('b',30,.6,MZ1-MZ+1,0,4.7,(MZ+MZ1)/2,0xf2f0ea);P('b',30.2,.12,MZ1-MZ+1.2,0,5.06,(MZ+MZ1)/2,0xc8102e);for(const x of [-13,-5,5,13]){P('c',.35,4.4,.35,x,2.2,MZ1,0xc8ccd0);sol(x-.3,x+.3,MZ1-.3,MZ1+.3,4.4);}
-  {const bulbs=[];for(let x=-14.6;x<=14.6;x+=.6)for(const y of [3.9,5.5])bulbs.push([x,y,MZ1+.55]);const im=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,6,4),new THREE.MeshBasicMaterial({color:0xfff2b0}),bulbs.length),o=new THREE.Object3D();bulbs.forEach((b,i)=>{o.position.set(...b);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,new THREE.Color(0xfff2b0));});G.add(im);BKY.bulbs={im,n:bulbs.length};}
-  P('b',29.4,1.75,.3,0,4.7,MZ1+.4,0xf8f6f0);BKY.board=add(new THREE.PlaneGeometry(29,1.6),bkyMat('board0',()=>new THREE.MeshBasicMaterial({color:0xffffff})),0,4.7,MZ1+.58);BKY.boardKey='';
-  {P('b',18.6,3.2,.5,0,7.3,MZ1-1.2,0x1d3a8a);const nm=add(new THREE.PlaneGeometry(18,2.8),bkySign(['Buckyrama'],18,2.8,'#1d3a8a','#e8202e',{italic:1,first:1,ppm:60}),0,7.3,MZ1-.94);const nb=nm.clone();nb.rotation.y=Math.PI;nb.position.z=MZ1-1.46;G.add(nb);P('b',19,.2,.6,0,5.6,MZ1-1.2,0xc8102e);}
+  const MZ=R+1.2,MZ1=R+5.6;P('b',20,.5,MZ1-MZ+.6,0,3.95,(MZ+MZ1)/2-.1,0xf2f0ea);P('b',20.1,.08,MZ1-MZ+.4,0,4.24,(MZ+MZ1)/2-.3,0xc8102e);for(const x of [-9,-3,3,9]){P('c',.3,3.7,.3,x,1.85,MZ1-.2,0xc8ccd0);sol(x-.25,x+.25,MZ1-.45,MZ1+.05,3.7);}
+  {const bulbs=[];for(let x=-9.7;x<=9.7;x+=.5)for(const y of [3.15,4.75])bulbs.push([x,y,MZ1+.55]);const im=new THREE.InstancedMesh(new THREE.SphereGeometry(.06,6,4),new THREE.MeshBasicMaterial({color:0xfff2b0}),bulbs.length),o=new THREE.Object3D();bulbs.forEach((b,i)=>{o.position.set(...b);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,new THREE.Color(0xfff2b0));});G.add(im);BKY.bulbs={im,n:bulbs.length};}
+  P('b',19.8,1.5,.3,0,3.95,MZ1+.38,0xf8f6f0);BKY.board=add(new THREE.PlaneGeometry(19.4,1.3),bkyMat('board0',()=>new THREE.MeshBasicMaterial({color:0xffffff})),0,3.95,MZ1+.56);BKY.boardKey='';
+  {P('b',11.4,2,.4,0,5.8,MZ1-1.4,0x1d3a8a);const nm=add(new THREE.PlaneGeometry(11,1.8),bkySign(['Buckyrama'],11,1.8,'#1d3a8a','#e8202e',{italic:1,first:1,ppm:90}),0,5.8,MZ1-1.18);const nb=nm.clone();nb.rotation.y=Math.PI;nb.position.z=MZ1-1.62;G.add(nb);}
   /* the box office on its terrazzo, under the marquee */
-  {const tf=add(new THREE.CircleGeometry(6,32),terr,0,.04,R+4.2);tf.rotation.x=-Math.PI/2;const bx=0,bz=R+4.4;add(new THREE.CylinderGeometry(1.3,1.3,2.4,20,1,true),glass,bx,1.6,bz);P('c',2.8,.4,2.8,bx,.2,bz,0xc8a040);P('c',3,.2,3,bx,2.9,bz,0xf2f0ea);P('b',1.6,.9,.5,bx,.85,bz+.6,0x8a5a3a);sol(bx-1.4,bx+1.4,bz-1.4,bz+1.4,3);
+  {const tf=add(new THREE.CircleGeometry(6,32),terr,0,-.02,R+4.2);tf.rotation.x=-Math.PI/2;const bx=0,bz=R+4.4;add(new THREE.CylinderGeometry(1.3,1.3,2.4,20,1,true),glass,bx,1.6,bz);P('c',2.8,.4,2.8,bx,.2,bz,0xc8a040);P('c',3,.2,3,bx,2.9,bz,0xf2f0ea);P('b',1.6,.9,.5,bx,.85,bz+.6,0x8a5a3a);sol(bx-1.4,bx+1.4,bz-1.4,bz+1.4,3);
     const sg=add(new THREE.PlaneGeometry(2.4,.5),bkySign(['Box Office'],2.4,.5,'#1d3a8a','#f2c860',{italic:1,ppm:120}),bx,3.35,bz+1.35);const at=new THREE.Group();at.position.set(bx,0,bz-.3);try{buildFigure(at,{jack:0xc8102e,hair:0x3a2010,cap:0xc8102e});}catch(e){}G.add(at);}
   /* the forecourt, the cypresses, the fountain garden, the searchlights */
-  {const fc=add(new THREE.PlaneGeometry(64,16),L(0xd8d2c4),0,.03,R+12);fc.rotation.x=-Math.PI/2;}
+  {const fc=add(new THREE.PlaneGeometry(64,16),L(0xa29c8e),0,-.035,R+12);fc.rotation.x=-Math.PI/2;}
   for(const sx of [-1,1])for(let k=0;k<4;k++){const x=sx*(17+k*3.6),z=R+9;P('k',1.6,9+k%2,1.6,x,4.8+(k%2)/2,z,0x1e4a2a);P('c',.3,.6,.3,x,.3,z,0x4a3a2a);sol(x-.6,x+.6,z-.6,z+.6,6);}
   {const fx=-29,fz=6;P('c',10,.6,10,fx,.3,fz,0xd8d2c4);const wtr=add(new THREE.CircleGeometry(4.6,24),bkyMat('wtr',()=>new THREE.MeshLambertMaterial({color:0x3a7aa8})),fx,.55,fz);wtr.rotation.x=-Math.PI/2;BKY.jets=[];for(let k=0;k<5;k++){const a=k/5*Math.PI*2,j=add(new THREE.CylinderGeometry(.06,.14,2.4,6,1,true),bkyMat('jet',()=>new THREE.MeshBasicMaterial({color:0xcfeaff,transparent:true,opacity:.7})),fx+Math.cos(a)*(k?2.4:0),1.7,fz+Math.sin(a)*(k?2.4:0));BKY.jets.push(j);}
     for(let k=0;k<16;k++){const a=k/16*Math.PI*2;P('b',1.2,.8,.8,fx+Math.cos(a)*7.2,.4,fz+Math.sin(a)*7.2,0x3a6a2a,-a);}sol(fx-5.2,fx+5.2,fz-5.2,fz+5.2,.6);}
@@ -24272,7 +24272,7 @@ function bkyBuild(F){const G=new THREE.Group(),Mg=prqMerger(),[wx,wz]=bkyW(F,BKY
   /* posters in cases round the base */
   BKY.posters=[];for(const a of [-1.05,-.85,.85,1.05]){const x=Math.sin(a)*(R+.4),z=Math.cos(a)*(R+.4);P('b',2.2,3.1,.25,x,2.2,z,0xc8a040,a);const pm=add(new THREE.PlaneGeometry(1.9,2.8),B(0xffffff),x+Math.sin(a)*.14,2.2,z+Math.cos(a)*.14);pm.rotation.y=a;BKY.posters.push(pm);}
   /* ===== INSIDE ===== */
-  {const fl=add(new THREE.CircleGeometry(R-.3,48),terr,0,.05,0);fl.rotation.x=-Math.PI/2;}
+  {const fl=add(new THREE.CircleGeometry(R-.3,48),terr,0,-.03,0);fl.rotation.x=-Math.PI/2;}
   /* the lobby's back wall, with the ramps either side and the stairs in the middle; the booth sits on top of it */
   const LZ=12,LX=Math.sqrt(R*R-LZ*LZ)-.3,openings=[[-2.3,2.3],[-15.6,-11.8],[11.8,15.6]];
   for(let x=-LX;x<LX;x+=.5){const xm=x+.25;if(openings.some(([a,b])=>xm>a&&xm<b))continue;P('b',.52,4.6,.4,xm,2.3,LZ,0x6a3a24);P('b',.52,.2,.44,xm,4.5,LZ,0xc8a040);}
@@ -24295,7 +24295,7 @@ function bkyBuild(F){const G=new THREE.Group(),Mg=prqMerger(),[wx,wz]=bkyW(F,BKY
   const FZ=-6,ROWS=11,PH=1.22,rowY=i=>CA*i/ROWS;
   for(let i=0;i<ROWS;i++){const r=6+i,y=rowY(i);if(y>.02){const rg=new THREE.RingGeometry(r-.5,r+.5,40,1,-Math.PI/2-PH,PH*2).rotateX(-Math.PI/2);add(rg,L(0x5a1a24),0,y,FZ);const rs=new THREE.CylinderGeometry(r-.5,r-.5,y,40,1,true,-PH,PH*2);add(rs,L(0x4a1420),0,y/2,FZ);}
     const n=Math.floor(r*PH*2/.62);for(let k=0;k<=n;k++){const a=-PH+k/n*PH*2,x=Math.sin(a)*r,z=FZ+Math.cos(a)*r;if(Math.abs(x)<.8||Math.abs(Math.abs(a)-.7)<.55/r)continue;P('b',.52,.12,.46,x,y+.42,z,0xc89a2a,a);P('b',.52,.56,.08,x+Math.sin(a)*.24,y+.72,z+Math.cos(a)*.24,0xc89a2a,a);P('b',.06,.3,.42,x+Math.cos(a)*.28,y+.55,z-Math.sin(a)*.28,0x8a6a1a,a);}}
-  {const rg=new THREE.RingGeometry(ROWS+5.5,Math.hypot(LX,LZ-FZ),40,1,-Math.PI/2-PH,PH*2).rotateX(-Math.PI/2);add(rg,L(0x5a1a24),0,CA,FZ);}
+  {/* the cross-aisle: from behind the last row back to the lobby wall, and no further */const sh=new THREE.Shape(),r0=ROWS+5.5,n=40;for(let k=0;k<=n;k++){const a=-PH+k/n*PH*2,x=Math.sin(a)*r0,z=FZ+Math.cos(a)*r0;k?sh.lineTo(x,-z):sh.moveTo(x,-z);}const xe=Math.sin(PH)*r0;sh.lineTo(Math.min(LX,xe+4),-(LZ-.2));sh.lineTo(-Math.min(LX,xe+4),-(LZ-.2));sh.closePath();const cg=new THREE.ShapeGeometry(sh).rotateX(-Math.PI/2);add(cg,L(0x5a1a24),0,CA,0);}
   /* the floor underfoot: terraces in small squares, the cross-aisle up behind the last row */
   for(let x=-19;x<19;x+=1.4)for(let z=-5;z<LZ;z+=1.4){const cx=x+.7,cz=z+.7,d=Math.hypot(cx,cz-FZ),a=Math.atan2(cx,cz-FZ);if(Math.abs(a)>PH||Math.hypot(cx,cz)>R-.8)continue;const i=Math.floor(d-5.5),y=i<1?0:i>=ROWS?CA:rowY(i);if(y<.05)continue;sol(x,x+1.4,z,z+1.4,y,y-2);}
   /* a scattering of the people of Fullerton in the seats */
