@@ -7495,14 +7495,14 @@ function thrFace(S,dx,dz){const c=Math.cos(S.v.ry),sn=Math.sin(S.v.ry);P.yaw=Mat
 function thrStart(S,kind){THR.on=kind;THR.S=S;THR.k={};THR.hold=false;THR.ly=0;THR.lp=0;THR.ca=null;THR.cu=null;for(const k in keys)keys[k]=false;try{sfxBell();}catch(e){}
   if(kind==='coaster'){const C=S.co;C.ph='go';C.v=0;C.d=0;C.said={};C.tk=0;rideSay('THE REEL THRILLER · keep your arms, legs and opinions inside the car');}
   if(kind==='bump'){const Bp=S.bp;Bp.ph='go';Bp.t=75;Bp.hits=0;Bp.got=0;Bp.bonus=0;Bp.gold=1+((Math.random()*7)|0);const c=Bp.cars[0];c.x=Bp.cx;c.z=Bp.cz+Bp.hd-1;c.a=Math.PI;c.vx=c.vz=0;rideSay('BUMP CITY · seventy-five seconds, no insurance. Hit everyone');}
-  if(kind==='kart'){const K=S.kt;const pl=kartAt(K,K.i0-4.5/K.ds,1.4);Object.assign(K,{x:pl.x,y:pl.y,z:pl.z,a:pl.a,vx:0,vz:0,ix:Math.round(K.i0-4.5/K.ds+K.N)%K.N,wheel:0,ph:'count',t:3.4,tot:0,cp:0,lapd:null,pp:0,bst:0,kick:0,rmb:false,turbo:3,lc:0});kartNear(K,K);K.y=K.ty;K.kart.visible=true;THR.cy=null;
+  if(kind==='kart'){const K=S.kt;const pl=kartAt(K,K.i0-4.5/K.ds,1.4);Object.assign(K,{x:pl.x,y:pl.y,z:pl.z,a:pl.a,vx:0,vz:0,ix:Math.round(K.i0-4.5/K.ds+K.N)%K.N,wheel:0,ph:'count',t:3.4,tot:0,cp:0,lapd:null,pp:0,bst:0,kick:0,rmb:false,turbo:3,lc:0,lp:0});kartNear(K,K);K.y=K.ty;K.kart.visible=true;THR.cy=null;
     K.ghosts.forEach((g,i)=>{g.d=i<2?0:-4.5;g.l0=g.lane=g.o=i===0?-1.4:i===1?1.4:-1.4;g.v=0;g.fin=0;g.wob=0;g.sw=0;g.g.visible=true;const p=kartAt(K,K.i0+g.d/K.ds,g.o);g.x=p.x;g.y=p.y;g.z=p.z;g.a=p.a;g.ix=K.i0;g.g.position.set(p.x,p.y,p.z);g.g.rotation.set(0,p.a,0);});
-    rideSay('SPROCKET SPEEDWAY · one long lap, three levels, against The Kid, Leadfoot Lou and Flat-Out Fran. Mouse to steer, left click go, right click stop, double-click for a turbo');}
+    if(K.intro)rideSay(K.intro);else rideSay('SPROCKET SPEEDWAY · one long lap, three levels, against The Kid, Leadfoot Lou and Flat-Out Fran. Mouse to steer, left click go, right click stop, double-click for a turbo');}
   if(kind==='bowl'){const W=S.bw;W.rolls=[];W.f=0;W.b=0;bowlRack(S);W.ph='aim';W.st=0;W.aim=0;W.spin=0;W.pw=0;bowlBoard(S);rideSay('GUTTER PRESS LANES · ten frames. The pins have been warned');}}
 function thrExit(quiet){const S=THR.S,kind=THR.on;if(!kind)return;if(XR_K[kind]){xrExit(quiet);return;}THR.on=null;THR.quitT=performance.now();THR.endT=performance.now();thrHud(null);camera.up.set(0,1,0);thrFov();try{rbxTint('#000',0);}catch(e){}if(S&&S.bw)S.bw.cos=false;if(S&&S.bp){S.bp.goose.visible=false;}
   if(S){if(kind==='coaster'){const C=S.co;C.ph='idle';C.s=C.s0;C.v=0;thrPut(S,-15.5,-3.6,.05);thrFace(S,0,1);}
     if(kind==='bump'){S.bp.ph='idle';thrPut(S,S.bp.px,S.bp.pz+1.9,.05);thrFace(S,0,-1);}
-    if(kind==='kart'){const K=S.kt;K.ph='idle';K.kart.visible=false;K.ghosts.forEach(g=>g.g.visible=false);kartSnd(false,0,0,0);try{const F=K.flag;if(F&&F.arm&&F.arm.sh){F.arm.sh.rotation.set(-.2,0,0);F.fg.visible=true;F.fc.visible=false;}}catch(e){}thrPut(S,-43.5,6.2,.9);thrFace(S,-1,0);}
+    if(kind==='kart'){const K=S.kt;K.ph='idle';K.kart.visible=false;K.ghosts.forEach(g=>g.g.visible=false);kartSnd(false,0,0,0);try{const F=K.flag;if(F&&F.arm&&F.arm.sh){F.arm.sh.rotation.set(-.2,0,0);F.fg.visible=true;F.fc.visible=false;}}catch(e){}if(K.exit){thrPut(S,K.exit[0],K.exit[1],K.exit[2]);thrFace(S,K.exit[3],K.exit[4]);}else{thrPut(S,-43.5,6.2,.9);thrFace(S,-1,0);}}
     if(kind==='bowl'){const W=S.bw;W.ph='idle';W.line.visible=false;W.ball.visible=false;thrPut(S,46,0,.1);thrFace(S,1,0);}}
   if(!quiet)toast('Back on your feet · click to look around');}
 /* ---------- bowling ---------- */
@@ -7603,7 +7603,7 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
   {const F=K.flag;if(F&&F.arm&&F.arm.sh){const t=performance.now()/1000,AR=F.arm.sh;let sx=-.2,sz=0;if(K.ph==='count'){sx=-2.8+Math.sin(t*4)*.15;sz=Math.sin(t*2.5)*.15;}else if((K.ph==='race'&&K.tot<2.5)||K.ph==='done'){sx=-2.7+Math.sin(t*13)*.5;sz=Math.sin(t*8)*.45;}
     AR.rotation.x+=(sx-AR.rotation.x)*Math.min(1,dt*12);AR.rotation.z+=(sz-AR.rotation.z)*Math.min(1,dt*12);F.fg.visible=K.ph!=='done';F.fc.visible=K.ph==='done';}}
   const prog=o=>(((o.ix+(o.f||0)-K.i0)%K.N+K.N)%K.N)*K.ds;
-  if(K.ph==='count'){K.t-=dt;const n=Math.ceil(K.t);thrHud('<div class="big">'+(n>3?'READY':n>0?n:'GO')+'</div><div class="k">MOVE THE MOUSE to steer · LEFT CLICK gas · RIGHT CLICK brake · DOUBLE-CLICK for a turbo (three) · one long lap · X or ESC to pull in</div>');if(n!==K.cn){K.cn=n;try{n>0?sfxTick():sfxBell();}catch(e){}}
+  if(K.ph==='count'){K.t-=dt;const n=Math.ceil(K.t);thrHud('<div class="big">'+(n>3?'READY':n>0?n:'GO')+'</div><div class="k">MOVE THE MOUSE to steer · LEFT CLICK gas · RIGHT CLICK brake · DOUBLE-CLICK for a turbo (three) · '+(K.laps>1?K.laps+' laps':'one long lap')+' · X or ESC to pull in</div>');if(n!==K.cn){K.cn=n;try{n>0?sfxTick():sfxBell();}catch(e){}}
     kartSnd(true,0,(THR.hold||k.KeyW)?1:0,0);if(K.t<=0){K.ph='race';K.tot=0;K.cp=0;}}
   else if(K.ph==='race'||K.ph==='done'){const race=K.ph==='race';K.tot+=race?dt:0;
     let gas=race&&(THR.hold||k.KeyW||k.ArrowUp)?1:0,brk=race?((K.rmb||k.KeyS||k.ArrowDown)?1:0):.5;const ks=((k.KeyA||k.ArrowLeft)?1:0)-((k.KeyD||k.ArrowRight)?1:0);
@@ -7623,14 +7623,14 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
     for(const pi of K.pads){const d=Math.abs(((K.ix-pi+K.N*1.5)%K.N)-K.N/2);if(d<=1&&Math.abs(off)<2.4&&K.bst<=0){K.bst=1.4;try{sfxWhoosh();}catch(e){}if(race)rideSay(R0(['BOOST!','BOOST! Somewhere a safety inspector has woken up','BOOST! The kart did not know it could do that']));}}
     /* the runners: each holds a lane, brakes for what the corner allows, and has a go round the slow */
     const pd=prog(K),me={d:K.lapd!=null?K.lapd:pd};
-    A.forEach((g,i)=>{if(!race&&g.fin){g.v*=Math.exp(-1.5*dt);}else{let vt=Math.min(g.vm,K.VC[Math.floor(g.ix)%K.N]*(.95+i*.03));const gap=g.d-pd;if(race){if(gap>35)vt*=.95;else if(gap<-35)vt*=1.04;}
+    A.forEach((g,i)=>{if(!race&&g.fin){g.v*=Math.exp(-1.5*dt);}else{let vt=Math.min(g.vm,K.VC[Math.floor(g.ix)%K.N]*(.95+i*.03));const gap=g.d-pd-(K.lp||0)*K.L;if(race){if(gap>35)vt*=.95;else if(gap<-35)vt*=1.04;}
         g.v+=clamp(vt-g.v,-13*dt,6.2*dt);}
       g.wob=(g.wob||0)*Math.exp(-3*dt);g.d+=g.v*dt;
-      let blocked=false;for(const h of [...A.filter(q=>q!==g),{d:pd,o:off,v:vf}]){const dd=h.d-g.d;if(dd>0&&dd<6&&Math.abs(h.o-g.o)<1.5&&h.v<g.v+.5){blocked=true;break;}}
+      let blocked=false;for(const h of [...A.filter(q=>q!==g),{d:pd+(K.lp||0)*K.L,o:off,v:vf}]){const dd=h.d-g.d;if(dd>0&&dd<6&&Math.abs(h.o-g.o)<1.5&&h.v<g.v+.5){blocked=true;break;}}
       if(blocked&&!g.sw){g.lane=g.o>0?-1.4:1.4;g.sw=2.5;}g.sw=Math.max(0,(g.sw||0)-dt);if(!g.sw&&g.lane!==g.l0&&Math.random()<dt*.3)g.lane=g.l0;
       g.o+=clamp((g.lane??g.l0)-g.o,-1.6*dt,1.6*dt);g.o=clamp(g.o,-K.W+.7,K.W-.7);
       const s=K.i0+g.d/K.ds;g.ix=((s%K.N)+K.N)%K.N;const p=kartAt(K,s,g.o);g.x=p.x;g.y=p.y;g.z=p.z;g.a=p.a+Math.sin(performance.now()/90)*g.wob;g.g.position.set(g.x,g.y,g.z);g.g.rotation.set(0,g.a,0);g.g.rotateZ(Math.atan(p.bk));
-      if(race&&!g.fin&&g.d>=K.L){g.fin=K.tot;}});
+      if(race&&!g.fin&&g.d>=K.L*(K.laps||1)){g.fin=K.tot;}});
     /* bumping: the runners take most of it, you take a little */
     const all=[{p:1,x:K.x,y:K.y,z:K.z},...A.map(g=>({g,x:g.x,y:g.y,z:g.z}))];
     for(let a=0;a<all.length;a++)for(let b=a+1;b<all.length;b++){const u=all[a],w=all[b],dx=w.x-u.x,dz=w.z-u.z,d=Math.hypot(dx,dz);if(d>1.55||d<1e-3||Math.abs(u.y-w.y)>1.2)continue;const nx=dx/d,nz=dz/d,ov=1.55-d;
@@ -7643,13 +7643,13 @@ function kartTick(S,dt){const K=S.kt,k=THR.k;dt=Math.min(dt,.05);const A=K.ghost
     {const o3=kartNear(K,K),lm=K.W-.6;if(Math.abs(o3)>lm){const t=K.T[K.ix],nx=t[1]*Math.sign(o3),nz=-t[0]*Math.sign(o3),ex=Math.abs(o3)-lm;K.x-=nx*ex;K.z-=nz*ex;const vn=K.vx*nx+K.vz*nz;if(vn>0){K.vx-=nx*vn*1.45;K.vz-=nz*vn*1.45;}kartNear(K,K);}K.y=K.ty;}
     for(const g of A){g.o=clamp(g.o,-K.W+.7,K.W-.7);const p=kartAt(K,K.i0+g.d/K.ds,g.o);g.x=p.x;g.y=p.y;g.z=p.z;g.g.position.set(g.x,g.y,g.z);}
     /* the lap: three checkpoints and the line */
-    const pr=pd/K.L;if(race){if(K.cp===0&&pr>.3&&pr<.5)K.cp=1;else if(K.cp===1&&pr>.6&&pr<.9)K.cp=2;else if(K.cp===2&&pr<.1){K.ph='done';K.t=6;K.lapd=K.L;const ahead=A.filter(g=>g.fin&&g.fin<K.tot).length,pl=1+ahead;K.pl=pl;
-        if(!K.best||K.tot<K.best){K.best=K.tot;try{localStorage.setItem('wf_kart2',String(K.tot));}catch(e){}}const purse=pl===1?60:pl===2?20:0;if(purse){GAME.money+=purse;try{sfxTill();}catch(e){}}
-        rideSay(pl===1?"FIRST! Flat-Out Fran demands a recount. $60 purse":pl===2?'Second. Fran sends her regards, from ahead. $20':pl===3?'Third. You beat The Kid. He is nine':'Fourth of four. The Kid is doing a little dance');try{leisEvent('kart');thrSlam(S,'kart');}catch(e){}}}
-    const myD=K.ph==='done'?K.L+1:pd+(K.cp===2&&pr<.1?K.L:0),pos=1+A.filter(g=>(g.fin&&K.ph==='race')||g.d>myD).length;
+    const pr=pd/K.L;if(race){if(K.cp===0&&pr>.3&&pr<.5)K.cp=1;else if(K.cp===1&&pr>.6&&pr<.9)K.cp=2;else if(K.cp===2&&pr<.1&&(K.lp=(K.lp||0)+1)<(K.laps||1)){K.cp=0;try{sfxBell();}catch(e){}rideSay(K.laps-K.lp===1?'FINAL LAP':'Lap '+(K.lp+1)+' of '+K.laps);}else if(K.cp===2&&pr<.1){K.ph='done';K.t=6;K.lapd=K.L;const ahead=A.filter(g=>g.fin&&g.fin<K.tot).length,pl=1+ahead;K.pl=pl;
+        if(!K.best||K.tot<K.best){K.best=K.tot;try{localStorage.setItem(K.bkey||'wf_kart2',String(K.tot));}catch(e){}}const purse=pl===1?60:pl===2?20:0;if(purse){GAME.money+=purse;try{sfxTill();}catch(e){}}
+        rideSay(K.finSay?K.finSay(pl):pl===1?"FIRST! Flat-Out Fran demands a recount. $60 purse":pl===2?'Second. Fran sends her regards, from ahead. $20':pl===3?'Third. You beat The Kid. He is nine':'Fourth of four. The Kid is doing a little dance');try{leisEvent('kart');thrSlam(S,'kart');}catch(e){}}}
+    const myD=K.ph==='done'?K.L*(K.laps||1)+1:pd+(K.lp||0)*K.L+(K.cp===2&&pr<.1?K.L:0),pos=1+A.filter(g=>(g.fin&&K.ph==='race')||g.d>myD).length;
     if(race){K.pt=(K.pt||0)-dt;if(K.pp&&pos!==K.pp&&K.tot>3&&K.pt<=0){K.pt=2.5;rideSay(pos<K.pp?R0(['Up to P'+pos+'. Check your mirrors. Forever','P'+pos+'. They will remember this']):R0(['Down to P'+pos+'. Somebody did not signal','P'+pos+'. That was not a friendly wave']));}K.pp=pos;
-      thrHud('<div>P<b>'+pos+'</b>/4 · <b>'+fmt(K.tot)+'</b> · '+Math.round(pr*100)+'% · '+Math.round(Math.abs(vf)*3.6)+' km/h · TURBO '+('⚡'.repeat(K.turbo||0)||'—')+(K.best?' · BEST '+fmt(K.best):'')+'</div><div class="k">MOUSE steers · LEFT gas · RIGHT brake · DOUBLE-CLICK turbo · '+A.map(g=>g.nm.replace(/'/g,'')+(g.fin?' ✓':'')).join(' · ')+' · X or ESC to pull in</div>');}
-    else{K.t-=dt;thrHud('<div class="big">P'+K.pl+' · '+fmt(K.tot)+'</div><div class="k">BEST '+fmt(K.best)+' · one lap, '+Math.round(K.L)+' m of orange plastic</div>');if(K.t<=0){kartSnd(false,0,0,0);thrExit(true);rideSay('Kart returned, mostly as issued');return;}}
+      thrHud('<div>P<b>'+pos+'</b>/4 · <b>'+fmt(K.tot)+'</b> · '+(K.laps>1?'LAP <b>'+Math.min(K.laps,(K.lp||0)+1)+'</b>/'+K.laps+' · ':Math.round(pr*100)+'% · ')+Math.round(Math.abs(vf)*3.6)+' km/h · TURBO '+('⚡'.repeat(K.turbo||0)||'—')+(K.best?' · BEST '+fmt(K.best):'')+'</div><div class="k">MOUSE steers · LEFT gas · RIGHT brake · DOUBLE-CLICK turbo · '+A.map(g=>g.nm.replace(/'/g,'')+(g.fin?' ✓':'')).join(' · ')+' · X or ESC to pull in</div>');}
+    else{K.t-=dt;thrHud('<div class="big">P'+K.pl+' · '+fmt(K.tot)+'</div><div class="k">BEST '+fmt(K.best)+' · '+(K.doneTx||'one lap, '+Math.round(K.L)+' m of orange plastic')+'</div>');if(K.t<=0){kartSnd(false,0,0,0);thrExit(true);rideSay('Kart returned, mostly as issued');return;}}
     kartSnd(true,vf,gas,K.slip);}
   K.kart.position.set(K.x,K.y,K.z);K.kart.rotation.set(0,K.a,0);{const bk=K.BK[K.ix]||0;K.kart.rotateZ(Math.atan(bk));}const w=ffW(S.v,K.x,K.z);P.x=w[0];P.z=w[1];P.y=S.v.g+K.y+.3;P.vy=0;}
 addEventListener('mousedown',e=>{if(THR.on==='kart'&&THR.S&&e.button===2){THR.S.kt.rmb=true;e.preventDefault();}
@@ -21445,7 +21445,8 @@ const PLACE_KINDS=[
  ['The Hot-Dog Hologram',()=>{const B=bvInfo();return B&&B.holo?[{x:B.holo.x,z:B.holo.z-20,lx:B.holo.x,lz:B.holo.z,name:'Frankfurt · The Hot-Dog Hologram'}]:[];}],
  ['Float-in',()=>floatList(P.x,P.z,Math.min(20000,PLR)).map(v=>{const c=Math.cos(v.ry),s2=Math.sin(v.ry),lz=v.zs+8;return {x:v.x+lz*s2,z:v.z+lz*c,lx:v.x,lz:v.z,name:v.name};})],
  ['Bun Voyage',()=>hdList(P.x,P.z,Math.min(9000,PLR)).filter(st=>!st.sky).map(st=>({x:st.x+st.rx*14,z:st.z+st.rz*14,lx:st.x,lz:st.z,name:'Bun Voyage'}))],
- ['Fishing pier',()=>pierFind(P.x,P.z,Math.min(4000,PLR))],
+ ['Lake kart raceway',()=>lktFind(P.x,P.z,Math.min(9000,PLR))],
+  ['Fishing pier',()=>pierFind(P.x,P.z,Math.min(4000,PLR))],
   ['Cat airport',()=>aptPlaces()],
   ['Buckyrama',()=>bkyPlaces()],
   ['Gas station',()=>gasList(P.x,P.z,Math.min(6000,PLR)).map(st=>({x:st.x,z:st.z,name:gasName(st)}))],
@@ -23594,7 +23595,7 @@ function findPlace(q){q=(q||'').trim().toLowerCase();if(!q)return null;let hit=n
   const tryN=(name,x,z,extra)=>{const n=name.toLowerCase(),k=score(n);if(k<0)return;const sc=k*1000+n.length+extra;if(sc<hs){hs=sc;hit=[x,z,name];}};
   for(const t of theaterList(P.x,P.z,9000)){tryN(t.name+' '+t.city,t.fx,t.fz,0);tryN(t.name,t.fx,t.fz,50);}
   for(const x of exchList(P.x,P.z,9000)){tryN(x.name,x.x,x.z,0);tryN(x.name.replace(' Film Exchange',''),x.x,x.z,0);}
-  try{for(const v of bkyPlaces()){tryN('Buckyrama dome cinema',v.x,v.z,0);}}catch(e){}try{for(const v of aptPlaces()){tryN('Kittyhawk International airport',v.x,v.z,0);tryN('cat airport',v.x,v.z,10);}}catch(e){}try{for(const v of pierFind(P.x,P.z,4000))tryN(v.name,v.x,v.z,80+Math.hypot(v.x-P.x,v.z-P.z)/100);}catch(e){}
+  try{for(const v of bkyPlaces()){tryN('Buckyrama dome cinema',v.x,v.z,0);}}catch(e){}try{for(const v of aptPlaces()){tryN('Kittyhawk International airport',v.x,v.z,0);tryN('cat airport',v.x,v.z,10);}}catch(e){}try{for(const v of pierFind(P.x,P.z,4000))tryN(v.name,v.x,v.z,80+Math.hypot(v.x-P.x,v.z-P.z)/100);}catch(e){}try{for(const v of lktFind(P.x,P.z,6000))tryN(v.name,v.x,v.z,80+Math.hypot(v.x-P.x,v.z-P.z)/100);}catch(e){}
   for(const st of driveInList(P.x,P.z,6000))tryN(diName(st.key),st.x,st.z,100+Math.hypot(st.x-P.x,st.z-P.z)/100);
   for(const c of catTownList(P.x,P.z,12000))tryN(c.name+' (cat town)',c.x,c.z,60+Math.hypot(c.x-P.x,c.z-P.z)/100);
   for(const c of robotTownList(P.x,P.z,12000))tryN(c.name+' (robot town)',c.x,c.z,60+Math.hypot(c.x-P.x,c.z-P.z)/100);
@@ -23679,7 +23680,7 @@ const MS_KW={'Soda Falls':'soda falls waterfall niagara lake bottling plant work
  'Gas station':'fuel gas petrol filling','Amusement park':'arcade rides funfair fair','Pyramid':'egypt splash d-nile ride','Ghost town & gold mine':'western mine gold cowboy',
  'Cat town':'cats kittens','Catravaganza':'cats circus big top monorail','Robot town':'robots','Bot Bash':'robots arena fight','Moonbase':'space moon rocket atomic',
  "The Projectionist's Maze":'maze projectionist','Comedy club':'guffaws comedy stand-up standup jokes comics laughs club','Fountainhead':'mall shops shopping underground wheel fountain',
- 'The Bearing Works':'factory ball bearings','Roller coaster':'coaster rides funland thrill','Bumper cars':'dodgems funland','Go-kart track':'karts racing funland','Bowling alley':'bowling lanes funland',
+ 'The Bearing Works':'factory ball bearings','Roller coaster':'coaster rides funland thrill','Bumper cars':'dodgems funland','Go-kart track':'karts racing funland','Lake kart raceway':'karts racing slot car big table lake','Bowling alley':'bowling lanes funland',
  'Robot car wash':'car wash suds','Factory outlet tour':'outlet shopping factory tour','Film studio':'studio backlot wanderfield pictures','The 10th Wonder of the World':'hot dog works factory wonder',
  'Putt-putt':'mini golf minigolf putt golf','Whackier golf':'mini golf crazy golf whacky wacky tubes loops','Wacky golf':'mini golf crazy golf whacky pirate'};
 const MS_IC={'Movie palace':'🎬','Drive-in':'🚘','Film exchange':'🎞️','Frankfurt · Bun Voyage HQ':'🌭','The Grand Bun Voyage':'🌭','Print Runners HQ':'📦','Frank Farms':'🌭','The Hot-Dog Hologram':'🌭',
@@ -23870,6 +23871,7 @@ function pierSite0(ci,cj){const C=500;
     for(let s=5;s<=L+4&&ok;s+=3)for(const o of [-6,0,6]){const px=ex+ux*s+uz*o,pz=ez+uz*s-ux*o;sample(px,pz);if(!(S_h<WATER-.6)||S_rv>.3){ok=false;break;}}
     if(!ok)continue;sample(ex,ez);if(T_d<4)continue;/* not straight off a road */
     try{if(floatList(ex+ux*L/2,ez+uz*L/2,L/2+120).length)continue;}catch(e){}
+    try{if(arcList(ex,ez,900).some(A=>{const v=lktSite(A);return v&&Math.hypot(v.x-(ex+ux*L/2),v.z-(ez+uz*L/2))<L/2+90;}))continue;}catch(e){}/* the lake raceway has first call on the water */
     return {x:ex,z:ez,ux,uz,L,g,key:ci+':'+cj,name:PIER_N[Math.floor(hash2(ci*3+7,cj*11)*PIER_N.length)]};}return null;}
 function pierBuild(S){const G=new THREE.Group(),src='pier'+S.key,Mg=prqMerger(),ry=Math.atan2(-S.uz,S.ux);G.position.set(S.x,0,S.z);G.rotation.y=ry;scene.add(G);
   let sd0=0;for(const ch of S.key)sd0=(sd0*31+ch.charCodeAt(0))|0;const rnd=()=>{sd0=(sd0+0x6D2B79F5)|0;let t=Math.imul(sd0^sd0>>>15,1|sd0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
@@ -24419,9 +24421,127 @@ function bkyTick(){if(!started)return;const F=FUL.site;if(!F)return;const [wx,wz
   bkyMusic(house);
   if(inside&&!BKY.said){BKY.said=1;const N=bkyNow();rideSay('BUCKYRAMA · '+N.a.t+' is on the big curved screen. Up the ramps or the middle stairs to your seat. Popcorn on the left.');}else if(!inside&&r>30)BKY.said=0;}
 
+/* ---------- BIG TABLE RACEWAY: behind the pavilion arcades, out on the lake, a 1960s slot-car layout blown up to go-kart size.
+   A huge green table on pilings, a model village in the infields, four-lane grey track with silver rails, a figure eight with an overpass
+   and a raised, fenced hairpin on white trestles. Three laps against three regulars, on the Sprocket Speedway kart engine. ---------- */
+const LKT_CL=[[0,4.6,0],[2.13,4.6,-2.13],[4.27,4.6,-4.27],[6.4,4.56,-6.4],[8.54,4.44,-8.54],[10.67,4.25,-10.67],[12.97,4.0,-12.79],[15.99,3.67,-14.25],[19.32,3.3,-14.62],[22.32,2.94,-14.62],[25.32,2.56,-14.62],[28.32,2.18,-14.62],[31.32,1.8,-14.62],[34.35,1.42,-14.2],[37.22,1.07,-13.15],[39.81,0.75,-11.53],[42.01,0.48,-9.41],[43.72,0.26,-6.87],[44.87,0.1,-4.04],[45.4,0.01,-1.03],[45.29,0.0,2.03],[44.55,0.0,5.0],[43.21,0.0,7.74],[41.33,0.0,10.15],[38.99,0.0,12.12],[36.29,0.0,13.55],[33.35,0.0,14.4],[30.3,0.0,14.61],[27.3,0.0,14.61],[24.3,0.0,14.61],[21.3,0.0,14.61],[18.3,0.0,14.61],[15.03,0.0,13.86],[12.19,0.0,12.08],[9.98,0.0,9.86],[7.84,0.0,7.73],[5.71,0.0,5.6],[3.58,0.0,3.46],[1.44,0.0,1.33],[-0.69,0,-0.81],[-2.83,0,-2.94],[-4.96,0,-5.07],[-7.09,0.01,-7.21],[-9.23,0.11,-9.34],[-11.36,0.32,-11.47],[-13.66,0.62,-13.6],[-16.68,1.0,-15.05],[-20.01,1.43,-15.43],[-23.13,1.83,-15.18],[-26.19,2.21,-14.22],[-28.94,2.55,-12.59],[-31.81,2.81,-11.17],[-34.93,2.97,-10.45],[-38.08,3.0,-10.26],[-40.99,3.0,-9.38],[-43.52,3.0,-7.69],[-45.45,3.0,-5.34],[-46.61,3.0,-2.53],[-46.91,3.0,0.5],[-46.32,3.0,3.48],[-44.88,3.0,6.17],[-42.73,3.0,8.32],[-40.05,3.0,9.75],[-37.06,3.0,10.35],[-33.92,3.02,10.59],[-30.87,3.12,11.55],[-28.12,3.28,13.19],[-25.25,3.49,14.6],[-22.13,3.72,15.33],[-18.99,3.95,15.41],[-15.73,4.19,14.66],[-12.89,4.39,12.88],[-10.67,4.53,10.66],[-8.54,4.59,8.53],[-6.4,4.6,6.4],[-4.27,4.6,4.26],[-2.14,4.6,2.13]];/* x, height, z: a figure eight, the high branch crossing the low one at the origin; +z is the shore */
+const LKT={sites:new Map(),built:new Map(),t:0,lt:0};
+const LKT_W=3.2,LKT_TX=52,LKT_TZ=24,LKT_RIM=3;/* track half-width; the table's half size; the walkway round it */
+function lktSite(A){if(!A)return null;if(LKT.sites.has(A.key))return LKT.sites.get(A.key);let v=null;try{v=lktSite0(A);}catch(e){v=null;}LKT.sites.set(A.key,v);return v;}
+function lktSite0(A){const wet=(x,z)=>{sample(x,z);return S_h<WATER-.25&&S_rv<.3&&T_d>10;},HX=LKT_TX+LKT_RIM+2,HZ=LKT_TZ+LKT_RIM+2;
+  for(const ox of [0,-18,18,-36,36,-56,56,-76,76]){/* where the water starts, straight out behind the pavilion at this offset */
+    let w0=0;for(let d=14;d<160;d+=2){const [x,z]=ffW(A,ox,-d);sample(x,z);if(S_h<WATER-.3){w0=d;break;}}if(!w0)continue;
+    for(const ex of [6,12,20,30,42]){const oz=-(w0+HZ+ex),F={x:0,z:0,ry:A.ry};[F.x,F.z]=ffW(A,ox,oz);let ok=true;
+      for(let tx=-HX;tx<=HX&&ok;tx+=8)for(let tz=-HZ;tz<=HZ;tz+=6.5){const [x,z]=ffW(F,tx,tz);if(!wet(x,z)){ok=false;break;}}if(!ok)continue;
+      /* the boardwalk to the beach, from the walkway by the start */
+      const bx=24;let bl=0;for(let d=0;d<60;d+=1.5){const [x,z]=ffW(F,bx,LKT_TZ+LKT_RIM+d);sample(x,z);if(S_h>WATER+.35){bl=d;break;}}if(!bl||bl<4)continue;
+      const [sx,sz]=ffW(F,bx,LKT_TZ+LKT_RIM+bl+2);sample(sx,sz);const gs=S_h;if(gs>WATER+3)continue;
+      try{if(floatList(F.x,F.z,260).length)continue;}catch(e){}try{if(typeof aptInFoot==='function'&&aptInFoot(F.x,F.z,120))continue;}catch(e){}
+      return {x:F.x,z:F.z,ry:A.ry,g:WATER+1.4,bx,bl,gs,key:'lkt'+A.key,park:A.name};}}
+  return null;}
+function lktBuild(v){const G=new THREE.Group(),src=v.key,Mg=prqMerger(),B=Mg.box,C=Mg.cyl;G.position.set(v.x,v.g,v.z);G.rotation.y=v.ry;scene.add(G);
+  let sd0=0;for(const ch of v.key)sd0=(sd0*31+ch.charCodeAt(0))|0;const rnd=()=>{sd0=(sd0+0x6D2B79F5)|0;let t=Math.imul(sd0^sd0>>>15,1|sd0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sol=(x0,x1,z0,z1,top,bot,curb)=>{const a=ffW(v,x0,z0),b=ffW(v,x1,z1),o={x0:Math.min(a[0],b[0]),x1:Math.max(a[0],b[0]),z0:Math.min(a[1],b[1]),z1:Math.max(a[1],b[1]),top:v.g+top,src};if(bot!==undefined)o.bot=v.g+bot;if(curb)o.curb=1;bigSolid(o);};
+  const plane=(w,h,mat,x,y,z,ry=0)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;G.add(m);return m;};
+  const W=LKT_W,TX=LKT_TX,TZ=LKT_TZ,RM=LKT_RIM,DEP=-(v.g-WATER)-2.5;
+  const FELT=0x557d40,FELTD=0x47693a,APR=0x5a3c26,PLK=0x9a7a55,PLKD=0x84664a,WH=0xeceae2,TRK=0x5a5d63,SLOT=0x17181b,RAIL=0xcdd2d9,LIP=0x9a9ea6,LIPD=0x6e7178,RED=0xb8301f,YEL=0xf2c21b,DK=0x23262a;
+  /* ---- the table: green felt on a deep wooden apron, the walkway round it, pilings into the lake ---- */
+  B(TX*2,.06,TZ*2,0,-.06,0,FELT);for(let q=0;q<14;q++){const x=-TX+4+rnd()*(TX*2-8),z=-TZ+4+rnd()*(TZ*2-8);B(6+rnd()*10,.004,4+rnd()*8,x,0,z,FELTD,rnd()*3);}
+  for(const [w,d,x,z] of [[TX*2+.6,.3,0,TZ+.15],[TX*2+.6,.3,0,-TZ-.15],[.3,TZ*2,TX+.15,0],[.3,TZ*2,-TX-.15,0]])B(w,1.2,d,x,-1.15,z,APR);
+  for(const [w,d,x,z] of [[TX*2+RM*2,RM,0,TZ+RM/2],[TX*2+RM*2,RM,0,-TZ-RM/2],[RM,TZ*2,TX+RM/2,0],[RM,TZ*2,-TX-RM/2,0]]){B(w,.14,d,x,-.14,z,PLK);}
+  for(let k=-TX-RM+.5;k<TX+RM;k+=1)for(const z of [TZ+RM/2,-TZ-RM/2])B(.04,.01,RM,k,0,z,PLKD);for(let k=-TZ+.5;k<TZ;k+=1)for(const x of [TX+RM/2,-TX-RM/2])B(RM,.01,.04,x,0,k,PLKD);
+  sol(-TX-RM,TX+RM,-TZ-RM,TZ+RM,0,-1.3);
+  for(let x=-TX-RM+1;x<=TX+RM-1;x+=6)for(let z=-TZ-RM+1;z<=TZ+RM-1;z+=6){if(Math.abs(x)<TX-1&&Math.abs(z)<TZ-1&&(Math.abs(x)%18>3||Math.abs(z)%18>3))continue;C(.22,-1.2-DEP,x,DEP,z,0x4a3a2a);}
+  /* the outer rail, open where the boardwalk comes in */
+  {const rail=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),ry=Math.atan2(x1-x0,z1-z0),n=Math.max(1,Math.round(L/1.6));for(let k=0;k<=n;k++)B(.1,1.05,.1,x0+(x1-x0)*k/n,0,z0+(z1-z0)*k/n,WH);
+      for(const y of [1.02,.55])Mg.put('b',.07,.07,L,(x0+x1)/2,y,(z0+z1)/2,WH,ry);sol(Math.min(x0,x1)-.06,Math.max(x0,x1)+.06,Math.min(z0,z1)-.06,Math.max(z0,z1)+.06,1.05);};
+    const X=TX+RM-.1,Z=TZ+RM-.1,b0=v.bx-1.6,b1=v.bx+1.6;rail(-X,-Z,X,-Z);rail(-X,-Z,-X,Z);rail(X,-Z,X,Z);rail(-X,Z,b0,Z);rail(b1,Z,X,Z);
+    /* the boardwalk to the beach */
+    const L=v.bl+3,gE=v.gs-v.g,ry=0;for(let k=0;k<L;k+=.5){const f=k/L,y=gE*f;B(3.2,.08,.46,v.bx,y-.08,TZ+RM+k+.25,(k*2)%2?PLK:PLKD);if(k%4<.5)for(const sx of [-1.7,1.7])C(.14,y-DEP+.2,v.bx+sx,DEP,TZ+RM+k,0x4a3a2a);}
+    for(const sx of [-1,1]){const x=v.bx+sx*1.65;for(let k=0;k<=L;k+=1.6){const y=gE*k/L;B(.08,1,.08,x,y,TZ+RM+k,WH);}Mg.put('b',.06,.06,Math.hypot(L,gE),x,1+gE/2,TZ+RM+L/2,WH,0,-Math.atan2(gE,L));
+      sol(x-.06,x+.06,TZ+RM,TZ+RM+L,Math.max(1,gE+1));}
+    for(let k=0;k<L;k+=2){const y=gE*(k+1)/L;sol(v.bx-1.6,v.bx+1.6,TZ+RM+k,TZ+RM+k+2,Math.max(y,0),Math.min(y,0)-1.2);}
+    sol(v.bx-1.7,v.bx+1.7,TZ+RM+L-.3,TZ+RM+L+.3,gE+.5,gE-.6,true);/* no cars */
+    /* the gate at the beach end */
+    const gz=TZ+RM+L-1;for(const sx of [-1,1]){B(.4,5.6,.4,v.bx+sx*2.1,gE,gz,RED);sol(v.bx+sx*2.1-.2,v.bx+sx*2.1+.2,gz-.2,gz+.2,gE+5.6);}B(5.2,1.5,.5,v.bx,gE+4.4,gz,DK);
+    for(const [zz,r] of [[gz+.26,0],[gz-.26,Math.PI]])plane(5,1.3,prqSign(['BIG TABLE RACEWAY','GO-KARTS · THREE LAPS · OUT ON THE LAKE'],512,134,'#15171b','#f2efe6',{edge:'#b8301f'}),v.bx,gE+5.15,zz,r);}
+  /* ---- the track: one swept strip. Grey deck, four lanes, a slot down each with silver braid either side, low lips ---- */
+  const cv=new THREE.CatmullRomCurve3(LKT_CL.map(p=>new THREE.Vector3(p[0],p[1],p[2])),true,'centripetal'),L=cv.getLength(),N=Math.round(L/.8),P=cv.getSpacedPoints(N).slice(0,N),ds=L/N;
+  const T=P.map((p,i)=>{const b=P[(i+1)%N],dx=b.x-p.x,dz=b.z-p.z,h=Math.hypot(dx,dz)||1;return [dx/h,dz/h];}),SL=P.map((p,i)=>Math.hypot(P[(i+1)%N].x-p.x,P[(i+1)%N].z-p.z)||.01);
+  let BK=[];for(let i=0;i<N;i++){const a=T[(i+N-4)%N],b=T[(i+4)%N];let d=Math.atan2(b[0],b[1])-Math.atan2(a[0],a[1]);d=Math.atan2(Math.sin(d),Math.cos(d));BK.push(clamp(-d*1.6,-.3,.3));}
+  for(let q=0;q<10;q++){const b2=BK.slice();for(let i=0;i<N;i++)BK[i]=(b2[(i+N-1)%N]+2*b2[i]+b2[(i+1)%N])/4;}
+  for(let i=0;i<N;i++)if(P[i].y<1.5)P[i].y=Math.max(P[i].y,Math.abs(BK[i])*(W+.3)*(1-P[i].y/1.5)+P[i].y);
+  const VC=[];for(let i=0;i<N;i++){const a=T[(i+N-3)%N],b=T[(i+3)%N];let d=Math.atan2(b[0],b[1])-Math.atan2(a[0],a[1]);d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));VC.push(d>1e-3?Math.sqrt(8.2*(6*ds/d)):40);}
+  for(let r=0;r<3;r++)for(let i=N-1;i>=0;i--){const n=(i+1)%N;VC[i]=Math.min(VC[i],Math.sqrt(VC[n]*VC[n]+2*8*ds));}
+  {const prof=[[-W-.2,-.32,LIPD],[-W-.2,.2,LIP],[-W,.2,LIP],[-W,0,TRK]];for(const c of [-2.4,-.8,.8,2.4])prof.push([c-.12,0,RAIL],[c-.035,0,SLOT],[c+.035,0,RAIL],[c+.12,0,TRK]);prof.push([W,0,LIP],[W,.2,LIP],[W+.2,.2,LIPD],[W+.2,-.32,0x9a9da4],[-W-.2,-.32,0]);
+    const pos=[],col=[],at=(i,o,h)=>{const p=P[i],t=T[i];return [p.x+t[1]*o,p.y+.08+o*BK[i]+h,p.z-t[0]*o];};
+    for(let i=0;i<N;i++){const j=(i+1)%N,sh=(i%12<6)?1:.95;for(let e=0;e<prof.length-1;e++){const [o0,h0,c0]=prof[e],[o1,h1]=prof[e+1],a=at(i,o0,h0),b=at(i,o1,h1),c=at(j,o1,h1),d=at(j,o0,h0),cc=new THREE.Color(c0),k=c0===TRK?sh:1;
+        for(const q of [a,b,c,a,c,d]){pos.push(q[0],q[1],q[2]);col.push(cc.r*k,cc.g*k,cc.b*k);}}}
+    const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));tg.computeVertexNormals();
+    const tm=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));tm.frustumCulled=false;G.add(tm);}
+  /* white trestles under the raised runs (wherever nothing passes beneath), a white picket guard along both edges up there */
+  const below=(i)=>{const p=P[i];for(let j=0;j<N;j+=2){const sep=Math.min(Math.abs(i-j),N-Math.abs(i-j));if(sep<20)continue;const q=P[j];if(q.y<p.y-1&&Math.hypot(q.x-p.x,q.z-p.z)<W+1.8)return true;}return false;};
+  for(let i=0;i<N;i+=6){const p=P[i];if(p.y<.8||below(i))continue;const t=T[i],ry=Math.atan2(t[0],t[1]),top=p.y-.3;for(const sd of [-1,1]){const x=p.x+t[1]*sd*(W-.5),z=p.z-t[0]*sd*(W-.5),y=top+sd*(W-.5)*BK[i];B(.24,y,.24,x,0,z,WH,ry);}
+    Mg.put('b',W*2-.4,.28,.36,p.x,top-.14,p.z,WH,ry,0,Math.atan(BK[i]));if(p.y>2.2)Mg.put('b',.08,Math.hypot(W*2-1,p.y-.6),.08,p.x,(p.y-.3)/2,p.z,WH,ry,0,Math.atan2(W*2-1,p.y-.6)*(i%12?1:-1));}
+  for(let i=0;i<N;i++){const p=P[i];if(p.y<1.1)continue;const t=T[i],ry=Math.atan2(t[0],t[1]);for(const sd of [-1,1]){const o=sd*(W+.1),x=p.x+t[1]*o,z=p.z-t[0]*o,y=p.y+.08+o*BK[i]+.2;if(i%2===0)Mg.put('b',.07,.75,.07,x,y+.37,z,WH,ry);Mg.put('b',.05,.06,SL[i]+.05,x+t[0]*SL[i]/2,y+.72,z+t[1]*SL[i]/2,WH,ry);}}
+  /* start and finish on the shore straight */
+  let i0=0;{let bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(P[i].x-21,P[i].z-14.6)+P[i].y*4;if(d<bd){bd=d;i0=i;}}}
+  const p0=P[i0],t0=T[i0],sn=(-t0[0]>0?-1:1),nx=t0[1]*sn,nz=-t0[0]*sn;/* the shore-side normal */
+  {const ry=Math.atan2(t0[0],t0[1]);for(let q=0;q<13;q++)for(let r=0;r<2;r++){const o=-W+.25+q*.5,a=(r-.5)*.5;Mg.put('b',.5,.016,.5,p0.x+t0[1]*o+t0[0]*a,p0.y+.1+o*BK[i0],p0.z-t0[0]*o+t0[1]*a,(q+r)%2?WH:DK,ry);}
+    for(const sd of [-1,1])B(.4,5.4,.4,p0.x+t0[1]*sd*(W+.8),0,p0.z-t0[0]*sd*(W+.8),WH);Mg.put('b',W*2+2.2,1,.4,p0.x,5.6,p0.z,DK,ry);
+    for(const [r2,sg] of [[ry,1],[ry+Math.PI,-1]])plane(W*2+1.8,.82,prqSign([sg>0?'BIG TABLE RACEWAY · FINISH':'START · THREE LAPS · KEEP IT IN THE SLOT'],768,90,'#15171b','#f2efe6',{edge:0}),p0.x+t0[0]*.21*sg,5.6,p0.z+t0[1]*.21*sg,r2+Math.PI);}
+  /* the loading pad on the felt, beside the line */
+  const pad={x:p0.x+nx*(W+2.4)-t0[0]*1.5,z:p0.z+nz*(W+2.4)-t0[1]*1.5};B(2.4,.03,2.4,pad.x,0,pad.z,YEL);for(let q=0;q<4;q++)B(.5,.012,.5,pad.x-.75+q*.5,.03,pad.z+(q%2?.95:-.95),q%2?WH:DK);
+  {const ry=Math.atan2(nx,nz);const sx=pad.x+nx*1.5,sz=pad.z+nz*1.5;for(const o of [-1.1,1.1])B(.1,2.6,.1,sx+Math.cos(ry)*o,0,sz-Math.sin(ry)*o,DK);plane(2.5,.55,prqSign(['STAND HERE TO RACE'],512,110,'#f2c21b','#15171b',{edge:0}),sx,2.3,sz,ry+Math.PI);plane(2.5,.55,prqSign(['STAND HERE TO RACE'],512,110,'#f2c21b','#15171b',{edge:0}),sx,2.3,sz,ry);}
+  /* boost pads: the long run on the overpass, the back straight */
+  const pads=[[30,0,14.6],[-26,3,-6],[25,2.4,-14.6]].map(([x,y,z])=>{let b=0,bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(P[i].x-x,P[i].z-z)+Math.abs(P[i].y-y)*2;if(d<bd){bd=d;b=i;}}return b;});
+  for(const pi of pads){const p=P[pi],t=T[pi],ry=Math.atan2(t[0],t[1]);for(let q=0;q<4;q++){const a=(q-1.5)*.7;Mg.put('b',2.6,.02,.3,p.x+t[0]*a,p.y+.11,p.z+t[1]*a,YEL,ry,0,Math.atan(BK[pi]));}Mg.put('b',3.2,.012,3,p.x,p.y+.095,p.z,0x22a0ff,ry,0,Math.atan(BK[pi]));}
+  /* ---- the model village in the infields: cottages, a barn, a church, trees, picket fences ---- */
+  const clear=(x,z,r)=>{if(Math.abs(x)>TX-r-.5||Math.abs(z)>TZ-r-.5)return false;if(Math.hypot(x-pad.x,z-pad.z)<r+3)return false;for(let i=0;i<N;i+=2){const p=P[i];if(Math.hypot(p.x-x,p.z-z)<W+r+1.4)return false;}return true;};
+  const used=[];const free=(x,z,r)=>clear(x,z,r)&&used.every(u=>Math.hypot(u[0]-x,u[1]-z)>u[2]+r+.8);
+  const house=(x,z,ry,w,d,h,wall,roof)=>{B(w,h,d,x,0,z,wall,ry);const rh=d*.42,c=Math.cos(ry),s=Math.sin(ry);for(const sd of [-1,1])Mg.put('b',w+.3,.14,d*.62,x+s*sd*d*.25,h+rh/2,z+c*sd*d*.25,roof,ry,sd*.75,0);
+    Mg.put('b',.35,.9,.35,x+c*w*.28,h+rh*.8,z-s*w*.28,0x8a4a3a,ry);for(const fx of [-.25,.25])Mg.put('b',w*.18,h*.3,.04,x+c*w*fx+s*(d/2+.01),h*.45,z-s*w*fx+c*(d/2+.01),0x2a3a5a,ry);Mg.put('b',w*.16,h*.5,.04,x+s*(d/2+.01),h*.25,z+c*(d/2+.01),0x6a3a22,ry);};
+  const tree=(x,z,s)=>{C(.12*s,.9*s,x,0,z,0x5a3e28);Mg.put('k',1.5*s,2.2*s,1.5*s,x,.9*s+1.1*s,z,rnd()<.5?0x2f5a2a:0x3a6a30);};
+  let nh=0,nt=0;for(let q=0;q<900&&(nh<16||nt<46);q++){const x=-TX+3+rnd()*(TX*2-6),z=-TZ+3+rnd()*(TZ*2-6);
+    if(nh<16&&q%2===0){const w=2.4+rnd()*1.4,d=2+rnd(),r=Math.max(w,d)/2+.8;if(!free(x,z,r))continue;used.push([x,z,r]);const ry=Math.round(rnd()*4)*Math.PI/2+(rnd()-.5)*.3,k=nh%8;
+      if(k===3){house(x,z,ry,4.2,3,2.4,0xa8322a,0x5a5a5a);B(1.4,1.6,.05,x+Math.sin(ry)*1.52,0,z+Math.cos(ry)*1.52,0xf2efe6,ry);}
+      else if(k===6){house(x,z,ry,2.6,4,2.2,0xf2efe6,0x4a4a52);const c=Math.cos(ry),s=Math.sin(ry);B(1,3.6,1,x-s*1.2,0,z-c*1.2,0xf2efe6,ry);Mg.put('k',1.2,1.8,1.2,x-s*1.2,4.5,z-c*1.2,0x4a4a52,ry);}
+      else house(x,z,ry,w,d,1.6+rnd()*.5,[0xf2efe6,0xe8dcc0,0xd8e0e8,0xf0e0d0][k%4],[0xb8301f,0x9a3a2a,0x3a5a8a,0xb8301f][k%4]);
+      if(rnd()<.6){const c=Math.cos(ry),s=Math.sin(ry),fz=d/2+1.4;for(let f=-w/2-.6;f<=w/2+.6;f+=.35){const px=x+c*f+s*fz,pz=z-s*f+c*fz;if(clear(px,pz,.2))B(.06,.5,.05,px,0,pz,WH,ry);}}
+      nh++;continue;}
+    if(nt<46){const s=.7+rnd()*.6;if(!free(x,z,.9*s))continue;used.push([x,z,.6*s]);tree(x,z,s);nt++;}}
+  /* the regulars, round the rail with their hand controllers */
+  const fans=[];for(let k=0;k<4;k++){const x=-30+k*17+(rnd()-.5)*4,z=TZ+RM*.55;if(Math.abs(x-v.bx)<3)continue;let g;if(k%2){g=ctvCat({s:.9,fur:[0xe08a3a,0x8a8a8a,0x3a3a3a][k%3],cos:[0x2a7ad0,0xc8102e,0x2f8a4a][k%3]});}else{g=new THREE.Group();buildFigure(g,{shirt:[0x2a5ad0,0x8a6a4a][k/2|0],jean:0x3a3e48});}
+    g.position.set(x,0,z);g.rotation.y=Math.PI;G.add(g);fans.push(g);}
+  const m=Mg.mesh();m.frustumCulled=false;G.add(m);
+  /* ---- the karts ---- */
+  const kart=thrMini(2,0xe8742c,1,.42);kart.visible=false;G.add(kart);
+  const ghosts=[['SPARKY',15.4,0xffe08a],['THUMBS McGEE',16,0x9ae07a],['GRANDMA GLADYS',16.6,0xff9ac0]].map(([nm,vm,cl],i)=>{const g=thrMini((i+1)%5,cl,i+3,.42);g.visible=false;G.add(g);return {g,nm,vm,d:0,o:0,v:0,ix:0};});
+  const idle=[];for(let q=0;q<3;q++){const g=thrMini((q*2+1)%5,[0xb8301f,0x2a7ad0,0xf2c21b][q],q+5,.42);g.position.set(pad.x+t0[0]*(4+q*2.2)+nx*.3,.06,pad.z+t0[1]*(4+q*2.2)+nz*.3);g.rotation.y=Math.atan2(t0[0],t0[1]);G.add(g);idle.push(g);}
+  const S={v,G,lkt:1,fans,pad,src};
+  S.kt={pads,P,T,SL,BK,VC,N,L,W,ds,i0,kart,ghosts,laps:3,bkey:'wf_kart_lkt',x:0,y:0,z:0,a:0,vx:0,vz:0,ix:0,wheel:0,ph:'idle',t:0,
+    exit:[pad.x+nx*.2,pad.z+nz*.2,.05,-nx,-nz],
+    intro:'BIG TABLE RACEWAY · three laps of a slot-car set the size of a lake, against Sparky, Thumbs McGee and Grandma Gladys. Mouse to steer, left click go, right click stop, double-click for a turbo',
+    doneTx:'three laps, '+Math.round(L*3)+' m of grey plastic over the lake',
+    finSay:pl=>pl===1?'FIRST! Grandma Gladys says she let you win. She did not. $60 purse':pl===2?'Second. Gladys sends her regards, from ahead. $20':pl===3?'Third. Sparky is pretending he was not trying':'Fourth of four. Thumbs McGee is blowing on his thumb',
+    best:+(()=>{try{return localStorage.getItem('wf_kart_lkt')||0;}catch(e){return 0;}})()};
+  G.traverse(o=>{o.frustumCulled=false;});return S;}
+function lktDrop(S){if(THR.S===S&&THR.on)thrExit(true);scene.remove(S.G);S.G.traverse(o=>{if(o.geometry&&o.geometry.dispose)o.geometry.dispose();});for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src===S.src)BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src===S.src)ch.cols.b.splice(i,1);}
+function lktTick(){const now=performance.now(),dt=Math.min(.05,(now-(LKT.lt||now))/1000);LKT.lt=now;if(!started)return;
+  if(now>LKT.t&&!(THR.on&&THR.S&&THR.S.lkt)){LKT.t=now+1000;let n=0;
+    for(const A of arcList(P.x,P.z,700)){if(n)break;const v=lktSite(A);if(!v||LKT.built.has(v.key))continue;if(Math.hypot(v.x-P.x,v.z-P.z)>480)continue;try{LKT.built.set(v.key,lktBuild(v));}catch(e){console.warn('lkt',e);LKT.built.set(v.key,null);}n++;}
+    for(const [k,S] of LKT.built){if(!S){continue;}if(Math.hypot(S.v.x-P.x,S.v.z-P.z)>700){lktDrop(S);LKT.built.delete(k);}}}
+  if(THR.on==='kart'&&THR.S&&THR.S.lkt){try{kartTick(THR.S,dt);}catch(e){if(!LKT.err){LKT.err=1;console.warn('lkt race',e);}}return;}
+  if(THR.on||mode!=='walk'||now-(THR.endT||0)<3500)return;
+  for(const S of LKT.built.values()){if(!S)continue;const [lx,lz]=ffL(S.v,P.x,P.z);if(Math.abs(lx)>LKT_TX+40||Math.abs(lz)>LKT_TZ+70)continue;
+    const t=now/1000;S.fans.forEach((g,i)=>{g.rotation.y=Math.PI+Math.sin(t*.7+i*2)*.35;});
+    if(Math.abs(lx-S.pad.x)<1.1&&Math.abs(lz-S.pad.z)<1.1&&Math.abs(P.y-S.v.g)<1.2){thrStart(S,'kart');return;}
+    if(!S.said&&Math.abs(lx-S.v.bx)<2.5&&lz>LKT_TZ+LKT_RIM-1&&lz<LKT_TZ+LKT_RIM+5){S.said=1;rideSay('BIG TABLE RACEWAY · somebody built a slot-car set for go-karts and set it on the lake. Yellow pad by the start line to race');}}}
+function lktFind(x,z,r){const out=[];for(const A of arcList(x,z,r)){const v=lktSite(A);if(!v)continue;const [ex,ez]=ffW(v,v.bx,LKT_TZ+LKT_RIM+v.bl+4);out.push({x:ex,z:ez,lx:v.x,lz:v.z,name:'Big Table Raceway · '+v.park});}return out;}
+
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
