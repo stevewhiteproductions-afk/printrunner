@@ -26291,9 +26291,68 @@ function midBoard(txt,col){if(MIDB.has(txt))return MIDB.get(txt);const c=documen
   const r=MID_RULE[txt]||'';g.fillStyle=col;g.fillRect(40,82,432,30);g.fillStyle='#fff6e0';sz=24;do{g.font='700 '+sz+'px "Barlow Condensed",sans-serif';sz--;}while(g.measureText(r).width>410&&sz>12);g.fillText(r,256,98);
   const m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide});MIDB.set(txt,m);return m;}
 
+/* ---------- behind most of the attractions: a dumpster, and a steady stream of raccoons climbing out of it with something,
+   hopping down, and waddling off with their prize. They're busy; they don't stop to chat. ---------- */
+const DUMP={map:new Map(),t:0,lt:0,geo:null,geoD:null,said:0};
+const DUMP_SKIP=new Set(['Gas station','Cat town','Robot town','Fishing pier','Lake kart raceway']);
+/* one merged, vertex-coloured raccoon for the crowd (cheap: one mesh each) */
+function dumpRacGeo(){if(DUMP.geo)return DUMP.geo;const parts=[],add=(geo,col,m)=>{let g=geo.index?geo.toNonIndexed():geo;g.applyMatrix4(m);const n=g.attributes.position.count,c=new Float32Array(n*3);for(let i=0;i<n;i++)c.set(col,i*3);g.setAttribute('color',new THREE.BufferAttribute(c,3));parts.push(g);},
+    M=(x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz)),FUR=[.48,.46,.43],DK=[.16,.15,.14],LT=[.85,.83,.79];
+  add(new THREE.SphereGeometry(1,10,8),FUR,M(0,.36,0,.26,.22,.4));add(new THREE.SphereGeometry(.17,10,8),FUR,M(0,.48,-.44,1.15,.95,1));add(new THREE.ConeGeometry(.08,.2,8),LT,M(0,.44,-.62,1,1,1,-Math.PI/2));
+  add(new THREE.BoxGeometry(.36,.07,.12),DK,M(0,.51,-.55));for(const s of [-1,1]){add(new THREE.ConeGeometry(.055,.11,4),FUR,M(s*.11,.64,-.42,1,1,1,0,Math.PI/4));add(new THREE.BoxGeometry(.1,.03,.05),LT,M(s*.08,.57,-.57));}
+  for(const [x,z] of [[-.13,-.25],[.13,-.25],[-.14,.22],[.14,.22]])add(new THREE.CylinderGeometry(.045,.04,.26,6),DK,M(x,.13,z));
+  for(let i=0;i<6;i++)add(new THREE.CylinderGeometry(.075-i*.006,.075-i*.004,.09,8),i%2?DK:FUR,M(0,.38+i*.025,.42+i*.085,1,1,1,Math.PI/2-.25));
+  for(let i=0;i<20;i++){const a=Math.random()*6.283,b=(Math.random()-.5)*2.4;add(new THREE.ConeGeometry(.025,.1,4),i%3?FUR:DK,M(Math.cos(a)*.24,.38+Math.sin(a)*.18,Math.sin(b)*.34,1,1,1,(Math.random()-.5)*2.4,Math.random()*3,(Math.random()-.5)*2.4));}
+  let n=0;for(const g of parts)n+=g.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3);let o=0;
+  for(const g of parts){pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);col.set(g.attributes.color.array,o*3);o+=g.attributes.position.count;g.dispose();}
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('color',new THREE.BufferAttribute(col,3));return DUMP.geo=G;}
+const DUMP_MAT=new THREE.MeshLambertMaterial({vertexColors:true});
+/* the haul: a trash bag, a pizza box, a banana peel, half a sandwich, an ice cream cone, a hot dog end */
+function dumpLoot(){const k=(Math.random()*6)|0,G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c});
+  if(k===0){const b=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),L(0x1a1a1e));b.scale.set(1,.85,1.1);G.add(b);const t=new THREE.Mesh(new THREE.ConeGeometry(.05,.1,5),L(0x1a1a1e));t.position.y=.16;G.add(t);G.position.set(0,.2,-.82);}
+  else if(k===1){const b=new THREE.Mesh(new THREE.BoxGeometry(.34,.04,.34),L(0xd8c49a));b.rotation.x=.25;G.add(b);G.position.set(0,.44,-.78);}
+  else if(k===2){for(const s of [-1,1,0]){const p=new THREE.Mesh(new THREE.BoxGeometry(.04,.02,.18),L(0xf2d23a));p.rotation.y=s*.6;p.position.x=s*.04;G.add(p);}G.position.set(0,.43,-.72);}
+  else if(k===3){const b=new THREE.Mesh(new THREE.BoxGeometry(.16,.07,.12),L(0xe8c88a));G.add(b);const f=new THREE.Mesh(new THREE.BoxGeometry(.15,.02,.11),L(0x6aa84a));f.position.y=.02;G.add(f);G.position.set(0,.43,-.72);}
+  else if(k===4){const c=new THREE.Mesh(new THREE.ConeGeometry(.045,.14,8),L(0xd8a050));c.rotation.x=Math.PI;G.add(c);const s=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),L(0xf2e6e8));s.position.y=.08;G.add(s);G.position.set(0,.45,-.72);G.rotation.x=-.8;}
+  else{const h=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.14,8),L(0xb8452c));h.rotation.z=Math.PI/2;G.add(h);G.position.set(0,.43,-.72);}
+  return G;}
+/* the dumpster: green steel, one lid propped open, wheels, a stencilled WASTE */
+function dumpMesh(){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c}),m=(geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);G.add(o);return o;};const GR=L(0x2f5a3a),DK=L(0x1e2a22);
+  m(new THREE.BoxGeometry(1.9,1.15,1.2),GR,0,.73,0);m(new THREE.BoxGeometry(1.95,.08,1.25),DK,0,1.32,0);for(const x of [-.75,.75])for(const z of [-.48,.48]){const w=m(new THREE.CylinderGeometry(.08,.08,.06,10),L(0x111111),x,.1,z);w.rotation.x=Math.PI/2;}
+  const l1=m(new THREE.BoxGeometry(.96,.04,1.24),DK,-.48,1.36,0);const lg=new THREE.Group();lg.position.set(.98,1.34,.6);G.add(lg);const l2=new THREE.Mesh(new THREE.BoxGeometry(.96,.04,1.24),DK);l2.position.set(-.48,0,-.6);lg.add(l2);lg.rotation.x=-1.9;lg.position.set(.48,1.36,-.62);l2.position.set(0,0,.62);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=96;const g=cv.getContext('2d');if(g&&g.fillRect){g.fillStyle='#2f5a3a';g.fillRect(0,0,256,96);g.fillStyle='#e8e2cc';g.font='bold 54px Arial';g.textAlign='center';g.fillText('WASTE',128,66);}
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.4),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv)}));sg.position.set(0,.85,.605);G.add(sg);
+  const sp=new THREE.Mesh(new THREE.BoxGeometry(.5,.25,.4),L(0x1a1a1e));sp.position.set(-1.2,.12,.3);sp.rotation.y=.4;G.add(sp);const pz=new THREE.Mesh(new THREE.BoxGeometry(.4,.04,.4),L(0xd8c49a));pz.position.set(1.15,.03,.5);pz.rotation.y=-.3;G.add(pz);
+  G.traverse(o=>o.frustumCulled=false);return G;}
+/* a clear spot behind the place: away from the way in, on open level ground, not in a building or the water */
+function dumpSpot(p){const cx=p.lx??p.x,cz=p.lz??p.z;let fx=p.x-cx,fz=p.z-cz,fl=Math.hypot(fx,fz);if(fl<1){const a=hash2(Math.round(cx),Math.round(cz))*6.283;fx=Math.cos(a);fz=Math.sin(a);fl=1;}fx/=fl;fz/=fl;let fy;try{fy=groundAt(p.x,p.z,Math.max(baseH(p.x,p.z),WATER)+40);}catch(e){return null;}
+  for(const r of [32,42,52,64,78,18,24,95])for(const da of [0,.35,-.35,.7,-.7,1.1,-1.1]){const c=Math.cos(da),s=Math.sin(da),bx=-(fx*c-fz*s),bz=-(fx*s+fz*c),x=cx+bx*r,z=cz+bz*r;
+    let y;try{y=groundAt(x,z,fy+6);}catch(e){continue;}if(y<WATER+.4||Math.abs(y-fy)>2.5)continue;let ok=true;
+    for(const [ox,oz] of [[0,0],[2.2,0],[-2.2,0],[0,2.2],[0,-2.2],[3,3],[-3,-3]]){let yy;try{yy=groundAt(x+ox,z+oz,y+6);}catch(e){ok=false;break;}if(Math.abs(yy-y)>.45||camBlocked(x+ox,y+.9,z+oz)||camBlocked(x+ox,y+1.6,z+oz)){ok=false;break;}}
+    if(ok)return {x,z,y,yaw:Math.atan2(bx,bz),ax:bx,az:bz};}return null;}
+function dumpTick(){const now=performance.now(),dt=Math.min(.1,(now-(DUMP.lt||now))/1000);DUMP.lt=now;if(!started)return;
+  if(now>DUMP.t){DUMP.t=now+4000;
+    for(const [k,D] of DUMP.map){if(Math.hypot(D.x-P.x,D.z-P.z)>420){if(D.G)scene.remove(D.G);for(const r of D.rs)scene.remove(r.m);const src='dump:'+k;for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src===src)BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src===src)ch.cols.b.splice(i,1);DUMP.map.delete(k);}}
+    if(!indoors()&&!MINE_NOW&&GA_ceil===Infinity){const pr=PLR;PLR=320;try{for(const [kind,fn] of PLACE_KINDS){if(DUMP_SKIP.has(kind))continue;let L=[];try{L=fn()||[];}catch(e){}
+        for(const p of L){const cx=p.lx??p.x,cz=p.lz??p.z,d=Math.hypot(cx-P.x,cz-P.z);if(d>260)continue;const key=kind+':'+Math.round(cx)+':'+Math.round(cz);if(DUMP.map.has(key))continue;if(DUMP.map.size>=5)break;
+          const s=dumpSpot(p);DUMP.map.set(key,s?{...s,G:null,rs:[],nt:0}:{x:cx,z:cz,dead:1,rs:[]});}}}finally{PLR=pr;}}}
+  for(const [DK,D] of DUMP.map){if(D.dead)continue;const d=Math.hypot(D.x-P.x,D.z-P.z);
+    if(!D.G&&d<200){D.G=dumpMesh();D.G.position.set(D.x,D.y,D.z);D.G.rotation.y=D.yaw;scene.add(D.G);try{bigSolid({x0:D.x-1.05,x1:D.x+1.05,z0:D.z-1.05,z1:D.z+1.05,top:D.y+1.35,src:'dump:'+DK});}catch(e){}}
+    if(d>200)continue;
+    /* the next one climbs out every few seconds */
+    if(now>D.nt&&D.rs.length<5){D.nt=now+3200+Math.random()*3400;const m=new THREE.Mesh(dumpRacGeo(),DUMP_MAT);m.frustumCulled=false;const lt=dumpLoot();m.add(lt);scene.add(m);
+      const a=Math.atan2(D.ax,D.az)+(Math.random()-.5)*1.3;D.rs.push({m,t:0,ph:Math.random()*6,a,len:24+Math.random()*12,x:D.x,z:D.z,y:D.y+1.35,pitch:1.3+Math.random()*.3});}
+    for(let i=D.rs.length-1;i>=0;i--){const r=D.rs[i];r.t+=dt;const m=r.m;
+      if(r.t<.7){const u=r.t/.7;m.position.set(D.x+Math.sin(r.a)*u*1.6,D.y+1.35+Math.sin(u*Math.PI)*.6-u*1.35,D.z+Math.cos(r.a)*u*1.6);m.rotation.set(-.4*(1-u),r.a+Math.PI,0);}
+      else{const w=(r.t-.7)*1.5,x=D.x+Math.sin(r.a)*(1.6+w),z=D.z+Math.cos(r.a)*(1.6+w);if(!r.gy||((r.gn=(r.gn||0)+1)%8===0)){try{r.gy=groundAt(x,z,(r.gy||D.y)+2);}catch(e){r.gy=D.y;}}
+        m.position.set(x,r.gy+Math.abs(Math.sin(r.t*9+r.ph))*.03,z);m.rotation.set(0,r.a+Math.PI,Math.sin(r.t*9+r.ph)*.08);
+        if(Math.hypot(x-P.x,z-P.z)<2.2&&mode==='walk'&&now-DUMP.said>15000){DUMP.said=now;const tx=R0(["Busy. Very busy.","Can't talk. Got a sandwich.","Outta the way, pal. Comin' through.","Not now. I'm workin'.","Finders keepers."]);try{rideSay('RACCOON · '+tx);}catch(e){}
+          try{const u=new SpeechSynthesisUtterance(tx);u.lang='en-US';u.rate=1.12;u.pitch=r.pitch;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+        if(w>r.len){scene.remove(m);D.rs.splice(i,1);}}}}}
+
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{racTick();}catch(e){if(!RAC.e2){RAC.e2=1;console.warn('rac',e);}}try{midTick();}catch(e){if(!MIDW.e2){MIDW.e2=1;console.warn('midway',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{racTick();}catch(e){if(!RAC.e2){RAC.e2=1;console.warn('rac',e);}}try{midTick();}catch(e){if(!MIDW.e2){MIDW.e2=1;console.warn('midway',e);}}try{dumpTick();}catch(e){if(!DUMP.e2){DUMP.e2=1;console.warn('dump',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
