@@ -19674,7 +19674,9 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
   const open=["Under the Hood. Merle's on the phones.","Under the Hood with Earl. Merle's takin' calls. Keep it short.","W N D R, Under the Hood. Merle, go."];
   const close=["That's Merle. He's never wrong. Under the Hood, on W N D R.","Every one of 'em, the encabulator. Under the Hood.","Merle's done. Bring 'em out past the feed store. Under the Hood.","That's the show. It was the encabulator. It's always the encabulator."];
   const call=(pool,cp)=>[{t:ask(cp.pop()),r:R(CL)},{sfx:noise()},{t:pool.pop(),r:MERLE}];
-  const Ec=[];for(let i=0;i<12;i++)Ec.push(()=>{const pool=TE.slice().sort(()=>Math.random()-.5),cp=cars.slice().sort(()=>Math.random()-.5);return [{t:R(open),r:EARL},...call(pool,cp),...call(pool,cp),...(Math.random()<.6?call(pool,cp):[]),{t:R(close),r:EARL}];});
+  /* the theme comes up, Earl introduces the show over it, the theme goes out; two calls; Earl signs off. That's all of it. */
+  const intro=["It's Under the Hood with Earl, on W N D R. Me, and my brother Merle. Two calls. Let's go.","Under the Hood with Earl. Merle's on the phones. We got time for two.","Howdy, this is Under the Hood with Earl. Merle's here. Two callers, no waitin'."];
+  const Ec=[];for(let i=0;i<6;i++)Ec.push(()=>{const pool=TE.slice().sort(()=>Math.random()-.5),cp=cars.slice().sort(()=>Math.random()-.5);return [{bed:3},{t:R(intro),r:EARL},{bedEnd:1},...call(pool,cp),...call(pool,cp),{t:R(close),r:EARL}];});
   return {n:N2,a:A2,s:S2,t:T2,w:W2,m:M2_,f:F2,c:Cc,x:Sx,e:Ec};}
 
 /* ---- SPACESHIP WANDERFIELD, Fullerton: a silver geodesic sphere on three legs at the west edge of town, a railed queue line,
@@ -25596,11 +25598,11 @@ function radioPick(C,k){const fresh=kk=>{const L=C[kk],o=[];for(let i=0;i<L.leng
   if(!o.length){let b=null,bt=1e18;C[k].forEach((f,i)=>{const id=f.id||k+i,p=RADIO.played[id]||0;if(p<bt){bt=p;b=[k,i,id];}});return b;}
   return o[(Math.random()*o.length)|0];}
 function radioFill(){const C=radioCopy(),first=RADIO.n===0;if(first||RADIO.n%8===0){RADIO.q.push({j:'id'},{r:'a1',t:first?"This is W N D R, nineteen fifty-five on your dial. News radio for the whole region, and parts of the lake.":R0(["You're listening to W N D R, nineteen fifty-five A M.","W N D R news time: "+radioHour()+".","This is W N D R. All the news that fits, and some that doesn't.","W N D R. Stay in the car.","News, weather, and hot dogs. This is W N D R."])});}
-  const pk=radioPick(C,RADIO_ORDER[RADIO.n%RADIO_ORDER.length]);RADIO.n++;const k=pk[0];RADIO.played[pk[2]]=RADIO.air;
+  let k0=RADIO_ORDER[RADIO.n%RADIO_ORDER.length];if(k0==='e'){if(RADIO.air-(RADIO.eT===undefined?-1e9:RADIO.eT)<2700)k0='x';else RADIO.eT=RADIO.air;}const pk=radioPick(C,k0);RADIO.n++;const k=pk[0];RADIO.played[pk[2]]=RADIO.air;
   let S=[];try{S=C[k][pk[1]]();}catch(e){S=["We seem to have lost that story. It was a good one."];}
   const role=k==='e'?'g6':k==='c'||k==='x'?'a2':k==='n'?((RADIO.an^=1)?'a1':'a2'):k==='a'?'ad'+(RADIO.adn++%7):k==='m'?'mk':k==='w'?'wx':k==='t'?'tr':k==='s'?'sp':'a1';
-  const RK=S[0]&&S[0].rock;if(RK)S=S.slice(1);RADIO.q.push(k==='a'?{bed:RK?6:(Math.random()*6)|0}:{j:k==='n'?'news':k==='f'||k==='c'||k==='x'||k==='e'?'feat':'seg'});
-  for(const s of S)RADIO.q.push(typeof s==='string'?{t:s,r:role}:s.sfx?{sfx:s.sfx}:{t:s.t,f:s.f,r:s.r||role});
+  const RK=S[0]&&S[0].rock;if(RK)S=S.slice(1);RADIO.q.push(k==='a'?{bed:RK?6:(Math.random()*6)|0}:k==='e'?{p:.3}:{j:k==='n'?'news':k==='f'||k==='c'||k==='x'||k==='e'?'feat':'seg'});
+  for(const s of S)RADIO.q.push(typeof s==='string'?{t:s,r:role}:s.sfx?{sfx:s.sfx}:s.bed!==undefined?{bed:s.bed}:s.bedEnd?{bedEnd:1}:{t:s.t,f:s.f,r:s.r||role});
   if(k==='a')RADIO.q.push({bedEnd:1});RADIO.q.push({p:k==='a'?.5:k==='f'?.9:.7});}
 function R0(a){return a[(Math.random()*a.length)|0];}
 function radioSave(){const cur=RADIO.busy&&RADIO.cur?[RADIO.cur]:[];RADIO.saved=cur.concat(RADIO.q.filter(x=>!x.j&&x.bed===undefined));}
