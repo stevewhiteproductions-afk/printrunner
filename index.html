@@ -7090,7 +7090,16 @@ function rbaBuild(v,group,X0,Z0,blds){const G=new THREE.Group();G.position.set(v
   const cm=cg.mesh().geometry,crowd=new THREE.InstancedMesh(cm,new THREE.MeshLambertMaterial({vertexColors:true}),spots.length),col=new THREE.Color(),PALC=[0x9aa1a8,0xc8321f,0x1d4fa0,0xf2c21b,0x2f8a4a,0xe8742c,0x7a2fa8,0x2ab0b0,0xd8d4cc,0xb5651d];spots.forEach((p,i)=>crowd.setColorAt(i,col.setHex(PALC[(i*7+(i>>3))%PALC.length])));crowd.frustumCulled=false;G.add(crowd);
   /* sparks */
   const sp=[],sg=new THREE.BoxGeometry(.07,.07,.07),spm=new THREE.MeshBasicMaterial({color:0xffd23a});for(let q=0;q<36;q++){const m=new THREE.Mesh(sg,spm);m.visible=false;m.frustumCulled=false;G.add(m);sp.push({m,t:0,v:[0,0,0]});}
-  RBAS.list.set(v.key,{v,G,grp:group,saws,hams,crowd,spots,sp,si:0,cv,g2:cv.getContext('2d'),tex,A:null,B:null,ph:'wait',t:1.5,round:0,ix:(hash2(v.x|0,v.z|0)*10)|0,cheer:0,m4:new THREE.Matrix4(),q4:new THREE.Quaternion(),e4:new THREE.Euler(),p4:new THREE.Vector3(),s4:new THREE.Vector3(1,1,1),ck:null});rbaBoard(RBAS.list.get(v.key),'BOT BASH','FIRST BOUT COMING UP');}
+  /* the big screens: two jumbotrons on trusses behind the far stands, angled toward the deck and the way in */
+  const jb=[];for(const [sx,ang,lab] of [[-1,.32,'CAM 1 · RINGSIDE'],[1,-.32,'CAM 2 · OVERHEAD']]){const J=new THREE.Group();J.position.set(sx*9.5,0,-21);J.rotation.y=ang;G.add(J);
+    const fm=new THREE.MeshLambertMaterial({color:DK}),ym=new THREE.MeshLambertMaterial({color:YEL}),pm=new THREE.MeshLambertMaterial({color:OLD});
+    for(const px of [-3.4,3.4]){const p=new THREE.Mesh(new THREE.BoxGeometry(.45,9.8,.45),pm);p.position.set(px,4.9,-.4);J.add(p);for(let y=1.2;y<9.5;y+=1.6){const x=new THREE.Mesh(new THREE.BoxGeometry(.08,1.9,.08),pm);x.position.set(px,y,-.4);x.rotation.z=.6;J.add(x);}}
+    const box=new THREE.Mesh(new THREE.BoxGeometry(8.8,5.3,.6),fm);box.position.set(0,12.4,-.4);J.add(box);const trim=new THREE.Mesh(new THREE.BoxGeometry(9,.16,.66),ym);trim.position.set(0,15.1,-.4);J.add(trim);const trim2=trim.clone();trim2.position.y=9.7;J.add(trim2);
+    const rt=new THREE.WebGLRenderTarget(400,226);const mat=new THREE.MeshBasicMaterial({map:rt.texture});const scr=new THREE.Mesh(new THREE.PlaneGeometry(8.2,4.62),mat);scr.position.set(0,12.45,-.08);J.add(scr);
+    const lb=new THREE.Mesh(new THREE.PlaneGeometry(4,.5),prqSign([lab+' · LIVE'],512,64,'#15171b','#ff5a3a',{edge:0}));lb.position.set(0,9.35,-.08);J.add(lb);
+    const cam=new THREE.PerspectiveCamera(sx<0?44:52,8.2/4.62,.3,400);jb.push({rt,scr,cam,k:sx<0?0:1});J.traverse(o=>{o.frustumCulled=false;});
+    {const [wx,wz]=W(sx*9.5,-21.4);const o={x0:wx-4.5,x1:wx+4.5,z0:wz-1,z1:wz+1,top:v.g+.1,bot:v.g-.5,src:v.key};}for(const px of [-3.4,3.4]){const lx=sx*9.5+Math.cos(ang)*px,lz=-21-Math.sin(ang)*px-.4;sol(lx,lz,.35,9.8);}}
+  RBAS.list.set(v.key,{jb,v,G,grp:group,saws,hams,crowd,spots,sp,si:0,cv,g2:cv.getContext('2d'),tex,A:null,B:null,ph:'wait',t:1.5,round:0,ix:(hash2(v.x|0,v.z|0)*10)|0,cheer:0,m4:new THREE.Matrix4(),q4:new THREE.Quaternion(),e4:new THREE.Euler(),p4:new THREE.Vector3(),s4:new THREE.Vector3(1,1,1),ck:null});rbaBoard(RBAS.list.get(v.key),'BOT BASH','FIRST BOUT COMING UP');}
 function rbaBoard(S,l1,l2,l3){const g=S.g2;if(!g||!g.fillRect)return;g.fillStyle='#0b0d10';g.fillRect(0,0,512,256);g.strokeStyle='#f2c21b';g.lineWidth=8;g.strokeRect(4,4,504,248);g.textAlign='center';g.textBaseline='middle';const F=(sz)=>'800 '+sz+'px "Barlow Condensed","Arial Narrow",Impact,sans-serif';
   const put=(tx,y,sz,c)=>{g.fillStyle=c;let z=sz;do{g.font=F(z);z-=2;}while(g.measureText(tx).width>480&&z>12);g.fillText(tx,256,y);};put(l1,l3?58:84,l3?54:64,'#ff5a3a');put(l2,l3?128:170,l3?40:44,'#f4ecd0');if(l3)put(l3,198,54,'#5fb0ff');S.tex.needsUpdate=true;}
 function rbaSnd(d,kind){const a=audio();if(!a||d>70)return;const t=a.currentTime,vol=.12*(1-d/70),o=a.createOscillator(),g=a.createGain();o.type=kind==='ko'?'sawtooth':'square';o.frequency.setValueAtTime(kind==='ko'?220:900+Math.random()*900,t);o.frequency.exponentialRampToValueAtTime(kind==='ko'?40:160,t+(kind==='ko'?.5:.08));g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='ko'?.55:.1));o.connect(g).connect(a.destination);o.start(t);o.stop(t+.6);}
@@ -7102,6 +7111,10 @@ function rbaTick(dt){if(!RBAS.list.size)return;for(const [key,S] of RBAS.list){c
     /* hazards */
     const sawUp=(t%9)<2.6;S.saws.forEach((sw,i)=>{const ty=sawUp?.25:-.7;sw.position.y+=(ty-sw.position.y)*Math.min(1,dt*6);sw.rotation.x+=dt*30;});
     for(const h of S.hams){const c=((t+h.ph)%4.4),dn=c<.25?c/.25:c<.6?1:Math.max(0,1-(c-.6)/1.2);h.g.rotation.x=-1.25+dn*1.35;h.hit=c<.3&&c>.18;}
+    /* the jumbotrons: each camera re-shot ten times a second, one screen per frame turn about, only when you're close enough to watch */
+    if(S.jb&&d<140&&!(typeof SPL!=='undefined'&&SPL.on)&&performance.now()>(S.jbT||0)){S.jbT=performance.now()+50;const J=S.jb[S.jbI=(S.jbI||0)^1],A0=S.A,B0=S.B,live=A0&&B0&&S.ph!=='wait';const mx=live?(A0.x+B0.x)/2:0,mz=live?(A0.z+B0.z)/2:0,tt=performance.now()/1000;
+      const c=J.cam,lp=new THREE.Vector3(),la=new THREE.Vector3();if(J.k===0){const a=tt*.18;lp.set(Math.cos(a)*7.4,1.5,Math.sin(a)*7.4);la.set(mx,.9,mz);}else{lp.set(mx*.4+Math.sin(tt*.12)*3,12.5,mz*.4+8.5);la.set(mx,.2,mz);}
+      S.G.localToWorld(lp);S.G.localToWorld(la);c.position.copy(lp);c.lookAt(la);c.updateMatrixWorld();for(const q of S.jb)q.scr.visible=false;const prev=renderer.getRenderTarget();try{renderer.setRenderTarget(J.rt);renderer.render(scene,c);}catch(e){}renderer.setRenderTarget(prev);for(const q of S.jb)q.scr.visible=true;}
     const A=S.A,B=S.B;S.t-=dt;
     if(S.ph==='wait'){if(S.t<=0){const i=S.ix%RBA_BOTS.length,j=(S.ix+1+((S.round*3)%(RBA_BOTS.length-1)))%RBA_BOTS.length;S.ix+=2;S.round++;S.A=rbaBot(i);S.B=rbaBot(j===i?(j+1)%RBA_BOTS.length:j);S.A.x=-15;S.A.a=Math.PI/2;S.B.x=15;S.B.a=-Math.PI/2;S.G.add(S.A.G,S.B.G);S.ph='in';S.t=3;rbaBoard(S,'ROUND '+S.round,S.A.name,S.B.name);if(d<60)toast('Bot Bash · round '+S.round+' · '+S.A.name+' v '+S.B.name);}}
     else if(S.ph==='in'){for(const b of [A,B]){const tx=b===A?-5:5;b.x+=(tx-b.x)*Math.min(1,dt*1.6);}if(S.t<=0){S.ph='fight';S.t=45;S.cheer=1;}}
@@ -22645,7 +22658,11 @@ function sefMesh(){const G=new THREE.Group(),body=new THREE.MeshLambertMaterial(
   const cans=[];for(const [x,z,L] of [[-.7,0,1.6],[.2,.3,2.2],[.9,-.2,1.3]]){const sw=new THREE.Group();sw.position.set(x,-1.3,z);G.add(sw);bx(.03,L,.03,0,-L,0,M(0x222226),sw);
     const c=filmCase(false);c.scale.setScalar(1.6);c.position.set(0,-L-.7,0);sw.add(c);cans.push(sw);}
   G.traverse(o=>{o.frustumCulled=false;});G.scale.setScalar(1.7);G.userData.rot=rot;G.userData.cans=cans;G.userData.body=body;return G;}
-const SEF_TR_M=new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false});
+const SEF_TR_M=new THREE.MeshBasicMaterial({color:0xfff0a0,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
+/* a round landing: a quick orange flash, a few sparks; capped so a long burst doesn't bury the scene in them */
+const GUNPOP={geo:new THREE.SphereGeometry(.5,10,8),sg:new THREE.BoxGeometry(.08,.08,.5)};
+function gunPop(p,air){let n=0;for(const F of SEF.fx)if(F.k==='pop'||F.k==='spark')n++;if(n>70)return;const m=new THREE.Mesh(GUNPOP.geo,new THREE.MeshBasicMaterial({color:Math.random()<.5?0xffb040:0xffe080,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));m.position.copy(p);if(air)m.scale.setScalar(.6);scene.add(m);SEF.fx.push({m,t:0,k:'pop',air});
+  for(let k=0;k<3;k++){const s=new THREE.Mesh(GUNPOP.sg,new THREE.MeshBasicMaterial({color:0xffd060,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));s.position.copy(p);const a=Math.random()*6.283,u=4+Math.random()*7;s.rotation.set(Math.random()*3,a,0);scene.add(s);SEF.fx.push({m:s,t:0,k:'spark',vx:Math.cos(a)*u,vz:Math.sin(a)*u,vy:3+Math.random()*7});}}
 const SEF_FIRE_M=new THREE.MeshBasicMaterial({color:0xffa030,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}),SEF_SMOKE_M=new THREE.MeshLambertMaterial({color:0x2a2a2a,transparent:true});
 // the guns: twin barrels on a ring mount behind the seats
 const TURRET=(()=>{const T=new THREE.Group(),P2=new THREE.Group();T.position.set(0,1.75,.45);T.add(P2);const M=c=>new THREE.MeshLambertMaterial({color:c});
@@ -22895,10 +22912,12 @@ function sefTick(dt){const now=performance.now()/1000;sefTargets.dt=dt;try{sefFi
     const yw=P.yaw+GUN.yaw,cp=Math.cos(GUN.pitch),dir=new THREE.Vector3(-Math.sin(yw)*cp,Math.sin(GUN.pitch),-Math.cos(yw)*cp).add(new THREE.Vector3((Math.random()-.5)*.02,(Math.random()-.5)*.02,(Math.random()-.5)*.02)).normalize();
     const o=new THREE.Vector3();f.getWorldPosition(o);{const c0=new THREE.Vector3();TURRET.P2.getWorldPosition(c0);c0.addScaledVector(dir,GUN.lock?clamp(Math.hypot(GUN.lock.x-c0.x,GUN.lock.y-1-c0.y,GUN.lock.z-c0.z),40,900):150);dir.copy(c0.sub(o).normalize());}let best=null,bt=900;for(const d of SEF.list){if(d.dead)continue;const rx=d.x-o.x,ry=d.y-1-o.y,rz=d.z-o.z,t=rx*dir.x+ry*dir.y+rz*dir.z;if(t<0||t>bt)continue;
       const px=rx-dir.x*t,py=ry-dir.y*t,pz=rz-dir.z*t;const hr=Math.max(3.4,t*.009);if(px*px+py*py+pz*pz<hr*hr){bt=t;best=d;}}
-    const tr=new THREE.Mesh(unitBox,SEF_TR_M);tr.scale.set(.07,.07,6);tr.position.copy(o);tr.lookAt(o.clone().add(dir));SEF.tr.push({m:tr,o:o.clone(),dir,t:0,end:best?bt:900});scene.add(tr);
+    let end=best?bt:900,hitP=!!best;if(!best){for(let t=8;t<360;t+=6){const x=o.x+dir.x*t,y=o.y+dir.y*t,z=o.z+dir.z*t;let gy=-1e9;try{gy=groundAt(x,z,y+3);}catch(e){}if(y<=gy){end=t-3;hitP=true;break;}}if(!hitP){end=GUN.lock?clamp(Math.hypot(GUN.lock.x-o.x,GUN.lock.y-1-o.y,GUN.lock.z-o.z),40,900):150;hitP=2;}}/* where the round comes down, or bursts at the sight */const tr=new THREE.Mesh(unitBox,SEF_TR_M);tr.scale.set(.22,.22,12);tr.position.copy(o);tr.lookAt(o.clone().add(dir));tr.renderOrder=3;SEF.tr.push({m:tr,o:o.clone(),dir,t:0,end,hitP});scene.add(tr);
     if(best){best.hp--;best.hit=.06;best.everHit=true;if(best.hp<=0)sefKill(best);}}
-  for(let i=SEF.tr.length-1;i>=0;i--){const T2=SEF.tr[i];T2.t+=dt*700;if(T2.t>T2.end){scene.remove(T2.m);SEF.tr.splice(i,1);continue;}T2.m.position.copy(T2.o).addScaledVector(T2.dir,T2.t+3);}
+  for(let i=SEF.tr.length-1;i>=0;i--){const T2=SEF.tr[i];T2.t+=dt*700;if(T2.t>T2.end){scene.remove(T2.m);SEF.tr.splice(i,1);if(T2.hitP)gunPop(T2.o.clone().addScaledVector(T2.dir,T2.end),T2.hitP===2);continue;}T2.m.position.copy(T2.o).addScaledVector(T2.dir,T2.t+3);}
   for(let i=SEF.fx.length-1;i>=0;i--){const F=SEF.fx[i];F.t+=dt;
+    if(F.k==='pop'){F.m.scale.setScalar((F.air?.25:.4)+F.t*(F.air?6:9));F.m.material.opacity=Math.max(0,1-F.t*3.6);if(F.t>.28){scene.remove(F.m);SEF.fx.splice(i,1);}continue;}
+    if(F.k==='spark'){F.vy-=20*dt;F.m.position.x+=F.vx*dt;F.m.position.y+=F.vy*dt;F.m.position.z+=F.vz*dt;F.m.material.opacity=Math.max(0,1-F.t*2.6);if(F.t>.38){scene.remove(F.m);SEF.fx.splice(i,1);}continue;}
     if(F.k==='boom'){F.m.scale.setScalar(1+F.t*14);F.m.material.opacity=Math.max(0,1-F.t*1.6);if(F.t>.65){scene.remove(F.m);SEF.fx.splice(i,1);}}
     else if(F.k==='smoke'){F.m.position.y+=dt*2;F.m.scale.setScalar(.8+F.t*2.5);F.m.material.opacity=Math.max(0,.7-F.t*.35);if(F.t>2){scene.remove(F.m);SEF.fx.splice(i,1);}}
     else{F.vy-=14*dt;F.m.position.x+=F.vx*dt;F.m.position.y+=F.vy*dt;F.m.position.z+=F.vz*dt;F.m.rotation.x+=F.wr*dt;let gy=-1e9;try{gy=groundAt(F.m.position.x,F.m.position.z,F.m.position.y+2);}catch(e){}
@@ -25086,7 +25105,7 @@ function catrOffer(){if(CATR.on||CATR.card||!started||document.getElementById('m
    +'<div style="margin-top:6px;color:#d9b8a0;font-size:13px">'+fmtD(Math.hypot(T.x-P.x,T.z-P.z))+' · reward '+money(500)+' · fly over the tree, press G</div><div style="margin-top:10px;font:800 17px Georgia,serif">Take the assignment?</div></div>'
    +'<div style="display:flex;gap:10px;padding:12px 16px 16px"><button id="catrY" style="flex:1;padding:10px;border:0;border-radius:8px;background:#ff5a3a;color:#1a0808;font:800 15px Georgia,serif;cursor:pointer">Take it · Y</button><button id="catrN" style="flex:1;padding:10px;border:1px solid #7a4a3a;border-radius:8px;background:transparent;color:#d9b8a0;font:700 15px Georgia,serif;cursor:pointer">Not now · N</button></div>';
   document.body.appendChild(d);CATR.card=d;d.querySelector('#catrY').onclick=()=>catrAnswer(true);d.querySelector('#catrN').onclick=()=>catrAnswer(false);requestAnimationFrame(()=>{d.style.right='24px';});
-  try{clawBeep([[880,0,.12],[660,.15,.12],[880,.3,.12],[660,.45,.12]],'square',.04);}catch(e){}CATR.cardT=setTimeout(()=>catrAnswer(false),25000);return true;}
+  try{clawBeep([[880,0,.12],[660,.15,.12],[880,.3,.12],[660,.45,.12]],'square',.04);}catch(e){}return true;}/* it waits for an answer: no timing out while you're busy */
 function catrAnswer(yes){const d=CATR.card;if(!d)return;clearTimeout(CATR.cardT);d.style.right='-440px';setTimeout(()=>d.remove(),700);CATR.card=null;
   if(!yes){CATR.next=performance.now()+(8+Math.random()*6)*60000;return;}
   const T=catrTreeSite(CATR.town);CATR.tree=Object.assign({name:CATR.town.name},T);CATR.on=true;CATR.ph='go';CATR.t=0;setDestination(T.x,T.z,'SAVE THE CAT · '+CATR.town.name);
@@ -25111,8 +25130,11 @@ function catrTick(){const now=performance.now(),dt=Math.min(.1,(now-(CATR.lt||no
   if(B.crowd)B.crowd.forEach(c=>{const p=c.userData.ph;if(CATR.ph==='cheer'){c.position.y=Math.abs(Math.sin(t*7+p))*.9;}else{c.position.y=0;c.rotation.z=Math.sin(t*1.3+p)*.06;}});
   if(B.cat&&CATR.ph==='go'){B.cat.rotation.z=Math.sin(t*2)*.08;if(Math.hypot(B.T.x-P.x,B.T.z-P.z)<160&&now>CATR.mt){CATR.mt=now+2600+Math.random()*1800;catrMeow(1.2,.07);}}
   if(!CATR.on)return;const T=CATR.tree,ln=SWOOP.line;
+  /* the job waits: off for gas or anything else, the route comes back once you're done there, and a nudge now and then */
+  if(CATR.ph==='go'){if(!NAV.dest&&now>(CATR.rr||0)){CATR.rr=now+4000;setDestination(T.x,T.z,'SAVE THE CAT · '+T.name);}
+    if(now>(CATR.nudge||now+1)){}if(!CATR.nudge)CATR.nudge=now+150000;else if(now>CATR.nudge){CATR.nudge=now+150000;if(Math.hypot(T.x-P.x,T.z-P.z)>300)toast('The cat is still up Old Whisker in '+T.name+' · '+fmtD(Math.hypot(T.x-P.x,T.z-P.z)));}}
   if(CATR.ph==='fly'||CATR.ph==='lower'||CATR.ph==='lift'||CATR.ph==='carry'||CATR.ph==='set'){
-    if(!Bg.fly||Bg.landing||mode!=='drive'){catrAbort('The cat is still up there · fly back and press G');return;}CATR.t+=dt;if(CATR.t>90){catrAbort('Rescue called off · the cat is still up there');return;}
+    if(!Bg.fly||Bg.landing||mode!=='drive'){catrAbort('The cat is still up there · fly back and press G');return;}CATR.t+=dt;
     const cw=new THREE.Vector3();if(B.cat)B.cat.getWorldPosition(cw);const top=P.y+.15;
     if(CATR.ph==='fly'){const d=catrSteer(cw.x,cw.z,cw.y+9,dt);if(d<3.5&&top-cw.y>4&&top-cw.y<16){CATR.ph='lower';CATR.L=0;}}
     else if(CATR.ph==='lower'){Bg.v*=Math.exp(-6*dt);P.x+=(cw.x-P.x)*Math.min(1,dt*3);P.z+=(cw.z-P.z)*Math.min(1,dt*3);const want=top-(cw.y+.9);CATR.L=Math.min(want,CATR.L+6*dt);if(CATR.L>=want-.05){CATR.ph='lift';try{sfxThunk();}catch(e){}catrMeow(1.5,.08);
@@ -25131,7 +25153,7 @@ function catrRelease(gy){const B=CATR.B,c=B.cat;c.position.y=gy;c.rotation.set(0
   setTimeout(catrCheer,350);CATR.ph='cheer';CATR.ht=0;CATR.ha=Math.atan2(c.position.z-B.T.z,c.position.x-B.T.x);GAME.money+=500;GAME.points=(GAME.points||0)+50;GAME.cats=(GAME.cats||0)+1;try{gameSave();}catch(e){}
   toast('Cat saved! The crowd goes wild · +'+money(500)+' reward');rideSay(R0(['SAVE THE CAT · set down gently, and the whole street cheers. Five hundred dollars, and a lot of very loud purring.','The cat is down. The cat is fine. The cat is pretending it meant to be up there. Five hundred dollars.','Old Whisker gives up its cat. The crowd cheers, somebody faints, five hundred dollars changes hands.']));
   if(NAV.destName&&/^SAVE THE CAT/.test(NAV.destName)){try{clearRoute();}catch(e){}try{const j=jobTarget();if(j)setDestination(j.x,j.z,j.name);}catch(e){}}}
-function catrAbort(msg){const ln=SWOOP.line;if(ln)ln.visible=false;Bg.avT=0;const B=CATR.B;if(B&&B.cat&&B.cat.parent===scene){scene.remove(B.cat);B.G.add(B.cat);B.cat.position.copy(B.catHome);B.cat.rotation.set(0,-Math.PI/2,0);}CATR.ph='go';toast(msg);}
+function catrAbort(msg){if(!CATR.tree)return;const ln=SWOOP.line;if(ln)ln.visible=false;Bg.avT=0;const B=CATR.B;if(B&&B.cat&&B.cat.parent===scene){scene.remove(B.cat);B.G.add(B.cat);B.cat.position.copy(B.catHome);B.cat.rotation.set(0,-Math.PI/2,0);}CATR.ph='go';toast(msg);try{setDestination(CATR.tree.x,CATR.tree.z,'SAVE THE CAT · '+CATR.tree.name);}catch(e){}}
 function catrEnd(){catrUnstage();CATR.on=false;CATR.ph='';CATR.tree=null;CATR.next=performance.now()+(12+Math.random()*8)*60000;}
 
 /* ---------- C on foot: back to the buggy. Plans the best walking route round walls, buildings, trees and posts (A* on a metre grid over
