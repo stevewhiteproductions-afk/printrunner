@@ -22820,7 +22820,7 @@ function sefPop(txt,sub){let el=document.getElementById('sefPop');if(!el){el=doc
 function sefCombo(){const now=performance.now()/1000,C=SEF.combo=SEF.combo||{n:0,t:0};C.n=now-C.t<4.5?C.n+1:1;C.t=now;if(C.n<2)return;
   const nm=['','','DOUBLE!','TRIPLE!','QUAD!','FIVE! ALL OF THEM!','SIX!'][Math.min(6,C.n)],bonus=25*C.n;GAME.money+=bonus;sefPop(nm,'+'+money(bonus)+' combo bonus');
   try{const a=audio();if(a){const t=a.currentTime;[523,659,784,1047].slice(0,Math.min(4,C.n+1)).forEach((f,i)=>{const o=a.createOscillator(),v=a.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.0001,t+i*.07);v.gain.exponentialRampToValueAtTime(.06,t+i*.07+.02);v.gain.exponentialRampToValueAtTime(.0001,t+i*.07+.3);o.connect(v).connect(a.destination);o.start(t+i*.07);o.stop(t+i*.07+.32);});}}catch(e){}
-  if(typeof RADIO!=='undefined'&&RADIO.on&&RADIO.q){const L=['Gurn Blanston would be proud.','Two at once! Somebody at SpeedEFilm is having a very bad afternoon.','That is a '+nm.toLowerCase().replace('!','')+', folks. The print arrives.','Ladies and gentlemen, the drone is down. And so is the other one.','I am told that was a '+nm.toLowerCase().replace('!','')+'. I am told a lot of things.'];RADIO.q.unshift({r:'a1',t:L[Math.floor(Math.random()*L.length)]});}}
+  if(typeof RADIO!=='undefined'&&RADIO.on&&RADIO.q){const L=['Gern Blanston would be proud.','Two at once! Somebody at SpeedEFilm is having a very bad afternoon.','That is a '+nm.toLowerCase().replace('!','')+', folks. The print arrives.','Ladies and gentlemen, the drone is down. And so is the other one.','I am told that was a '+nm.toLowerCase().replace('!','')+'. I am told a lot of things.'];RADIO.q.unshift({r:'a1',t:L[Math.floor(Math.random()*L.length)]});}}
 /* the fight loop: bass, snare and a stab, at 152 bpm, only while a wave is close; the radio steps back meanwhile */
 const SEFM={on:false,nx:0,st:0,g:null};
 function sefMusicTick(){const a=audio();if(!a)return;const want=started&&mode==='drive'&&SEF.list.some(d=>!d.dead&&!d.leave&&Math.hypot(d.x-P.x,d.z-P.z)<420);
@@ -25626,19 +25626,19 @@ function radioCopy(){const C=radioCtx(),R=a=>a[(Math.random()*a.length)|0],ri=(a
    ()=>["A scarecrow outside "+city()+" has been promoted to supervisor.","The crows report to him. Morale among the crows is high."],
    ()=>["And finally: a duck walked into the "+city()+" film exchange today, looked at the shelves, and walked out.","Staff say it knew what it wanted, and they did not have it."]];
   /* the courier is you */
-  /* the Gurn Blanston campaign for Comptroller, and the mongoose gang at large in the world */
-  const GURN=["Get it durn with Gurn.","Gurn Blanston. He counts so you don't have to.","Gurn Blanston for Comptroller. Get it durn with Gurn."];
+  /* the Gern Blanston campaign for Comptroller, and the mongoose gang at large in the world */
+  const GERN=["Get it durn with Gern.","Gern Blanston. He counts so you don't have to.","Gern Blanston for Comptroller. Get it durn with Gern."];
   N.push(
-   ()=>["On the campaign trail, Gurn Blanston, candidate for Comptroller, spent the afternoon counting the coins in the "+cat()+" town fountain.","He came up "+num(ri(2,9))+" cents short, and has promised a full inquiry."],
-   ()=>["Comptroller candidate Gurn Blanston unveiled his campaign slogan at a rally this morning.","It is, quote, get it durn with Gurn. Asked what it meant, Mister Blanston said, it means it gets durn."],
-   ()=>["Gurn Blanston told voters in "+cat()+" last night that, as Comptroller, he would control every comp.","When asked which comps, he said, all of them, and then sat down."],
-   ()=>["A new poll shows Gurn Blanston leading the race for Comptroller by "+num(ri(2,11))+" points among voters who know what a Comptroller is.","That is "+num(ri(3,9))+" voters."],
-   ()=>[{t:"We're joined now by the candidate himself. Mister Blanston, why Comptroller?",r:'a1'},{t:"Well, somebody has to comp the troll. I've looked at the books, and frankly, they're all over the place. Some of them are on the floor.",r:'g1'},{t:"And your opponent?",r:'a1'},{t:"A fine man. Can't add. Get it durn with Gurn.",r:'g1'}],
+   ()=>["On the campaign trail, Gern Blanston, candidate for Comptroller, spent the afternoon counting the coins in the "+cat()+" town fountain.","He came up "+num(ri(2,9))+" cents short, and has promised a full inquiry."],
+   ()=>["Comptroller candidate Gern Blanston unveiled his campaign slogan at a rally this morning.","It is, quote, get it durn with Gern. Asked what it meant, Mister Blanston said, it means it gets durn."],
+   ()=>["Gern Blanston told voters in "+cat()+" last night that, as Comptroller, he would control every comp.","When asked which comps, he said, all of them, and then sat down."],
+   ()=>["A new poll shows Gern Blanston leading the race for Comptroller by "+num(ri(2,11))+" points among voters who know what a Comptroller is.","That is "+num(ri(3,9))+" voters."],
+   ()=>[{t:"We're joined now by the candidate himself. Mister Blanston, why Comptroller?",r:'a1'},{t:"Well, somebody has to comp the troll. I've looked at the books, and frankly, they're all over the place. Some of them are on the floor.",r:'g1'},{t:"And your opponent?",r:'a1'},{t:"A fine man. Can't add. Get it durn with Gern.",r:'g1'}],
    ()=>["The Blanston campaign bus broke down outside "+cat()+" this afternoon.","Mister Blanston audited the engine on the spot and found it was "+num(ri(2,4))+" pistons over budget."],
-   ()=>["Gurn Blanston's campaign has denied reports that the candidate cannot spell Comptroller.","A spokesman said he can spell it fine. He just chooses not to, out of respect for the office."],
-   ()=>["Thousands turned out in "+city()+" for a Gurn Blanston rally, where the crowd chanted his slogan for "+num(ri(4,12))+" minutes.","Mister Blanston thanked them, and reminded everyone the rally had run "+num(ri(3,8))+" minutes over."],
-   ()=>["Election news: the Comptroller debate ended early tonight when Gurn Blanston produced a ledger, a pencil and an adding machine, and asked for silence.","The moderator says it was the most exciting forty minutes of his life."],
-   ()=>["In a speech in "+cat()+", Gurn Blanston promised a balanced budget, a balanced checkbook, and a balanced breakfast.","He was then photographed eating only toast."],
+   ()=>["Gern Blanston's campaign has denied reports that the candidate cannot spell Comptroller.","A spokesman said he can spell it fine. He just chooses not to, out of respect for the office."],
+   ()=>["Thousands turned out in "+city()+" for a Gern Blanston rally, where the crowd chanted his slogan for "+num(ri(4,12))+" minutes.","Mister Blanston thanked them, and reminded everyone the rally had run "+num(ri(3,8))+" minutes over."],
+   ()=>["Election news: the Comptroller debate ended early tonight when Gern Blanston produced a ledger, a pencil and an adding machine, and asked for silence.","The moderator says it was the most exciting forty minutes of his life."],
+   ()=>["In a speech in "+cat()+", Gern Blanston promised a balanced budget, a balanced checkbook, and a balanced breakfast.","He was then photographed eating only toast."],
    /* the mongooses */
    ()=>["Police in "+R(['Lisbon','Marseille','Naples','Rotterdam','Hamburg'])+" are hunting a gang of mongooses after "+num(ri(3,12))+" sun hats went missing from a seafront promenade.","Witnesses describe the suspects as small, fast, and extremely confident."],
    ()=>["The mongoose gang struck again overnight, this time in "+R(['Vienna','Prague','Budapest','Zurich'])+", where every pastry in a bakery window was licked but not eaten.","The baker says it is the principle of the thing."],
@@ -25818,8 +25818,8 @@ function radioCopy(){const C=radioCtx(),R=a=>a[(Math.random()*a.length)|0],ri=(a
    ()=>["Tonight on W N D R television: the same thing as the radio, but you can see us. We would rather you could not.",{t:"W N D R T V. Showing now on a wall at the arcade.",f:1}],
    ()=>["Frank Farms. Where every dog begins. Come for the hay ride. Stay on the hay ride. Please do not leave the hay ride.",{t:"The door is not part of the tour.",f:1}]);
   /* features: longer pieces with guests. A plain line is the anchor's; {t,r} is a guest's (g1 g2 g3 people, rb a robot, sp tr wx mk the desks) */
-  A.push(()=>[{t:"Paid for by the Committee to Elect Gurn Blanston.",r:'ad1'},{t:"Are your numbers adding up? Gurn Blanston's numbers add up. He checks them twice. Sometimes three times. Once he checked them all night.",r:'ad1'},{t:R(GURN),r:'g1'}],
-   ()=>[{t:"Gurn Blanston for Comptroller.",r:'ad2'},{t:"He's not flashy. He's not exciting. He's just right. To the penny.",r:'ad2'},{t:"Get it durn with Gurn.",r:'ad2'}]);
+  A.push(()=>[{t:"Paid for by the Committee to Elect Gern Blanston.",r:'ad1'},{t:"Are your numbers adding up? Gern Blanston's numbers add up. He checks them twice. Sometimes three times. Once he checked them all night.",r:'ad1'},{t:R(GERN),r:'g1'}],
+   ()=>[{t:"Gern Blanston for Comptroller.",r:'ad2'},{t:"He's not flashy. He's not exciting. He's just right. To the penny.",r:'ad2'},{t:"Get it durn with Gern.",r:'ad2'}]);
   /* rock and roll car lots: a {rock:1} up front puts the band behind them */
   A.push(
    ()=>[{rock:1},{t:"Are you ready to ROCK? Because the prices at Big Rocco's Rocket Motors are going THROUGH THE ROOF!",r:'hy'},{t:"Down, I mean. Through the floor.",r:'hy'},{t:"Hot rods! Convertibles! A station wagon with fins you could slice bread with!",r:'ad4'},{t:"Big Rocco's, out on the highway past "+city()+". Turn it UP!",r:'hy'},{t:"Fins not suitable for slicing bread.",f:1}],
