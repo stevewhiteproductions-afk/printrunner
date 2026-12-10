@@ -25827,20 +25827,26 @@ function ctvNewBuild(A,G,add,M,RF){const NU={};const lit=o=>{o.traverse(m=>{if(m
       Bk.userData={tail:tl,legs:[mkLeg(Bk,.55,-.13),mkLeg(Bk,.55,.13)]};}
     G.add(F);G.add(Bk);F.visible=Bk.visible=false;NU.dogF=F;NU.dogB=Bk;}
   /* the big screen over the back curtain: a live camera on the act */
-  {const rt=new THREE.WebGLRenderTarget(512,288);const fr=new THREE.Mesh(unitBox,M(0x1a1a22));fr.scale.set(10.2,5.9,.4);add(fr,0,RF+9.2,-15.2);const sc=new THREE.Mesh(new THREE.PlaneGeometry(9.6,5.4),new THREE.MeshBasicMaterial({map:rt.texture}));add(sc,0,RF+9.2,-14.98);
-    const lb=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.55),prqSign(['CAT-CAM · LIVE'],512,88,'#c8102e','#fff6e6',{edge:0}));add(lb,0,RF+5.95,-14.97);
-    for(const sd of [-1,1]){const p=new THREE.Mesh(unitBox,M(0x2a2a30));p.scale.set(.3,RF+6.3+9,.3);add(p,sd*4.9,-9,-15.3);}
-    for(let k=0;k<20;k++){const b=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xfff2c8}));add(b,-4.9+k*(9.8/19),RF+12.05,-14.98);}
-    lit(fr);lit(sc);lit(lb);NU.scr={rt,sc,cam:new THREE.PerspectiveCamera(42,16/9,.2,140),n:0};}
+  {const rt=new THREE.WebGLRenderTarget(640,360);const SG=new THREE.Group();add(SG,0,RF+12.6,-16);
+    const fr=new THREE.Mesh(new THREE.BoxGeometry(16.8,9.8,.4),M(0x15151a));fr.position.z=-.22;SG.add(fr);
+    const sc=new THREE.Mesh(new THREE.PlaneGeometry(16,9),new THREE.MeshBasicMaterial({map:rt.texture}));sc.position.z=.01;SG.add(sc);
+    const lb=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.7),prqSign(['CAT-CAM · LIVE'],512,86,'#c8102e','#fff6e6',{edge:0}));lb.position.set(0,-5.3,.02);SG.add(lb);
+    for(let k=0;k<26;k++){const b2=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshBasicMaterial({color:0xfff2c8}));b2.position.set(-8.2+k*(16.4/25),4.75,.05);SG.add(b2);}
+    for(const sd of [-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.35,30,.35),M(0x2a2a30));p.position.set(sd*8.1,-4.9-15+.1,-.3);SG.add(p);}
+    lit(SG);NU.scr={rt,sc,cam:new THREE.PerspectiveCamera(40,16/9,.2,160),n:0,tg:null};}
   A.nu=NU;}
 /* the camera crew: three angles, cutting every few seconds, always on the act */
-function ctvScreen(A,B,S,RF){const N=A.nu&&A.nu.scr;if(!N||(typeof SPL!=='undefined'&&SPL.on))return;if((N.n++)%3)return;const now=performance.now()/1000,f=S.fc||[0,0],G=B.G,cam=N.cam;
-  const shot=Math.floor(now/5)%3,ang=now*.18+shot*2.1,fy=(f[2]!=null?f[2]:RF+1.1);let lx,ly,lz;
-  if(shot===0){lx=f[0]+Math.sin(ang)*6.5;lz=f[1]+Math.cos(ang)*6.5;ly=RF+1.6;}else if(shot===1){lx=Math.sin(ang)*15;lz=Math.cos(ang)*15;ly=RF+9;}else{lx=f[0]+Math.sin(ang)*3.6;lz=f[1]+Math.cos(ang)*3.6;ly=fy+.8;}
-  const p=G.localToWorld(new THREE.Vector3(lx,ly,lz)),t=G.localToWorld(new THREE.Vector3(f[0],fy,f[1]));cam.position.copy(p);cam.lookAt(t);cam.updateMatrixWorld();
-  const vis=N.sc.visible;N.sc.visible=false;const prev=renderer.getRenderTarget();try{renderer.setRenderTarget(N.rt);renderer.render(scene,cam);}finally{renderer.setRenderTarget(prev);N.sc.visible=vis;}}
-
-
+function ctvScreen(A,B,S,RF){const N=A.nu&&A.nu.scr;if(!N||(typeof SPL!=='undefined'&&SPL.on))return;if((N.n++)%3)return;const now=performance.now()/1000,f=S.fc||[0,0],G=B.G,cam=N.cam,NU=A.nu,C=A.cast;
+  /* who's doing the act: the performer nearest where the spotlight points (the ringmaster only when nobody else is on) */
+  const vis=o=>{for(let q=o;q&&q!==G;q=q.parent)if(!q.visible)return false;return !!o;};
+  const cand=[...C.lp,C.fly,C.catch_,C.br,NU.mw,NU.mg,NU.dogF,NU.dogB,NU.yarn,...NU.as].filter(vis);let best=null,bd=1e9;
+  const fy=f[2]!=null?f[2]:null;for(const c of cand){const p=c.position,d=Math.hypot(p.x-f[0],p.z-f[1])+(fy!=null?Math.abs(p.y-fy)*.5:0);if(d<bd){bd=d;best=c;}}if(!best||bd>9)best=vis(C.mc)?C.mc:null;
+  const want=best?new THREE.Vector3(best.position.x,best.position.y+1.1,best.position.z):new THREE.Vector3(f[0],RF+1.2,f[1]);
+  if(!N.tg)N.tg=want.clone();else N.tg.lerp(want,.35);const t=N.tg;
+  const shot=Math.floor(now/5)%3,ang=now*.2+shot*2.1;let lx,ly,lz;
+  if(shot===0){lx=t.x+Math.sin(ang)*4.2;lz=t.z+Math.cos(ang)*4.2;ly=t.y+.4;}else if(shot===1){lx=t.x+Math.sin(ang)*7.5;lz=t.z+Math.cos(ang)*7.5;ly=t.y+1.8;}else{lx=Math.sin(ang)*15;lz=Math.cos(ang)*15;ly=Math.max(RF+7,t.y+3);}
+  const p=G.localToWorld(new THREE.Vector3(lx,ly,lz)),tw=G.localToWorld(t.clone());cam.position.copy(p);cam.lookAt(tw);cam.updateMatrixWorld();
+  const sv=N.sc.visible;N.sc.visible=false;const prev=renderer.getRenderTarget();try{renderer.setRenderTarget(N.rt);renderer.render(scene,cam);}finally{renderer.setRenderTarget(prev);N.sc.visible=sv;}}
 /* the acts themselves; returns where the spotlight goes and whether the house is clapping */
 function ctvNew(A,B,T,S,now,dt,vol,RF,BK,FACE,place,walkTo,once,ann){const NU=A.nu;if(!NU)return null;try{ctvScreen(A,B,S,RF);}catch(e){}const {mc,lp,fly,catch_,br}=A.cast;
   NU.yarn.visible=false;NU.str.forEach(s=>s.visible=false);NU.dot.visible=false;NU.beam.visible=false;NU.post.visible=false;NU.mw.visible=false;NU.mg.visible=false;NU.as.forEach(c=>c.visible=false);NU.tab.visible=false;NU.saw.visible=false;NU.dogF.visible=NU.dogB.visible=false;
