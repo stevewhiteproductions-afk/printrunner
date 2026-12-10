@@ -3359,23 +3359,23 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
        B(x,g,z,4.4,1.05,3.6,[.92,.9,.84]);solidB(x,z,4.4,3.6,1.05);for(let q=0;q<6;q++)B(x+2.4-q*.0,g+2.9,z-1.5+q*.6,.8,.12,.6,q%2?[.95,.94,.9]:[.85,.16,.14],IB,0,0);B(x+2.3,g+2.9,z,.8,.25,3.8,[.95,.94,.9],IB,0,0);
        for(const sz of [-1.7,1.7])B(x+2.1,g,z+sz,.12,2.9,.12,WH);B(x-2.05,g+1.05,z,.25,1.9,3.6,[.96,.9,.78]);for(const sz of [-1.72,1.72])B(x,g+1.05,z+sz,4.2,1.9,.16,[.96,.9,.78]);B(x,g+2.95,z,4.6,.18,3.9,[.95,.94,.9]);for(let q=0;q<6;q++)B(x,g+3.13,z-1.5+q*.6,4.6,.06,.6,q%2?[.95,.94,.9]:col==="#ff6af0"?[.95,.42,.85]:[.85,.16,.14]);
        /* the name board stands on the roof's front edge on two posts, lettered on both faces so it reads right from the walk and from behind */B(x,g+4.2,z,.14,1.02,3.9,[.16,.13,.12]);for(const sz of [-1.6,1.6])B(x,g+3.19,z+sz,.1,1.05,.1,[.16,.13,.12]);/* up on two posts in the middle of the roof, clear of the awning and the umbrellas */
-       for(const [ox,rt] of [[.08,Math.PI/2],[-.08,-Math.PI/2]])mesh(new THREE.PlaneGeometry(3.75,.88),robSignMat(txt,512,96,'#fff6e0',col),x+ox,0,z,rt).position.y=g+4.71;
+       for(const [ox,rt] of [[.08,Math.PI/2],[-.08,-Math.PI/2]])mesh(new THREE.PlaneGeometry(3.75,.88),midBoard(txt,col),x+ox,0,z,rt).position.y=g+4.71;
        const gameB=k===0||k===2||k===4;for(let q=0;q<5;q++){const pc=[[.95,.3,.3],[.3,.7,.95],[.98,.8,.2],[.5,.85,.4],[.85,.5,.95]][(q+k)%5];if(gameB)B(x-1.75,g+2.55,z-1.2+q*.6,.36,.42,.36,pc,ID);else B(x+1.4,g+2.1,z-1.2+q*.6,.36,.42,.36,pc,ID);}// prizes hang at the back where there's a game to see
        if(k===0){// RING TOSS: thirty-five bottles on a tiered table, rings hung on a peg, a sign of the rules
          mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial(),x,g,z).add(ringField());/* 540 real bottles, shoulder to shoulder */
          B(x-.7,g+1.05,z,2.3,.02,3.2,[.85,.8,.7]);for(const [rz,c] of [[-.3,0xff4fd8],[0,0x5fe6ff],[.3,0xffd23a]]){const m=mesh(new THREE.TorusGeometry(.0235,.0045,6,20),new THREE.MeshLambertMaterial({color:c}),x+2.04,g+1.7+rz*.25,z-1.62,Math.PI/2);/* spare rings on a hook on the post */}
-         mesh(new THREE.PlaneGeometry(1.4,.45),robSignMat('RING A NECK · WIN BIG',512,128,'#fff6e0','#b3202a'),x+1.95,0,z-1.3,Math.PI/2).position.y=g+1.9;}
+         }
        if(k===2){// BALLOON DARTS: a cork board across the back, three rows of balloons pinned to it, darts on the counter, the rules
          B(x-1.8,g+1.12,z,.1,1.4,3.2,[.55,.4,.26]);for(const sz of [-1.62,1.62])B(x-1.76,g+1.12,z+sz,.1,1.4,.06,[.3,.2,.13]);B(x-1.76,g+2.5,z,.1,.06,3.3,[.3,.2,.13]);
          const BC=[0xe8322a,0x2a8ae8,0xf2c21b,0x3ac86a,0xe85ac8,0xff8a2a];for(let r=0;r<3;r++)for(let q=0;q<7;q++){const ly=1.42+r*.36,lz2=z-1.2+q*.4,m=mesh(ballGeo,new THREE.MeshLambertMaterial({color:BC[(q+r*2)%6],emissive:0x151515}),x-1.6,g+ly,lz2,0,.13,.16,.13);dartB.push({m,lx:x-1.6,ly,lz:lz2,pop:false});}
          for(let q=0;q<3;q++)B(x+1.9,g+1.06,z-.5+q*.12,.2,.02,.02,[.85,.1,.12]);
-         mesh(new THREE.PlaneGeometry(1.6,.6),robSignMat('5 DARTS · POP 3 TO WIN',512,128,'#fff6e0','#1d4fa0'),x+1.95,0,z-1.25,Math.PI/2).position.y=g+1.95;}
+         }
        if(k===4){// SHOOT OUT THE STAR: a dark backstop with a clip and a fresh card, the machine gun chained to the counter, the rules
          B(x-1.55,g+1.05,z,.12,1.7,2.4,[.08,.08,.1]);B(x-1.29,g+1.82,z,.04,.05,.42,[.6,.62,.66]);B(x-1.29,g+1.85,z,.012,1.05,.012,[.3,.3,.32]);B(x-1.29,g+1.665,z,.004,.16,.004,[.3,.3,.32]);B(x-1.295,g+1.666,z,.006,.014,.012,[.75,.6,.35]);/* the card hangs on a wire nine feet from the muzzle, by the rule book */
          {const c=document.createElement('canvas');c.width=c.height=128;const gx=c.getContext('2d');if(gx&&gx.fillRect){gx.fillStyle='#f6f2e6';gx.fillRect(4,4,120,120);gx.strokeStyle='#1d3557';gx.lineWidth=2;gx.strokeRect(8,8,112,112);gx.fillStyle='#d6141e';gx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?8:20;gx.lineTo(64+Math.cos(a)*r,66+Math.sin(a)*r);}gx.closePath();gx.fill();}
           const cm=mesh(new THREE.PlaneGeometry(.1,.1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide}),x-1.3,0,z,Math.PI/2);cm.position.y=g+1.62;(BOOTH.statics||(BOOTH.statics=[])).push(cm);}
          B(x+2.05,g+1.05,z,.36,.14,.16,[.16,.17,.19]);B(x+1.75,g+1.12,z,.6,.05,.05,[.4,.42,.46]);B(x+2.2,g+1.05,z,.12,.12,.12,[.36,.24,.14]);for(let q=0;q<5;q++)B(x+2.12,g+.9-q*.06,z+.1,.03,.05,.03,[.6,.62,.66]);// the gun on its chain
-         mesh(new THREE.PlaneGeometry(1.6,.6),robSignMat('100 BBs · NO RED LEFT = WIN',512,128,'#fff6e0','#1d3557'),x+1.95,0,z-1.25,Math.PI/2).position.y=g+1.95;}
+         }
        const [ax,az]=T(x+(gameB?.9:.5),z+(gameB?1.3:0));/* at a game booth the attendant stands aside, clear of the field */addStaff([{jack:0xf2efe6,shirt:0xb3202a,jean:0x2d4f7c,cap:0xb3202a},{jack:0xff9ad0,jean:0x3a3a40,hair:0xd9b26f},{jack:0x2f6fa8,jean:0x3a3a40,hair:0x3a2618},{jack:0xf2c21b,jean:0x5a4632,cap:0x2a2a2a},{jack:0x1d3557,jean:0x3a3a40,cap:0xd6141e}][k],'counter',ax,g,az,ry-Math.PI/2);});
      try{midDecor({B,T,g,group,X0,Z0,ry,mesh});}catch(e){console.warn('midway',e);}
      // the Ferris wheel: two A-frame legs, sixteen spokes, a lit rim, twelve gondolas that hang level as it turns
@@ -26245,10 +26245,10 @@ function midDecor(C){const {B,T,g,group,X0,Z0,ry,mesh}=C;const W=(lx,y,lz)=>{con
   /* light poles down the walk side, striped, a flag on each */const PX=-25.6,PZ=[-12,-6,0,6,12,18],PH=4.6;
   for(const pz of PZ){B(PX,g,pz,.16,PH,.16,[.95,.94,.9],IC);for(let k=0;k<5;k++)B(PX,g+.4+k*.85,pz,.17,.42,.17,[.85,.16,.14],IC);B(PX,g+PH,pz,.14,.14,.14,[.95,.8,.25],ID);B(PX,g+PH-.2,pz+.36,.02,.34,.62,MID_BC[(pz/6+6)%7|0]);B(PX,g+PH-.55,pz,.04,.6,.04,[.3,.3,.32]);}
   /* the strings: from each booth's front corners out to the poles, and along the pole tops */
-  for(let k=0;k<5;k++){const z=-9+k*6;swag(-30.7,g+3.15,z-1.8,PX,g+PH-.05,z-3,12,.45,1);swag(-30.7,g+3.15,z+1.8,PX,g+PH-.05,z+3,12,.45,1);
+  for(let k=0;k<5;k++){const z=-9+k*6;swag(-30.7,g+3.15,z-1.8,PX,g+3.45,z-3,12,.28,1);swag(-30.7,g+3.15,z+1.8,PX,g+3.45,z+3,12,.28,1);
     /* bulbs round the name board, both faces, and along the awning front */for(let q=0;q<11;q++){const zz=z-1.95+q*.39;for(const ox of [-.11,.11]){bulb(-33+ox,g+5.25,zz,q);bulb(-33+ox,g+4.16,zz,q+2);}bulb(-30.62,g+2.82,zz,q+1);}
     for(const yy of [4.4,4.7,5.0])for(const ox of [-.11,.11])for(const sz of [-1.98,1.98])bulb(-33+ox,g+yy,z+sz,k);}
-  for(let i=0;i<PZ.length-1;i++)swag(PX,g+PH-.05,PZ[i],PX,g+PH-.05,PZ[i+1],12,.35,1);
+  for(let i=0;i<PZ.length-1;i++)swag(PX,g+3.45,PZ[i],PX,g+3.45,PZ[i+1],12,.25,1);
   /* the arches at each end of the midway */for(const [az,face] of [[-13.6,Math.PI],[19.6,0]]){const x0=-31.2,x1=-24.4,H=5.4;for(const x of [x0,x1]){B(x,g,az,.3,H,.3,[.85,.16,.14],IC);for(let k=0;k<6;k++)B(x,g+.3+k*.85,az,.32,.38,.32,[.95,.94,.9],IC);}
     B((x0+x1)/2,g+H,az,x1-x0+.6,.3,.3,[.95,.8,.25]);for(const fz of [-.17,.17]){const m=mesh(new THREE.PlaneGeometry(5.8,1.05),robSignMat('MIDWAY · GAMES OF SKILL',512,94,'#fff6e0','#b3202a'),(x0+x1)/2,0,az+fz,fz<0?Math.PI:0);m.position.y=g+H+.82;}
     B((x0+x1)/2,g+H+.28,az,x1-x0+.4,1.1,.24,[.16,.13,.12]);for(let q=0;q<16;q++){const lx=x0-.2+q*(x1-x0+.4)/15;for(const fz of [-.2,.2]){bulb(lx,g+H+1.42,az+fz,q);bulb(lx,g+H+.22,az+fz,q+2);}}}
@@ -26281,6 +26281,13 @@ function midTick(){const now=performance.now(),dt=Math.min(.1,(now-(MIDW.lt||now
   MIDW.lastWon=false;
   /* the barkers: when you stroll past, now and then */
   const n=B.near;if(n&&n.v&&mode==='walk'&&now-MIDW.said>22000){const p=boothW(n.v,n.lx+3.3,0,n.lz);if(Math.hypot(p.x-P.x,p.z-P.z)<9){MIDW.said=now;midSay(R0(Math.random()<.7?MID_L.bark[n.kind]||MID_L.bark.any:MID_L.bark.any));}}}
+/* the name board says how to play: the game's name, and the rules underneath */
+const MIDB=new Map();const MID_RULE={'RING TOSS':'RING A NECK · WIN A BEAR','COTTON CANDY':'SPUN FRESH · 25¢','BALLOON DARTS':'5 DARTS · POP 3 TO WIN','FUNNEL CAKE':'HOT & SUGARED · 35¢','SHOOT OUT THE STAR':'100 BBs · NO RED LEFT = WIN'};
+function midBoard(txt,col){if(MIDB.has(txt))return MIDB.get(txt);const c=document.createElement('canvas');c.width=512;c.height=120;const g=c.getContext('2d');if(!g||!g.fillRect)return robSignMat(txt,512,96,'#fff6e0',col);
+  g.fillStyle='#fff6e0';g.fillRect(0,0,512,120);g.strokeStyle=col;g.lineWidth=6;g.strokeRect(5,5,502,110);g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';
+  let sz=64;do{g.font='800 '+sz+'px "Barlow Condensed",sans-serif';sz-=2;}while(g.measureText(txt).width>470&&sz>20);g.fillText(txt,256,46);
+  const r=MID_RULE[txt]||'';g.fillStyle=col;g.fillRect(40,82,432,30);g.fillStyle='#fff6e0';sz=24;do{g.font='700 '+sz+'px "Barlow Condensed",sans-serif';sz--;}while(g.measureText(r).width>410&&sz>12);g.fillText(r,256,98);
+  const m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide});MIDB.set(txt,m);return m;}
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
