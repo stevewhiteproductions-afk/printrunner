@@ -19643,36 +19643,36 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>["Our gardening expert takes your calls. Caller, go ahead.",g('rb',"I planted a bolt in the spring. Nothing has grown."),"A bolt isn't a seed, caller.",g('rb',"I watered it."),"Even so.",g('rb',"It has rusted. Is that a flower?"),"In "+rob()+", we'll allow it."],
    ()=>["Our film critic has seen tonight's drive-in double feature.",g('g1',"The first picture is about a giant leech. The second is about a smaller leech that is very jealous of the first."),"Stars?",g('g1',"Four. Three for the leeches, and one for the hot dog in the interval, which was the best performance of the night.")]];
   /* ---------- UNDER THE HOOD WITH EARL: cut and dried. A caller says what they drive, the car makes its noise right there on the line (a funny
-     noise and a quick run of sound effects), and Merle names the cause on the spot. It is nearly always the turbo enbulator. ---------- */
+     noise and a quick run of sound effects), and Merle names the cause on the spot. It is nearly always the turbo encabulator. ---------- */
   const EARL='ea',MERLE='em',cars=["Packard","pickup","station wagon","Studebaker","two-door","buggy with a turbo on it","hearse","bubble car","bakery van","tow truck","convertible","school bus","ice cream truck","print runner rig"];
   const CL=['ec1','ec2','ec3','g2','g4','g5','rb'];
   const ask=c=>R(["Merle, my "+c+" does this.","Hi Merle. My "+c+". Listen.","Merle, it's my "+c+". Here she goes.","Merle. "+c[0].toUpperCase()+c.slice(1)+". It's doin' this.","My "+c+" makes this noise, Merle."]);
   const lead=['slide','honk','boing','wahwah','kazoo','squeak','sputter','slide','honk','boing'],tail=['clank','pop','tick','ratchet','bonk','squeak','spring','hiss','pop','clank'];
   const noise=()=>{const s=[R(lead)];const n=3+((Math.random()*3)|0);for(let i=0;i<n;i++)s.push(R(tail));return s;};
   const TE=[
-   "Turbo enbulator. Your sproggle valves are dry. Top up the tremulon acetate paste.",
-   "Turbo enbulator. Your oscillating doodlebar's drifted into the mauve. Rap it twice with a spoon.",
-   "Turbo enbulator. The quantified flanglestat's slid off its bed of back-hinged durmolite. Slide it back.",
-   "Turbo enbulator. Somebody piped your one-way grommeter in backwards. Now it's a two-way grommeter. Flip it.",
-   "Turbo enbulator. Your double-reverse whirlifier's only reversin' once. Reverse it again.",
-   "Turbo enbulator. You're down to six retrograde plinkets. There's supposed to be seven. Check under the seat.",
-   "Turbo enbulator. The half-crescent quiverstem's come unkeyed. That's your lateral wobblage right there.",
-   "Turbo enbulator. Sproggle valves are fine. They're just not true to the orbital thrummet. Nobody's are.",
-   "Turbo enbulator. Your gremlin indicator's glowin' a quick, fast green. Should be a rich, slow green. Drive slower.",
-   "Turbo enbulator. Your tremulon acetate paste has hardened. Somebody licked it. Don't lick the enbulator.",
-   "Turbo enbulator. Orbital thrummet's runnin' counter-orbital. Happens in the fall.",
-   "Turbo enbulator. That's lateral wobblage. Your durmolite's hinged at the front. It's supposed to be back-hinged.",
-   "Turbo enbulator. Too much tremulon acetate paste. Paste in the plinkets. Scrape out about a thimble.",
-   "Turbo enbulator. The doodlebar's not oscillatin'. It's just sittin' there. Talk to it.",
-   "Turbo enbulator. Whirlifier and grommeter are touchin'. They don't like each other. Put a washer between 'em.",
-   "Turbo enbulator. Quiverstem's a full crescent. You want a half. Somebody's been fillin' it in.",
-   "Turbo enbulator. Flanglestat's unquantified. Count it. Out loud.",
-   "Turbo enbulator, and your gremlin indicator's not glowin' at all. Means the gremlin's out. Leave the door open.",
+   "Turbo encabulator. Your sproggle valves are dry. Top up the tremulon acetate paste.",
+   "Turbo encabulator. Your oscillating doodlebar's drifted into the mauve. Rap it twice with a spoon.",
+   "Turbo encabulator. The quantified flanglestat's slid off its bed of back-hinged durmolite. Slide it back.",
+   "Turbo encabulator. Somebody piped your one-way grommeter in backwards. Now it's a two-way grommeter. Flip it.",
+   "Turbo encabulator. Your double-reverse whirlifier's only reversin' once. Reverse it again.",
+   "Turbo encabulator. You're down to six retrograde plinkets. There's supposed to be seven. Check under the seat.",
+   "Turbo encabulator. The half-crescent quiverstem's come unkeyed. That's your lateral wobblage right there.",
+   "Turbo encabulator. Sproggle valves are fine. They're just not true to the orbital thrummet. Nobody's are.",
+   "Turbo encabulator. Your gremlin indicator's glowin' a quick, fast green. Should be a rich, slow green. Drive slower.",
+   "Turbo encabulator. Your tremulon acetate paste has hardened. Somebody licked it. Don't lick the encabulator.",
+   "Turbo encabulator. Orbital thrummet's runnin' counter-orbital. Happens in the fall.",
+   "Turbo encabulator. That's lateral wobblage. Your durmolite's hinged at the front. It's supposed to be back-hinged.",
+   "Turbo encabulator. Too much tremulon acetate paste. Paste in the plinkets. Scrape out about a thimble.",
+   "Turbo encabulator. The doodlebar's not oscillatin'. It's just sittin' there. Talk to it.",
+   "Turbo encabulator. Whirlifier and grommeter are touchin'. They don't like each other. Put a washer between 'em.",
+   "Turbo encabulator. Quiverstem's a full crescent. You want a half. Somebody's been fillin' it in.",
+   "Turbo encabulator. Flanglestat's unquantified. Count it. Out loud.",
+   "Turbo encabulator, and your gremlin indicator's not glowin' at all. Means the gremlin's out. Leave the door open.",
    /* the odd exception */
-   "That's not the enbulator. That's a raccoon. Fella's fine.",
-   "Fan belt. Just kiddin'. Turbo enbulator. Sproggle valves."];
+   "That's not the encabulator. That's a raccoon. Fella's fine.",
+   "Fan belt. Just kiddin'. Turbo encabulator. Sproggle valves."];
   const open=["Under the Hood. Merle's on the phones.","Under the Hood with Earl. Merle's takin' calls. Keep it short.","W N D R, Under the Hood. Merle, go."];
-  const close=["That's Merle. He's never wrong. Under the Hood, on W N D R.","Every one of 'em, the enbulator. Under the Hood.","Merle's done. Bring 'em out past the feed store. Under the Hood.","That's the show. It was the enbulator. It's always the enbulator."];
+  const close=["That's Merle. He's never wrong. Under the Hood, on W N D R.","Every one of 'em, the encabulator. Under the Hood.","Merle's done. Bring 'em out past the feed store. Under the Hood.","That's the show. It was the encabulator. It's always the encabulator."];
   const call=(pool,cp)=>[{t:ask(cp.pop()),r:R(CL)},{sfx:noise()},{t:pool.pop(),r:MERLE}];
   const Ec=[];for(let i=0;i<12;i++)Ec.push(()=>{const pool=TE.slice().sort(()=>Math.random()-.5),cp=cars.slice().sort(()=>Math.random()-.5);return [{t:R(open),r:EARL},...call(pool,cp),...call(pool,cp),...(Math.random()<.6?call(pool,cp):[]),{t:R(close),r:EARL}];});
   return {n:N2,a:A2,s:S2,t:T2,w:W2,m:M2_,f:F2,c:Cc,x:Sx,e:Ec};}
@@ -25140,7 +25140,7 @@ if(typeof speechSynthesis!=='undefined'){try{speechSynthesis.addEventListener('v
 /* car noises for Under the Hood, made on the spot: a funny lead noise and a quick run of clanks, pops and squeaks. Returns how long it runs. */
 const RADIO_SFX_TX={slide:'WHEEEE-ooo',honk:'HONK-HONK',boing:'BOI-OI-OING',wahwah:'WAH-WAHHH',kazoo:'BZZZRRRT',squeak:'SQUEAK',sputter:'PUTT-PUTT-POP',clank:'CLANK',pop:'pop',tick:'tik',ratchet:'zzzrrk',bonk:'BONK',spring:'sproing',hiss:'hssss'};
 function radioSfx(seq){try{const el=radioEl();el.querySelector('.tx').textContent='( '+seq.map(k=>RADIO_SFX_TX[k]||k).join(' · ')+' )';}catch(e){}
-  const a=audio();if(!a)return 1.2+seq.length*.3;let t=a.currentTime+.05;const t0=t,out=a.createGain();out.gain.value=.55;out.connect(a.destination);
+  const a=audio();if(!a)return 1.2+seq.length*.3;let t=a.currentTime+.05;const t0=t,out=a.createGain(),cmp=a.createDynamicsCompressor();out.gain.value=1.9;cmp.threshold.value=-10;cmp.ratio.value=6;out.connect(cmp).connect(a.destination);/* loud, but squashed so it never clips */
   let nb=RADIO.nb;if(!nb){nb=RADIO.nb=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
   const env=(g,t,pk,at,dc)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+dc);};
   const osc=(type,f,t,d,pk,at=.01)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);env(g,t,pk,at,d);o.connect(g).connect(out);o.start(t);o.stop(t+at+d+.05);return o;};
@@ -25609,7 +25609,7 @@ function radioTuneIn(){RADIO.saved=null;if(RADIO.n===0)RADIO.n=1+((Math.random()
 function radioResume(){const q=RADIO.saved||[];RADIO.saved=null;return q;}
 function radioSpeak(it){RADIO.cur=it;const el=radioEl();el.querySelector('.tx').textContent=it.t;RADIO.busy=true;clearTimeout(RADIO.tm);const done=()=>{clearTimeout(RADIO.tm);RADIO.busy=false;RADIO.gap=.28;};
   const read=it.t.length*62+1300;let spoke=false;
-  if(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){if(!RADIO.cast)radioVoices();const c=RADIO.cast&&(RADIO.cast[it.r]||RADIO.cast.a1);if(c&&c.v){try{const u=new SpeechSynthesisUtterance(it.t.replace(/W N D R/g,'W, N, D, R').replace(/G[eu]rn\b/g,'Gurn').replace(/Blanston/g,'Blanstun').replace(/\bcomptroller\b/gi,'comp troller').replace(/\bdurn\b/g,'dern'));u.voice=c.v;u.lang=c.v.lang;u.rate=c.rate*(it.f?1.4:1);u.pitch=c.pitch*(it.f?.92:1);u.volume=it.f?.8:1;u.onend=done;u.onerror=done;speechSynthesis.speak(u);spoke=true;RADIO.spoke=true;}catch(e){}}}
+  if(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){if(!RADIO.cast)radioVoices();const c=RADIO.cast&&(RADIO.cast[it.r]||RADIO.cast.a1);if(c&&c.v){try{const u=new SpeechSynthesisUtterance(it.t.replace(/W N D R/g,'W, N, D, R').replace(/G[eu]rn\b/g,'Gurn').replace(/Blanston/g,'Blanstun').replace(/\bcomptroller\b/gi,'comp troller').replace(/encabulator/gi,'en cab you later').replace(/\bdurn\b/g,'dern'));u.voice=c.v;u.lang=c.v.lang;u.rate=c.rate*(it.f?1.4:1);u.pitch=c.pitch*(it.f?.92:1);u.volume=it.f?.8:1;u.onend=done;u.onerror=done;speechSynthesis.speak(u);spoke=true;RADIO.spoke=true;}catch(e){}}}
   RADIO.tm=setTimeout(done,spoke?read*2.2+4000:read);/* with no voice the line stays up long enough to read; with one, this is only a backstop */}
 function radioQuiet(){clearTimeout(RADIO.tm);RADIO.busy=false;radioBedKill();try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();}catch(e){}}
 /* the transistor: cream and teal, chrome grille, a dial and a telescopic aerial, in his left hand */
