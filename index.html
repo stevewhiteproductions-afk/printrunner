@@ -21046,8 +21046,20 @@ function boothProp(kind){const G=new THREE.Group(),bx=(w,h,d,x,y,z,c)=>{const m=
     gm(BP_G.ext,0xc0201a,.48,.25,0);bx(.06,.08,.06,.48,.5,0,DK);bx(.3,.2,.25,0,1.4,0,0x9a7a4a);}
   else if(kind==='stool'){gm(BP_G.tin,0x2a2a2e,0,.7,0,1.1,1,1.1);for(let k=0;k<3;k++){const a=k*2.09,m=gm(BP_G.pole,DK,Math.cos(a)*.12,.35,Math.sin(a)*.12,1,.7,1);m.rotation.set(Math.sin(a)*.18,0,-Math.cos(a)*.18);}}
   return G;}
+/* ---------- people: a mix of men and women and a range of skin tones, unless a figure is someone in particular ---------- */
+const FIG_SKIN=[0xf2d0b0,0xe8b48c,0xdcaa80,0xc68a5a,0xae7448,0x8d5a3b,0x6e4226,0x52301c];
+const FIG_HAIR=[0x111111,0x2a1a10,0x4a2c18,0x6b4226,0x8a5a2a,0xc89a50,0xd9b26f,0x8a8f98,0xb8452c];
+function figMix(ROOT,pal){if(pal.cat||pal.fixed)return pal;let man=false;try{man=ROOT===MAN;}catch(e){}if(man)return pal;pal=Object.assign({},pal);
+  if(pal.skin===undefined)pal.skin=FIG_SKIN[(Math.random()*FIG_SKIN.length)|0];if(pal.fem===undefined)pal.fem=Math.random()<.5;
+  if(pal.hair===undefined&&pal.cap===undefined&&(pal.fem||Math.random()<.35))pal.hair=FIG_HAIR[(Math.random()*FIG_HAIR.length)|0];return pal;}
+function figFem(head,hips,chest,pal,seg){const H=pal.hair!==undefined?pal.hair:FIG_HAIR[(Math.random()*FIG_HAIR.length)|0];chest.scale.x=.9;
+  if(pal.hair!==undefined){const st=(Math.random()*3)|0;if(st===0){seg(head,.29,.36,.07,H,0,.02,.13);for(const sd of [-1,1])seg(head,.04,.24,.19,H,sd*.145,.1,.02);}
+    else if(st===1){seg(head,.29,.2,.07,H,0,.12,.13);for(const sd of [-1,1])seg(head,.04,.2,.18,H,sd*.145,.14,.02);}else{seg(head,.12,.12,.12,H,0,.3,.1);for(const sd of [-1,1])seg(head,.035,.14,.16,H,sd*.145,.16,.03);}}
+  else seg(head,.08,.26,.08,H,0,.02,.16);
+  if(!pal.noSkirt&&Math.random()<.45){const SK=pal.skirt??[0x2d4f7c,0x7a1f2a,0x2f5a3a,0x3a3a42,0x8a6a3a,0x5a3a7a][(Math.random()*6)|0];seg(hips,.46,.44,.3,SK,0,-.2,0);}}
+
 const FIG_MC={};
-function buildFigure(ROOT,pal={}){const MC=FIG_MC,M=c=>MC[c]||(MC[c]=new THREE.MeshLambertMaterial({color:c})),
+function buildFigure(ROOT,pal={}){pal=figMix(ROOT,pal);const MC=FIG_MC,M=c=>MC[c]||(MC[c]=new THREE.MeshLambertMaterial({color:c})),
     seg=(par,w,h,d,c,x,y,z,r=0)=>{const g=r?new THREE.CylinderGeometry(r,r,h,10):new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,M(c));m.position.set(x,y,z);par.add(m);return m;},
     joint=(par,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);par.add(g);return g;};
   const JEAN=pal.jean??0x2d4f7c,JACK=pal.jack??0xc8321f,SKIN=pal.skin??0xe0b08a,BOOT=pal.boot??0x3a2a20,CAP=pal.cap??0x23262b,SHIRT=pal.shirt??0xf2efe6;
@@ -21057,7 +21069,7 @@ function buildFigure(ROOT,pal={}){const MC=FIG_MC,M=c=>MC[c]||(MC[c]=new THREE.M
   const waist=joint(hips,0,.1,0);
   const chest=joint(waist,0,0,0);seg(chest,.44,.5,.26,JACK,0,.25,0);seg(chest,.2,.42,.02,SHIRT,0,.27,-.135);if(pal.vest!==undefined){seg(chest,.2,.3,.02,pal.vest,0,.2,-.137);for(let k=0;k<3;k++)seg(chest,.025,.025,.01,0xd8c070,0,.1+k*.08,-.149);}if(pal.tie!==undefined)seg(chest,.05,.3,.01,pal.tie,0,.32,-.15);seg(chest,.48,.1,.28,JACK,0,.52,0);// jacket open over a white shirt, shoulders
   const neck=joint(chest,0,.58,0);seg(neck,.1,.08,.1,SKIN,0,.03,0,.06);
-  const head=joint(neck,0,.08,0);seg(head,.26,.27,.25,SKIN,0,.13,0);if(pal.cat){for(const sd of [-1,1]){const e=seg(head,.09,.12,.05,SKIN,sd*.085,.31,0);e.rotation.z=-sd*.3;seg(head,.05,.07,.02,0xe8a0a0,sd*.085,.3,-.03);}seg(head,.05,.04,.04,0xd07080,0,.1,-.135);}else if(pal.hair!==undefined){seg(head,.28,.09,.27,pal.hair,0,.29,0);seg(head,.28,.16,.06,pal.hair,0,.2,.12);}else{seg(head,.27,.07,.26,CAP,0,.29,0);seg(head,.24,.025,.12,CAP,0,.265,-.17);}
+  const head=joint(neck,0,.08,0);seg(head,.26,.27,.25,SKIN,0,.13,0);if(pal.cat){for(const sd of [-1,1]){const e=seg(head,.09,.12,.05,SKIN,sd*.085,.31,0);e.rotation.z=-sd*.3;seg(head,.05,.07,.02,0xe8a0a0,sd*.085,.3,-.03);}seg(head,.05,.04,.04,0xd07080,0,.1,-.135);}else if(pal.hair!==undefined){seg(head,.28,.09,.27,pal.hair,0,.29,0);seg(head,.28,.16,.06,pal.hair,0,.2,.12);}else{seg(head,.27,.07,.26,CAP,0,.29,0);seg(head,.24,.025,.12,CAP,0,.265,-.17);}if(pal.fem&&!pal.cat)figFem(head,hips,chest,pal,seg);
   for(const sd of [-1,1])seg(head,.035,.035,.01,0x111111,sd*.06,.15,-.126);// eyes
   const arms=[];for(const sd of [-1,1]){const sh=joint(chest,sd*.27,.48,0);seg(sh,.13,.13,.13,JACK,0,0,0);seg(sh,.12,.3,.14,JACK,0,-.17,0);
     const el=joint(sh,0,-.32,0);seg(el,.11,.28,.13,JACK,0,-.14,0);const wr=joint(el,0,-.29,0);seg(wr,.1,.12,.1,SKIN,0,-.05,0);arms.push({sh,el,wr});}
@@ -25293,7 +25305,7 @@ function hayBuild(F,G,add,M,sol){HAY.F=F;HAY.G=G;HAY.st='wait';HAY.t=18;HAY.s=0;
     const fw=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,16),BLK);fw.rotation.z=Math.PI/2;fw.position.set(sd*.6,.42,1.35);T.add(fw);wheels.push(fw);add(unitBox,RED,sd*.95,1.75,-.6,.5,.08,1.5,0,T);}
   add(unitBox,BLK,0,1.85,-.75,.5,.1,.45,0,T);
   const drv=new THREE.Group();buildFigure(drv,{jack:0x3a5a8a,shirt:0xf2efe6,jean:0x2d4f7c,cap:0xd9b85a,hair:0x5a3a20});if(drv.userData.cans)drv.userData.cans.visible=false;drv.position.set(0,.85,-.75);drv.rotation.y=Math.PI;/* figures face -z; the tractor runs +z */{const U=drv.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.4;if(L.kn)L.kn.rotation.x=-1.4;}if(U.arms){U.arms[0].sh.rotation.x=.9;U.arms[1].sh.rotation.x=.9;}}T.add(drv);
-  const ez=new THREE.Group();buildFigure(ez,{jack:0x6a8ab8,shirt:0xe8dcc0,jean:0x4a6a9a,hair:0xe8e8e8,skin:0xe0b08a,cap:0xd9c070});if(ez.userData.cans)ez.userData.cans.visible=false;ez.position.set(.95,1.78,-1.25);ez.rotation.y=0;/* faces back, toward the wagon */
+  const ez=new THREE.Group();buildFigure(ez,{fixed:1,jack:0x6a8ab8,shirt:0xe8dcc0,jean:0x4a6a9a,hair:0xe8e8e8,skin:0xe0b08a,cap:0xd9c070});if(ez.userData.cans)ez.userData.cans.visible=false;ez.position.set(.95,1.78,-1.25);ez.rotation.y=0;/* faces back, toward the wagon */
   {const U=ez.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.5;if(L.kn)L.kn.rotation.x=-1.3;}const bd=new THREE.Mesh(new THREE.BoxGeometry(.26,.24,.1),M(0xf2f2f2));bd.position.set(0,1.42,.17);ez.add(bd);const hat=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.04,16),M(0xd9c070));hat.position.set(0,1.82,0);ez.add(hat);}T.add(ez);
   /* the wagon: a flatbed with low rails, bales round the sides to sit on, loose hay, a hitch bar; folks already aboard */
   const W=new THREE.Group();G.add(W);add(unitBox,WD,0,.62,0,2.5,.14,5.2,0,W);for(const sd of [-1,1]){add(unitBox,WD2,sd*1.22,.95,0,.08,.5,5.2,0,W);add(unitBox,WD2,sd*1.22,1.22,0,.1,.06,5.2,0,W);for(const z of [-2.4,-.8,.8,2.4])add(unitBox,WD2,sd*1.22,.7,z,.1,.6,.1,0,W);}add(unitBox,WD2,0,.95,2.56,2.5,.5,.08,0,W);
