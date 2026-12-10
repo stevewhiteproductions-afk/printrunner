@@ -357,8 +357,8 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <button id="newworld" hidden>New world</button>
       <button id="restartAll" title="Wipe all progress and start fresh">Restart all</button>
       <button id="digo" hidden>Go to a drive-in</button>
-      <button id="loadmovie">Load a movie</button>
-      <button id="bmovie">Random B-movie</button>
+      <button id="loadmovie" hidden>Load a movie</button>
+      <button id="bmovie" hidden>Random B-movie</button>
       <input type="file" id="movieIn" accept="video/*" hidden>
     </div>
     <div id="seed">Seed —</div>
@@ -1411,7 +1411,7 @@ function drawLeader(t){const g=scrG,W=512,H=224;
     g.strokeStyle='#2a2826';g.lineWidth=3;g.beginPath();g.moveTo(0,112);g.lineTo(W,112);g.moveTo(256,0);g.lineTo(256,H);g.stroke();
     for(const r of [70,86])g.beginPath(),g.arc(256,112,r,0,7),g.stroke();g.fillStyle='#1d1b19';g.font=`800 110px ${DISP}`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,256,118);}
   else{g.fillStyle='#14110f';g.fillRect(0,0,W,H);g.fillStyle='#ffd23f';g.font=`800 54px ${DISP}`;g.textAlign='center';g.textBaseline='middle';g.fillText('STARLIGHT DRIVE-IN',256,78);
-    g.fillStyle='#f2ead8';g.font=`600 24px ${DISP}`;g.fillText('Tonight\'s feature is up to you',256,128);g.font=`500 18px ${DISP}`;g.fillStyle='#bfb59c';g.fillText('Press L, or use "Load a movie" in the menu',256,162);}
+    g.fillStyle='#f2ead8';g.font=`600 24px ${DISP}`;g.fillText('Tonight\'s feature is up to you',256,128);g.font=`500 18px ${DISP}`;g.fillStyle='#bfb59c';g.fillText('Press L to load a movie of your own',256,162);}
   g.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<40;i++)g.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*2,1+Math.random()*2);
   if(Math.random()<.3){g.fillStyle='rgba(30,25,20,.35)';g.fillRect(Math.random()*W,0,1.5,H);}
   scrTex.needsUpdate=true;}
@@ -21688,7 +21688,7 @@ function ashNearBld(){return false;}function ashNearRail(){return false;}functio
 function teleport(x,z,yaw){P.x=x;P.z=z;P.yaw=yaw||0;P.pitch=0;P.vy=0;vehicles.length=0;trains.length=0;rtrains.length=0;boats.length=0;animals.length=0;birds.length=0;Bg.cam=null;Bg.v=0;
   lastCX=1e9;plan();for(const q of pending.slice())if(q[0]<=5)buildChunk(q[1],q[2]);plan();P.y=groundAt(P.x,P.z,ashGY(P.x,P.z)+1);}
 function goDriveIn(){const st=findDriveIn(P.x,P.z);if(!st){toast('No drive-in nearby');return false;}
-  const c=Math.cos(st.ry),s2=Math.sin(st.ry),lx=0,lz=34;teleport(st.x+lx*c+lz*s2,st.z-lx*s2+lz*c,st.ry);setTimeout(()=>toast('Starlight Drive-In · Load a movie is in the pause menu'),300);return true;}
+  const c=Math.cos(st.ry),s2=Math.sin(st.ry),lx=0,lz=34;teleport(st.x+lx*c+lz*s2,st.z-lx*s2+lz*c,st.ry);setTimeout(()=>toast('Starlight Drive-In · press L to load a movie of your own'),300);return true;}
 document.getElementById('digo').onclick=()=>{if(goDriveIn())begin();};
 /* G (nearest drive-in) retired: the Places menu does it */
 addEventListener('keydown',e=>{if(true||e.code!=='KeyC'||!started||mapOpen||hdMenuOpen()||e.repeat)return;// C: off to the nearest cat town (the next one if you are already in one)
