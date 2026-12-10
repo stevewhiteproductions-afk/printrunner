@@ -19552,6 +19552,8 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>[{t:"Is your plant still using the old-fashioned encabulator?",r:'ad0'},{t:"Introducing the Megatron Turbo Encabulator. Now with more tremulon acetate paste.",r:'ad6'},{t:"The Encabulator's quantified flanglestat rests on a bed of back-hinged durmolite, so that both sproggle valves stay true to the orbital thrummet at all times.",r:'ad6'},{t:"Wow.",r:'g2'},{t:"The Megatron Turbo Encabulator. It does exactly what you think it does.",r:'ad0'},{t:"Do not think about what it does.",f:1}],
    ()=>[{t:"Engineers! Tired of lateral wobblage?",r:'ad2'},{t:"The new Megatron Turbo Encabulator ends lateral wobblage for good, with a one-way grommeter piped straight into the double-reverse whirlifier.",r:'ad6'},{t:"And now, with forty percent more tremulon acetate paste.",r:'ad6'},{t:"Is that a lot?",r:'g5'},{t:"It's forty percent more than there was.",r:'ad6'},{t:"Megatron. We make the thing that makes the thing.",r:'ad2'},{t:"Paste may harden. Do not lick the Encabulator.",f:1}],
    ()=>[{t:"A message for plant managers.",r:'ad0'},{t:"Every Megatron Turbo Encabulator is hand-fitted with seven retrograde plinkets, keyed to a half-crescent quiverstem, so the oscillating doodlebar never once drifts into the mauve.",r:'ad6'},{t:"I understood that.",r:'g3'},{t:"Nobody understood that.",r:'g1'},{t:"Megatron Turbo Encabulator. Now with more tremulon acetate paste. Ask for it by name. Any name.",r:'ad0'},{t:"Results not understood.",f:1}],
+   ()=>[{t:"Tremulon acetate paste.",r:'ad6'},{t:"It's awesome.",r:'hy'},{t:"Now in a squeeze tube, for your Benchfaken purrsly statula, your playbill rotator ballcrank steambucket, and anything else with a long name.",r:'ad6'},{t:"What does it do?",r:'g2'},{t:"It's awesome.",r:'hy'},{t:"Megatron tremulon acetate paste. Awesome, by the tube.",r:'ad0'},{t:"Do not apply to the face. Do not apply to the statula's face.",f:1}],
+   ()=>[{t:"Is your Benchfaken purrsly statula purring?",r:'ad2'},{t:"It shouldn't be. Not yet.",r:'ad6'},{t:"Bring it to Earl's Garage. Earl will sit with it. Merle will tell you it's the encabulator.",r:'ea'},{t:"It's the encabulator.",r:'em'},{t:"Earl's Garage. Statulas purred while you wait.",r:'ad4'}],
    ()=>[{t:"Megatron Turbo Encabulator owners, a reminder.",r:'ad2'},{t:"Top up your tremulon acetate paste every six hundred hours, or whenever the gremlin indicator glows a rich, slow green.",r:'ad6'},{t:"What's the paste for?",r:'g4'},{t:"It keeps the paste in.",r:'ad6'},{t:"Megatron. Trusted by people who nod in meetings.",r:'ad2'},{t:"Paste sold separately. Paste sold only separately.",f:1}],
    ()=>[{t:"Mustard. Ketchup. Relish. Onions.",r:'g3'},{t:"Pick two!",r:'hy'},{t:"Why only two?",r:'g1'},{t:"Because the bun has limits. Respect the bun.",r:'ad3'},{t:"Bun Voyage. Respect the bun.",r:'ad3'},{t:"Three may be arranged on request.",f:1}],
    ()=>[{t:"Lost? Turned around? Driving in circles near "+city()+"?",r:'ad5'},{t:"You need a map. The Print Runners' map. Press M. It's right there.",r:'ad1'},{t:"I've been driving for three hours.",r:'g2'},{t:"Press M.",r:'ad1'},{t:"Oh. There I am.",r:'g2'},{t:"The map. It was always there.",f:1}],
@@ -19625,6 +19627,10 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>["The weather inside the Fountainhead Underground remains seventy-two degrees, light music, and a gentle mist near the fountains."],
    ()=>["Over "+rob()+", clear skies and calibrated sunshine, exactly as scheduled."]];
   const M2_=[
+   ()=>["In commodities, Benchfaken purrsly statula closed up "+(2+((Math.random()*9)|0))+" points.","Traders say the statula is overbought, under-understood, and, as of four o'clock, slightly warm."],
+   ()=>["Benchfaken purrsly statula futures slipped on rumours of a statula glut in "+rob()+".","The Megatron company says there is no glut. There is, a spokesman said, only demand that hasn't arrived yet."],
+   ()=>["Tremulon acetate paste hit an all-time high today.","Asked why, a floor trader said, quote, it's tremulon acetate paste. What more do you want. Unquote."],
+   ()=>["Markets. Playbill rotator ballcrank steambuckets were flat, as they always are. That is the shape of a steambucket.","Benchfaken purrsly statula: up. Tremulon acetate paste: up. Everything with a long name: up."],
    ()=>["Markets. Tremulon acetate paste rose sharply today on news of the new Megatron Turbo Encabulator. Nobody is sure what the paste is used for, which analysts say is part of its appeal."],
    ()=>["Ladder futures fell on the Swap Shop exchange after another listener tried to sell one."],
    ()=>["Hot dogs are steady at three dollars. Analysts say they have always been three dollars and will be three dollars when the sun goes out."],
@@ -19668,6 +19674,11 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    "Turbo encabulator. Quiverstem's a full crescent. You want a half. Somebody's been fillin' it in.",
    "Turbo encabulator. Flanglestat's unquantified. Count it. Out loud.",
    "Turbo encabulator, and your gremlin indicator's not glowin' at all. Means the gremlin's out. Leave the door open.",
+   "Turbo encabulator. Your Benchfaken purrsly statula's slipped off the quiverstem. Push it back till it purrs.",
+   "Turbo encabulator, by way of the playbill rotator ballcrank steambucket. Bucket's empty. Fill it with steam.",
+   "That's your Benchfaken purrsly statula. It's purrin' when it oughta be statulatin'. Turn the car off and on again.",
+   "Playbill rotator ballcrank steambucket. The ballcrank's rotatin' the playbill backwards. Fella was readin' the ending first.",
+   "Turbo encabulator. Plenty of tremulon acetate paste, and that's the problem. Paste is wonderful stuff. Too wonderful. It's gone to the statula's head.",
    /* the odd exception */
    "That's not the encabulator. That's a raccoon. Fella's fine.",
    "Fan belt. Just kiddin'. Turbo encabulator. Sproggle valves."];
@@ -22457,7 +22468,7 @@ function exaTick(dt){const R=EXA.run;if(!R)return;const T=(performance.now()-R.t
 // ---------- breakdowns: parts wear as you drive and fly; when one fails the car loses power (or drops out of the sky) until the repair drone fixes it ----------
 const PARTS={prop:{n:'Propeller damage',cost:180,msgs:['PROP BLADE 3 CHIPPED','LIFT ASYMMETRY 41%','ROTOR HUB VIBRATION','AUTO-DESCENT ENGAGED']},
   cell:{n:'Fuel cell worn out',cost:340,msgs:['CELL STACK VOLTAGE LOW','MEMBRANE DEGRADED','DRIVE POWER CUT','COOLANT BUBBLING']},
-  turbo:{n:'Turbo encabulator failure',cost:1250,msgs:['ENCABULATOR SPURVING BEARINGS SEIZED','PANAMETRIC FAN DESYNC','LOTUS-O-DELTA WINDING OPEN','MALLEABLE LOGARITHMIC CASING CRACKED','SIDE FUMBLING EFFECTIVELY PREVENTED: NO']}};
+  turbo:{n:'Turbo encabulator failure',cost:1250,msgs:['ENCABULATOR SPURVING BEARINGS SEIZED','PANAMETRIC FAN DESYNC','LOTUS-O-DELTA WINDING OPEN','MALLEABLE LOGARITHMIC CASING CRACKED','SIDE FUMBLING EFFECTIVELY PREVENTED: NO','BENCHFAKEN PURRSLY STATULA OUT OF TRUE','PLAYBILL ROTATOR BALLCRANK STEAMBUCKET DRY','TREMULON ACETATE PASTE: LOW (TRAGIC)']}};
 function partsInit(){GAME.parts=GAME.parts||{prop:1,cell:1,turbo:1};if(GAME.wearKm===undefined)GAME.wearKm=0;if(GAME.sinceFail===undefined)GAME.sinceFail=0;}
 function sfxAlarm(){const a=audio();if(!a)return;const t=a.currentTime;for(let k=0;k<3;k++){const o=a.createOscillator(),v=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(880,t+k*.32);o.frequency.linearRampToValueAtTime(520,t+k*.32+.25);
   v.gain.setValueAtTime(.0001,t+k*.32);v.gain.exponentialRampToValueAtTime(.06,t+k*.32+.02);v.gain.exponentialRampToValueAtTime(.0001,t+k*.32+.28);o.connect(v).connect(a.destination);o.start(t+k*.32);o.stop(t+k*.32+.3);}}
