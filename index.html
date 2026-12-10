@@ -25081,8 +25081,22 @@ function catrDrop(B){if(!B)return;scene.remove(B.G);B.G.traverse(o=>{if(o.geomet
 /* the stuck cat, way up on a branch, and the crowd underneath */
 function catrStage(){const B=CATR.B;if(!B||B.cat)return;const T=B.T;
   const cat=ctvCat({s:1.7,fur:[0xe08a3a,0x8a8a8a,0x2a2a2a,0xf0e8d8][(Math.random()*4)|0],cos:0xd8352a});cat.position.set(3.4,23.6,0);cat.rotation.y=-Math.PI/2;B.G.add(cat);B.cat=cat;B.catHome=cat.position.clone();
-  B.crowd=[];for(let i=0;i<14;i++){const a=i/14*6.283+Math.random()*.3,r=6+Math.random()*3.5;const c=ctvCat({s:1.1+Math.random()*.4,fur:[0xe08a3a,0x8a8a8a,0x3a3a3a,0xf0e8d8,0xc8a070,0x5a4a3a][i%6],cos:[0x2a7ad0,0xc8102e,0x2f8a4a,0xf2c21b,0x8a3a8a][i%5]});
-    const x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x,z-3.2)<1.2)continue;c.position.set(x,0,z);c.rotation.y=Math.atan2(-x,-z);c.userData.ph=Math.random()*6;B.G.add(c);B.crowd.push(c);}}
+  /* the crowd stands together near the tree, round a clear patch of ground: that is where the cat gets set down */
+  const okAt=(x,z)=>{try{return !camBlocked(T.x+x,T.g+1,T.z+z)&&Math.abs(groundAt(T.x+x,T.z+z,T.g+3)-T.g)<1.4;}catch(e){return true;}};
+  let D=null;const a0=Math.random()*6.283;for(const r of [10,8,12.5])for(let k=0;k<12&&!D;k++){const a=a0+k/12*6.283,x=Math.cos(a)*r,z=Math.sin(a)*r;let ok=okAt(x,z);for(let j=0;j<8&&ok;j++){const b=j/8*6.283;ok=okAt(x+Math.cos(b)*4.6,z+Math.sin(b)*4.6);}if(ok)D={x,z};}
+  if(!D)D={x:Math.cos(a0)*10,z:Math.sin(a0)*10};B.D=D;B.Dw={x:T.x+D.x,z:T.z+D.z};
+  B.crowd=[];for(let i=0;i<15;i++){const a=i/15*6.283+Math.random()*.25,r=2.9+Math.random()*1.8;const c=ctvCat({s:1.1+Math.random()*.4,fur:[0xe08a3a,0x8a8a8a,0x3a3a3a,0xf0e8d8,0xc8a070,0x5a4a3a][i%6],cos:[0x2a7ad0,0xc8102e,0x2f8a4a,0xf2c21b,0x8a3a8a][i%5]});
+    const x=D.x+Math.cos(a)*r,z=D.z+Math.sin(a)*r;c.position.set(x,groundAt(T.x+x,T.z+z,T.g+3)-T.g,z);c.userData.ph=Math.random()*6;c.userData.y0=c.position.y;B.G.add(c);B.crowd.push(c);}}
+/* the crowd's pose: worried, looking up at the cat in the tree; then, once it's down, looking up at the car and cheering, bouncing */
+function catrCrowd(B,t){const cw=new THREE.Vector3(3.4,23.6,0);const ph=CATR.ph,cheer=ph==='cheer',after=ph==='home';
+  let tx=cw.x,ty=cw.y,tz=cw.z;if(cheer||after){tx=B.D.x;tz=B.D.z;ty=cheer?Math.max(2,P.y-B.T.g):.3;}
+  for(const c of B.crowd){const U=c.userData,p=U.ph,dx=tx-c.position.x,dz=tz-c.position.z,h=Math.hypot(dx,dz)||1;c.rotation.y=Math.atan2(-dx,-dz);c.rotation.z=0;
+    const up=Math.atan2(ty-1.4*U.s-c.position.y,h);U.head.rotation.x=clamp(up*.75,-.5,.85);U.body.rotation.x=clamp(up*.2,-.1,.28);
+    if(cheer||after)U.legs.forEach(L=>{L.rotation.x=0;});
+    if(cheer){const j=Math.abs(Math.sin(t*7.5+p));c.position.y=U.y0+j*.9;U.arms.forEach((A,k)=>{A.rotation.x=2.9+Math.sin(t*12+p+k)*.25;A.rotation.z=(k?-1:1)*.35;});U.tail.rotation.x=-(.5+j*.5);}
+    else if(after){c.position.y=U.y0+Math.abs(Math.sin(t*4+p))*.12;U.arms.forEach((A,k)=>{A.rotation.x=.3+Math.sin(t*3+p+k)*.3;A.rotation.z=0;});U.tail.rotation.x=-.4;U.tail.rotation.y=Math.sin(t*5+p)*.6;}
+    else{/* worried: paws up at their cheeks, a nervous fidget, shuffling foot to foot */c.position.y=U.y0;c.rotation.z=Math.sin(t*2.6+p)*.07;U.body.rotation.x+=Math.sin(t*5+p)*.03;
+      U.arms.forEach((A,k)=>{A.rotation.x=2.35+Math.sin(t*6+p*2+k*1.7)*.12;A.rotation.z=(k?1:-1)*.42;});U.legs.forEach((L,k)=>{L.rotation.x=Math.max(0,Math.sin(t*3.2+p+k*Math.PI))*.25;});U.tail.rotation.y=Math.sin(t*7+p)*.35;}}}
 function catrUnstage(){const B=CATR.B;if(!B)return;for(const c of (B.crowd||[]))B.G.remove(c);if(B.cat&&B.cat.parent)B.cat.parent.remove(B.cat);B.crowd=null;B.cat=null;}
 /* ---- the call: the Dispatch card ---- */
 function catrOffer(){if(CATR.on||CATR.card||!started||document.getElementById('misCard'))return false;let ct=null;
@@ -25116,7 +25130,7 @@ function catrTick(){const now=performance.now(),dt=Math.min(.1,(now-(CATR.lt||no
     if(!CATR.B&&T&&Math.hypot(T.x-P.x,T.z-P.z)<650){try{CATR.B=catrBuild(T);}catch(e){console.warn('catr',e);}}}
   const B=CATR.B;if(!B)return;const t=now/1000;
   if(CATR.on&&B.T.x===CATR.tree.x&&B.T.z===CATR.tree.z&&!B.cat&&CATR.ph==='go')catrStage();
-  if(B.crowd)B.crowd.forEach(c=>{const p=c.userData.ph;if(CATR.ph==='cheer'){c.position.y=Math.abs(Math.sin(t*7+p))*.9;}else{c.position.y=0;c.rotation.z=Math.sin(t*1.3+p)*.06;}});
+  if(B.crowd&&B.D)catrCrowd(B,t);
   if(B.cat&&CATR.ph==='go'){B.cat.rotation.z=Math.sin(t*2)*.08;if(Math.hypot(B.T.x-P.x,B.T.z-P.z)<160&&now>CATR.mt){CATR.mt=now+2600+Math.random()*1800;catrMeow(1.2,.07);}}
   if(!CATR.on)return;const T=CATR.tree,ln=SWOOP.line;
   /* the job waits: off for gas or anything else, the route comes back once you're done there, and a nudge now and then */
@@ -25129,15 +25143,15 @@ function catrTick(){const now=performance.now(),dt=Math.min(.1,(now-(CATR.lt||no
     else if(CATR.ph==='lower'){Bg.v*=Math.exp(-6*dt);P.x+=(cw.x-P.x)*Math.min(1,dt*3);P.z+=(cw.z-P.z)*Math.min(1,dt*3);const want=top-(cw.y+.9);CATR.L=Math.min(want,CATR.L+6*dt);if(CATR.L>=want-.05){CATR.ph='lift';try{sfxThunk();}catch(e){}catrMeow(1.5,.08);
         B.G.remove(B.cat);scene.add(B.cat);B.cat.rotation.set(0,0,0);}}
     else if(CATR.ph==='lift'){Bg.v*=Math.exp(-4*dt);CATR.L=Math.max(5,CATR.L-4*dt);const g=Math.max(groundAt(P.x,P.z,P.y),FLOAT);Bg.alt=clamp(T.g+38-g,3,400);if(CATR.L<=5.05&&P.y>T.g+33){CATR.ph='carry';
-        const a=Math.atan2(P.z-T.z,P.x-T.x)+.4;CATR.drop={x:T.x+Math.cos(a)*15,z:T.z+Math.sin(a)*15};}}
+        if(B.Dw)CATR.drop={x:B.Dw.x,z:B.Dw.z};else{const a=Math.atan2(P.z-T.z,P.x-T.x)+.4;CATR.drop={x:T.x+Math.cos(a)*15,z:T.z+Math.sin(a)*15};}}}
     else if(CATR.ph==='carry'){const d=catrSteer(CATR.drop.x,CATR.drop.z,groundAt(CATR.drop.x,CATR.drop.z,P.y)+11,dt);if(d<2.5&&Math.abs(Bg.v)<4){CATR.ph='set';}}
     else if(CATR.ph==='set'){Bg.v*=Math.exp(-6*dt);P.x+=(CATR.drop.x-P.x)*Math.min(1,dt*3);P.z+=(CATR.drop.z-P.z)*Math.min(1,dt*3);const gy=groundAt(P.x,P.z,P.y);const want=top-(gy+.9);CATR.L=Math.min(want,CATR.L+2.2*dt);/* slowly: a gentle set-down */
       if(CATR.L>=want-.03){catrRelease(gy);return;}}
     if(ln){ln.visible=true;ln.position.set(P.x,top,P.z);ln.rotation.set(0,0,0);SWOOP.cab.scale.y=Math.max(.01,CATR.L);SWOOP.hk.position.y=-CATR.L;}
     if(B.cat&&CATR.ph!=='fly'&&CATR.ph!=='lower'){B.cat.position.set(P.x,top-CATR.L-.95,P.z);B.cat.rotation.y+=dt*.8;B.cat.rotation.z=Math.sin(t*3)*.15;}}
-  if(CATR.ph==='home'){/* the cat trots back to its people */const c=B.cat;if(c){const tx=B.T.x+Math.cos(CATR.ha)*5,tz=B.T.z+Math.sin(CATR.ha)*5,dx=tx-c.position.x,dz=tz-c.position.z,d=Math.hypot(dx,dz);if(d>.3){c.position.x+=dx/d*Math.min(d,3*dt);c.position.z+=dz/d*Math.min(d,3*dt);c.rotation.y=Math.atan2(dx,dz);c.position.y=groundAt(c.position.x,c.position.z,c.position.y+2)+Math.abs(Math.sin(t*10))*.1;}}
+  if(CATR.ph==='home'){/* the cat trots back to its people */const c=B.cat;if(c){const tx=B.Dw?B.Dw.x:B.T.x+Math.cos(CATR.ha)*5,tz=B.Dw?B.Dw.z:B.T.z+Math.sin(CATR.ha)*5,dx=tx-c.position.x,dz=tz-c.position.z,d=Math.hypot(dx,dz);if(d>.3){c.position.x+=dx/d*Math.min(d,3*dt);c.position.z+=dz/d*Math.min(d,3*dt);c.rotation.y=Math.atan2(dx,dz);c.position.y=groundAt(c.position.x,c.position.z,c.position.y+2)+Math.abs(Math.sin(t*10))*.1;}}
     if((CATR.ht+=dt)>14)catrEnd();}
-  if(CATR.ph==='cheer'){if((CATR.ht+=dt)>3.5){CATR.ph='home';}}}
+  if(CATR.ph==='cheer'){if((CATR.ht+=dt)>6.5){CATR.ph='home';CATR.ht=0;}}}
 function catrRelease(gy){const B=CATR.B,c=B.cat;c.position.y=gy;c.rotation.set(0,0,0);const ln=SWOOP.line;if(ln)ln.visible=false;Bg.avT=0;try{sfxThunk();}catch(e){}catrMeow(1,.08);
   setTimeout(catrCheer,350);CATR.ph='cheer';CATR.ht=0;CATR.ha=Math.atan2(c.position.z-B.T.z,c.position.x-B.T.x);GAME.money+=500;GAME.points=(GAME.points||0)+50;GAME.cats=(GAME.cats||0)+1;try{gameSave();}catch(e){}
   toast('Cat saved! The crowd goes wild · +'+money(500)+' reward');rideSay(R0(['SAVE THE CAT · set down gently, and the whole street cheers. Five hundred dollars, and a lot of very loud purring.','The cat is down. The cat is fine. The cat is pretending it meant to be up there. Five hundred dollars.','Old Whisker gives up its cat. The crowd cheers, somebody faints, five hundred dollars changes hands.']));
