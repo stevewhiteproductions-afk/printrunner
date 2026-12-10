@@ -19642,20 +19642,39 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>["We spoke today to the oldest Print Runner still on the road.",g('g6',"Sixty years I've run prints. Never missed a showtime."),"What's the secret?",g('g6',"Ball bearings. And a hot dog every hundred miles. And never, ever stop to argue with a drone."),"Any advice for new runners?",g('g6',"Fill up at Soda Falls, but don't drink the falls.")],
    ()=>["Our gardening expert takes your calls. Caller, go ahead.",g('rb',"I planted a bolt in the spring. Nothing has grown."),"A bolt isn't a seed, caller.",g('rb',"I watered it."),"Even so.",g('rb',"It has rusted. Is that a flower?"),"In "+rob()+", we'll allow it."],
    ()=>["Our film critic has seen tonight's drive-in double feature.",g('g1',"The first picture is about a giant leech. The second is about a smaller leech that is very jealous of the first."),"Stars?",g('g1',"Four. Three for the leeches, and one for the hot dog in the interval, which was the best performance of the night.")]];
-  /* ---------- UNDER THE HOOD WITH EARL: Earl and his brother Merle take your car calls. It's always the turbo encabulator. Or the fuel cell. Or a fan. ---------- */
-  const EARL='ea',MERLE='em',cars=["a nineteen forty-nine Packard","a nineteen fifty-two pickup","a station wagon with wood on the sides","my late husband's Studebaker","a little two-door I bought off a cousin","a buggy with a turbo on it","a hearse, it's a long story","a bubble car","the delivery van from the bakery","my brother-in-law's car, the one with the boat"];
-  const noises=["a wheezing hyena","a goose that's been told bad news","a tuba falling down stairs","somebody whistling through a comb","a cat that's been asked to take a bath","a drawer of spoons on a washing machine","an old man clearing his throat at a funeral","a kettle that's seen things","a duck arguing with a slightly bigger duck","a marching band, very far away, getting closer","a mouse with hiccups","bacon, but angrily"];
-  const when=["only when I turn left","when I go over forty","first thing in the morning, and then it stops","only on Tuesdays","whenever my mother-in-law is in the car","when it rains, or when it's about to","when I put the radio on, which is why I'm calling you","going downhill, but never up","only when I'm late","when I stop. And then for a while after"];
-  const diag=[["It's your turbo encabulator.","The sproggle valves dry out, and she starts to sing. Top up the tremulon acetate paste, and she'll hush right down."],["That's your fuel cell.","She's breathin' through the wrong end. Take her out on the highway, open her up, and let her clear her throat."],["That there's a fan.","Somethin's caught in the fan. Last time it was a glove. Time before that, a raccoon. Fella was fine."],["Turbo encabulator, no question.","That noise is the doodlebar driftin' into the mauve. Happens to all of 'em. Happens to people."],["Fuel cell. Gotta be.","Them cells get lonely. You leave a car sittin', the fuel cell starts talkin' to itself."],["It's a fan, and it's a bad fan.","Not broke. Just a bad fan. Some fans are like that. You can't reason with 'em."],["Your encabulator and your fuel cell are arguin'.","Gotta get 'em both in the shop at the same time so they can work it out."],["It's the fan belt.","And it's tellin' you somethin'. I don't know what. I don't speak fan belt. Merle does a little."]];
-  const merle=["I think it's the fan.","Earl, it's always the encabulator with you.","Have you checked the trunk? Sometimes it's just somebody in the trunk.","I had a noise like that once. Turned out it was me.","Could be the fuel cell. Could be a ghost. I'd check the fuel cell first, it's cheaper.","Tell 'em about the raccoon, Earl.","That's not a car noise. That's a song.","Whatever you do, don't let Earl hit it with a hammer."];
-  const sign=["That's our show. Earl and Merle, Under the Hood, right here on W N D R.","Keep it between the ditches, folks. This has been Under the Hood.","Bring it out to the garage, past the feed store. Coffee's free. Don't drink it.","Merle's gonna go lie down now. This has been Under the Hood with Earl."];
-  const Ec=[];for(let i=0;i<10;i++)Ec.push(()=>{const cl=R(['ec1','ec2','ec3','g2','g4','rb']),nz=R(noises),d=R(diag);return [{t:R(["You're under the hood with Earl. I'm Earl.","Under the Hood with Earl, on W N D R. Earl here, and my brother Merle.","Howdy, this is Earl, and you're listenin' to Under the Hood."]),r:EARL},{t:R(["And I'm Merle. I'm the handsome one.","Merle here. Earl's gonna get this wrong.","I'm Merle. I'm here 'cause Earl owes me money."]),r:MERLE},{t:"Phones are lit up. Caller, you're under the hood.",r:EARL},
-    {t:"Hi, Earl. Hi, Merle. I drive "+R(cars)+", and it's makin' a noise.",r:cl},{t:"What kind of a noise?",r:EARL},{t:"Like "+nz+". But "+R(when)+".",r:cl},{t:"Can you do the noise for us?",r:MERLE},{t:R(["Hwee-hee-hee-hee-heeee.","Hhhhrrrnk. Hrrnk.","Bwaaaap. Bwap. Bwaaap.","Whoo-ee-oo. Tik tik tik.","Eeeee. Eeeee. Bonk."]),r:cl},{t:"Do it again.",r:MERLE},{t:"I'd rather not, Merle.",r:cl},{t:R(merle),r:MERLE},{t:d[0],r:EARL},{t:d[1],r:EARL},{t:R(["What'll that cost me?","Is it safe to drive?","Can I fix it myself?"]),r:cl},{t:R(["Well, how much you got?","Safe as anything else you own, I'd say.","You could. Should you? That's a different call.","About forty dollars and an afternoon."]),r:EARL},{t:R(sign),r:EARL}];});
-  Ec.push(()=>[{t:"Under the Hood with Earl. We got a robot on line one.",r:EARL},{t:"Hello. My cart makes a noise like a wheezing hyena. I do not know what a hyena is. I have been told it is accurate.",r:'rb'},{t:"Turbo encabulator, partner.",r:EARL},{t:"I do not have one.",r:'rb'},{t:"Then you got a hyena.",r:MERLE},{t:"Thank you. I will name it.",r:'rb'},{t:"Under the Hood. We ain't wrong, we're just early.",r:EARL}],
-   ()=>[{t:"Next caller, you're under the hood.",r:EARL},{t:"Earl, my car's quiet. Real quiet. Too quiet.",r:'ec1'},{t:"How long's it been quiet?",r:EARL},{t:"Since I took it to my nephew.",r:'ec1'},{t:"Did he give you the engine back?",r:MERLE},{t:". . . I'll call you back.",r:'ec1'},{t:"Folks, always count the parts. This has been Under the Hood.",r:EARL}],
-   ()=>[{t:"Caller, go ahead.",r:EARL},{t:"Earl, my car makes a noise like a wheezing hyena, but only when Merle's in it.",r:'ec2'},{t:"Merle, you been ridin' in folks' cars again?",r:EARL},{t:"It's a free country.",r:MERLE},{t:"That's not the car, ma'am. That's Merle. He's got a sinus.",r:EARL},{t:"I've got a sinus.",r:MERLE},{t:"Under the Hood with Earl, and his sinus Merle.",r:EARL}],
-   ()=>[{t:"We got a long-distance caller, out past "+city()+".",r:EARL},{t:"Earl, I've got a buggy with a turbo, and it's making a noise like a fan.",r:'ec3'},{t:"Is there a fan?",r:EARL},{t:"There's a fan.",r:'ec3'},{t:"Then I'll go out on a limb here. It's the fan.",r:EARL},{t:"That's amazing, Earl.",r:'ec3'},{t:"Thirty years in the business. Under the Hood, on W N D R.",r:EARL}],
-   ()=>[{t:"Caller, you're on.",r:EARL},{t:"Earl, I think my fuel cell's haunted.",r:'ec1'},{t:"What makes you say that?",r:EARL},{t:"It makes a noise like a wheezing hyena, then it says my name.",r:'ec1'},{t:"What's your name?",r:MERLE},{t:"Merle.",r:'ec1'},{t:". . . Earl, I'm goin' home.",r:MERLE},{t:"Merle's goin' home, folks. This has been Under the Hood.",r:EARL}]);
+  /* ---------- UNDER THE HOOD WITH EARL: cut and dried. A caller says what they drive, the car makes its noise right there on the line (a funny
+     noise and a quick run of sound effects), and Merle names the cause on the spot. It is nearly always the turbo enbulator. ---------- */
+  const EARL='ea',MERLE='em',cars=["Packard","pickup","station wagon","Studebaker","two-door","buggy with a turbo on it","hearse","bubble car","bakery van","tow truck","convertible","school bus","ice cream truck","print runner rig"];
+  const CL=['ec1','ec2','ec3','g2','g4','g5','rb'];
+  const ask=c=>R(["Merle, my "+c+" does this.","Hi Merle. My "+c+". Listen.","Merle, it's my "+c+". Here she goes.","Merle. "+c[0].toUpperCase()+c.slice(1)+". It's doin' this.","My "+c+" makes this noise, Merle."]);
+  const lead=['slide','honk','boing','wahwah','kazoo','squeak','sputter','slide','honk','boing'],tail=['clank','pop','tick','ratchet','bonk','squeak','spring','hiss','pop','clank'];
+  const noise=()=>{const s=[R(lead)];const n=3+((Math.random()*3)|0);for(let i=0;i<n;i++)s.push(R(tail));return s;};
+  const TE=[
+   "Turbo enbulator. Your sproggle valves are dry. Top up the tremulon acetate paste.",
+   "Turbo enbulator. Your oscillating doodlebar's drifted into the mauve. Rap it twice with a spoon.",
+   "Turbo enbulator. The quantified flanglestat's slid off its bed of back-hinged durmolite. Slide it back.",
+   "Turbo enbulator. Somebody piped your one-way grommeter in backwards. Now it's a two-way grommeter. Flip it.",
+   "Turbo enbulator. Your double-reverse whirlifier's only reversin' once. Reverse it again.",
+   "Turbo enbulator. You're down to six retrograde plinkets. There's supposed to be seven. Check under the seat.",
+   "Turbo enbulator. The half-crescent quiverstem's come unkeyed. That's your lateral wobblage right there.",
+   "Turbo enbulator. Sproggle valves are fine. They're just not true to the orbital thrummet. Nobody's are.",
+   "Turbo enbulator. Your gremlin indicator's glowin' a quick, fast green. Should be a rich, slow green. Drive slower.",
+   "Turbo enbulator. Your tremulon acetate paste has hardened. Somebody licked it. Don't lick the enbulator.",
+   "Turbo enbulator. Orbital thrummet's runnin' counter-orbital. Happens in the fall.",
+   "Turbo enbulator. That's lateral wobblage. Your durmolite's hinged at the front. It's supposed to be back-hinged.",
+   "Turbo enbulator. Too much tremulon acetate paste. Paste in the plinkets. Scrape out about a thimble.",
+   "Turbo enbulator. The doodlebar's not oscillatin'. It's just sittin' there. Talk to it.",
+   "Turbo enbulator. Whirlifier and grommeter are touchin'. They don't like each other. Put a washer between 'em.",
+   "Turbo enbulator. Quiverstem's a full crescent. You want a half. Somebody's been fillin' it in.",
+   "Turbo enbulator. Flanglestat's unquantified. Count it. Out loud.",
+   "Turbo enbulator, and your gremlin indicator's not glowin' at all. Means the gremlin's out. Leave the door open.",
+   /* the odd exception */
+   "That's not the enbulator. That's a raccoon. Fella's fine.",
+   "Fan belt. Just kiddin'. Turbo enbulator. Sproggle valves."];
+  const open=["Under the Hood. Merle's on the phones.","Under the Hood with Earl. Merle's takin' calls. Keep it short.","W N D R, Under the Hood. Merle, go."];
+  const close=["That's Merle. He's never wrong. Under the Hood, on W N D R.","Every one of 'em, the enbulator. Under the Hood.","Merle's done. Bring 'em out past the feed store. Under the Hood.","That's the show. It was the enbulator. It's always the enbulator."];
+  const call=(pool,cp)=>[{t:ask(cp.pop()),r:R(CL)},{sfx:noise()},{t:pool.pop(),r:MERLE}];
+  const Ec=[];for(let i=0;i<12;i++)Ec.push(()=>{const pool=TE.slice().sort(()=>Math.random()-.5),cp=cars.slice().sort(()=>Math.random()-.5);return [{t:R(open),r:EARL},...call(pool,cp),...call(pool,cp),...(Math.random()<.6?call(pool,cp):[]),{t:R(close),r:EARL}];});
   return {n:N2,a:A2,s:S2,t:T2,w:W2,m:M2_,f:F2,c:Cc,x:Sx,e:Ec};}
 
 /* ---- SPACESHIP WANDERFIELD, Fullerton: a silver geodesic sphere on three legs at the west edge of town, a railed queue line,
@@ -25118,6 +25137,33 @@ function radioVoices(){if(typeof speechSynthesis==='undefined')return;let V=[];t
     const ac=V.filter(v=>/^(de|it|es|nl|sv|da|nb)/i.test(v.lang)&&!/^fr/i.test(v.lang)&&!bad(v));if(ac.length)['g3','g5','g6','ad6'].forEach((r,i)=>{if(cast[r]&&Math.random()<.6)cast[r]={v:ac[(i*3+((Math.random()*ac.length)|0))%ac.length],pitch:.92+Math.random()*.16,rate:cast[r].rate};});}
   cast.rb.pitch=Math.min(cast.rb.pitch,.55);for(const [r,p] of [['ea',.86],['em',1],['ec1',1.06],['ec2',.94],['ec3',1.14]])if(cast[r])cast[r].pitch=p;const zv=V.find(v=>/^en/i.test(v.lang)&&/Zarvox|Trinoids/i.test(v.name));if(zv){cast.rb.v=zv;cast.rb.pitch=1;cast.rb.rate=1;}RADIO.cast=cast;RADIO.nv=T.length;}
 if(typeof speechSynthesis!=='undefined'){try{speechSynthesis.addEventListener('voiceschanged',radioVoices);}catch(e){}}
+/* car noises for Under the Hood, made on the spot: a funny lead noise and a quick run of clanks, pops and squeaks. Returns how long it runs. */
+const RADIO_SFX_TX={slide:'WHEEEE-ooo',honk:'HONK-HONK',boing:'BOI-OI-OING',wahwah:'WAH-WAHHH',kazoo:'BZZZRRRT',squeak:'SQUEAK',sputter:'PUTT-PUTT-POP',clank:'CLANK',pop:'pop',tick:'tik',ratchet:'zzzrrk',bonk:'BONK',spring:'sproing',hiss:'hssss'};
+function radioSfx(seq){try{const el=radioEl();el.querySelector('.tx').textContent='( '+seq.map(k=>RADIO_SFX_TX[k]||k).join(' · ')+' )';}catch(e){}
+  const a=audio();if(!a)return 1.2+seq.length*.3;let t=a.currentTime+.05;const t0=t,out=a.createGain();out.gain.value=.55;out.connect(a.destination);
+  let nb=RADIO.nb;if(!nb){nb=RADIO.nb=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  const env=(g,t,pk,at,dc)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+dc);};
+  const osc=(type,f,t,d,pk,at=.01)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);env(g,t,pk,at,d);o.connect(g).connect(out);o.start(t);o.stop(t+at+d+.05);return o;};
+  const nz=(t,d,pk,type,f,q=1)=>{const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=nb;fl.type=type;fl.frequency.value=f;fl.Q.value=q;env(g,t,pk,.004,d);s.connect(fl).connect(g).connect(out);s.start(t,Math.random()*.5);s.stop(t+d+.05);};
+  const lfo=(o,rate,depth,t,d)=>{const l=a.createOscillator(),lg=a.createGain();l.frequency.value=rate;lg.gain.setValueAtTime(depth,t);lg.gain.exponentialRampToValueAtTime(Math.max(1,depth*.05),t+d);l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d+.05);};
+  const FX={
+    slide:t=>{const o=osc('sine',420,t,.85,.22,.03);o.frequency.exponentialRampToValueAtTime(1500,t+.4);o.frequency.exponentialRampToValueAtTime(320,t+.85);return .9;},
+    honk:t=>{for(const s of [0,.32]){for(const f of [290,302]){const o=osc('square',f,t+s,.22,.07,.01);}}return .62;},
+    boing:t=>{const o=osc('sine',110,t,.7,.25,.01);o.frequency.exponentialRampToValueAtTime(520,t+.7);lfo(o,13,90,t,.7);return .75;},
+    wahwah:t=>{const o=a.createOscillator(),fl=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(233,t);o.frequency.setValueAtTime(220,t+.35);o.frequency.exponentialRampToValueAtTime(160,t+1.1);fl.type='bandpass';fl.Q.value=6;fl.frequency.setValueAtTime(400,t);
+      for(let i=0;i<4;i++){fl.frequency.linearRampToValueAtTime(1600,t+i*.28+.14);fl.frequency.linearRampToValueAtTime(400,t+i*.28+.28);}env(g,t,.2,.03,1.1);o.connect(fl).connect(g).connect(out);o.start(t);o.stop(t+1.2);return 1.15;},
+    kazoo:t=>{const o=a.createOscillator(),fl=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(330,t);o.frequency.linearRampToValueAtTime(392,t+.3);o.frequency.linearRampToValueAtTime(294,t+.65);fl.type='bandpass';fl.frequency.value=1250;fl.Q.value=3;env(g,t,.16,.02,.65);lfo(o,7,12,t,.65);o.connect(fl).connect(g).connect(out);o.start(t);o.stop(t+.75);return .7;},
+    squeak:t=>{const o=osc('sine',1700,t,.17,.12,.01);o.frequency.exponentialRampToValueAtTime(2700,t+.07);o.frequency.exponentialRampToValueAtTime(1500,t+.17);return .2;},
+    sputter:t=>{for(let i=0;i<6;i++)nz(t+i*.09+(i>4?.12:0),.07,i>4?.5:.25,'lowpass',i>4?1400:700);return .75;},
+    clank:t=>{for(const f of [523,1187,1789,2411])osc('square',f,t,.22,.035,.002);nz(t,.04,.25,'highpass',2500);return .25;},
+    pop:t=>{nz(t,.06,.45,'lowpass',1000);return .14;},
+    tick:t=>{osc('square',2200,t,.025,.06,.001);return .08;},
+    ratchet:t=>{for(let i=0;i<8;i++){nz(t+i*.035,.02,.25,'bandpass',3200,4);}return .32;},
+    bonk:t=>{const o=osc('sine',190,t,.2,.3,.003);o.frequency.exponentialRampToValueAtTime(85,t+.2);return .22;},
+    spring:t=>{const o=osc('sine',320,t,.45,.16,.005);lfo(o,28,120,t,.45);return .45;},
+    hiss:t=>{nz(t,.5,.18,'highpass',3000);return .5;}};
+  for(const k of seq){const f=FX[k];if(!f)continue;t+=f(t)+(k===seq[0]?.18:.06);}
+  return (t-t0)+.15;}
 function radioJingle(kind){const a=audio();if(!a)return;const t=a.currentTime,N=kind==='id'?[392,523,659,523,784]:kind==='off'?[330,220]:kind==='seg'?[659,784,988]:kind==='feat'?[523,587,659,784,659,784]:[880,880,1175];
   N.forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),d=kind==='news'?.07:kind==='feat'?.1:.13;o.type=kind==='news'?'square':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*d);g.gain.exponentialRampToValueAtTime(kind==='news'?.02:.045,t+i*d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*d+d*1.6);o.connect(g).connect(a.destination);o.start(t+i*d);o.stop(t+i*d+d*1.7);});}
 /* the music bed under a commercial: a little band (bass, chord stabs, a tune, a tick of brushes) made on the spot in one of six styles. It plays a
@@ -25554,7 +25600,7 @@ function radioFill(){const C=radioCopy(),first=RADIO.n===0;if(first||RADIO.n%8==
   let S=[];try{S=C[k][pk[1]]();}catch(e){S=["We seem to have lost that story. It was a good one."];}
   const role=k==='e'?'g6':k==='c'||k==='x'?'a2':k==='n'?((RADIO.an^=1)?'a1':'a2'):k==='a'?'ad'+(RADIO.adn++%7):k==='m'?'mk':k==='w'?'wx':k==='t'?'tr':k==='s'?'sp':'a1';
   const RK=S[0]&&S[0].rock;if(RK)S=S.slice(1);RADIO.q.push(k==='a'?{bed:RK?6:(Math.random()*6)|0}:{j:k==='n'?'news':k==='f'||k==='c'||k==='x'||k==='e'?'feat':'seg'});
-  for(const s of S)RADIO.q.push(typeof s==='string'?{t:s,r:role}:{t:s.t,f:s.f,r:s.r||role});
+  for(const s of S)RADIO.q.push(typeof s==='string'?{t:s,r:role}:s.sfx?{sfx:s.sfx}:{t:s.t,f:s.f,r:s.r||role});
   if(k==='a')RADIO.q.push({bedEnd:1});RADIO.q.push({p:k==='a'?.5:k==='f'?.9:.7});}
 function R0(a){return a[(Math.random()*a.length)|0];}
 function radioSave(){const cur=RADIO.busy&&RADIO.cur?[RADIO.cur]:[];RADIO.saved=cur.concat(RADIO.q.filter(x=>!x.j&&x.bed===undefined));}
@@ -25587,7 +25633,7 @@ function radioTick(dt){if(!RADIO.on)return;const live=started&&(mode==='drive'||
   RADIO.air+=dt;radioBedTick();
   if(RADIO.busy)return;if((RADIO.gap-=dt)>0)return;if(!RADIO.q.length)radioFill();const it=RADIO.q.shift();if(!it)return;
   if(it.bed!==undefined){radioBedStart(it.bed);RADIO.gap=AC?1.35:.4;return;}if(it.bedEnd){radioBedEnd();RADIO.gap=AC?1.5:.3;return;}
-  if(it.j){radioJingle(it.j);RADIO.gap=it.j==='news'?.35:.75;return;}if(it.p){RADIO.gap=it.p;return;}radioSpeak(it);}
+  if(it.j){radioJingle(it.j);RADIO.gap=it.j==='news'?.35:.75;return;}if(it.sfx){RADIO.gap=radioSfx(it.sfx);return;}if(it.p){RADIO.gap=it.p;return;}radioSpeak(it);}
 /* SWOOP (G in the car): the rig flies itself to the nearest dropped SpeedEFilm print, dives, grabs it and climbs back out. G again calls it off. */
 const SWOOP={on:false,s:null,t:0,alt0:46};
 function swoopPick(){let b=null,bd=1500;for(const s of SALV){const d=Math.hypot(s.x-P.x,s.z-P.z);if(d<bd){bd=d;b=s;}}return b;}
