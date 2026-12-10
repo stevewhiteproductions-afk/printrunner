@@ -25206,13 +25206,13 @@ function hayAt(s){const H=hayPath();s=((s%H.tot)+H.tot)%H.tot;for(const g of H.s
 function hayBuild(F,G,add,M,sol){HAY.F=F;HAY.G=G;HAY.st='wait';HAY.t=18;HAY.s=0;
   const RED=M(0xb3261e),DRED=M(0x7a1a14),BLK=M(0x1d1d1f),WD=M(0x9a7248),WD2=M(0x7a5634),HAY_=M(0xe0c060),HAY2=M(0xc8a448),WHT=M(0xf2efe6),CHR=M(0xc8ccd2);
   /* the boarding stand: a wooden deck at wagon height along the road, a red tin roof, steps up the back, a sign, bales and a barrel or two */
-  const SX=13,SZ0=64.9,SZ1=68.4,DY=.72;add(unitBox,WD,SX,DY/2-.05,(SZ0+SZ1)/2,9,DY,SZ1-SZ0);sol(SX-4.5,SX+4.5,SZ0,SZ1,DY);for(let k=0;k<3;k++){add(unitBox,WD2,SX,(k+.5)*DY/3-.1,SZ1+.35+k*.4,2.4,(k+1)*DY/3,.4);sol(SX-1.2,SX+1.2,SZ1+.15+k*.4,SZ1+.55+k*.4,(3-k)*DY/3);}
+  const SX=13,SZ0=64.9,SZ1=68.4,DY=.72;add(unitBox,WD,SX,DY/2-.05,(SZ0+SZ1)/2,9,DY,SZ1-SZ0);sol(SX-4.5,SX+4.5,SZ0,SZ1,DY);for(let k=0;k<3;k++){const sh=(3-k)*DY/3;add(unitBox,WD2,SX,sh/2,SZ1+.35+k*.4,2.4,sh,.4);sol(SX-1.2,SX+1.2,SZ1+.15+k*.4,SZ1+.55+k*.4,(3-k)*DY/3);}
   for(let x=SX-4.4;x<=SX+4.41;x+=.3)add(unitBox,WD2,x,DY-.02,(SZ0+SZ1)/2,.02,.02,SZ1-SZ0);
   for(const px of [SX-4.2,SX+4.2])for(const pz of [SZ0+.3,SZ1-.2]){add(unitBox,WD2,px,DY+1.5,pz,.2,3,.2);}
   {const r=add(unitBox,RED,SX,DY+3.05,(SZ0+SZ1)/2,9.8,.12,4.4);r.rotation.x=-.12;for(let k=0;k<9;k++)add(unitBox,DRED,SX-4.4+k*1.1,DY+3.12,(SZ0+SZ1)/2,.06,.06,4.4).rotation.x=-.12;}
   {const sg=new THREE.Mesh(new THREE.PlaneGeometry(6,1.1),prqSign(['HAYRIDE · ALL ABOARD','ROUND THE FARM AND THROUGH IT · STORIES FREE OF CHARGE'],768,140,'#7a1a14','#f2e6c8',{edge:'#e0c060'}));sg.position.set(SX,DY+2.4,SZ0+.18);sg.rotation.y=Math.PI;G.add(sg);const sb=sg.clone();sb.position.z=SZ1-.12;sb.rotation.y=0;G.add(sb);}
   for(const [x,z] of [[SX-3.6,SZ1-.6],[SX+3.4,SZ1-.7],[SX+3.9,SZ0+.6]]){add(unitBox,HAY_,x,DY+.25,z,1.1,.5,.55);}add(BVM.cyl,WD,SX-3.9,DY,SZ0+.5,.32,.8,.32);
-  {const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),prqSign(['STEP ON WHEN SHE STOPS · X TO HOP OFF'],512,98,'#e0c060','#2a1a10',{edge:0}));sg.position.set(SX,DY+.9,SZ1+1.45);sg.rotation.y=0;G.add(sg);add(unitBox,WD2,SX-1.2,0,SZ1+1.4,.1,1.1,.1);add(unitBox,WD2,SX+1.2,0,SZ1+1.4,.1,1.1,.1);}
+  {const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),prqSign(['STEP ON WHEN SHE STOPS · X TO HOP OFF'],512,98,'#e0c060','#2a1a10',{edge:0}));sg.position.set(SX+3.2,1.15,SZ1+.25);sg.rotation.y=0;G.add(sg);add(unitBox,WD2,SX+2,.45,SZ1+.2,.1,.9,.1);add(unitBox,WD2,SX+4.4,.45,SZ1+.2,.1,.9,.1);}
   /* the tractor: an old red one, big black rear wheels, a tall stack; a farmhand drives, Grandpa Ezra rides the back fender facing the wagon */
   const T=new THREE.Group();G.add(T);add(unitBox,RED,0,1.05,.5,1.1,1.1,2.4,0,T);add(unitBox,RED,0,1.3,-.55,1.5,.9,1.3,0,T);add(unitBox,BLK,0,.75,1.75,.9,.7,.15,0,T);for(let k=0;k<6;k++)add(unitBox,CHR,0,.6+k*.11,1.83,.8,.04,.02,0,T);
   add(BVM.cyl,BLK,.3,1.6,1.1,.07,1.3,.07,0,T);add(BVM.cyl,CHR,.3,2.9,1.1,.09,.12,.09,0,T);
