@@ -19486,7 +19486,7 @@ function m2CompassTick(){const z=MALL.z;let el=document.getElementById('m2Comp')
 function m2NoToken(back){const z=MALL.z,now=performance.now();if(!M2.ntT||now-M2.ntT>3500){M2.ntT=now;try{clawBeep([[220,0,.15],[180,.12,.2]],'square',.03);}catch(e){}rideSay('A brass slot: BUN VOYAGE TOKENS ONLY. The food court\'s Fountainhead Special comes with one.');}
   if(back){/* the stair door won't open: step back off it */const L=MALL.P.lift||[back.x,back.z+3],dx=L[0]-back.x,dz=L[1]-back.z,d=Math.hypot(dx,dz)||1,[wx,wz]=ffW(PKT.PK,back.x+dx/d*2.4,back.z+dz/d*2.4);P.x=wx;P.z=wz;}}
 
-/* ---- W N D R, more of it: comedians in the studio, the Swap Shop call-in, Earl's Garage, the Megatron Turbo Enbulator,
+/* ---- W N D R, more of it: comedians in the studio, the Swap Shop call-in, Earl's Garage, the Megatron Turbo Encabulator,
    and a fresh stack of news, sport, traffic, weather, markets and features. All folded into the same running order. ---- */
 function aptTown(){try{const A=APT.site;if(A&&A.ct)return A.ct.name;}catch(e){}return 'Whiskerton';}
 function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{try{return gufCity();}catch(e){return 'Gearhaven';}};
@@ -19542,17 +19542,17 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>[R(SW_OPEN),"Caller, you're on.",g('g2',"I'm swapping, not selling. I have a hot dog, and I'd like a better hot dog."),"How would you know it's better?",g('g2',"It would be the one I have, but somebody else made it."),"That's philosophy, caller.",g('g2',"That's lunch."),"Swaps to "+phone()+"."],
    ()=>[R(SW_OPEN),"Caller, what have you got?",g('g6',"A cat. A different cat. Grey. Answers to nothing."),"What are you asking?",g('g6',"For somebody to take the orange cat back. They've formed an alliance."),"So you're paying them.",g('g6',pr()+". Whatever it takes."),"Line two is already ringing."],
    ()=>[R(SW_OPEN),"Our last caller has something special.",g('g4',"I do. A hot dog, eaten."),"Eaten?",g('g4',"Mostly. There's an end left. The best end."),"And the price?",g('g4',"A hot dog, uneaten. Or "+pr()+"."),"That's the Swap Shop. Thank you for calling, and please stop calling about the ladder."]);
-  /* ---------- ADS: Earl's Garage, the Megatron Turbo Enbulator, and more ---------- */
+  /* ---------- ADS: Earl's Garage, the Megatron Turbo Encabulator, and more ---------- */
   const A2=[
    ()=>[{t:"Well, howdy. I'm Earl, and this here's Earl's Garage, out on the county road past the feed store.",r:'ea'},{t:"Now if your truck's makin' a noise, bring it on in.",r:'ea'},{t:"Is it a clunk? A clank? A kind of a sad little whistle?",r:'ea'},{t:"We'll listen to it. We'll nod. We'll say well, there's your problem.",r:'ea'},{t:"Earl's Garage. Open sunup to supper.",r:'ad4'},{t:"Coffee's free. Don't drink it.",f:1}],
    ()=>[{t:"Earl here. Folks ask me, Earl, how do you fix a car so fast?",r:'ea'},{t:"Well, I'll tell you. I hit it with a hammer.",r:'ea'},{t:"And if that don't work, I hit it with my brother.",r:'ea'},{t:"Hey.",r:'em'},{t:"Earl's Garage. We fix what we can, and we paint the rest.",r:'ad4'},{t:"Brother not included.",f:1}],
    ()=>[{t:"This is Earl, from Earl's Garage. Got a special on this month: oil, filter, and a good long look underneath.",r:'ea'},{t:"We'll tell you what we see down there. Sometimes it's a raccoon.",r:'ea'},{t:"We'll get him out. Fella's gotta live someplace.",r:'ea'},{t:"Earl's Garage. Twelve ninety-five, raccoon extra.",r:'ad4'},{t:"Raccoon may return.",f:1}],
    ()=>[{t:"Earl's Garage, home of the honest estimate.",r:'ad4'},{t:"Earl, what's it gonna cost?",r:'ec1'},{t:"Well, how much you got?",r:'ea'},{t:"About forty dollars.",r:'ec1'},{t:"Well, ain't that a coincidence.",r:'ea'},{t:"Earl's Garage. Out past the feed store. You'll hear us.",r:'ad4'}],
    ()=>[{t:"Earl here, with a word about winter.",r:'ea'},{t:"Winter's comin'. Is your radiator ready? Is your battery ready? Are you ready?",r:'ea'},{t:"I ain't. Nobody is. But we'll all go through it together, and your car'll start, 'cause we'll have looked at it.",r:'ea'},{t:"Earl's Garage. We're right here. We ain't goin' anywhere. Truck won't start.",r:'ad4'}],
-   ()=>[{t:"Is your plant still using the old-fashioned encabulator?",r:'ad0'},{t:"Introducing the Megatron Turbo Enbulator. Now with more tremulon acetate paste.",r:'ad6'},{t:"The Enbulator's quantified flanglestat rests on a bed of back-hinged durmolite, so that both sproggle valves stay true to the orbital thrummet at all times.",r:'ad6'},{t:"Wow.",r:'g2'},{t:"The Megatron Turbo Enbulator. It does exactly what you think it does.",r:'ad0'},{t:"Do not think about what it does.",f:1}],
-   ()=>[{t:"Engineers! Tired of lateral wobblage?",r:'ad2'},{t:"The new Megatron Turbo Enbulator ends lateral wobblage for good, with a one-way grommeter piped straight into the double-reverse whirlifier.",r:'ad6'},{t:"And now, with forty percent more tremulon acetate paste.",r:'ad6'},{t:"Is that a lot?",r:'g5'},{t:"It's forty percent more than there was.",r:'ad6'},{t:"Megatron. We make the thing that makes the thing.",r:'ad2'},{t:"Paste may harden. Do not lick the Enbulator.",f:1}],
-   ()=>[{t:"A message for plant managers.",r:'ad0'},{t:"Every Megatron Turbo Enbulator is hand-fitted with seven retrograde plinkets, keyed to a half-crescent quiverstem, so the oscillating doodlebar never once drifts into the mauve.",r:'ad6'},{t:"I understood that.",r:'g3'},{t:"Nobody understood that.",r:'g1'},{t:"Megatron Turbo Enbulator. Now with more tremulon acetate paste. Ask for it by name. Any name.",r:'ad0'},{t:"Results not understood.",f:1}],
-   ()=>[{t:"Megatron Turbo Enbulator owners, a reminder.",r:'ad2'},{t:"Top up your tremulon acetate paste every six hundred hours, or whenever the gremlin indicator glows a rich, slow green.",r:'ad6'},{t:"What's the paste for?",r:'g4'},{t:"It keeps the paste in.",r:'ad6'},{t:"Megatron. Trusted by people who nod in meetings.",r:'ad2'},{t:"Paste sold separately. Paste sold only separately.",f:1}],
+   ()=>[{t:"Is your plant still using the old-fashioned encabulator?",r:'ad0'},{t:"Introducing the Megatron Turbo Encabulator. Now with more tremulon acetate paste.",r:'ad6'},{t:"The Encabulator's quantified flanglestat rests on a bed of back-hinged durmolite, so that both sproggle valves stay true to the orbital thrummet at all times.",r:'ad6'},{t:"Wow.",r:'g2'},{t:"The Megatron Turbo Encabulator. It does exactly what you think it does.",r:'ad0'},{t:"Do not think about what it does.",f:1}],
+   ()=>[{t:"Engineers! Tired of lateral wobblage?",r:'ad2'},{t:"The new Megatron Turbo Encabulator ends lateral wobblage for good, with a one-way grommeter piped straight into the double-reverse whirlifier.",r:'ad6'},{t:"And now, with forty percent more tremulon acetate paste.",r:'ad6'},{t:"Is that a lot?",r:'g5'},{t:"It's forty percent more than there was.",r:'ad6'},{t:"Megatron. We make the thing that makes the thing.",r:'ad2'},{t:"Paste may harden. Do not lick the Encabulator.",f:1}],
+   ()=>[{t:"A message for plant managers.",r:'ad0'},{t:"Every Megatron Turbo Encabulator is hand-fitted with seven retrograde plinkets, keyed to a half-crescent quiverstem, so the oscillating doodlebar never once drifts into the mauve.",r:'ad6'},{t:"I understood that.",r:'g3'},{t:"Nobody understood that.",r:'g1'},{t:"Megatron Turbo Encabulator. Now with more tremulon acetate paste. Ask for it by name. Any name.",r:'ad0'},{t:"Results not understood.",f:1}],
+   ()=>[{t:"Megatron Turbo Encabulator owners, a reminder.",r:'ad2'},{t:"Top up your tremulon acetate paste every six hundred hours, or whenever the gremlin indicator glows a rich, slow green.",r:'ad6'},{t:"What's the paste for?",r:'g4'},{t:"It keeps the paste in.",r:'ad6'},{t:"Megatron. Trusted by people who nod in meetings.",r:'ad2'},{t:"Paste sold separately. Paste sold only separately.",f:1}],
    ()=>[{t:"Mustard. Ketchup. Relish. Onions.",r:'g3'},{t:"Pick two!",r:'hy'},{t:"Why only two?",r:'g1'},{t:"Because the bun has limits. Respect the bun.",r:'ad3'},{t:"Bun Voyage. Respect the bun.",r:'ad3'},{t:"Three may be arranged on request.",f:1}],
    ()=>[{t:"Lost? Turned around? Driving in circles near "+city()+"?",r:'ad5'},{t:"You need a map. The Print Runners' map. Press M. It's right there.",r:'ad1'},{t:"I've been driving for three hours.",r:'g2'},{t:"Press M.",r:'ad1'},{t:"Oh. There I am.",r:'g2'},{t:"The map. It was always there.",f:1}],
    ()=>[{t:"Ladies. Gentlemen. Robots.",r:'ad6'},{t:"Are you tired of shoes that only go where you go?",r:'ad6'},{t:"Satellite Shoes, now open at the Fountainhead Underground, on the gallery level.",r:'ad6'},{t:"They go where you go. But faster. And they remember.",r:'hy'},{t:"Shoes may go on without you.",f:1}],
@@ -19574,7 +19574,7 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>["Gate fourteen at Kittyhawk International is closed until further notice.","A box was delivered there on Tuesday. Nobody can get the staff out of it."],
    ()=>["Kittyhawk International's new glass wall was due to be finished this week.","It has been delayed because the finished half has been entirely covered in nose prints, and the window cleaners are, quote, 'watching the birds.'"],
    ()=>["The opening of the new baggage hall at Kittyhawk International has been put off again.","Inspectors found every single suitcase knocked off the carousel, one at a time, while somebody maintained eye contact."],
-   ()=>["The Megatron company today unveiled its latest Turbo Enbulator, which now contains more tremulon acetate paste than any previous model.","Asked what the paste does, a spokesman said, quote, more."],
+   ()=>["The Megatron company today unveiled its latest Turbo Encabulator, which now contains more tremulon acetate paste than any previous model.","Asked what the paste does, a spokesman said, quote, more."],
    ()=>["A Swap Shop listener in "+cat()+" has sold the same ladder to the same man four times.","The buyer says he keeps forgetting he has it. The ladder is said to be in excellent condition."],
    ()=>["The Fountainhead Underground has reported its fastest escape yet, by a runner who did not stop for the rocket ride.","Mall management described the decision as efficient, and also sad."],
    ()=>["In "+cat()+", the annual cardboard box regatta was abandoned after every entrant climbed into the boxes and fell asleep.","Organisers say it is the most successful regatta on record."],
@@ -19593,7 +19593,7 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>["A scientist from "+rob()+" says she has finally measured the speed of dark.","It arrived before she could write it down."],
    ()=>["Traffic lights across "+city()+" have been briefly set to a fourth colour, which engineers describe as hmm.","Drivers responded by stopping and thinking about it."],
    ()=>["A pigeon has been elected to the parish council in "+cat()+".","It ran unopposed, and on a platform of crumbs."],
-   ()=>["The Megatron Turbo Enbulator plant in "+rob()+" was evacuated briefly today when a technician asked what the machine does.","He has been given the afternoon off."],
+   ()=>["The Megatron Turbo Encabulator plant in "+rob()+" was evacuated briefly today when a technician asked what the machine does.","He has been given the afternoon off."],
    ()=>["A record number of residents called the Swap Shop this week to sell their brother-in-law's boat.","It is the same boat. The brother-in-law has asked for it back."],
    ()=>["Police in "+cat()+" have recovered a stolen rubber duck after a chase round the city fountain.","The mongoose gang is still at large. Ducks are advised to stay together."],
    ()=>["The Underground Picture House reports that a reel of film has been playing continuously since nineteen fifty-five.","Nobody has found the end. Nobody has looked very hard."],
@@ -19625,7 +19625,7 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>["The weather inside the Fountainhead Underground remains seventy-two degrees, light music, and a gentle mist near the fountains."],
    ()=>["Over "+rob()+", clear skies and calibrated sunshine, exactly as scheduled."]];
   const M2_=[
-   ()=>["Markets. Tremulon acetate paste rose sharply today on news of the new Megatron Turbo Enbulator. Nobody is sure what the paste is used for, which analysts say is part of its appeal."],
+   ()=>["Markets. Tremulon acetate paste rose sharply today on news of the new Megatron Turbo Encabulator. Nobody is sure what the paste is used for, which analysts say is part of its appeal."],
    ()=>["Ladder futures fell on the Swap Shop exchange after another listener tried to sell one."],
    ()=>["Hot dogs are steady at three dollars. Analysts say they have always been three dollars and will be three dollars when the sun goes out."],
    ()=>["Ball bearings closed up on strong demand from the Print Runners. It's all about ball bearings, a trader said, and then repeated himself."],
@@ -19635,7 +19635,7 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    ()=>["The price of a lift token at the Fountainhead Underground remains one Fountainhead Special. Economists call it the most stable currency in the region."]];
   const F2=[
    ()=>["It's time for Ask Earl. Earl, a listener writes: my car makes a noise like a duck.",g('ea',"Well, have you checked for a duck?"),"She says she has.",g('ea',"Check again. Ducks is sneaky. And if it ain't a duck, it's your fan belt, and that's worse, 'cause a fan belt won't leave on its own.")],
-   ()=>["We're on the line now with a technician from the Megatron plant. Can you tell us what the Turbo Enbulator actually does?",g('g3',"I can tell you it does it very well."),"But what is it?",g('g3',"It's the thing it does. We fill it with tremulon acetate paste and it hums."),"And then?",g('g3',"And then we fill it again. With more paste. It's a good job. Steady work.")],
+   ()=>["We're on the line now with a technician from the Megatron plant. Can you tell us what the Turbo Encabulator actually does?",g('g3',"I can tell you it does it very well."),"But what is it?",g('g3',"It's the thing it does. We fill it with tremulon acetate paste and it hums."),"And then?",g('g3',"And then we fill it again. With more paste. It's a good job. Steady work.")],
    ()=>["Our roving reporter is at the Fountainhead Underground, outside the photo booth.",g('sp',"I'm here with a family of five who have been in the booth for forty minutes."),"Is something wrong?",g('sp',"They can't agree on the fourth pose. The father wants serious. The children want monkey. The grandmother has already left."),"Who's winning?",g('sp',"Monkey.")],
    ()=>["In our science corner: is it possible to eat a hot dog in one bite? Our producer has volunteered.",g('g2',"Mm."),"How is it going?",g('g2',"Mm mm mm."),"We'll come back to him after the break."],
    ()=>["Live now from the Grand Court fountains, where a man has been waiting for the frog to turn on for six hours.",g('sp',"He says he's pressed the brass button a hundred times."),"Has anyone told him about the order?",g('sp',"There's an order?"),"Apparently there's a painting.",g('sp',"I'll go and tell him. . . . He's gone into the gallery. He's swapping tiles. He looks happy.")],
@@ -24682,7 +24682,7 @@ function sh72Build(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.ro
   const mesh=(geo,mat,x,y,z,par=G)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);par.add(m);return m;};
   const L=c=>new THREE.MeshLambertMaterial({color:c}),E=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e});
   const WH=0xf2efe6,OR=0xe8742c,GD=0xd9a628,AV=0x7a8a2a,BR=0x6a4426,TK=0x8a5a2e,CH=0xc8ccd2,DK=0x2a2622,RU=0xb8462a,TE=0x2a8a8a;
-  const ground=(x,z)=>{const w=ffW(F,x,z);return baseH(w[0],w[1])-F.g;};
+  const ground=(x,z)=>{const w=ffW(F,x,z);const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];sample(w[0],w[1]);const h=S_h;[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw]=sv;return h-F.g;};/* the walking surface, with the Moonbase pad flattened in */
   const sign=(lines,w,h,bg,fg,x,y,z,ry,two)=>{const m=mesh(new THREE.PlaneGeometry(w,h),prqSign(lines,512,Math.round(512*h/w),bg,fg,{edge:0,two:!!two}),x,y,z);m.rotation.y=ry||0;return m;};
   /* ---- shared textures: shag, the tube-TV screens ---- */
   const shag=(c1,c2)=>{const t=prqCanvas(128,128,g=>{g.fillStyle=c1;g.fillRect(0,0,128,128);for(let i=0;i<1400;i++){g.fillStyle=i%3?c2:'rgba(0,0,0,.18)';g.fillRect((i*73)%128,(i*151)%128,2,3);}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);return t;};
@@ -24713,19 +24713,23 @@ function sh72Build(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.ro
     const bl=[];for(let i=0;i<3;i++){const b=mesh(new THREE.SphereGeometry(.05+i*.01,10,8),new THREE.MeshBasicMaterial({color:col}),X,Y+.3,Z);bl.push(b);}anim.push(t=>bl.forEach((b,i)=>{b.position.y=Y+.32+.2*(.5+.5*Math.sin(t*.5+i*2.1));b.scale.y=1.2+.3*Math.sin(t+i);}));};
   /* a floor-standing lava lamp, a metre or more tall: chrome cone base, glowing glass, wax blobs rising and falling, a soft halo and a pool of light */
   const glowT=prqCanvas(64,64,g=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);});
-  const lavaBig=(X,Y,Z,sc,col,col2)=>{const g=new THREE.Group();g.position.set(X,Y,Z);g.scale.setScalar(sc);G.add(g);
+  const lavaBig=(X,Y,Z,sc,col,col2)=>{sol(X-.32*sc,X+.32*sc,Z-.32*sc,Z+.32*sc,Y+1.9*sc,Y-.3);const g=new THREE.Group();g.position.set(X,Y,Z);g.scale.setScalar(sc);G.add(g);
     mesh(new THREE.CylinderGeometry(.12,.3,.55,18),L(CH),0,.28,0,g);mesh(new THREE.CylinderGeometry(.16,.24,1.05,20),new THREE.MeshBasicMaterial({color:col2,transparent:true,opacity:.7}),0,1.07,0,g);mesh(new THREE.CylinderGeometry(.06,.16,.3,18),L(CH),0,1.74,0,g);
     const bl=[];for(let i=0;i<4;i++){const b=mesh(new THREE.SphereGeometry(.07+i*.015,10,8),new THREE.MeshBasicMaterial({color:col}),(i%2-.5)*.06,.8,0,g);bl.push(b);}
     const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:col,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));halo.position.y=1.1;halo.scale.set(2.6,3,1);g.add(halo);
     const pool=mesh(new THREE.CircleGeometry(1.6,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:glowT,color:col,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false}),0,.05,0,g);
     const ph=X*.37+Z*.11;anim.push(t=>{bl.forEach((b,i)=>{b.position.y=.7+.7*(.5+.5*Math.sin(t*.35+i*1.9+ph));b.scale.set(1,1.15+.35*Math.sin(t*.8+i+ph),1);});halo.material.opacity=.6+.12*Math.sin(t*.6+ph);});};
-  const person=(X,Y,Z,ry,pal,sit)=>{const f=new THREE.Group();buildFigure(f,Object.assign({jack:OR,jean:OR,shirt:WH,cap:undefined},pal));if(f.userData.cans)f.userData.cans.visible=false;f.position.set(X,Y,Z);f.rotation.y=ry;G.add(f);
+  const person=(X,Y,Z,ry,pal,sit)=>{const f=new THREE.Group();buildFigure(f,Object.assign({jack:OR,jean:OR,shirt:WH,cap:undefined},pal));if(f.userData.cans)f.userData.cans.visible=false;f.position.set(X,Y,Z);f.rotation.y=ry;G.add(f);if(!sit)sol(X-.3,X+.3,Z-.3,Z+.3,Y+1.8,Y-.3);
     if(sit&&f.userData.legs)f.userData.legs.forEach(l=>{if(l.hip)l.hip.rotation.x=-1.4;});return f;};
-  const robot=(X,Y,Z,ry,col,k=0,sc=.9)=>{try{const r=robotMesh(k,col);r.position.set(X,Y,Z);r.rotation.y=ry;r.scale.setScalar(sc);G.add(r);return r;}catch(e){return null;}};
+  /* a round rail of posts with a gold top rail, open on the side facing +z */
+  const railRing=(par,cx,cy,cz,r,gap,h=1)=>{const n=20,pts=[];for(let i=0;i<=n;i++){const a=Math.PI/2+gap+i/n*(Math.PI*2-2*gap);pts.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r]);}
+    pts.forEach(([x,z],i)=>{mesh(new THREE.CylinderGeometry(.035,.035,h,6),L(GD),x,cy+h/2,z,par);if(i){const [x0,z0]=pts[i-1],l=Math.hypot(x-x0,z-z0),m=mesh(new THREE.BoxGeometry(l+.02,.06,.06),L(GD),(x+x0)/2,cy+h,(z+z0)/2,par);m.rotation.y=-Math.atan2(z-z0,x-x0);}});};
+  const robot=(X,Y,Z,ry,col,k=0,sc=.9)=>{try{const r=robotMesh(k,col);r.position.set(X,Y,Z);r.rotation.y=ry;r.scale.setScalar(sc);G.add(r);sol(X-.45,X+.45,Z-.45,Z+.45,Y+1.8,Y-.3);return r;}catch(e){return null;}};
   /* ---- the modules ---- */
   const shellCache={};
   const pods={};for(const k in SH72_P){const [x,z,y,kind,name]=SH72_P[k];pods[k]={k,x,z,y,kind,name,doors:[]};}
   for(const e of SH72_E){const a=pods[e[0]],b=pods[e[1]];const dx=Math.sign(b.x-a.x),dz=Math.sign(b.z-a.z);a.doors.push(Math.atan2(dz,dx));b.doors.push(Math.atan2(-dz,-dx));}
+  pods.L.doors.push(-Math.PI/2);/* the deepest module in the maze has a second way out: the chute */
   const doorDir=(p,ax,az)=>p.doors.some(d=>Math.abs(Math.atan2(Math.sin(d-Math.atan2(az,ax)),Math.cos(d-Math.atan2(az,ax))))<.1);
   for(const k in pods){const p=pods[k],X=p.x,Z=p.z,Y=p.y,R=SH72_R;
     /* the shell: an ellipsoid saucer, oval windows round the middle, doorways cut where the tubes come in */
@@ -24748,7 +24752,7 @@ function sh72Build(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.ro
       for(const a of [Math.PI/4+.42,3*Math.PI/4+.42,5*Math.PI/4+.42,7*Math.PI/4+.42]){if(lamps.length>=4)break;if(free(a))lamps.push([a,5.55,.7]);}
       lamps.forEach(([a,r,sc],i)=>{const c=LC[(i+k.charCodeAt(0))%LC.length];lavaBig(X+Math.cos(a)*r,Y,Z+Math.sin(a)*r,sc,c[0],c[1]);});p.lc=lamps.map((l,i)=>LC[(i+k.charCodeAt(0))%LC.length][0]);}
     /* the stalk and four splayed legs */
-    const gy=Math.min(0,ground(X,Z));C(.75,Y-2.2-gy,X,gy,Z,WH);C(1.3,.5,X,gy,Z,WH);for(let q=0;q<4;q++){const a=q*Math.PI/2+Math.PI/4,dx=Math.cos(a),dz=Math.sin(a),h=Y-2.6-gy,lx=X+dx*3.2,lz=Z+dz*3.2;
+    const gy=Math.min(0,ground(X,Z));if(p.kind!=='arr'){C(.75,Y-2.2-gy,X,gy,Z,WH);C(1.3,.5,X,gy,Z,WH);}for(let q=0;q<4;q++){const a=q*Math.PI/2+Math.PI/4,dx=Math.cos(a),dz=Math.sin(a),h=Y-2.6-gy,lx=X+dx*3.2,lz=Z+dz*3.2;
       const len=Math.hypot(h,3.2),ang=Math.atan2(3.2,h);Mg.put('c',.35,len,.35,X+dx*1.6,gy+h/2,Z+dz*1.6,0xe0ddd4,-a,0,ang);}
     /* collisions: floor strips, a wall of small blocks round the rim with gaps at the doors */
     const hole=p.kind==='arr'?1.45:0;for(let zz=-R;zz<R;zz+=1){const zm=Math.max(Math.abs(zz),Math.abs(zz+1)),hw=Math.sqrt(Math.max(0,(R+.15)**2-zm*zm));if(hole&&zz+1>-hole&&zz<hole){sol(X-hw,X-hole,Z+zz,Z+zz+1,Y,Y-.5);sol(X+hole,X+hw,Z+zz,Z+zz+1,Y,Y-.5);}else sol(X-hw,X+hw,Z+zz,Z+zz+1,Y,Y-.5);}
@@ -24759,111 +24763,113 @@ function sh72Build(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.ro
     for(const e of SH72_E){if(e.indexOf(k)<0)continue;const o=pods[e[0]===k?e[1]:e[0]],d=Math.atan2(o.z-Z,o.x-X),sx=X+Math.cos(d)*(R-.4)+Math.cos(d+Math.PI/2)*1.4,sz=Z+Math.sin(d)*(R-.4)+Math.sin(d+Math.PI/2)*1.4;
       sign(['→ '+o.name],1.6,.32,'#e8742c','#15171b',sx,Y+2.35,sz,Math.atan2(-Math.cos(d),-Math.sin(d))+Math.PI);}
     /* furnishing keeps to the four quadrants: the cross from door to door stays clear */
+    /* furniture is solid: anything a body could bump into gets a block (small trim, books and screens don't) */
+    const blk=(x,z,w,d,h,ry=0,y0=Y)=>{const c=Math.abs(Math.cos(ry)),sn=Math.abs(Math.sin(ry)),ex=c*w/2+sn*d/2,ez=sn*w/2+c*d/2;sol(x-ex,x+ex,z-ez,z+ez,y0+h,Y-.3);};
+    const Bs=(w,h,d,x,y,z,col,ry=0)=>{B(w,h,d,x,y,z,col,ry);if(h>=.3&&w*d>=.09&&y-Y<1.4)blk(x,z,w,d,y-Y+h,ry);};
     const Q=(qa,r)=>[X+Math.cos(qa)*r,Z+Math.sin(qa)*r],q4=[Math.PI/4,3*Math.PI/4,5*Math.PI/4,7*Math.PI/4];
     const facing=(x,z)=>Math.atan2(X-x,Z-z);/* ry that faces the centre */
     switch(p.kind){
       case 'arr':{/* the lift well with a gold rail round it, a curved reception desk, a YOU ARE HERE map, a robot greeter, plastic palms, the departures board */
-        for(let i=0;i<24;i++){const a=i/24*Math.PI*2;if(Math.abs(Math.atan2(Math.sin(a-Math.PI/2),Math.cos(a-Math.PI/2)))<.5)continue;C(.04,1,X+Math.cos(a)*1.55,Y,Z+Math.sin(a)*1.55,GD);}
-        mesh(new THREE.TorusGeometry(1.55,.05,6,32,Math.PI*2-1).rotateX(Math.PI/2),L(GD),X,Y+1,Z).rotation.y=Math.PI/2+.5;
-        {const [x,z]=Q(q4[0],3.9);const ry=facing(x,z);const d=mesh(new THREE.CylinderGeometry(1.7,1.7,1.05,24,1,true,-.8,1.6),L(OR),x,Y+.52,z);d.rotation.y=ry+Math.PI;B(1.2,.06,.6,x,Y+1.05,z,GD,ry);person(x+Math.sin(ry+Math.PI)*.8,Y,z+Math.cos(ry+Math.PI)*.8,ry,{jack:TE,jean:TE,hair:0x2a1a10});}
-        {const [x,z]=Q(q4[1],5.3),ry=facing(x,z);const m=mesh(new THREE.PlaneGeometry(2.6,1.95),new THREE.MeshBasicMaterial({map:S.map.t}),x,Y+1.9,z);m.rotation.y=ry;B(2.8,.12,.15,x,Y+.86,z,TK,ry);}
+        railRing(G,X,Y,Z,1.55,.5);
+        {const [x,z]=Q(q4[0],3.9);const ry=facing(x,z);const d=mesh(new THREE.CylinderGeometry(1.7,1.7,1.05,24,1,true,-.8,1.6),L(OR),x,Y+.52,z);d.rotation.y=ry+Math.PI;Bs(1.2,.06,.6,x,Y+1.05,z,GD,ry);person(x+Math.sin(ry+Math.PI)*.8,Y,z+Math.cos(ry+Math.PI)*.8,ry,{jack:TE,jean:TE,hair:0x2a1a10});}
+        {const [x,z]=Q(q4[1],5.3),ry=facing(x,z);const m=mesh(new THREE.PlaneGeometry(2.6,1.95),new THREE.MeshBasicMaterial({map:S.map.t}),x,Y+1.9,z);m.rotation.y=ry;Bs(2.8,.12,.15,x,Y+.86,z,TK,ry);}
         {const [x,z]=Q(q4[2],3.8);robot(x,Y,z,facing(x,z),0xd9d4c8,1);}
-        for(const a of [q4[3]-.25,q4[3]+.25]){const [x,z]=Q(a,5);C(.3,.5,x,Y,z,OR);Mg.put('k',.9,1.4,.9,x,Y+1.2,z,0x3a8a3a);Mg.put('k',.7,1,.7,x,Y+1.9,z,0x4a9a4a);}
+        for(const a of [q4[3]-.25,q4[3]+.25]){const [x,z]=Q(a,5);blk(x,z,.7,.7,1.6);C(.3,.5,x,Y,z,OR);Mg.put('k',.9,1.4,.9,x,Y+1.2,z,0x3a8a3a);Mg.put('k',.7,1,.7,x,Y+1.9,z,0x4a9a4a);}
         {const [x,z]=Q(q4[3],5.4),ry=facing(x,z);const bd=prqSign(['DEPARTURES','EARTH ......... 1979','MARS ........ SOON','HOME ........ DELAYED'],512,300,'#15171b','#ffd23a',{edge:0});const m=mesh(new THREE.PlaneGeometry(2.4,1.4),bd,x,Y+2.2,z);m.rotation.y=ry;}
         break;}
       case 'gal':{/* a round table of tulip chairs, the food wall, a robot chef, the menu on TV */
-        C(1.3,.06,X-2.6,Y+.78,Z+2.6,WH);C(.12,.78,X-2.6,Y,Z+2.6,WH);C(.5,.04,X-2.6,Y,Z+2.6,WH);for(let i=0;i<6;i++){const a=i/6*Math.PI*2,cx=X-2.6+Math.cos(a)*1.75,cz=Z+2.6+Math.sin(a)*1.75;C(.07,.45,cx,Y,cz,WH);Mg.put('s',.62,.36,.62,cx,Y+.55,cz,[OR,GD,AV][i%3]);Mg.put('s',.55,.7,.18,cx+Math.cos(a)*.27,Y+.85,cz+Math.sin(a)*.27,[OR,GD,AV][i%3],-a+Math.PI/2);}
+        C(1.3,.06,X-2.6,Y+.78,Z+2.6,WH);blk(X-2.6,Z+2.6,2.3,2.3,.84);C(.12,.78,X-2.6,Y,Z+2.6,WH);C(.5,.04,X-2.6,Y,Z+2.6,WH);for(let i=0;i<6;i++){const a=i/6*Math.PI*2,cx=X-2.6+Math.cos(a)*1.75,cz=Z+2.6+Math.sin(a)*1.75;blk(cx,cz,.55,.55,.9);C(.07,.45,cx,Y,cz,WH);Mg.put('s',.62,.36,.62,cx,Y+.55,cz,[OR,GD,AV][i%3]);Mg.put('s',.55,.7,.18,cx+Math.cos(a)*.27,Y+.85,cz+Math.sin(a)*.27,[OR,GD,AV][i%3],-a+Math.PI/2);}
         for(let i=0;i<5;i++)Mg.put('b',.22,.12,.22,X-2.6+Math.cos(i*1.3)*.7,Y+.9,Z+2.6+Math.sin(i*1.3)*.7,[0xd84a2a,0x6aa84a,0xf2c21b,0xa86a3a,0xe8e0c8][i]);
-        {const [x,z]=Q(q4[0],5.3),ry=facing(x,z);B(3.2,2.4,.5,x,Y,z,OR,ry);const s=Math.sin(ry),c=Math.cos(ry);for(let i=0;i<6;i++){const ox=(i%3-1)*.9,oy=.8+Math.floor(i/3)*.8;const px=x+c*ox+s*.27,pz=z-s*ox+c*.27;Mg.put('c',.34,.34,.06,px,Y+oy,pz,[0xf2efe6,0xd9a628,0x7a8a2a][i%3],ry,Math.PI/2);Mg.put('s',.1,.1,.1,px,Y+oy-.3,pz,0xd8352a);}
+        {const [x,z]=Q(q4[0],5.3),ry=facing(x,z);Bs(3.2,2.4,.5,x,Y,z,OR,ry);const s=Math.sin(ry),c=Math.cos(ry);for(let i=0;i<6;i++){const ox=(i%3-1)*.9,oy=.8+Math.floor(i/3)*.8;const px=x+c*ox+s*.27,pz=z-s*ox+c*.27;Mg.put('c',.34,.34,.06,px,Y+oy,pz,[0xf2efe6,0xd9a628,0x7a8a2a][i%3],ry,Math.PI/2);Mg.put('s',.1,.1,.1,px,Y+oy-.3,pz,0xd8352a);}
           sign(['FOOD-O-MAT · PRESS FOR DINNER'],2.6,.35,'#15171b','#ffd23a',x+s*.27,Y+2.15,z+c*.27,ry);}
         {const [x,z]=Q(q4[1],4.2);robot(x,Y,z,facing(x,z),0xf2efe6,0);C(.4,.03,x+.3,Y+1.05,z,CH);}
-        {const [x,z]=Q(q4[3],5);tv(x,Y+.9,z,facing(x,z),'menu');B(1,.9,.7,x,Y,z,TK,facing(x,z));}
+        {const [x,z]=Q(q4[3],5);tv(x,Y+.9,z,facing(x,z),'menu');Bs(1,.9,.7,x,Y,z,TK,facing(x,z));}
         person(X-4.2,Y,Z+2.6,Math.PI/2,{jack:AV,jean:AV,hair:0x8a5a30});break;}
       case 'slp':{/* sleep capsules round the wall: oval mouths, mattresses, one sleeper, a lava lamp, the two clocks */
         for(let i=0;i<8;i++){const a=i/8*Math.PI*2+Math.PI/8;if(p.doors.some(d=>Math.abs(Math.atan2(Math.sin(a-d),Math.cos(a-d)))<.5))continue;for(const lv of [0,1.35]){const x=X+Math.cos(a)*4.6,z=Z+Math.sin(a)*4.6,ry=Math.atan2(Math.cos(a),Math.sin(a));
           Mg.put('b',1.3,1.2,2.2,x,Y+lv+.6,z,WH,ry);Mg.put('b',1.0,.18,2.05,x-Math.cos(a)*.05,Y+lv+.22,z-Math.sin(a)*.05,[OR,GD,AV,0x8a4a9a][(i+lv)%4],ry);const mo=mesh(new THREE.CircleGeometry(.5,20),L(0x2a1a3a),X+Math.cos(a)*3.48,Y+lv+.62,Z+Math.sin(a)*3.48);mo.rotation.y=ry+Math.PI;mo.scale.set(1.15,.85,1);}}
         {const a=Math.PI/8;person(X+Math.cos(a)*4.6,Y+.42,Z+Math.sin(a)*4.6,0,{jack:0x5a6aa8,jean:0x5a6aa8,hair:0x3a2a1a}).rotation.set(-Math.PI/2,Math.atan2(Math.cos(a),Math.sin(a)),0);}
-        {const [x,z]=Q(q4[2],2.6);B(.6,.55,.6,x,Y,z,TK);lava(x,Y+.55,z,0xff5a1a);}
+        {const [x,z]=Q(q4[2],2.6);Bs(.6,.55,.6,x,Y,z,TK);lava(x,Y+.55,z,0xff5a1a);}
         {const [x,z]=Q(q4[3],5.5),ry=facing(x,z);sign(['EARTH TIME','03:14'],1,.55,'#111','#ff3a2a',x,Y+2.6,z,ry);const [x2,z2]=Q(q4[3]+.35,5.5);sign(['COLONY TIME','27:52'],1,.55,'#111','#3aff7a',x2,Y+2.6,z2,facing(x2,z2));}
         break;}
       case 'hyg':{/* three mist showers in frosted tubes, round mirrors over sinks, avocado tile, towels, the Tooth-O-Matic */
         const FR=new THREE.MeshPhongMaterial({color:0xdff2f8,transparent:true,opacity:.5,shininess:120,depthWrite:false,side:THREE.DoubleSide});
-        for(const a of [q4[0]-.3,q4[0]+.3,q4[1]]){const [x,z]=Q(a,4.4);C(.6,.08,x,Y,z,CH);mesh(new THREE.CylinderGeometry(.6,.6,2.3,20,1,true,0,5.2),FR,x,Y+1.2,z).rotation.y=Math.atan2(X-x,Z-z)+.5;C(.6,.08,x,Y+2.35,z,CH);C(.12,.06,x,Y+2.25,z,CH);
+        for(const a of [q4[0]-.3,q4[0]+.3,q4[1]]){const [x,z]=Q(a,4.4);blk(x,z,1.1,1.1,2.4);C(.6,.08,x,Y,z,CH);mesh(new THREE.CylinderGeometry(.6,.6,2.3,20,1,true,0,5.2),FR,x,Y+1.2,z).rotation.y=Math.atan2(X-x,Z-z)+.5;C(.6,.08,x,Y+2.35,z,CH);C(.12,.06,x,Y+2.25,z,CH);
           const mist=mesh(new THREE.CylinderGeometry(.35,.55,2,12,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.12,depthWrite:false}),x,Y+1.2,z);anim.push(t=>{mist.material.opacity=.1+.05*Math.sin(t*6+x);});}
-        for(let i=0;i<3;i++){const a=q4[2]-.35+i*.35,[x,z]=Q(a,5.2),ry=facing(x,z);B(.7,.85,.45,x,Y,z,WH,ry);mesh(new THREE.SphereGeometry(.22,14,8,0,6.3,0,1.2),L(CH),x+Math.sin(ry)*.05,Y+.86,z+Math.cos(ry)*.05);const mr=mesh(new THREE.CircleGeometry(.35,24),new THREE.MeshPhongMaterial({color:0xcfe6ee,shininess:200,specular:0xffffff}),x-Math.sin(ry)*.21,Y+1.75,z-Math.cos(ry)*.21);mr.rotation.y=ry;}
-        {const [x,z]=Q(q4[3],4.9),ry=facing(x,z);B(.9,1.6,.5,x,Y,z,AV,ry);sign(['TOOTH-O-MATIC'],.8,.2,'#15171b','#f2efe6',x+Math.sin(ry)*.26,Y+1.4,z+Math.cos(ry)*.26,ry);for(let i=0;i<3;i++)B(.5,.08,.2,x+Math.cos(ry)*(-.25+i*.25)*0,Y+.5+i*.3,z,0xf2efe6,ry);}
-        {const [x,z]=Q(q4[3]+.6,5.3);for(let i=0;i<3;i++)B(.15,.9,.5,x,Y+.6,z+i*.22,[OR,GD,AV][i]);}
+        for(let i=0;i<3;i++){const a=q4[2]-.35+i*.35,[x,z]=Q(a,5.2),ry=facing(x,z);Bs(.7,.85,.45,x,Y,z,WH,ry);mesh(new THREE.SphereGeometry(.22,14,8,0,6.3,0,1.2),L(CH),x+Math.sin(ry)*.05,Y+.86,z+Math.cos(ry)*.05);const mr=mesh(new THREE.CircleGeometry(.35,24),new THREE.MeshPhongMaterial({color:0xcfe6ee,shininess:200,specular:0xffffff}),x-Math.sin(ry)*.21,Y+1.75,z-Math.cos(ry)*.21);mr.rotation.y=ry;}
+        {const [x,z]=Q(q4[3],4.9),ry=facing(x,z);Bs(.9,1.6,.5,x,Y,z,AV,ry);sign(['TOOTH-O-MATIC'],.8,.2,'#15171b','#f2efe6',x+Math.sin(ry)*.26,Y+1.4,z+Math.cos(ry)*.26,ry);for(let i=0;i<3;i++)Bs(.5,.08,.2,x+Math.cos(ry)*(-.25+i*.25)*0,Y+.5+i*.3,z,0xf2efe6,ry);}
+        {const [x,z]=Q(q4[3]+.6,5.3);for(let i=0;i<3;i++)Bs(.15,.9,.5,x,Y+.6,z+i*.22,[OR,GD,AV][i]);}
         break;}
       case 'lau':{/* a row of front-loaders, drums turning, the Recycle-O-Matic with its pipes, baskets */
-        for(let i=0;i<4;i++){const a=q4[0]-.45+i*.3,[x,z]=Q(a,4.9),ry=facing(x,z);B(.9,1,.8,x,Y,z,[WH,GD,AV,WH][i],ry);const dr=new THREE.Group();dr.position.set(x+Math.sin(ry)*.41,Y+.5,z+Math.cos(ry)*.41);dr.rotation.y=ry;G.add(dr);mesh(new THREE.TorusGeometry(.3,.05,8,20),L(CH),0,0,0,dr);const gl=mesh(new THREE.CircleGeometry(.28,20),new THREE.MeshPhongMaterial({color:0x7ab8d8,shininess:150,transparent:true,opacity:.75}),0,0,.01,dr);
+        for(let i=0;i<4;i++){const a=q4[0]-.45+i*.3,[x,z]=Q(a,4.9),ry=facing(x,z);Bs(.9,1,.8,x,Y,z,[WH,GD,AV,WH][i],ry);const dr=new THREE.Group();dr.position.set(x+Math.sin(ry)*.41,Y+.5,z+Math.cos(ry)*.41);dr.rotation.y=ry;G.add(dr);mesh(new THREE.TorusGeometry(.3,.05,8,20),L(CH),0,0,0,dr);const gl=mesh(new THREE.CircleGeometry(.28,20),new THREE.MeshPhongMaterial({color:0x7ab8d8,shininess:150,transparent:true,opacity:.75}),0,0,.01,dr);
           const sp=mesh(new THREE.BoxGeometry(.4,.06,.02),L([OR,0x3a6aa8,0xd8352a,AV][i]),0,0,0,dr);anim.push(t=>{sp.rotation.z=t*(2+i);});}
-        {const [x,z]=Q(q4[2],4.4),ry=facing(x,z);B(2.4,2.6,1.4,x,Y,z,0x8a9098,ry);for(let i=0;i<3;i++)C(.18,1.6,x-1+i*1,Y+2.6,z,[OR,GD,AV][i]);sign(['RECYCLE-O-MATIC','NOTHING IS WASTED. NOTHING.'],2.2,.7,'#2a2622','#ffd23a',x+Math.sin(ry)*.72,Y+1.6,z+Math.cos(ry)*.72,ry);
+        {const [x,z]=Q(q4[2],4.4),ry=facing(x,z);Bs(2.4,2.6,1.4,x,Y,z,0x8a9098,ry);for(let i=0;i<3;i++)C(.18,1.6,x-1+i*1,Y+2.6,z,[OR,GD,AV][i]);sign(['RECYCLE-O-MATIC','NOTHING IS WASTED. NOTHING.'],2.2,.7,'#2a2622','#ffd23a',x+Math.sin(ry)*.72,Y+1.6,z+Math.cos(ry)*.72,ry);
           const gauge=mesh(new THREE.CircleGeometry(.22,20),new THREE.MeshBasicMaterial({color:0xf2efe6}),x+Math.sin(ry)*.72+Math.cos(ry)*.7,Y+.7,z+Math.cos(ry)*.72-Math.sin(ry)*.7);gauge.rotation.y=ry;}
-        for(const a of [q4[1],q4[3]]){const [x,z]=Q(a,3.6);C(.35,.45,x,Y,z,0xf2efe6);Mg.put('s',.6,.3,.6,x,Y+.5,z,[0x5a8ac8,0xd88a6a][a>3?1:0]);}
+        for(const a of [q4[1],q4[3]]){const [x,z]=Q(a,3.6);blk(x,z,.75,.75,.6);C(.35,.45,x,Y,z,0xf2efe6);Mg.put('s',.6,.3,.6,x,Y+.5,z,[0x5a8ac8,0xd88a6a][a>3?1:0]);}
         break;}
       case 'com':{/* the commons: a sunken circle of orange seats round a TV column (a set on each face), rubber plants */
         mesh(new THREE.CylinderGeometry(3.1,3.1,.4,32,1,true),L(OR),X,Y+.2,Z);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;if(p.doors.some(d=>Math.abs(Math.atan2(Math.sin(a-d),Math.cos(a-d)))<.25))continue;Mg.put('b',1.1,.45,.8,X+Math.cos(a)*2.6,Y+.22,Z+Math.sin(a)*2.6,i%2?OR:GD,-a+Math.PI/2);Mg.put('b',1.1,.6,.2,X+Math.cos(a)*3,Y+.6,Z+Math.sin(a)*3,i%2?OR:GD,-a+Math.PI/2);}
-        C(.5,3,X,Y,Z,WH);for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;tv(X+Math.cos(a)*.62,Y+1.5,Z+Math.sin(a)*.62,Math.atan2(Math.cos(a),Math.sin(a)),['news','bars','planet','news'][i],.8);}
-        for(const a of q4){const [x,z]=Q(a,5);C(.32,.5,x,Y,z,TK);Mg.put('s',.9,1.2,.9,x,Y+1.2,z,0x2a6a2a);}
+        C(.5,3,X,Y,Z,WH);blk(X,Z,1.4,1.4,3);for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;tv(X+Math.cos(a)*.62,Y+1.5,Z+Math.sin(a)*.62,Math.atan2(Math.cos(a),Math.sin(a)),['news','bars','planet','news'][i],.8);}
+        for(const a of q4){const [x,z]=Q(a,5);blk(x,z,.8,.8,1.6);C(.32,.5,x,Y,z,TK);Mg.put('s',.9,1.2,.9,x,Y+1.2,z,0x2a6a2a);}
         person(X+1.4,Y,Z-1.1,-.9,{jack:GD,jean:GD,hair:0xd9b26f});person(X-1.2,Y,Z+1.4,2.4,{jack:RU,jean:RU,hair:0x111111});break;}
       case 'gam':{/* blip tennis on two cabinets, pinball, ping-pong, beanbags, lava lamps, a jukebox */
-        for(const a of [q4[0]-.25,q4[0]+.25]){const [x,z]=Q(a,5),ry=facing(x,z);B(.75,1.7,.7,x,Y,z,[OR,AV][a>q4[0]?1:0],ry);const s=mesh(new THREE.PlaneGeometry(.55,.42),TVM('tennis'),x+Math.sin(ry)*.36,Y+1.3,z+Math.cos(ry)*.36);s.rotation.y=ry;s.rotation.x=-.2;B(.7,.08,.3,x+Math.sin(ry)*.4,Y+.95,z+Math.cos(ry)*.4,DK,ry);}
-        {const [x,z]=Q(q4[1],3.6),ry=facing(x,z);B(2.6,.06,1.5,x,Y+.74,z,0x2a6a3a,ry);B(.04,.15,1.5,x,Y+.8,z,WH,ry);for(const sx of [-1.1,1.1])for(const sz of [-.6,.6])B(.08,.74,.08,x+Math.cos(ry)*sx+Math.sin(ry)*sz,Y,z-Math.sin(ry)*sx+Math.cos(ry)*sz,DK);}
-        {const [x,z]=Q(q4[2],4.6),ry=facing(x,z);B(.7,.9,1.4,x,Y,z,0xd8352a,ry);const top=mesh(new THREE.PlaneGeometry(.62,1.3),new THREE.MeshBasicMaterial({map:prqCanvas(64,128,g=>{g.fillStyle='#1a1a4a';g.fillRect(0,0,64,128);for(let i=0;i<9;i++){g.fillStyle=['#ffd23a','#ff5a3a','#3ae2e2'][i%3];g.beginPath();g.arc(10+(i*23)%44,14+i*12,5,0,6.3);g.fill();}})}),x,Y+.92,z);top.rotation.set(-Math.PI/2+.12,0,0);top.rotation.order='YXZ';top.rotation.y=ry;B(.7,.7,.12,x-Math.sin(ry)*.66,Y+.9,z-Math.cos(ry)*.66,DK,ry);}
-        for(const [a,c] of [[q4[3]-.3,OR],[q4[3],AV],[q4[3]+.3,0x8a3a8a]]){const [x,z]=Q(a,4.4);Mg.put('s',1,.7,1,x,Y+.33,z,c);}
+        for(const a of [q4[0]-.25,q4[0]+.25]){const [x,z]=Q(a,5),ry=facing(x,z);Bs(.75,1.7,.7,x,Y,z,[OR,AV][a>q4[0]?1:0],ry);const s=mesh(new THREE.PlaneGeometry(.55,.42),TVM('tennis'),x+Math.sin(ry)*.36,Y+1.3,z+Math.cos(ry)*.36);s.rotation.y=ry;s.rotation.x=-.2;Bs(.7,.08,.3,x+Math.sin(ry)*.4,Y+.95,z+Math.cos(ry)*.4,DK,ry);}
+        {const [x,z]=Q(q4[1],3.6),ry=facing(x,z);Bs(2.6,.06,1.5,x,Y+.74,z,0x2a6a3a,ry);Bs(.04,.15,1.5,x,Y+.8,z,WH,ry);for(const sx of [-1.1,1.1])for(const sz of [-.6,.6])Bs(.08,.74,.08,x+Math.cos(ry)*sx+Math.sin(ry)*sz,Y,z-Math.sin(ry)*sx+Math.cos(ry)*sz,DK);}
+        {const [x,z]=Q(q4[2],4.6),ry=facing(x,z);Bs(.7,.9,1.4,x,Y,z,0xd8352a,ry);const top=mesh(new THREE.PlaneGeometry(.62,1.3),new THREE.MeshBasicMaterial({map:prqCanvas(64,128,g=>{g.fillStyle='#1a1a4a';g.fillRect(0,0,64,128);for(let i=0;i<9;i++){g.fillStyle=['#ffd23a','#ff5a3a','#3ae2e2'][i%3];g.beginPath();g.arc(10+(i*23)%44,14+i*12,5,0,6.3);g.fill();}})}),x,Y+.92,z);top.rotation.set(-Math.PI/2+.12,0,0);top.rotation.order='YXZ';top.rotation.y=ry;Bs(.7,.7,.12,x-Math.sin(ry)*.66,Y+.9,z-Math.cos(ry)*.66,DK,ry);}
+        for(const [a,c] of [[q4[3]-.3,OR],[q4[3],AV],[q4[3]+.3,0x8a3a8a]]){const [x,z]=Q(a,4.4);Mg.put('s',1,.7,1,x,Y+.33,z,c);blk(x,z,.9,.9,.6);}
         {const [x,z]=Q(q4[1]+.55,5.2);lava(x,Y,z,0x3aff7a);const [x2,z2]=Q(q4[2]-.5,5.2);lava(x2,Y,z2,0xff3a8a);}
-        {const [x,z]=Q(q4[2]+.55,5.2),ry=facing(x,z);B(1,1.6,.6,x,Y,z,TK,ry);mesh(new THREE.SphereGeometry(.5,16,8,0,6.3,0,1.57),E(0xff9a3a,0x6a3a00),x,Y+1.6,z);sign(['JUKE-O-TRON'],.9,.2,'#ffd23a','#2a2622',x+Math.sin(ry)*.31,Y+1.3,z+Math.cos(ry)*.31,ry);}
+        {const [x,z]=Q(q4[2]+.55,5.2),ry=facing(x,z);Bs(1,1.6,.6,x,Y,z,TK,ry);mesh(new THREE.SphereGeometry(.5,16,8,0,6.3,0,1.57),E(0xff9a3a,0x6a3a00),x,Y+1.6,z);sign(['JUKE-O-TRON'],.9,.2,'#ffd23a','#2a2622',x+Math.sin(ry)*.31,Y+1.3,z+Math.cos(ry)*.31,ry);}
         person(X+1.2,Y,Z+3.6,Math.PI,{jack:0x8a3a8a,jean:0x2a2a3a,hair:0x6a3a1a});break;}
       case 'lou':{/* egg chairs, a hi-fi console, a wall of tapes and paperbacks, a shag rug, fondue */
         mesh(new THREE.CircleGeometry(2.2,32).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:shag('#f2efe6','#d8d0c0')}),X+1.5,Y+.05,Z+1.5);
-        for(const a of [q4[0]-.4,q4[0]+.4,q4[1]]){const [x,z]=Q(a,3.9),ry=facing(x,z);const eg=mesh(new THREE.SphereGeometry(.75,20,14,0,Math.PI*1.3,0,Math.PI*.8),new THREE.MeshLambertMaterial({color:WH,side:THREE.DoubleSide}),x,Y+1.05,z);eg.rotation.y=ry+Math.PI*.35+Math.PI;Mg.put('s',1,.5,1,x,Y+.75,z,[OR,0xd8352a,GD][Math.round(a*3)%3]);C(.06,.5,x,Y,z,CH);}
-        {const [x,z]=Q(q4[2],5),ry=facing(x,z);B(2.2,.75,.55,x,Y,z,TK,ry);C(.18,.03,x,Y+.76,z,DK);B(.5,.5,.4,x+Math.cos(ry)*.8,Y+.75,z-Math.sin(ry)*.8,DK,ry);B(.5,.5,.4,x-Math.cos(ry)*.8,Y+.75,z+Math.sin(ry)*.8,DK,ry);}
-        {const [x,z]=Q(q4[3],5.3),ry=facing(x,z);B(3,2.4,.4,x,Y,z,TK,ry);for(let r=0;r<4;r++)for(let c=0;c<12;c++)B(.16,.42,.28,x+Math.cos(ry)*(-1.3+c*.23),Y+.15+r*.58,z-Math.sin(ry)*(-1.3+c*.23)+0,[OR,GD,AV,0xd8352a,0x3a6aa8,WH][(r*5+c)%6],ry);}
+        for(const a of [q4[0]-.4,q4[0]+.4,q4[1]]){const [x,z]=Q(a,3.9),ry=facing(x,z);const eg=mesh(new THREE.SphereGeometry(.75,20,14,0,Math.PI*1.3,0,Math.PI*.8),new THREE.MeshLambertMaterial({color:WH,side:THREE.DoubleSide}),x,Y+1.05,z);eg.rotation.y=ry+Math.PI*.35+Math.PI;Mg.put('s',1,.5,1,x,Y+.75,z,[OR,0xd8352a,GD][Math.round(a*3)%3]);blk(x,z,1.3,1.3,1.6);C(.06,.5,x,Y,z,CH);}
+        {const [x,z]=Q(q4[2],5),ry=facing(x,z);Bs(2.2,.75,.55,x,Y,z,TK,ry);C(.18,.03,x,Y+.76,z,DK);Bs(.5,.5,.4,x+Math.cos(ry)*.8,Y+.75,z-Math.sin(ry)*.8,DK,ry);Bs(.5,.5,.4,x-Math.cos(ry)*.8,Y+.75,z+Math.sin(ry)*.8,DK,ry);}
+        {const [x,z]=Q(q4[3],5.3),ry=facing(x,z);Bs(3,2.4,.4,x,Y,z,TK,ry);for(let r=0;r<4;r++)for(let c=0;c<12;c++)Bs(.16,.42,.28,x+Math.cos(ry)*(-1.3+c*.23),Y+.15+r*.58,z-Math.sin(ry)*(-1.3+c*.23)+0,[OR,GD,AV,0xd8352a,0x3a6aa8,WH][(r*5+c)%6],ry);}
         {C(.35,.45,X+1.5,Y,Z+1.5,TK);Mg.put('c',.3,.25,.3,X+1.5,Y+.6,Z+1.5,OR);}
         person(X+3.2,Y,Z+2.6,-2.4,{jack:BR,jean:GD,hair:0x2a1a10});break;}
       case 'gym':{/* exercise bike, rowing machine, belt treadmill, punch bag, the low-gravity trampoline */
-        {const [x,z]=Q(q4[0],4),ry=facing(x,z);B(.3,.8,1.2,x,Y,z,OR,ry);Mg.put('c',.6,.08,.6,x,Y+.4,z-.2,CH,ry,0,Math.PI/2);B(.4,.1,.3,x,Y+1,z+.3,DK,ry);B(.6,.06,.1,x,Y+1.2,z-.45,CH,ry);}
-        {const [x,z]=Q(q4[1],4.3),ry=facing(x,z);B(.5,.35,2,x,Y,z,0x8a9098,ry);B(.5,.12,.5,x,Y+.35,z,GD,ry);person(x+Math.cos(ry)*.8,Y,z-Math.sin(ry)*.8,ry,{jack:0x3a6aa8,jean:0x3a6aa8,hair:0xd9b26f});}
-        {const [x,z]=Q(q4[2],4.3),ry=facing(x,z);B(.9,.25,2,x,Y,z,DK,ry);for(const sx of [-.4,.4])B(.06,1.2,.06,x+Math.cos(ry)*sx,Y,z-Math.sin(ry)*sx,CH);B(.9,.06,.06,x,Y+1.2,z,CH,ry);}
-        {const [x,z]=Q(q4[3],3.4);mesh(new THREE.CylinderGeometry(1.4,1.4,.35,28),L(DK),x,Y+.18,z);mesh(new THREE.CircleGeometry(1.25,28).rotateX(-Math.PI/2),L(0x3a3a3a),x,Y+.37,z);mesh(new THREE.TorusGeometry(1.35,.08,6,28).rotateX(Math.PI/2),L(OR),x,Y+.37,z);
+        {const [x,z]=Q(q4[0],4),ry=facing(x,z);Bs(.3,.8,1.2,x,Y,z,OR,ry);Mg.put('c',.6,.08,.6,x,Y+.4,z-.2,CH,ry,0,Math.PI/2);Bs(.4,.1,.3,x,Y+1,z+.3,DK,ry);Bs(.6,.06,.1,x,Y+1.2,z-.45,CH,ry);}
+        {const [x,z]=Q(q4[1],4.3),ry=facing(x,z);Bs(.5,.35,2,x,Y,z,0x8a9098,ry);Bs(.5,.12,.5,x,Y+.35,z,GD,ry);person(x+Math.cos(ry)*.8,Y,z-Math.sin(ry)*.8,ry,{jack:0x3a6aa8,jean:0x3a6aa8,hair:0xd9b26f});}
+        {const [x,z]=Q(q4[2],4.3),ry=facing(x,z);Bs(.9,.25,2,x,Y,z,DK,ry);for(const sx of [-.4,.4])Bs(.06,1.2,.06,x+Math.cos(ry)*sx,Y,z-Math.sin(ry)*sx,CH);Bs(.9,.06,.06,x,Y+1.2,z,CH,ry);}
+        {const [x,z]=Q(q4[3],3.4);mesh(new THREE.CylinderGeometry(1.4,1.4,.35,28),L(DK),x,Y+.18,z);blk(x,z,2.6,2.6,.37);mesh(new THREE.CircleGeometry(1.25,28).rotateX(-Math.PI/2),L(0x3a3a3a),x,Y+.37,z);mesh(new THREE.TorusGeometry(1.35,.08,6,28).rotateX(Math.PI/2),L(OR),x,Y+.37,z);
           const j=person(x,Y+.4,z,0,{jack:OR,jean:OR,hair:0x111111});anim.push(t=>{j.position.y=Y+.4+Math.abs(Math.sin(t*1.6))*1.6;});sign(['LOW-G BOUNCE · ONE AT A TIME'],2,.3,'#15171b','#ffd23a',x,Y+3,z,facing(x,z));}
         {const [x,z]=Q(q4[0]+.6,5);C(.03,1.2,x,Y+2.2,z,CH);const bag=mesh(new THREE.CylinderGeometry(.25,.25,1,14),L(0xb8301f),x,Y+1.7,z);anim.push(t=>{bag.rotation.z=Math.sin(t*1.3)*.08;});}
         break;}
       case 'hyd':{/* racks of greens under purple grow lights, tomato vines up strings, a gardener robot, nutrient tanks */
         const GL=new THREE.MeshBasicMaterial({color:0xc85aff});
-        for(const a of [q4[0],q4[1],q4[2]]){const [x,z]=Q(a,4.2),ry=facing(x,z)+Math.PI/2;for(let lv=0;lv<3;lv++){B(2.6,.08,.8,x,Y+.3+lv*.8,z,WH,ry);for(let i=0;i<6;i++){const ox=-1.1+i*.44;Mg.put('s',.38,.3,.38,x+Math.cos(ry)*ox,Y+.48+lv*.8,z-Math.sin(ry)*ox,[0x3a9a3a,0x5aba4a,0x2a7a2a][(i+lv)%3]);}
-          const gl=mesh(new THREE.BoxGeometry(2.4,.05,.12),GL,x,Y+1.0+lv*.8,z);gl.rotation.y=ry;}for(const sx of [-1.25,1.25])B(.06,2.6,.06,x+Math.cos(ry)*sx,Y,z-Math.sin(ry)*sx,CH);}
+        for(const a of [q4[0],q4[1],q4[2]]){const [x,z]=Q(a,4.2),ry=facing(x,z)+Math.PI/2;for(let lv=0;lv<3;lv++){Bs(2.6,.08,.8,x,Y+.3+lv*.8,z,WH,ry);for(let i=0;i<6;i++){const ox=-1.1+i*.44;Mg.put('s',.38,.3,.38,x+Math.cos(ry)*ox,Y+.48+lv*.8,z-Math.sin(ry)*ox,[0x3a9a3a,0x5aba4a,0x2a7a2a][(i+lv)%3]);}
+          const gl=mesh(new THREE.BoxGeometry(2.4,.05,.12),GL,x,Y+1.0+lv*.8,z);gl.rotation.y=ry;}for(const sx of [-1.25,1.25])Bs(.06,2.6,.06,x+Math.cos(ry)*sx,Y,z-Math.sin(ry)*sx,CH);}
         {const [x,z]=Q(q4[3],4.6);for(let i=0;i<3;i++){const vx=x+(i-1)*.7;C(.25,.35,vx,Y,z,TK);C(.01,2.4,vx,Y+.35,z,0xe8e0c8);for(let k=0;k<6;k++){Mg.put('s',.25,.25,.25,vx+Math.sin(k*2)*.15,Y+.6+k*.3,z+Math.cos(k*2)*.15,0x3a8a2a);if(k%2)Mg.put('s',.13,.13,.13,vx+Math.sin(k*2+1)*.18,Y+.55+k*.3,z+Math.cos(k*2+1)*.18,0xd8352a);}}}
         {const [x,z]=Q(q4[3]-.55,3);const r=robot(x,Y,z,facing(x,z),0x7a8a2a,0,.8);if(r)anim.push(t=>{r.rotation.y=facing(x,z)+Math.sin(t*.4)*.8;});}
         sign(['GROW LIGHTS ON · 16 HOURS A COLONY DAY'],2.6,.3,'#2a2622','#c85aff',X,Y+3.3,Z,0,true);break;}
       case 'inf':{/* the medical bed, the console of lights and reels, a heartbeat on the monitor, the medicine cabinet, a doctor robot */
-        {const [x,z]=Q(q4[0],3.8),ry=facing(x,z);B(1,.75,2.1,x,Y,z,CH,ry);B(.9,.15,2,x,Y+.75,z,WH,ry);person(x,Y+.95,z,0,{jack:0xa8c8d8,jean:0xa8c8d8,hair:0x5a3a20}).rotation.set(-Math.PI/2,ry,0);
-          tv(x+Math.cos(ry)*1.1,Y+1,z-Math.sin(ry)*1.1,ry+Math.PI,'heart',.8);B(.6,1,.5,x+Math.cos(ry)*1.1,Y,z-Math.sin(ry)*1.1,WH,ry);}
-        {const [x,z]=Q(q4[1],5.1),ry=facing(x,z);B(2.6,2.2,.6,x,Y,z,0xd8dcd8,ry);for(let i=0;i<18;i++){const ox=-1.1+(i%9)*.27,oy=1.4+Math.floor(i/9)*.3;const l=mesh(new THREE.CircleGeometry(.06,8),new THREE.MeshBasicMaterial({color:[0xff3a2a,0xffd23a,0x3aff7a][i%3]}),x+Math.cos(ry)*ox+Math.sin(ry)*.31,Y+oy,z-Math.sin(ry)*ox+Math.cos(ry)*.31);l.rotation.y=ry;anim.push(t=>{l.visible=Math.sin(t*(2+i%5)+i)>-.2;});}
+        {const [x,z]=Q(q4[0],3.8),ry=facing(x,z);Bs(1,.75,2.1,x,Y,z,CH,ry);Bs(.9,.15,2,x,Y+.75,z,WH,ry);person(x,Y+.95,z,0,{jack:0xa8c8d8,jean:0xa8c8d8,hair:0x5a3a20}).rotation.set(-Math.PI/2,ry,0);
+          tv(x+Math.cos(ry)*1.1,Y+1,z-Math.sin(ry)*1.1,ry+Math.PI,'heart',.8);Bs(.6,1,.5,x+Math.cos(ry)*1.1,Y,z-Math.sin(ry)*1.1,WH,ry);}
+        {const [x,z]=Q(q4[1],5.1),ry=facing(x,z);Bs(2.6,2.2,.6,x,Y,z,0xd8dcd8,ry);for(let i=0;i<18;i++){const ox=-1.1+(i%9)*.27,oy=1.4+Math.floor(i/9)*.3;const l=mesh(new THREE.CircleGeometry(.06,8),new THREE.MeshBasicMaterial({color:[0xff3a2a,0xffd23a,0x3aff7a][i%3]}),x+Math.cos(ry)*ox+Math.sin(ry)*.31,Y+oy,z-Math.sin(ry)*ox+Math.cos(ry)*.31);l.rotation.y=ry;anim.push(t=>{l.visible=Math.sin(t*(2+i%5)+i)>-.2;});}
           for(const ox of [-.6,.6]){const rl=reel(.3,x+Math.cos(ry)*ox+Math.sin(ry)*.32,Y+.75,z-Math.sin(ry)*ox+Math.cos(ry)*.32,ry);anim.push(t=>{rl.rotation.z=t*(ox>0?1.5:-1.2);});}}
-        {const [x,z]=Q(q4[2],5.2),ry=facing(x,z);B(1.2,1.6,.35,x,Y+.6,z,WH,ry);sign(['+'],.4,.4,'#ffffff','#d8352a',x+Math.sin(ry)*.18,Y+1.7,z+Math.cos(ry)*.18,ry);}
+        {const [x,z]=Q(q4[2],5.2),ry=facing(x,z);Bs(1.2,1.6,.35,x,Y+.6,z,WH,ry);sign(['+'],.4,.4,'#ffffff','#d8352a',x+Math.sin(ry)*.18,Y+1.7,z+Math.cos(ry)*.18,ry);}
         {const [x,z]=Q(q4[3],3.6);robot(x,Y,z,facing(x,z),0xf2f2f2,1);}break;}
       case 'sch':{/* rows of little desks, the filmstrip projector and its screen, a globe of the new world, a teacher robot */
         const [sx,sz]=Q(q4[0],5.3),sry=facing(sx,sz);const scn=mesh(new THREE.PlaneGeometry(2.4,1.6),new THREE.MeshBasicMaterial({map:prqCanvas(256,170,g=>{g.fillStyle='#f2ead2';g.fillRect(0,0,256,170);g.fillStyle='#3a6aa8';g.font='bold 22px '+sh72Font();g.fillText('YOUR NEW',60,40);g.fillText('HOME PLANET',38,70);g.fillStyle='#c86a3a';g.beginPath();g.arc(128,118,32,0,6.3);g.fill();g.fillStyle='#2a2622';g.font='12px '+sh72Font();g.fillText('frame 1 of 48 · BEEP to advance',40,164);})}),sx,Y+1.9,sz);scn.rotation.y=sry;
-        for(let r=0;r<2;r++)for(let c=0;c<3;c++){const ox=(c-1)*1.2,oz=1+r*1.3,x=sx-Math.sin(sry)*(oz+1)+Math.cos(sry)*ox,z=sz-Math.cos(sry)*(oz+1)-Math.sin(sry)*ox;B(.8,.55,.5,x,Y,z,[OR,GD,AV][c],sry);B(.4,.35,.4,x-Math.sin(sry)*.5,Y,z-Math.cos(sry)*.5,WH,sry);if((r+c)%2)person(x-Math.sin(sry)*.5,Y+.1,z-Math.cos(sry)*.5,sry,{jack:[OR,AV,0x3a6aa8][c],jean:0x3a3a44,hair:[0x2a1a10,0xd9b26f][r]},true).scale.setScalar(.7);}
+        for(let r=0;r<2;r++)for(let c=0;c<3;c++){const ox=(c-1)*1.2,oz=1+r*1.3,x=sx-Math.sin(sry)*(oz+1)+Math.cos(sry)*ox,z=sz-Math.cos(sry)*(oz+1)-Math.sin(sry)*ox;Bs(.8,.55,.5,x,Y,z,[OR,GD,AV][c],sry);Bs(.4,.35,.4,x-Math.sin(sry)*.5,Y,z-Math.cos(sry)*.5,WH,sry);if((r+c)%2)person(x-Math.sin(sry)*.5,Y+.1,z-Math.cos(sry)*.5,sry,{jack:[OR,AV,0x3a6aa8][c],jean:0x3a3a44,hair:[0x2a1a10,0xd9b26f][r]},true).scale.setScalar(.7);}
         {const [x,z]=Q(q4[2],4.2);C(.05,.9,x,Y,z,CH);const gl=mesh(new THREE.SphereGeometry(.4,20,14),new THREE.MeshLambertMaterial({map:prqCanvas(128,64,g=>{g.fillStyle='#c86a3a';g.fillRect(0,0,128,64);g.fillStyle='#e8a05a';for(let i=0;i<8;i++)g.fillRect((i*37)%128,(i*13)%64,20,6);g.fillStyle='#3a6aa8';g.fillRect(0,28,128,5);})}),x,Y+1.3,z);anim.push(t=>{gl.rotation.y=t*.3;});}
-        {const [x,z]=Q(q4[3],3.4);robot(x,Y,z,facing(x,z),0xd9a628,0);B(.5,.9,.5,x+.8,Y,z,TK);B(.3,.25,.4,x+.8,Y+.9,z,DK);}break;}
+        {const [x,z]=Q(q4[3],3.4);robot(x,Y,z,facing(x,z),0xd9a628,0);Bs(.5,.9,.5,x+.8,Y,z,TK);Bs(.3,.25,.4,x+.8,Y+.9,z,DK);}break;}
       case 'cmd':{/* a wall of tube TVs, reel-to-reel computers with their reels turning, the radio desk, the captain's chair, the star chart */
-        {const [x,z]=Q(q4[0],5.2),ry=facing(x,z);for(let r=0;r<2;r++)for(let c=0;c<3;c++)tv(x+Math.cos(ry)*(c-1)*.95,Y+.5+r*.75,z-Math.sin(ry)*(c-1)*.95,ry,['news','planet','bars','heart','map','snow'][r*3+c],1);B(3,.5,.65,x,Y,z,TK,ry);}
-        for(const a of [q4[1]-.3,q4[1],q4[1]+.3]){const [x,z]=Q(a,5.2),ry=facing(x,z);B(.9,2.1,.6,x,Y,z,0xd8d4c8,ry);for(const oy of [1.55]){for(const ox of [-.22,.22]){const rl=reel(.18,x+Math.cos(ry)*ox+Math.sin(ry)*.31,Y+oy,z-Math.sin(ry)*ox+Math.cos(ry)*.31,ry);anim.push(t=>{rl.rotation.z=t*(ox>0?2:-1.6)*(1+a*.1);});}}
+        {const [x,z]=Q(q4[0],5.2),ry=facing(x,z);for(let r=0;r<2;r++)for(let c=0;c<3;c++)tv(x+Math.cos(ry)*(c-1)*.95,Y+.5+r*.75,z-Math.sin(ry)*(c-1)*.95,ry,['news','planet','bars','heart','map','snow'][r*3+c],1);Bs(3,.5,.65,x,Y,z,TK,ry);}
+        for(const a of [q4[1]-.3,q4[1],q4[1]+.3]){const [x,z]=Q(a,5.2),ry=facing(x,z);Bs(.9,2.1,.6,x,Y,z,0xd8d4c8,ry);for(const oy of [1.55]){for(const ox of [-.22,.22]){const rl=reel(.18,x+Math.cos(ry)*ox+Math.sin(ry)*.31,Y+oy,z-Math.sin(ry)*ox+Math.cos(ry)*.31,ry);anim.push(t=>{rl.rotation.z=t*(ox>0?2:-1.6)*(1+a*.1);});}}
           for(let i=0;i<8;i++){const l=mesh(new THREE.CircleGeometry(.035,6),new THREE.MeshBasicMaterial({color:[0xff3a2a,0xffd23a,0x3aff7a,0xf2efe6][i%4]}),x+Math.cos(ry)*(-.3+(i%4)*.2)+Math.sin(ry)*.31,Y+.9+Math.floor(i/4)*.15,z-Math.sin(ry)*(-.3+(i%4)*.2)+Math.cos(ry)*.31);l.rotation.y=ry;anim.push(t=>{l.visible=Math.sin(t*3+i*1.7+a)>0;});}}
-        {const [x,z]=Q(q4[2],4.4),ry=facing(x,z);B(2,.75,.8,x,Y,z,TK,ry);C(.03,.35,x,Y+.75,z,CH);Mg.put('s',.12,.16,.12,x,Y+1.15,z,DK);person(x-Math.sin(ry)*.8,Y+.05,z-Math.cos(ry)*.8,ry,{jack:0x3a3a4a,jean:0x3a3a4a,hair:0x3a2a1a},true);}
+        {const [x,z]=Q(q4[2],4.4),ry=facing(x,z);Bs(2,.75,.8,x,Y,z,TK,ry);C(.03,.35,x,Y+.75,z,CH);Mg.put('s',.12,.16,.12,x,Y+1.15,z,DK);person(x-Math.sin(ry)*.8,Y+.05,z-Math.cos(ry)*.8,ry,{jack:0x3a3a4a,jean:0x3a3a4a,hair:0x3a2a1a},true);}
         {Mg.put('s',1.1,.4,1.1,X+1.2,Y+.45,Z-1.2,0xd8352a);C(.1,.45,X+1.2,Y,Z-1.2,CH);Mg.put('b',1,.9,.25,X+1.2+.4,Y+.95,Z-1.2+.4,0xd8352a,-Math.PI/4);}
         {const [x,z]=Q(q4[3],5.4),ry=facing(x,z);const m=mesh(new THREE.PlaneGeometry(2.6,1.6),new THREE.MeshBasicMaterial({map:prqCanvas(256,160,g=>{g.fillStyle='#0a0a2a';g.fillRect(0,0,256,160);for(let i=0;i<120;i++){g.fillStyle='#fff';g.fillRect((i*67)%256,(i*41)%160,1,1);}g.strokeStyle='#ffd23a';g.setLineDash([4,4]);g.beginPath();g.moveTo(20,140);g.quadraticCurveTo(120,20,230,50);g.stroke();g.fillStyle='#5fe6ff';g.beginPath();g.arc(20,140,5,0,6.3);g.fill();g.fillStyle='#c86a3a';g.beginPath();g.arc(230,50,8,0,6.3);g.fill();g.fillStyle='#ffd23a';g.font='bold 11px '+sh72Font();g.fillText('EARTH',8,128);g.fillText('NEW OHIO · 11 LIGHT YEARS',110,30);})}),x,Y+2,z);m.rotation.y=ry;}
         break;}
       case 'wat':{/* water and air: big tanks with gauges, pipes overhead, a slow fan, the Oxy-Gen-Erator */
-        for(const a of [q4[0],q4[1]]){const [x,z]=Q(a,4.2);C(1.1,2.8,x,Y,z,TE);Mg.put('s',2.2,.8,2.2,x,Y+2.8,z,TE);const g2=mesh(new THREE.CircleGeometry(.2,16),new THREE.MeshBasicMaterial({color:0xf2efe6}),x+Math.sin(facing(x,z))*1.11,Y+1.4,z+Math.cos(facing(x,z))*1.11);g2.rotation.y=facing(x,z);}
+        for(const a of [q4[0],q4[1]]){const [x,z]=Q(a,4.2);C(1.1,2.8,x,Y,z,TE);blk(x,z,2.1,2.1,3.2);Mg.put('s',2.2,.8,2.2,x,Y+2.8,z,TE);const g2=mesh(new THREE.CircleGeometry(.2,16),new THREE.MeshBasicMaterial({color:0xf2efe6}),x+Math.sin(facing(x,z))*1.11,Y+1.4,z+Math.cos(facing(x,z))*1.11);g2.rotation.y=facing(x,z);}
         for(let i=0;i<3;i++)Mg.put('c',.2,R*1.6,.2,X-2+i*2,Y+3.4,Z,[OR,GD,AV][i],0,Math.PI/2);
-        {const [x,z]=Q(q4[2],4.6),ry=facing(x,z);B(2.2,2.2,1,x,Y,z,0xd8d4c8,ry);const fan=new THREE.Group();fan.position.set(x+Math.sin(ry)*.52,Y+1.3,z+Math.cos(ry)*.52);fan.rotation.y=ry;G.add(fan);for(let i=0;i<4;i++){const bl=mesh(new THREE.BoxGeometry(.16,.7,.02),L(CH),0,0,0,fan);bl.rotation.z=i*Math.PI/2;bl.position.set(Math.sin(i*Math.PI/2)*.32,Math.cos(i*Math.PI/2)*.32,0);bl.rotation.z=-i*Math.PI/2;}anim.push(t=>{fan.rotation.z=t*1.2;});
+        {const [x,z]=Q(q4[2],4.6),ry=facing(x,z);Bs(2.2,2.2,1,x,Y,z,0xd8d4c8,ry);const fan=new THREE.Group();fan.position.set(x+Math.sin(ry)*.52,Y+1.3,z+Math.cos(ry)*.52);fan.rotation.y=ry;G.add(fan);for(let i=0;i<4;i++){const bl=mesh(new THREE.BoxGeometry(.16,.7,.02),L(CH),0,0,0,fan);bl.rotation.z=i*Math.PI/2;bl.position.set(Math.sin(i*Math.PI/2)*.32,Math.cos(i*Math.PI/2)*.32,0);bl.rotation.z=-i*Math.PI/2;}anim.push(t=>{fan.rotation.z=t*1.2;});
           sign(['OXY-GEN-ERATOR','BREATHE NORMALLY'],2,.5,'#2a2622','#5fe6ff',x+Math.sin(ry)*.52,Y+2.4,z+Math.cos(ry)*.52,ry);}
         {const [x,z]=Q(q4[3],4);robot(x,Y,z,facing(x,z),0x8a9098,2,.8);}break;}
       case 'obs':{/* the observatory: a big white telescope on a fork mount, reclining chairs, star charts, the planet on the TV */
-        {const tg=new THREE.Group();tg.position.set(X,Y+1.6,Z);G.add(tg);C(.5,1.6,X,Y,Z,WH);const tb=mesh(new THREE.CylinderGeometry(.42,.5,3.4,24),L(WH),0,.6,0,tg);tb.rotation.x=-.75;mesh(new THREE.CylinderGeometry(.44,.44,.4,24),L(OR),0,.6+Math.cos(.75)*1.3,-Math.sin(.75)*1.3,tg).rotation.x=-.75;anim.push(t=>{tg.rotation.y=Math.sin(t*.05)*1.2;});}
+        {const tg=new THREE.Group();tg.position.set(X,Y+1.6,Z);G.add(tg);C(.5,1.6,X,Y,Z,WH);blk(X,Z,1.1,1.1,2.6);const tb=mesh(new THREE.CylinderGeometry(.42,.5,3.4,24),L(WH),0,.6,0,tg);tb.rotation.x=-.75;mesh(new THREE.CylinderGeometry(.44,.44,.4,24),L(OR),0,.6+Math.cos(.75)*1.3,-Math.sin(.75)*1.3,tg).rotation.x=-.75;anim.push(t=>{tg.rotation.y=Math.sin(t*.05)*1.2;});}
         for(const a of [q4[0],q4[1],q4[2],q4[3]]){const [x,z]=Q(a,4),ry=facing(x,z)+Math.PI;Mg.put('b',.7,.25,1.7,x,Y+.4,z,OR,ry,-.35);C(.08,.35,x,Y,z,CH);}
         {const [x,z]=Q(q4[3]+.6,5.2);tv(x,Y+.8,z,facing(x,z),'planet',.8,true);C(.3,.8,x,Y,z,WH);}
         sign(['TONIGHT: NEW OHIO RISES AT 27:40'],2.8,.32,'#0a0a2a','#ffd23a',X,Y+3.6,Z+2,Math.PI,true);break;}
@@ -24888,8 +24894,7 @@ function sh72Build(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.ro
   const A=pods.A,gy0=Math.max(0,ground(A.x,A.z))+.06;
   mesh(new THREE.CylinderGeometry(1.35,1.35,A.y-gy0-2.7,24,1,true),TG,A.x,(A.y+gy0+2.6)/2,A.z);for(let y=gy0+3;y<A.y-1;y+=2.5)mesh(new THREE.TorusGeometry(1.37,.05,6,24).rotateX(Math.PI/2),L(OR),A.x,y,A.z);
   const car=new THREE.Group();car.position.set(A.x,gy0,A.z);G.add(car);mesh(new THREE.CylinderGeometry(1.25,1.25,.18,28),L(GD),0,-.09,0,car);mesh(new THREE.CircleGeometry(1.15,28).rotateX(-Math.PI/2),L(OR),0,.01,0,car);
-  mesh(new THREE.TorusGeometry(1.2,.04,6,28,Math.PI*1.5).rotateX(Math.PI/2),L(GD),0,1,0,car).rotation.y=Math.PI*.75+Math.PI/2;
-  {const ps=new THREE.Group();car.add(ps);for(let i=0;i<10;i++){const a=i/10*Math.PI*1.5+Math.PI*1.25;mesh(new THREE.CylinderGeometry(.03,.03,1,6),L(GD),Math.cos(a)*1.2,.5,Math.sin(a)*1.2,ps);}}
+  railRing(car,0,0,0,1.18,.6);/* open toward the ramp at the bottom and the well's gate at the top */
   /* the kiosk at the foot: a pad, a sign on a pole, a little canopy */
   {const kx=A.x,kz=A.z;C(1.45,.05,kx,gy0-.06,kz,0xf2d23a);for(const sd of [-1,1])C(.08,3.4,kx+sd*2.2,gy0,kz+1.8,WH);Mg.put('b',5,.9,.15,kx,gy0+3.2,kz+1.8,OR);
     sign(['STARHOME 72 · RIDE UP'],4.6,.8,'#e8742c','#f2efe6',kx,gy0+3.2,kz+1.89,0);sign(['STARHOME 72 · RIDE UP'],4.6,.8,'#e8742c','#f2efe6',kx,gy0+3.2,kz+1.71,Math.PI);
@@ -24898,11 +24903,33 @@ function sh72Build(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.ro
   const gate=sol(A.x-.7,A.x+.7,A.z+1.3,A.z+1.6,A.y+1.1,A.y-.3);/* the gap in the well's rail, closed unless the car is up */
   for(let i=0;i<20;i++){const a=i/20*Math.PI*2;if(Math.abs(Math.atan2(Math.sin(a-Math.PI/2),Math.cos(a-Math.PI/2)))<.5)continue;const x=A.x+Math.cos(a)*1.55,z=A.z+Math.sin(a)*1.55;sol(x-.25,x+.25,z-.25,z+.25,A.y+1.05,A.y-.3);}
   /* the big sign on the ground pylon at the colony's foot, facing the road in */
+  /* ---- the ramp up to the lift: a paved walk with gold rails, from the ground straight onto the car ---- */
+  {const z0=A.z+1.25,z1=A.z+10,yE=ground(A.x,z1)+.05,y0=gy0+.12;for(let z=z0;z<z1;z+=.5){const u=(z-z0)/(z1-z0);let top=y0+(yE-y0)*u;for(const sx of [-1.2,0,1.2])top=Math.max(top,ground(A.x+sx,z+.25)+.04);
+      sol(A.x-1.3,A.x+1.3,z,z+.5,top,top-.8);B(2.6,.14,.52,A.x,top-.14,z+.25,0xd8d0c0);B(2.6,.6,.52,A.x,top-.74,z+.25,0xe0d8c8);
+      for(const sd of [-1,1]){B(.06,.07,.54,A.x+sd*1.36,top+.95,z+.25,GD);B(.06,.07,.54,A.x+sd*1.36,top+.45,z+.25,GD);if(Math.round((z-z0)*2)%3===0)B(.08,1.02,.08,A.x+sd*1.36,top,z+.25,OR);sol(A.x+sd*1.3,A.x+sd*1.45,z,z+.5,top+1,top-.5);}}
+    sign(['↑ LIFT TO THE COLONY'],2.4,.4,'#e8742c','#f2efe6',A.x,yE+2.2,z1-.2,0);for(const sd of [-1,1])C(.06,2.2,A.x+sd*1.3,yE,z1-.2,GD);}
+  /* ---- THE CHUTE: from the Water & Air Plant, the deepest module, a corkscrew slide down to the ground. Pull the lever. ---- */
+  const LP=pods.L,LY=LP.y,cc=[21,-34],CR=3.2,th0=Math.atan2(-31.95-cc[1],23.46-cc[0]),gyS=ground(cc[0],cc[1]),turns=3;
+  const pts=[new THREE.Vector3(LP.x,LY+.25,LP.z-5.2),new THREE.Vector3(LP.x,LY+.1,LP.z-6.4)];
+  for(let i=0;i<=turns*16;i++){const u=i/(turns*16),th=th0-u*turns*Math.PI*2;pts.push(new THREE.Vector3(cc[0]+Math.cos(th)*CR,LY-.4-(LY-.4-(gyS+.55))*u,cc[1]+Math.sin(th)*CR));}
+  {const th=th0-turns*Math.PI*2,tx=Math.sin(th),tz=-Math.cos(th),e=pts[pts.length-1];for(const d of [1.5,3,4.5])pts.push(new THREE.Vector3(e.x+tx*d,gyS+.55-.45*Math.min(1,d/3),e.z+tz*d));}
+  const chute=new THREE.CatmullRomCurve3(pts,false,'centripetal'),cl=chute.getLength();
+  {const N=Math.round(cl*3),seg=14,pos=[],idx=[],up=new THREE.Vector3(0,1,0);for(let i=0;i<=N;i++){const u=i/N,p=chute.getPointAt(u),t=chute.getTangentAt(u),sd=new THREE.Vector3().crossVectors(t,up).normalize(),u2=new THREE.Vector3().crossVectors(sd,t).normalize();
+      for(let k=0;k<=seg;k++){const a=Math.PI+k/seg*Math.PI*1.08-.04;const q=p.clone().addScaledVector(sd,Math.cos(a)*.8).addScaledVector(u2,Math.sin(a)*.8+.55);pos.push(q.x,q.y,q.z);}}
+    for(let i=0;i<N;i++)for(let k=0;k<seg;k++){const a=i*(seg+1)+k,b=a+seg+1;idx.push(a,b,a+1,b,b+1,a+1);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();mesh(g,new THREE.MeshPhongMaterial({color:OR,shininess:90,specular:0x664422,side:THREE.DoubleSide}),0,0,0);}
+  C(.28,LY-1-gyS,cc[0],gyS,cc[1],WH);for(let i=4;i<turns*16;i+=4){const p=pts[i+2],dx=p.x-cc[0],dz=p.z-cc[1],l=Math.hypot(dx,dz);Mg.put('b',l,.12,.12,cc[0]+dx/2,p.y-.1,cc[1]+dz/2,WH,-Math.atan2(dz,dx));}
+  sign(['THE CHUTE','EXPRESS TO THE GROUND · PULL LEVER'],2.2,.6,'#e8742c','#f2efe6',LP.x,LY+2.6,LP.z-5.6,0);
+  /* the lever by the mouth, and a bar across the mouth until it's pulled */
+  const lever=new THREE.Group();lever.position.set(LP.x+1.7,LY+1,LP.z-5);G.add(lever);B(.25,1,.25,LP.x+1.7,LY,LP.z-5,0xd8352a);B(.35,.3,.35,LP.x+1.7,LY+1,LP.z-5,DK);
+  {const arm=mesh(new THREE.CylinderGeometry(.04,.04,.7,8),L(CH),0,.35,0,lever);mesh(new THREE.SphereGeometry(.09,10,8),L(0xd8352a),0,.72,0,lever);}lever.rotation.x=-.6;
+  sol(LP.x+1.45,LP.x+1.95,LP.z-5.25,LP.z-4.75,LY+1.3,LY-.3);
+  const bar=mesh(new THREE.BoxGeometry(2.6,.08,.08),L(0xf2d23a),LP.x,LY+.9,LP.z-5.5);const barS=sol(LP.x-1.4,LP.x+1.4,LP.z-6.3,LP.z-5.4,LY+2.2,LY-.3);
   const mg=Mg.mesh();mg.material=new THREE.MeshLambertMaterial({vertexColors:true,color:0xa89a9c});G.add(mg);/* everything inside sits a little in the dusk */
   G.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();});
   /* one warm light that follows you from module to module, tinted by that module's lamps and drifting between their colours */
   const lt=new THREE.PointLight(0xff8a3a,0,13,1.4);G.add(lt);
-  return {F,G,anim,screens,A,car,gy0,lift:{y:gy0,st:'bot',dw:0,left:true},padSol,gate,pods,lt};}
+  return {F,G,anim,screens,A,car,gy0,lift:{y:gy0,st:'bot',dw:0,left:true},padSol,gate,pods,lt,chute,cl,lever,lvPos:[LP.x+1.7,LY,LP.z-5],bar,barS,endG:gyS};}
 function sh72Drop(B){scene.remove(B.G);B.G.traverse(o=>{if(o.geometry&&o.geometry.dispose)o.geometry.dispose();});for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='sh72')BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src==='sh72')ch.cols.b.splice(i,1);}
 function sh72Tick(){const now=performance.now(),dt=Math.min(.1,(now-(SH72.lt||now))/1000);SH72.lt=now;if(!started)return;
   if(now>SH72.t){SH72.t=now+1500;const F=moonSite();if(F){const d=Math.hypot(F.x-P.x,F.z-P.z);if(!SH72.B&&d<520){try{SH72.B=sh72Build(F);}catch(e){console.warn('sh72',e);SH72.B=null;SH72.t=now+60000;}}else if(SH72.B&&d>760){sh72Drop(SH72.B);SH72.B=null;}}}
@@ -24912,6 +24939,14 @@ function sh72Tick(){const now=performance.now(),dt=Math.min(.1,(now-(SH72.lt||no
     if(inside){lt.position.set(best.x,best.y+1.6,best.z);const cs=best.lc&&best.lc.length?best.lc:[0xff8a3a],u=(t*.08)%cs.length,a=new THREE.Color(cs[Math.floor(u)]),b2=new THREE.Color(cs[(Math.floor(u)+1)%cs.length]);lt.color.copy(a.lerp(b2,u%1));}
     lt.intensity+=((inside?1.7:0)-lt.intensity)*Math.min(1,dt*3);}
   if(now>SH72.nt){SH72.nt=now+110;for(const s of B.screens){try{s.draw(s.g,t);s.t.needsUpdate=true;}catch(e){}}}
+  /* the chute: E at the lever, then down you go */
+  {const lp=B.lvPos,near=Math.hypot(lx-lp[0],lz-lp[2])<1.8&&Math.abs(P.y-F.g-lp[1])<1.5&&mode==='walk';SH72.lev=near&&!SH72.ride?B:null;
+    if(near&&!SH72.ride&&now>(SH72.hint||0)){SH72.hint=now+9000;try{toast('E · pull the lever · express to the ground');}catch(e){}}
+    const R2=SH72.ride;B.lever.rotation.x+=((R2?.7:-.6)-B.lever.rotation.x)*Math.min(1,dt*6);B.bar.visible=!R2;B.barS.top=R2?-9999:F.g+B.pods.L.y+2.2;B.barS.bot=R2?-9999:F.g+B.pods.L.y-.3;
+    if(R2){R2.t+=dt;if(R2.t>.6){const u=Math.min(1,R2.s/B.cl),tg=B.chute.getTangentAt(u);R2.v=Math.min(10,Math.max(2.5,R2.v+(-tg.y*9.8-.6)*dt));if(u>.93)R2.v=Math.max(1.5,R2.v-dt*9);R2.s+=R2.v*dt;}
+      const u=Math.min(1,R2.s/B.cl),pt=B.chute.getPointAt(u),tg=B.chute.getTangentAt(u),w=ffW(F,pt.x,pt.z);P.x=w[0];P.z=w[1];P.y=F.g+pt.y+.05;P.vy=0;
+      const c=Math.cos(F.ry),sn=Math.sin(F.ry),wx=tg.x*c+tg.z*sn,wz=-tg.x*sn+tg.z*c;P.yaw=Math.atan2(-wx,-wz);P.pitch=-.15;
+      if(u>=1){SH72.ride=null;P.y=F.g+Math.max(B.endG,pt.y)+.1;rideSay(R0(['Wheeeee. That was the chute. Ground floor: everything.','Express to the ground, in under ten seconds. The colony of tomorrow had a sense of humour.','The chute. Built in 1972 for fire drills. Used mostly for fun.']));}}}
   /* the lift */
   const Lf=B.lift,A=B.A,top=A.y,bot=B.gy0,dx=lx-A.x,dz=lz-A.z,onCar=Math.hypot(dx,dz)<1.15,py=P.y-F.g,riding=onCar&&Math.abs(py-(Lf.y+.12))<.8&&mode==='walk';
   if(!onCar)Lf.left=true;
@@ -24921,6 +24956,7 @@ function sh72Tick(){const now=performance.now(),dt=Math.min(.1,(now-(SH72.lt||no
   if(Lf.st==='up'||Lf.st==='down'){const sp=2.2,tg=Lf.st==='up'?top:bot;const d=tg-Lf.y;Lf.y+=Math.sign(d)*Math.min(Math.abs(d),sp*dt*(.35+.65*Math.min(1,Math.abs(d)/2,Math.abs(Lf.y-(Lf.st==='up'?bot:top))/2+.2)));if(Math.abs(tg-Lf.y)<.01){Lf.y=tg;Lf.st=Lf.st==='up'?'top':'bot';}
     if(onCar&&Math.abs(py-(Lf.y+.12))<1.6){P.y=F.g+Lf.y+.13;P.vy=0;}}
   B.car.position.y=Lf.y;B.padSol.top=F.g+Lf.y+.12;B.padSol.bot=F.g+Lf.y-.4;B.gate.top=Lf.st==='top'?-9999:F.g+top+1.1;B.gate.bot=Lf.st==='top'?-9999:F.g+top-.3;}
+document.addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!SH72.lev||SH72.ride||mode!=='walk')return;e.preventDefault();e.stopImmediatePropagation();SH72.ride={s:0,v:2.5,t:0};try{sfxBell();}catch(er){}},true);
 function sh72Places(){const F=moonSite();if(!F)return [];const A=SH72_P.A,[x,z]=ffW(F,A[0]+6,A[1]+8),[lx,lz]=ffW(F,0,0);return [{x,z,lx,lz,name:'Starhome 72 · space colony over the Moonbase'}];}
 
 // ---------- speed meter ----------
