@@ -26089,9 +26089,64 @@ function prfHQ(){const F=prqSite();if(!F||PRF.full)return;const [lx,lz]=ffL(F,P.
   if(!H.in)return;const t=((performance.now()-H.t0)/1000)%(PRF.dur+6);if(t<.1)PRF.said={};if(t>PRF.dur){prfMusic(false);return;}
   if((H.n=(H.n||0)+1)%2)return;prfFrame(t);H.tex.image=PRF.cv;H.tex.needsUpdate=true;const d=Math.hypot(lx,lz+26.5);prfCues(t,d<26?1:0);}
 
+/* ---------- raccoons: they live in the woods and potter about. Walk near one and it waddles over, stands up and asks, in a voice like
+   gravel in a coffee can, where a fella can find some good trash. Walk off and it takes it personally. ---------- */
+const RAC={list:[],t:0,quiet:0,lt:0,mats:null,voice:null};
+const RAC_L={
+  hi:["Hey buddy.","Psst. Hey. Buddy.","Hey pal. C'mere a sec.","Ayy. It's you. Hey buddy.","Hey. Hey. Over here. Buddy.","Buddy! Just the guy.","Evenin', chief.","Hey there, big fella."],
+  ask:["You know where I can find some good trash?","Where's the good trash around here? The real stuff.","You look like a guy who knows where the dumpsters are.","Maybe a dumpster? Back of a Bun Voyage? I ain't picky. I'm a little picky.",
+    "I hear the drive-in throws out popcorn after the late show. Whole tubs. That true?","Ever been round the back of a Bun Voyage at closing? Mustard everywhere. Beautiful.","Frank Farms. They got trimmings? Hot dog ends? Asking for me.",
+    "The cat town folks got fish heads, but they guard 'em. Cats, man.","You got anything in them film cans? No? Just film? Huh.","That buggy of yours got crumbs? I can smell crumbs from here.","The Take-Up Reel. Back door. What time they put the bins out?",
+    "Moonbase got a dumpster? Space trash. Never had space trash.","You seen a dumpster with the lid open? Asking for a friend. The friend is me."],
+  more:["So. Trash. You gonna help or what?","I'm just sayin', a guy's gotta eat.","Don't look at me like that. I wash my food first. Mostly.","Robot town's no good. Everything gets recycled. Recycled! Where's the joy?",
+    "I had half a chili dog once. Best day of my life. Well. Second best. The first was the other half.","You ever been in a dumpster? It's like a library. But for food.","I could show you a good bin. For a small fee. The fee is your sandwich."],
+  bye:["Wait... where ya going?","Hey! Buddy! We was talkin'!","Fine. Fine. I'll find it myself. ...Where is it though?","Wait up! I got a bottle cap I could trade ya!","Rude. Very rude. ...Come back if ya find a dumpster.",
+    "Where ya going? Is it a dumpster? Is it?","Oh sure. Leave. Everybody leaves. ...Bring snacks next time.","Hey! You didn't say where the trash is!"],
+  off:["Alright. I'm gonna go check the Bun Voyage.","Eh. I'll ask the possum. Possum knows things.","Okay. I'm off. Big night. Lotta bins.","Good talk. Real good talk. Nothin' learned, but good talk."]};
+function racMats(){if(RAC.mats)return RAC.mats;const L=c=>new THREE.MeshLambertMaterial({color:c});return RAC.mats={fur:L(0x7a7670),dk:L(0x2a2826),lt:L(0xd8d4cc),nose:L(0x111111),eye:new THREE.MeshBasicMaterial({color:0x111111}),hl:new THREE.MeshBasicMaterial({color:0xffffff})};}
+/* a raccoon: front is -z like everyone else; the body hinges at the hips so it can stand up */
+function racMesh(){const M=racMats(),G=new THREE.Group(),m=(geo,mat,x,y,z,p=G)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);p.add(o);return o;};
+  const hip=new THREE.Group();hip.position.set(0,.26,.2);G.add(hip);const B=new THREE.Group();hip.add(B);
+  const bd=m(new THREE.SphereGeometry(1,14,10),M.fur,0,.1,-.25,B);bd.scale.set(.27,.23,.42);
+  const hd=new THREE.Group();hd.position.set(0,.2,-.66);B.add(hd);m(new THREE.SphereGeometry(.17,12,9),M.fur,0,0,0,hd).scale.set(1.15,.95,1);
+  {const sn=m(new THREE.ConeGeometry(.08,.2,10),M.lt,0,-.04,-.19,hd);sn.rotation.x=-Math.PI/2;m(new THREE.SphereGeometry(.035,8,6),M.nose,0,-.04,-.3,hd);
+   const mk=m(new THREE.BoxGeometry(.36,.07,.12),M.dk,0,.03,-.11,hd);for(const sd of [-1,1]){m(new THREE.SphereGeometry(.03,8,6),M.eye,sd*.075,.035,-.18,hd);m(new THREE.SphereGeometry(.01,6,4),M.hl,sd*.075+.012,.048,-.205,hd);
+     m(new THREE.BoxGeometry(.1,.03,.05),M.lt,sd*.08,.09,-.13,hd);const e=m(new THREE.ConeGeometry(.055,.11,4),M.fur,sd*.11,.16,.02,hd);e.rotation.y=Math.PI/4;m(new THREE.BoxGeometry(.13,.03,.08),M.lt,sd*.1,-.08,-.12,hd);}}
+  const legs=[];for(const [x,z,front] of [[-.13,-.48,1],[.13,-.48,1],[-.14,0,0],[.14,0,0]]){const g=new THREE.Group();g.position.set(x,.02,z);(front?B:hip).add(g);if(!front)g.position.set(x,0,z-.2+.2);m(new THREE.CylinderGeometry(.045,.04,.26,6),M.dk,0,-.12,0,g);m(new THREE.BoxGeometry(.08,.03,.1),M.dk,0,-.25,-.02,g);legs.push(g);}
+  /* the back legs hang off the hips; the front legs come with the body when it stands */legs[2].position.set(-.14,0,0);legs[3].position.set(.14,0,0);
+  const tl=new THREE.Group();tl.position.set(0,.12,.15);hip.add(tl);for(let i=0;i<6;i++){const s=m(new THREE.CylinderGeometry(.075-i*.006,.075-i*.004,.09,8),i%2?M.dk:M.fur,0,.02*i,.05+i*.085,tl);s.rotation.x=Math.PI/2-.25;}
+  G.userData={hip,B,hd,legs,tl};G.traverse(o=>o.frustumCulled=false);return G;}
+function racVoice(){if(RAC.voice!==null)return RAC.voice;try{const V=speechSynthesis.getVoices();if(!V.length)return null;const us=V.filter(v=>/en[-_]US/i.test(v.lang));RAC.voice=us.find(v=>/male|david|guy|fred|ralph|mark|tom|alex|daniel/i.test(v.name))||us[0]||false;}catch(e){RAC.voice=false;}return RAC.voice;}
+function racSay(r,tx){try{rideSay('RACCOON · '+tx);}catch(e){}RAC.quiet=performance.now()+Math.max(3500,tx.length*80);
+  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(tx.replace(/\.\.\./g,', ')),v=racVoice();if(v)u.voice=v;u.lang='en-US';u.rate=.96;u.pitch=r.pitch;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
+const racPick=(k,r)=>{const L=RAC_L[k];let i=(Math.random()*L.length)|0;if(r&&r.last===L[i])i=(i+1)%L.length;if(r)r.last=L[i];return L[i];};
+function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now))/1000);RAC.lt=now;if(!started)return;
+  /* keep two or three in the woods round you (four at night) */
+  if(now>RAC.t){RAC.t=now+2000;for(let i=RAC.list.length-1;i>=0;i--){const r=RAC.list[i];if(Math.hypot(r.x-P.x,r.z-P.z)>170){scene.remove(r.G);RAC.list.splice(i,1);}}
+    const want=(night>.5?4:2)+(fdens(P.x,P.z)>.5?1:0);
+    if(RAC.list.length<want&&!indoors()&&!MINE_NOW&&GA_ceil===Infinity)for(let k=0;k<8;k++){const a=Math.random()*6.283,d=35+Math.random()*45,x=P.x+Math.cos(a)*d,z=P.z+Math.sin(a)*d;
+      if(fdens(x,z)<.52||cityAt(x,z)>.08||baseH(x,z)<WATER+1)continue;let y;try{y=groundAt(x,z,baseH(x,z)+3);}catch(e){continue;}if(y<WATER+.5)continue;
+      const G=racMesh();scene.add(G);RAC.list.push({G,x,z,y,yaw:Math.random()*6.28,st:'pause',t:1+Math.random()*3,tx:x,tz:z,ph:Math.random()*9,pitch:.35+Math.random()*.3,cd:0,lines:0,last:null,up:0});break;}}
+  for(const r of RAC.list){const U=r.G.userData,dx=P.x-r.x,dz=P.z-r.z,dp=Math.hypot(dx,dz),foot=mode==='walk'&&Math.abs(P.y-r.y)<3;r.t-=dt;let sp=0,face=null,stand=0;
+    if(r.st==='wander'||r.st==='pause'){if(foot&&dp<13&&now>r.cd){r.st='approach';}
+      else if(r.st==='pause'){if(r.t<=0){const a=Math.random()*6.283,d=4+Math.random()*9;r.tx=r.x+Math.cos(a)*d;r.tz=r.z+Math.sin(a)*d;if(fdens(r.tx,r.tz)<.45){r.tx=r.x-Math.cos(a)*d;r.tz=r.z-Math.sin(a)*d;}r.st='wander';r.t=8;}stand=Math.sin(now/1000*.7+r.ph)>.85?1:0;}
+      else{const ex=r.tx-r.x,ez=r.tz-r.z,d=Math.hypot(ex,ez);if(d<.4||r.t<=0){r.st='pause';r.t=2+Math.random()*5;}else{sp=1.1;face=Math.atan2(-ex,-ez);}}}
+    if(r.st==='approach'){if(!foot||dp>22){r.st='wander';r.t=4;r.tx=r.x;r.tz=r.z;}else if(dp>1.9){sp=2.4;face=Math.atan2(-dx,-dz);}else{r.st='talk';r.t=0;r.lines=0;racSay(r,racPick('hi',r)+' '+racPick('ask',r));r.next=now+9000+Math.random()*3000;}}
+    if(r.st==='talk'){face=Math.atan2(-dx,-dz);stand=1;if(!foot||dp>6.5){r.st='leave';r.t=3.5;racSay(r,racPick('bye',r));}
+      else if(now>r.next){if(r.lines<2){r.lines++;racSay(r,racPick('more',r));r.next=now+10000+Math.random()*4000;}else{r.st='wander';r.cd=now+90000;racSay(r,racPick('off',r));const a=Math.atan2(-dx,-dz)+Math.PI;r.tx=r.x-Math.sin(a)*14;r.tz=r.z-Math.cos(a)*14;r.t=10;}}}
+    if(r.st==='leave'){if(r.t>1.5&&dp>2.5){sp=2.2;face=Math.atan2(-dx,-dz);}else{face=Math.atan2(-dx,-dz);stand=1;}if(r.t<=0){r.st='pause';r.t=3;r.cd=now+60000;}}
+    if(sp>0&&face!=null){let dy=face-r.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));r.yaw+=dy*Math.min(1,dt*6);r.x-=Math.sin(r.yaw)*sp*dt;r.z-=Math.cos(r.yaw)*sp*dt;}
+    else if(face!=null){let dy=face-r.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));r.yaw+=dy*Math.min(1,dt*5);}
+    if(Math.hypot(r.x-P.x,r.z-P.z)<1.3&&(r.st==='talk'||r.st==='leave')){const k=1.3/Math.max(.01,Math.hypot(r.x-P.x,r.z-P.z));r.x=P.x+(r.x-P.x)*k;r.z=P.z+(r.z-P.z)*k;}
+    if(sp>0||!(r.gy>=0)||(r.gn=(r.gn||0)+1)%10===0){try{r.y=groundAt(r.x,r.z,r.y+2);}catch(e){}}
+    r.up+=(stand-r.up)*Math.min(1,dt*5);r.G.position.set(r.x,r.y,r.z);r.G.rotation.y=r.yaw;U.hip.rotation.x=r.up*1.15;U.hd.rotation.x=-r.up*.9+(r.st==='talk'?Math.sin(now/1000*3)*.08:Math.sin(now/1000*2+r.ph)*.05);
+    const ph=now/1000*(sp>1.5?14:9)+r.ph,sw=sp>0?Math.sin(ph)*.6:0;U.legs.forEach((l,i)=>{l.rotation.x=(i===0||i===3?sw:-sw)*(r.up>.5&&i<2?0:1)+(i<2?-.9*r.up:-1.15*r.up);});
+    U.tl.rotation.y=Math.sin(now/1000*(r.st==='talk'?5:2)+r.ph)*.35;U.tl.rotation.x=-.15-r.up*.6;r.G.position.y+=sp>0?Math.abs(Math.sin(ph))*.03:0;
+    /* waving a paw while it talks */if(r.st==='talk'&&r.up>.6)U.legs[1].rotation.x=-1.6+Math.sin(now/1000*6)*.4;}}
+
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{racTick();}catch(e){if(!RAC.e2){RAC.e2=1;console.warn('rac',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
@@ -26796,7 +26851,7 @@ function radioToggle(){if(!started)return;if(!RADIO.on&&mode!=='drive'&&mode!=='
   if(RADIO.on){radioVoices();radioCtx();radioTuneIn();el.hidden=false;el.querySelector('.tx').textContent='…';toast('Radio on · WNDR 1955 AM · B turns it off');}
   else{radioSave();radioQuiet();RADIO.q=[];el.hidden=true;radioJingle('off');toast('Radio off');}}
 addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.repeat||!started||mapOpen||document.activeElement.tagName==='INPUT'||(typeof PM!=='undefined'&&PM.open)||(typeof DEV!=='undefined'&&DEV.open))return;radioToggle();});
-function radioTick(dt){if(!RADIO.on||HAY.ride||UFO.ride||PRF.on)return;const live=started&&(mode==='drive'||mode==='walk');if(!live){if(RADIO.was){RADIO.was=false;radioQuiet();RADIO.q=[];radioEl().hidden=true;}return;}
+function radioTick(dt){if(!RADIO.on||HAY.ride||UFO.ride||PRF.on||performance.now()<RAC.quiet)return;const live=started&&(mode==='drive'||mode==='walk');if(!live){if(RADIO.was){RADIO.was=false;radioQuiet();RADIO.q=[];radioEl().hidden=true;}return;}
   if(!RADIO.was){RADIO.was=true;radioEl().hidden=false;RADIO.gap=.6;radioTuneIn();}
   RADIO.air+=dt;radioBedTick();
   if(RADIO.busy)return;if((RADIO.gap-=dt)>0)return;if(!RADIO.q.length)radioFill();const it=RADIO.q.shift();if(!it)return;
