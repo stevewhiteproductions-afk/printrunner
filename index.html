@@ -2093,6 +2093,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     const lb=(u0,u1,w0,w1,y0,y1,cl,solid,bot)=>{const [ax,az]=thW(t,u0,w0),[bx2,bz2]=thW(t,u1,w1),x0=Math.min(ax,bx2),x1=Math.max(ax,bx2),z0=Math.min(az,bz2),z1=Math.max(az,bz2);
       put(IB,(x0+x1)/2,g+y0,(z0+z1)/2,x1-x0,y1-y0,z1-z0,cl);if(solid){const b={x0,x1,z0,z1,top:g+y1};if(bot!==undefined)b.bot=g+bot;blds.push(b);}};
     const mesh=(geo,mat,u,y,w,rot,sx=1,sy=1,sz=1)=>{const [x,z]=thW(t,u,w),m=new THREE.Mesh(geo,mat);m.position.set(x-X0,g+y,z-Z0);m.rotation.y=rot;m.scale.set(sx,sy,sz);m.frustumCulled=false;group.add(m);return m;};
+    try{thMural(t,mesh,ryw,35,9.5);}catch(e){}
     const D=35,LW=10,HT=9.5,SH=[.82,.84,.86],ACC=[.16,.36,.62],FLR=[.3,.32,.36],HALL=[.4,.41,.47],ROOM=[.14,.13,.18],SEAT=[.2,.32,.6],SEATB=[.14,.22,.46],DARK=[.1,.1,.12],SLAB=[.32,.33,.36];
     // shell: a low box with a glass front, a backlit name sign on top, an LED bill over the doors
     lb(-11.4,-4,0,.4,0,HT,SH,1);lb(4,11.4,0,.4,0,HT,SH,1);lb(-4,4,0,.4,3.6,HT,SH,0);
@@ -2160,6 +2161,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     const mesh=(geo,mat,u,y,w,rot,sx=1,sy=1,sz=1)=>{const [x,z]=thW(t,u,w),m=new THREE.Mesh(geo,mat);m.position.set(x-X0,g+y,z-Z0);m.rotation.y=rot;m.scale.set(sx,sy,sz);m.frustumCulled=false;group.add(m);return m;};
     const GS=t.grand?t.style:'',FAC=({deco:[.92,.88,.78],egypt:[.84,.72,.5],pagoda:[.6,.12,.1],moorish:[.95,.92,.86],moderne:[.94,.95,.96]})[GS]||[.86,.74,.58],PIL=({deco:[.1,.1,.12],egypt:[.7,.55,.32],pagoda:[.12,.3,.2],moorish:[.2,.45,.55],moderne:[.12,.2,.42]})[GS]||[.72,.56,.4],GOLD=[.78,.6,.26],CARP=[.48,.07,.09],WALL=[.62,.36,.22],AUD=[.26,.06,.08],SEAT=[.58,.09,.11],SEATB=[.42,.05,.08],DARK=[.12,.11,.12],SLAB=[.36,.3,.27];
     const D=35,LW=14;// depth, lobby depth
+    try{thMural(t,mesh,ryw,D,12.5);}catch(e){}
     // shell: front wall with a wide doorway, sides, back, roof
     lb(-11.4,-3,0,.4,0,12.5,FAC,1);lb(3,11.4,0,.4,0,12.5,FAC,1);lb(-3,3,0,.4,3.6,12.5,FAC,0);
     lb(-11.4,-11,.4,D,0,12.5,WALL,1);lb(11,11.4,.4,D,0,12.5,WALL,1);lb(-11.4,11.4,D-.4,D,0,12.5,WALL,1);lb(-11.6,11.6,-.2,D+.2,12.5,13.1,[.4,.32,.28],1,12.5);
@@ -26143,6 +26145,48 @@ function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now)
     const ph=now/1000*(sp>1.5?14:9)+r.ph,sw=sp>0?Math.sin(ph)*.6:0;U.legs.forEach((l,i)=>{l.rotation.x=(i===0||i===3?sw:-sw)*(r.up>.5&&i<2?0:1)+(i<2?-.9*r.up:-1.15*r.up);});
     U.tl.rotation.y=Math.sin(now/1000*(r.st==='talk'?5:2)+r.ph)*.35;U.tl.rotation.x=-.15-r.up*.6;r.G.position.y+=sp>0?Math.abs(Math.sin(ph))*.03:0;
     /* waving a paw while it talks */if(r.st==='talk'&&r.up>.6)U.legs[1].rotation.x=-1.6+Math.sin(now/1000*6)*.4;}}
+
+/* ---------- murals on the back walls of the city picture houses: hand-painted, sun-faded, on brick. Seven designs, picked per theater. ---------- */
+const MURAL={tex:{}};
+function muralTex(k){if(MURAL.tex[k])return MURAL.tex[k];const W=1024,H=480,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');if(!g||!g.fillRect)return null;
+  let sd=k*977+13;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
+  /* the brick */g.fillStyle='#8a4a32';g.fillRect(0,0,W,H);for(let y=0;y<H;y+=16)for(let x=-(y/16%2)*24;x<W;x+=48){g.fillStyle='rgb('+(118+rnd()*30|0)+','+(58+rnd()*20|0)+','+(40+rnd()*14|0)+')';g.fillRect(x+1,y+1,46,14);}
+  const T=(tx,x,y,sz,col,o={})=>{g.save();g.font=(o.w||'900')+' '+sz+'px '+(o.f||'"Barlow Condensed","Arial Narrow",Impact,sans-serif');g.textAlign=o.al||'center';g.textBaseline='middle';if(o.sx){g.translate(x,y);g.scale(o.sx,1);x=0;y=0;}if(o.st){g.lineWidth=o.lw||8;g.strokeStyle=o.st;g.lineJoin='round';g.strokeText(tx,x,y);}g.fillStyle=col;g.fillText(tx,x,y);g.restore();};
+  const rays=(cx,cy,c1,c2,n)=>{g.fillStyle=c1;g.fillRect(20,20,W-40,H-40);g.fillStyle=c2;for(let i=0;i<n;i++){const a=i/n*6.283,b=a+3.1416/n;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*1400,cy+Math.sin(a)*1400);g.lineTo(cx+Math.cos(b)*1400,cy+Math.sin(b)*1400);g.fill();}};
+  const strip=(y,h,c)=>{g.fillStyle='#14110e';g.fillRect(0,y,W,h);g.fillStyle=c;for(let x=8;x<W;x+=34){g.fillRect(x,y+5,16,h*.16);g.fillRect(x,y+h-5-h*.16,16,h*.16);}};
+  g.save();g.beginPath();g.rect(20,20,W-40,H-40);g.clip();
+  if(k===0){/* the golden age: a film strip sweeping across a starry sky, frames of famous-looking (made-up) scenes */g.fillStyle='#1d2f4a';g.fillRect(0,0,W,H);for(let i=0;i<120;i++){g.fillStyle='rgba(255,240,200,'+rnd()+')';g.fillRect(rnd()*W,rnd()*H,3,3);}
+    g.save();g.translate(0,250);g.rotate(-.12);strip(-70,150,'#f2e6c8');const fr=[['#c8302a','A KISS'],['#d9a62a','THE CHASE'],['#5a8a6a','THE WEST'],['#8a5aa8','THE MUMMY?'],['#3a6aa8','AT SEA'],['#c86a2a','THE END']];
+    fr.forEach(([c,n],i)=>{g.fillStyle=c;g.fillRect(40+i*165,-48,140,106);T(n,110+i*165,4,22,'#f2e6c8',{st:'#14110e',lw:4});});g.restore();T('THE GOLDEN AGE OF PICTURES',W/2,70,54,'#f2c84a',{st:'#14110e',lw:9});T('EST. 1927 · STILL RUNNING',W/2,420,34,'#f2e6c8');}
+  else if(k===1){/* the drive-in at sunset */const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a2a5a');gr.addColorStop(.45,'#e8783a');gr.addColorStop(.7,'#f2c86a');gr.addColorStop(.71,'#3a4a2a');gr.addColorStop(1,'#2a3a1a');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.fillStyle='#ffe8a0';g.beginPath();g.arc(820,330,60,0,6.283);g.fill();g.fillStyle='#1a1410';g.fillRect(300,120,400,200);g.fillStyle='#f2e6c8';g.fillRect(315,132,370,176);g.fillStyle='#c8302a';g.beginPath();g.arc(500,220,46,0,6.283);g.fill();T('THE END',500,226,40,'#f2e6c8');
+    g.fillStyle='#1a1410';g.fillRect(480,320,40,30);for(let r=0;r<3;r++)for(let i=0;i<9;i++){const x=110+i*95+r*20,y=370+r*32;g.fillStyle=['#c8302a','#2a6aa8','#e2cfa4','#5a8a4a'][(i+r)%4];g.beginPath();g.moveTo(x,y+22);g.lineTo(x+10,y+4);g.lineTo(x+56,y+4);g.lineTo(x+70,y+22);g.fill();}
+    T('TONIGHT AT DUSK',W/2,70,70,'#f2e6c8',{st:'#2a1a10',lw:9});}
+  else if(k===2){/* a painted ad: Printrunner Pictures, a clapperboard, a reel */rays(512,520,'#c8302a','#d8483a',22);g.fillStyle='#14110e';g.save();g.translate(180,250);g.rotate(-.15);g.fillRect(-90,-50,180,130);g.fillStyle='#f2e6c8';for(let i=0;i<6;i++)g.fillRect(-84+i*30,-78,16,24);g.fillStyle='#14110e';g.fillRect(-90,-80,180,28);g.restore();
+    g.strokeStyle='#f2e6c8';g.lineWidth=14;g.beginPath();g.arc(840,250,110,0,6.283);g.stroke();for(let i=0;i<6;i++){g.beginPath();g.arc(840+Math.cos(i*1.047)*60,250+Math.sin(i*1.047)*60,26,0,6.283);g.stroke();}
+    T('PRINTRUNNER PICTURES',W/2,150,78,'#f2e6c8',{st:'#14110e',lw:10});T('SEE IT ON THE BIG SCREEN',W/2,260,52,'#f2c84a',{st:'#14110e',lw:8});T('NO PRINT · NO SHOW',W/2,370,40,'#f2e6c8');}
+  else if(k===3){/* premiere night: the skyline, searchlights crossing */g.fillStyle='#14183a';g.fillRect(0,0,W,H);for(const [x,a] of [[200,-.5],[420,.3],[640,-.25],[860,.55]]){g.save();g.translate(x,H);g.rotate(a+Math.sin(k)*.0);const gr=g.createLinearGradient(0,0,0,-H);gr.addColorStop(0,'rgba(255,250,210,.75)');gr.addColorStop(1,'rgba(255,250,210,0)');g.fillStyle=gr;g.beginPath();g.moveTo(-14,0);g.lineTo(-90,-H*1.2);g.lineTo(90,-H*1.2);g.lineTo(14,0);g.fill();g.restore();}
+    for(let i=0;i<22;i++){const w=30+rnd()*50,h=80+rnd()*200,x=i*48;g.fillStyle='#0a0c1a';g.fillRect(x,H-h,w,h);g.fillStyle='#f2c84a';for(let q=0;q<10;q++)if(rnd()<.4)g.fillRect(x+6+(q%3)*12,H-h+14+(q/3|0)*22,6,8);}T('PREMIERE NIGHT',W/2,90,86,'#f2c84a',{st:'#0a0c1a',lw:10});T('EVERY NIGHT',W/2,170,44,'#f2e6c8');}
+  else if(k===4){/* the B-picture: a rocket, a saucer, something with tentacles */g.fillStyle='#2a6a6a';g.fillRect(0,0,W,H);g.fillStyle='#e2c84a';g.beginPath();g.arc(780,140,90,0,6.283);g.fill();
+    g.fillStyle='#c8302a';g.save();g.translate(220,260);g.rotate(.5);g.beginPath();g.moveTo(0,-140);g.quadraticCurveTo(50,-60,40,80);g.lineTo(-40,80);g.quadraticCurveTo(-50,-60,0,-140);g.fill();g.fillStyle='#f2e6c8';g.beginPath();g.arc(0,-40,18,0,6.283);g.fill();g.fillStyle='#f2a02a';g.beginPath();g.moveTo(-26,80);g.lineTo(0,150);g.lineTo(26,80);g.fill();g.restore();
+    g.fillStyle='#9aa0a8';g.beginPath();g.ellipse(560,150,120,30,0,0,6.283);g.fill();g.fillStyle='#bfe0f0';g.beginPath();g.ellipse(560,128,50,30,0,3.14,6.28);g.fill();
+    g.fillStyle='#5a8a3a';g.beginPath();g.arc(700,430,120,3.14,6.28);g.fill();for(let i=0;i<6;i++){g.strokeStyle='#5a8a3a';g.lineWidth=18;g.beginPath();g.moveTo(600+i*40,400);g.quadraticCurveTo(560+i*50,300,620+i*30,280-i*8);g.stroke();}g.fillStyle='#f2e6c8';for(const x of [660,740]){g.beginPath();g.arc(x,380,16,0,6.283);g.fill();}
+    T('THEY CAME FROM',W/2-130,330,46,'#f2e6c8',{st:'#14110e',lw:7});T('THE MATINEE!',W/2-130,395,72,'#e2c84a',{st:'#14110e',lw:9});}
+  else if(k===5){/* the cat audience in 3-D glasses */rays(512,600,'#2a1a3a','#3a2a4a',20);for(let r=0;r<3;r++)for(let i=0;i<8;i++){const x=90+i*120+(r%2)*40,y=200+r*95,c=['#e08a3a','#8a8a8a','#3a3a3a','#f0e8d8','#c8a070'][(i+r)%5];g.fillStyle=c;g.beginPath();g.arc(x,y,40,0,6.283);g.fill();
+      g.beginPath();g.moveTo(x-34,y-20);g.lineTo(x-26,y-62);g.lineTo(x-8,y-34);g.fill();g.beginPath();g.moveTo(x+34,y-20);g.lineTo(x+26,y-62);g.lineTo(x+8,y-34);g.fill();g.fillStyle='#c8302a';g.fillRect(x-30,y-10,26,16);g.fillStyle='#2a6aa8';g.fillRect(x+4,y-10,26,16);g.fillStyle='#14110e';g.fillRect(x-4,y-6,8,4);}
+    T('IN 3-D!',W/2,70,80,'#f2c84a',{st:'#14110e',lw:10});}
+  else{/* the ghost sign: an old painted wall ad, half gone */g.fillStyle='#d8cfb8';g.fillRect(0,0,W,H);T('TALKING PICTURES',W/2,120,90,'#7a2a2a',{f:'Georgia,serif',w:'700'});T('COOLED BY REFRIGERATION',W/2,240,56,'#2a4a6a',{f:'Georgia,serif',w:'700'});T('★ 10¢ MATINEE ★',W/2,350,60,'#7a2a2a',{f:'Georgia,serif',w:'700'});}
+  g.restore();
+  /* the weather: faded, peeled to the brick in patches, drips from the top */g.fillStyle='rgba(240,230,210,.12)';g.fillRect(0,0,W,H);
+  for(let i=0;i<(k===6?34:18);i++){const x=rnd()*W,y=rnd()*H,r=8+rnd()*(k===6?48:26);g.save();g.beginPath();g.ellipse(x,y,r,r*.6,rnd()*3,0,6.283);g.clip();for(let yy=y-r;yy<y+r;yy+=16)for(let xx=x-r-(Math.floor(yy/16)%2)*24;xx<x+r;xx+=48){g.fillStyle='rgb('+(118+rnd()*30|0)+','+(58+rnd()*20|0)+','+(40+rnd()*14|0)+')';g.fillRect(Math.floor(xx/48)*48+((Math.floor(yy/16)%2)?-24:0)+1,Math.floor(yy/16)*16+1,46,14);}g.restore();}
+  for(let i=0;i<30;i++){g.fillStyle='rgba(60,40,30,.18)';g.fillRect(rnd()*W,0,2+rnd()*3,20+rnd()*120);}
+  g.strokeStyle='rgba(30,20,15,.6)';g.lineWidth=6;g.strokeRect(17,17,W-34,H-34);
+  const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return MURAL.tex[k]=new THREE.MeshLambertMaterial({map:t});}
+/* placed on the back wall, outside, facing away from the street front */
+function thMural(t,mesh,ryw,D,ht){const k=Math.floor(hash2(t.i*13+5,t.j*7+1)*7)%7,m=muralTex(k);if(!m)return;const w=21.6,h=Math.min(ht-1.2,w*480/1024);mesh(new THREE.PlaneGeometry(w,h),m,0,.7+h/2,D+.04,ryw+Math.PI);}
+/* voices: wherever the browser offers its newer natural-sounding voices (Edge's "Online (Natural)" ones, macOS premium/enhanced), every speaker prefers them */
+(function(){try{const ss=window.speechSynthesis;if(!ss||ss.__nat)return;const gv=ss.getVoices.bind(ss),sc=v=>/natural/i.test(v.name)?3:/online|neural|premium|enhanced/i.test(v.name)?2:/google/i.test(v.name)?1:0;
+  ss.getVoices=()=>{const L=gv();return L.length?L.slice().sort((a,b)=>sc(b)-sc(a)):L;};ss.__nat=1;}catch(e){}})();
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
