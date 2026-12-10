@@ -4246,7 +4246,56 @@ addEventListener('keydown',e=>{if(e.code==='KeyJ'&&TUT.step>=0&&started){tutEnd(
 function begin(){if(!begin.introChecked){begin.introChecked=1;let seen=false;try{seen=localStorage.getItem('wf_intro_v1')==='1';}catch(e){}if(!seen){introShow(()=>begin());return;}}goalStart();setTimeout(tutStart,1200);setTimeout(misOffer,4500);started=true;menu.hidden=true;canvas.focus();if(window.__softGL&&!begin.warned){begin.warned=1;toast('No graphics acceleration in this browser, so expect a low frame rate');}
   if(!('ontouchstart' in window)){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
 document.getElementById('start').onclick=begin;
-(function(){try{sessionStorage.removeItem('wf_menu_once');}catch(e){}menu.hidden=false;return;menu.hidden=true;setTimeout(()=>{try{if(!started){begin();setTimeout(()=>{try{if(!document.pointerLockElement)toast('Click to look around');}catch(e){}},900);}}catch(e){console.warn('autostart',e);}},250);})();
+/* ---------- THE SPLASH: on load, ten seconds at most. The big chrome-and-gold logo over the world itself, shot like a trailer: a low run along
+   the ground, a sweeping orbit, a crane up into the sky. Letterboxed, graded, a little grain, no sound. Then the main menu; on the very first
+   play, the story first. A click or any key skips it. ---------- */
+const SPL={on:false,t0:0,el:null,R:null,L:null};
+function splashStart(){let seen=false;try{seen=localStorage.getItem('wf_intro_v1')==='1';}catch(e){}SPL.after=()=>{if(started)return;if(!seen){try{introShow(()=>{menu.hidden=false;});return;}catch(e){}}menu.hidden=false;};
+  const st=document.createElement('style');st.textContent=
+   '#splash{position:fixed;inset:0;z-index:95;pointer-events:auto;transition:opacity 1s ease;cursor:pointer}#splash.out{opacity:0}'
+  +'#splash .lb{position:absolute;left:0;right:0;height:10vh;background:#000}#splash .lb.t{top:0}#splash .lb.b{bottom:0}'
+  +'#splash .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}'
+  +'#splash canvas.gr{position:absolute;inset:0;width:100%;height:100%;opacity:.09;mix-blend-mode:overlay;image-rendering:pixelated}'
+  +'#splash .logo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.94);width:min(92vw,900px);text-align:center;opacity:0;transition:opacity 1.2s ease,transform 9s cubic-bezier(.2,.6,.2,1)}'
+  +'#splash .logo::before{content:"";position:absolute;inset:-6% -8%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,0) 68%);z-index:-1}'
+  +'#splash.in .logo{opacity:1;transform:translate(-50%,-50%) scale(1.04)}'
+  +'#splash .logo canvas{display:block;width:100%;height:min(34vh,330px)}'
+  +'body.spl>*:not(#splash):not(#c){visibility:hidden!important}'
+  +'#splash .logo h1{white-space:nowrap;font-size:clamp(48px,9.5vw,150px);color:#f2efe6;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.6);margin-top:-1vh}'
+  +'#splash .tag{margin-top:1.2vh;font:700 clamp(13px,1.5vw,19px)/1 ui-monospace,monospace;letter-spacing:.5em;color:#e8b84a;text-shadow:0 2px 6px rgba(0,0,0,.8)}'
+  +'#splash .skip{position:absolute;right:3vw;bottom:calc(10vh + 14px);font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;color:rgba(242,239,230,.6)}'
+  +'#splash .slate{position:absolute;left:3vw;top:calc(10vh + 14px);font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;color:rgba(242,239,230,.55)}'
+  +'canvas.splGrade{filter:saturate(.72) contrast(1.08) brightness(.88) sepia(.12)}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.id='splash';d.innerHTML='<div class="vig"></div><canvas class="gr" width="192" height="108"></canvas><div class="lb t"></div><div class="lb b"></div>'
+   +'<div class="logo"><canvas class="l3"></canvas><h1>Print<span>runner</span></h1><div class="tag">DELIVER THE PICTURE</div></div><div class="slate">REEL 1 · ROLL 35</div><div class="skip">CLICK OR ANY KEY TO SKIP</div>';
+  document.body.appendChild(d);document.body.classList.add('spl');SPL.el=d;SPL.on=true;SPL.t0=performance.now();try{canvas.classList.add('splGrade');}catch(e){}
+  /* the logo, big, on its own little stage */
+  try{const cv=d.querySelector('canvas.l3');const R=SPL.R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+    const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,2.6,.1,50);C.position.set(0,.15,9);S.add(new THREE.HemisphereLight(0xfff2e0,0x3a3020,.95));const D=new THREE.DirectionalLight(0xffffff,1);D.position.set(3,5,8);S.add(D);
+    const L=SPL.L=prLogo3D();S.add(L);SPL.S=S;SPL.C=C;}catch(e){SPL.R=null;}
+  const skip=e=>{if(!SPL.on)return;if(e&&e.stopImmediatePropagation){e.preventDefault();e.stopImmediatePropagation();}splashEnd();};
+  d.addEventListener('click',skip);SPL.key=e=>{if(SPL.on&&SPL.go&&performance.now()-SPL.t0>400)skip(e);};addEventListener('keydown',SPL.key,true);
+  requestAnimationFrame(()=>d.classList.add('in'));
+  /* the camera: three shots over the world, driven from inside the render call so nothing else has to know */
+  if(!renderer.__spl){renderer.__spl=1;const r0=renderer.render.bind(renderer);renderer.render=(sc,cam)=>{if(SPL.on&&cam&&cam.isPerspectiveCamera&&sc===scene)splashCam(cam);r0(sc,cam);};}
+  requestAnimationFrame(splashTick);}
+function splashCam(cam){const t=(performance.now()-SPL.t0)/1000,cx=P.x,cz=P.z,cy=P.y,yw=P.yaw||0,fx=-Math.sin(yw),fz=-Math.cos(yw),sx=-fz,sz=fx;let g=cy;try{g=groundAt(cx,cz,cy+50);}catch(e){}
+  const e=u=>u*u*(3-2*u);
+  if(t<3.4){const u=e(t/3.4),d=-26+u*34;cam.position.set(cx+fx*d+sx*5,g+2.2+u*1.5,cz+fz*d+sz*5);cam.lookAt(cx+fx*(d+40),g+2+u*2,cz+fz*(d+40));}
+  else if(t<6.8){const u=e((t-3.4)/3.4),a=Math.atan2(fz,fx)+2.2-u*1.6;cam.position.set(cx+Math.cos(a)*48,g+20-u*6,cz+Math.sin(a)*48);cam.lookAt(cx,g+4,cz);}
+  else{const u=e(Math.min(1,(t-6.8)/3.2)),a=Math.atan2(fz,fx)+.6;cam.position.set(cx+Math.cos(a)*(30+u*70),g+8+u*80,cz+Math.sin(a)*(30+u*70));cam.lookAt(cx,g+2,cz);}
+  cam.fov=50;cam.updateProjectionMatrix();}
+function splashTick(){if(!SPL.on)return;requestAnimationFrame(splashTick);if(!SPL.go){SPL.go=1;SPL.t0=performance.now();}/* the clock starts with the first frame on screen, not when the script ran */const t=(performance.now()-SPL.t0)/1000,d=SPL.el;
+  if(SPL.R){const cv=SPL.R.domElement,cw=cv.clientWidth,ch=cv.clientHeight;if(cw&&ch&&(cw!==SPL.w||ch!==SPL.h)){SPL.w=cw;SPL.h=ch;SPL.R.setSize(cw,ch,false);SPL.C.aspect=cw/ch;SPL.C.updateProjectionMatrix();}
+    const L=SPL.L;L.rotation.y=Math.sin(t*.6)*.35-.2*Math.exp(-t);L.rotation.x=Math.sin(t*.45)*.06;L.position.y=Math.sin(t*1.2)*.06;if(L.userData.lid)L.userData.lid.rotation.z=-t*1.1;SPL.R.render(SPL.S,SPL.C);}
+  {const gc=d.querySelector('canvas.gr').getContext('2d');if(gc&&gc.createImageData){const im=gc.createImageData(192,108),a=im.data;for(let i=0;i<a.length;i+=4){const v=(Math.random()*255)|0;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255;}gc.putImageData(im,0,0);}}
+  d.querySelector('.slate').textContent='REEL 1 · SHOT '+(t<3.4?1:t<6.8?2:3)+' · '+String(Math.floor(t)).padStart(2,'0')+':'+String(Math.floor((t%1)*24)).padStart(2,'0');
+  if(t>9||started)splashEnd();}
+function splashEnd(){if(!SPL.on)return;SPL.on=false;removeEventListener('keydown',SPL.key,true);const d=SPL.el;document.body.classList.remove('spl');d.classList.add('out');d.style.pointerEvents='none';try{canvas.classList.remove('splGrade');}catch(e){}
+  try{SPL.after();}catch(e){menu.hidden=false;}setTimeout(()=>{d.remove();try{SPL.R&&SPL.R.dispose();}catch(e){}},1100);}
+
+(function(){try{sessionStorage.removeItem('wf_menu_once');}catch(e){}try{splashStart();}catch(e){console.warn('splash',e);menu.hidden=false;}return;menu.hidden=true;setTimeout(()=>{try{if(!started){begin();setTimeout(()=>{try{if(!document.pointerLockElement)toast('Click to look around');}catch(e){}},900);}}catch(e){console.warn('autostart',e);}},250);})();
 document.getElementById('sEasy').onclick=()=>setSteer('easy');document.getElementById('sWheel').onclick=()=>setSteer('wheel');
 document.getElementById('mWalk').onclick=()=>setMode('walk');document.getElementById('mDrive').onclick=()=>setMode('drive');
 document.getElementById('newworld').onclick=()=>{loadShow('MAKING A NEW WORLD');setTimeout(()=>{resetWorld(true);toast('New world');},60);};
