@@ -19767,38 +19767,22 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
   /* the theme comes up, Earl introduces the show over it, the theme goes out; two calls; Earl signs off. That's all of it. */
   const intro=["It's Under the Hood with Earl, on W N D R. Me, and my brother Merle. Two calls. Let's go.","Under the Hood with Earl. Merle's on the phones. We got time for two.","Howdy, this is Under the Hood with Earl. Merle's here. Two callers, no waitin'."];
   const Ec=[];for(let i=0;i<6;i++)Ec.push(()=>{const pool=TE.slice().sort(()=>Math.random()-.5),cp=cars.slice().sort(()=>Math.random()-.5);return [{bed:3},{t:R(intro),r:EARL},{bedEnd:1},...call(pool,cp),...call(pool,cp),{t:R(close),r:EARL}];});
-  /* ---------- THE LEDGER: an occasional serious programme on economics. Dorothy Vance talks to Frenge Maplethorp, senior fellow at the
-     Institute for Frankfurter Studies and author of The Bun Standard, about the hot dog economy and the threat of the cat-led hamburger movement. ---------- */
+  /* ---------- THE LEDGER: an occasional, earnest programme on economics. Dorothy Vance and Frenge Maplethorp of the Institute for
+     Frankfurter Studies on the hot dog economy, and why the cat-led hamburger movement must be resisted. Short, and played straight. ---------- */
   const HOST='a2',FM='g2';
-  const qOpen=["This is The Ledger, on W N D R. I'm Dorothy Vance. Tonight, a sober look at the hot dog economy. My guest is Frenge Maplethorp, senior fellow at the Institute for Frankfurter Studies, and author of The Bun Standard. Mr. Maplethorp, welcome.",
-    "Good evening. This is The Ledger. I'm Dorothy Vance, and this is a programme about money. With me is the economist Frenge Maplethorp, whose book, The Bun Standard, is now in its fourth printing. Thank you for coming in.",
-    "You're listening to The Ledger on W N D R. I'm Dorothy Vance. Frenge Maplethorp of the Institute for Frankfurter Studies has been warning about the hamburger question for some years. He joins me now."];
-  const qHi=["Thank you, Dorothy. It's a pleasure to be taken seriously.","Thank you. I'll try to keep the charts to a minimum.","Good evening. I should say at the outset that I am not alarmed. I am, however, concerned."];
-  const q1=["Let's begin with the basics. How interdependent is the hot dog economy, really?","For listeners new to the subject: what do you mean by the hot dog economy?","Start us off. Why does the frankfurter matter so much to Wanderfield?"];
-  const a1=["Everything is connected, Dorothy. Frank Farms raises the franks. The bakeries make a bun shaped precisely to receive them. Bun Voyage employs one in nine working adults. The drive-ins run on concession margins, and the Print Runners settle their bar tabs in chili dogs. Pull one thread and the whole bun unravels.",
-    "Consider the mustard. Every bottle of mustard in this region exists because there is a long, thin thing to put it on. Mustard does not go on a round thing. It can, but it is not the same. The mustard industry is a passenger on the frankfurter's journey.",
-    "The bun is the key. A hot dog bun is a capital good. Billions of them, long, hinged, purpose built. Their entire value depends on the continued existence of the tube shaped meat product. Economists call this lock in. I call it destiny.",
-    "Look at relish futures. Look at onion acreage. Look at the bun ovens running three shifts in Frankfurt. Seventy percent of our gross regional product is either a hot dog, near a hot dog, or waiting for one."];
-  const q2=["And yet there is pressure for change. Tell me about the hamburger movement.","You've written that the hamburger movement is led by cats. Is that literally true?","Who is behind the push for the hamburger?"];
-  const a2=["It is cat led, yes. The movement began in the cat towns, among younger cats with access to printing presses. They are well organised, well groomed, and frankly very persuasive. They nap through most of their meetings, and still get more done than the Chamber of Commerce.",
-    "The cats are the vanguard. Behind them, I'm afraid, stands the dairy lobby. A hamburger invites cheese. A hot dog, by long tradition, does not. Follow the cheese, Dorothy. Always follow the cheese.",
-    "It began as a fringe position. A few cats on a fence. Now there are rallies in Whiskerton, pamphlets at Kittyhawk International, and a round bun pilot programme I am told is very well funded. By whom, no one will say. The cats simply look at you."];
-  const q3=["Their slogan is, quote, I can has cheeseburger. What do you make of it?","Let's talk about the slogan. I can has cheeseburger. Some find it charming.","The phrase I can has cheeseburger is everywhere now. On walls. On radio. Why has it caught on?"];
-  const a3=["It is very clever, and it is very dangerous. Note the grammar. I can has. It is deliberately humble. It does not demand, it requests. It disarms the listener. And then, once you have agreed to the small request, you have agreed to the entire round bun supply chain.",
-    "It is populism, Dorothy. Plain, effective populism. Proper grammar would make it a policy. Broken grammar makes it a feeling. You cannot argue with a feeling, and you certainly cannot argue with a cat.",
-    "It works because it is cute. That is the whole of it. Nobody ever wrote a slogan about the hot dog that made people say aww. We said, here is a hot dog. They said, I can has cheeseburger, with their heads tilted slightly to one side. We never stood a chance on messaging."];
-  const q4=["You've argued the hamburger could lead to total economic collapse. That's a strong claim.","Walk us through the collapse scenario. What actually happens?","Some say you exaggerate. Can one sandwich really bring down an economy?"];
-  const a4=["Let us be precise. Day one: a round bun is introduced. Day thirty: hot dog bun orders fall. Day ninety: the long bun ovens go idle, stranding the region's capital stock. Relish has nowhere to go. A relish surplus is a terrible thing, Dorothy. I have seen one. Then mustard collapses, the drive-ins lose their margins, the prints stop running, and the screens go dark.",
-    "It is not the sandwich. It is the shape. Our entire infrastructure is long and thin. The roller grills. The paper sleeves. The cardboard trays with the little dividers. You cannot put a round thing in a long tray. You simply cannot. You will have a nation of round patties rolling off long trays.",
-    "Ketchup is neutral. I want to be clear about that. Ketchup will survive either way, which is precisely why ketchup must never be trusted. But mustard is exposed. Relish is exposed. And when the mustard men go under, they take the bun men with them, and after that, I'm afraid, it is every frank for himself."];
-  const qx=["Is there any room for compromise? A hot dog shaped hamburger, perhaps?","What should ordinary listeners do?","What does the Institute recommend?"];
-  const ax=["There have been proposals. A long patty. It was tried in Fullerton in the spring. It was a hot dog. Everyone knew it was a hot dog. The cats were not fooled, and frankly, I respect them for it.",
-    "Buy hot dogs. Buy them often. Eat them in public. And if a cat approaches you with a pamphlet, be polite, be firm, and do not make eye contact. They are very good at eye contact.",
-    "Diversification within the tube. Chili dogs. Corn dogs. A cautious move into the bratwurst. We must widen the frankfurter, not abandon it. Widen it gently. Not too wide. That way lies the patty."];
-  const qClose=["Frenge Maplethorp, thank you. This has been The Ledger. Good night.","Mr. Maplethorp, sobering as always. Thank you. I'm Dorothy Vance. This was The Ledger, on W N D R.","We'll have to leave it there. Frenge Maplethorp, of the Institute for Frankfurter Studies. This has been The Ledger."];
-  const qBye=["Thank you, Dorothy. Stay long. Stay thin. Stay frank.","Thank you. And remember: it is not a sandwich. It is a system.","A pleasure. I'm going to go and have a hot dog. On principle."];
-  const Qc=[];for(let i=0;i<5;i++)Qc.push(()=>{const L=[{t:R(qOpen),r:HOST},{t:R(qHi),r:FM},{t:R(q1),r:HOST},{t:R(a1),r:FM},{t:R(q2),r:HOST},{t:R(a2),r:FM},{t:R(q3),r:HOST},{t:R(a3),r:FM},{t:R(q4),r:HOST},{t:R(a4),r:FM}];
-    if(Math.random()<.6)L.push({t:R(qx),r:HOST},{t:R(ax),r:FM});L.push({t:R(qClose),r:HOST},{t:R(qBye),r:FM});return L;});
+  const qOpen=["This is The Ledger, on W N D R. I'm Dorothy Vance. My guest is the economist Frenge Maplethorp, of the Institute for Frankfurter Studies.",
+    "Good evening. This is The Ledger. I'm Dorothy Vance, with the economist Frenge Maplethorp."];
+  const q1=["How dependent is this region on the hot dog?","Why does the hot dog matter so much here?"];
+  const a1=["Entirely. The farms, the bakeries, the stands, the drive-in concessions. They were all built around one product. Remove it and very little else holds.",
+    "Every part of our supply chain assumes it. The ovens make one shape of bun. The grills, the trays, the paper sleeves. None of it converts."];
+  const q2=["And the hamburger movement? The cats behind I can has cheeseburger?","What do you make of the slogan, I can has cheeseburger?"];
+  const a2=["It is a serious political movement. It started in the cat towns and it is well organised. The slogan sounds harmless. That is why it works.",
+    "It is effective because it asks rather than demands. People agree to a small thing, and find they have agreed to a very large one."];
+  const q3=["You've said it could mean total economic collapse.","Is collapse really the risk?"];
+  const a3=["I have. Bun production stops, the drive-ins lose their margins, the prints stop running. It happens in that order, and quickly.",
+    "Yes. Nothing replaces the hot dog in our economy. If it goes, it does not go alone."];
+  const qClose=["Frenge Maplethorp, thank you. This has been The Ledger.","We'll leave it there. Frenge Maplethorp, thank you. This was The Ledger, on W N D R."];
+  const Qc=[];for(let i=0;i<4;i++)Qc.push(()=>[{t:R(qOpen),r:HOST},{t:R(q1),r:HOST},{t:R(a1),r:FM},{t:R(q2),r:HOST},{t:R(a2),r:FM},{t:R(q3),r:HOST},{t:R(a3),r:FM},{t:R(qClose),r:HOST}]);
   return {n:N2,a:A2,s:S2,t:T2,w:W2,m:M2_,f:F2,c:Cc,x:Sx,e:Ec,q:Qc};}
 
 /* ---- SPACESHIP WANDERFIELD, Fullerton: a silver geodesic sphere on three legs at the west edge of town, a railed queue line,
