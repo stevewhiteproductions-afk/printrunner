@@ -3377,6 +3377,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
          B(x+2.05,g+1.05,z,.36,.14,.16,[.16,.17,.19]);B(x+1.75,g+1.12,z,.6,.05,.05,[.4,.42,.46]);B(x+2.2,g+1.05,z,.12,.12,.12,[.36,.24,.14]);for(let q=0;q<5;q++)B(x+2.12,g+.9-q*.06,z+.1,.03,.05,.03,[.6,.62,.66]);// the gun on its chain
          mesh(new THREE.PlaneGeometry(1.6,.6),robSignMat('100 BBs · NO RED LEFT = WIN',512,128,'#fff6e0','#1d3557'),x+1.95,0,z-1.25,Math.PI/2).position.y=g+1.95;}
        const [ax,az]=T(x+(gameB?.9:.5),z+(gameB?1.3:0));/* at a game booth the attendant stands aside, clear of the field */addStaff([{jack:0xf2efe6,shirt:0xb3202a,jean:0x2d4f7c,cap:0xb3202a},{jack:0xff9ad0,jean:0x3a3a40,hair:0xd9b26f},{jack:0x2f6fa8,jean:0x3a3a40,hair:0x3a2618},{jack:0xf2c21b,jean:0x5a4632,cap:0x2a2a2a},{jack:0x1d3557,jean:0x3a3a40,cap:0xd6141e}][k],'counter',ax,g,az,ry-Math.PI/2);});
+     try{midDecor({B,T,g,group,X0,Z0,ry,mesh});}catch(e){console.warn('midway',e);}
      // the Ferris wheel: two A-frame legs, sixteen spokes, a lit rim, twelve gondolas that hang level as it turns
      {const wx=-30,wz=27,H=13,R=11,[cx,cz]=T(wx,wz);      for(const sd of [-1.6,1.6])for(const lx of [-1,1]){const [px,pz]=T(wx+lx*4.2,wz+sd);cols.t.push(px,pz,.35,g,0);}
       for(const sd of [-1.6,1.6])for(const lx of [-1,1]){const lg=new THREE.Mesh(unitBox,PJM(0xf2efe6));lg.scale.set(.32,Math.hypot(4.2,H),.32);const [px,pz]=T(wx+lx*2.1,wz+sd);lg.position.set(px-X0,g+H/2,pz-Z0);lg.rotation.set(0,ry,0,'YXZ');lg.rotateZ(lx*Math.atan2(4.2,H));lg.frustumCulled=false;group.add(lg);}
@@ -15898,7 +15899,7 @@ function boothTick(dt){const E=boothEl();
         const r={m,p:new THREE.Vector3(BOOTH.lx+2.35,1.62,BOOTH.lz).add(new THREE.Vector3(dl.x*.2,0,dl.z*.2)),vel:d.multiplyScalar(sp2),fly:true,spin:Math.random()*6,sv:(Math.random()<.5?-1:1)*(6+Math.random()*10),tilt:.1+Math.random()*.25+BOOTH.pw*.1,wob:Math.random()*6,rt0:.006,v};BOOTH.rings.push(r);BOOTH.flying=r;BOOTH.left--;BOOTH.ct=0;BOOTH.pw=0;try{sfxWhoosh();}catch(e){}}}
       if(BOOTH.flying)boothRing(BOOTH.flying,dt);for(const r of BOOTH.rings)if(r.fly&&r!==BOOTH.flying)boothRing(r,dt);
       BOOTH.hand.visible=BOOTH.left>0&&!BOOTH.flying;if(BOOTH.hand.visible){const hp=eye.clone().add(dw.clone().multiplyScalar(.34)).add(new THREE.Vector3(0,-.1-BOOTH.pw*.04,0));BOOTH.hand.position.copy(hp);BOOTH.hand.rotation.set(Math.PI/2-.4,0,BOOTH.ct*4);}
-      if(BOOTH.left<=0&&!BOOTH.flying&&!BOOTH.endT){BOOTH.endT=2.5;BOOTH.msg=BOOTH.won?'RINGER! PICK A PRIZE · CLICK FOR ANOTHER GO':'NO RINGER THIS TIME · CLICK FOR ANOTHER GO';}
+      if(BOOTH.left<=0&&!BOOTH.flying&&!BOOTH.endT){BOOTH.endT=2.5;BOOTH.msg=BOOTH.won?'RINGER! YOU WIN A BEAR · CLICK FOR ANOTHER GO':'NO RINGER THIS TIME · CLICK FOR ANOTHER GO';}
       if(BOOTH.endT){BOOTH.endT-=dt;if(BOOTH.endT<=0)BOOTH.endT=0;}}
   else if(BOOTH.on==='dart')dartTick(dt);
   else{// shoot out the star: full auto while held
@@ -26227,9 +26228,63 @@ function thMural(t,mesh,ryw,D,ht){const k=Math.floor(hash2(t.i*13+5,t.j*7+1)*7)%
 (function(){try{const ss=window.speechSynthesis;if(!ss||ss.__nat)return;const gv=ss.getVoices.bind(ss),sc=v=>/natural/i.test(v.name)?3:/online|neural|premium|enhanced/i.test(v.name)?2:/google/i.test(v.name)?1:0;
   ss.getVoices=()=>{const L=gv();return L.length?L.slice().sort((a,b)=>sc(b)-sc(a)):L;};ss.__nat=1;}catch(e){}})();
 
+/* ---------- the midway, dressed up: striped light poles with flags, strings of bulbs swagged from the booth fronts, pennant garlands,
+   bulbs round every name board and along the awnings, plush bears hung up as prizes, a balloon cart, an arch over each end.
+   And the games pay out: a win gets you a real plush (small, medium or the big one) handed over the counter, and the attendants
+   bark at passers-by, cheer a winner and commiserate a near miss. ---------- */
+const MIDW={pr:0,said:0,lastWon:false,lastMsg:'',anim:[],voice:null};try{MIDW.pr=+(localStorage.getItem('wf_prizes')||0)||0;}catch(e){}
+const MIDBEAR=(()=>{const parts=[];const sph=(sx,sy,sz,x,y,z,seg=10)=>{const g=new THREE.SphereGeometry(1,seg,Math.max(6,seg-3)).toNonIndexed();g.scale(sx,sy,sz);g.translate(x,y,z);parts.push(g);};
+  sph(.3,.34,.26,0,.42,0);sph(.22,.2,.2,0,.92,0);for(const s of [-1,1]){sph(.08,.08,.05,s*.16,1.1,0,8);sph(.09,.16,.09,s*.3,.52,-.06,8);sph(.1,.08,.14,s*.15,.1,-.1,8);}sph(.09,.07,.07,0,.87,-.18,8);
+  let n=0;for(const g of parts)n+=g.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3);let o=0;for(const g of parts){pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);o+=g.attributes.position.count;g.dispose();}
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));return G;})();
+const MID_BC=[[.95,.45,.7],[.35,.65,.95],[.98,.82,.25],[.55,.85,.45],[.75,.5,.95],[.95,.55,.3],[.95,.95,.92]];
+function midDecor(C){const {B,T,g,group,X0,Z0,ry,mesh}=C;const W=(lx,y,lz)=>{const [x,z]=T(lx,lz);return [x-X0,y,z-Z0];};
+  const bulbs=[],cols=[],wires=[],pen=[],penC=[];const BCOL=[[1,.95,.75],[1,.35,.3],[1,.85,.3],[.4,.75,1],[.5,1,.55]];
+  const bulb=(lx,y,lz,k)=>{bulbs.push(W(lx,y,lz));cols.push(BCOL[k%BCOL.length]);};
+  const swag=(ax,ay,az,bx,by,bz,n,sag,pen2)=>{let pr=null;for(let i=0;i<=n;i++){const u=i/n,lx=ax+(bx-ax)*u,lz=az+(bz-az)*u,y=ay+(by-ay)*u-Math.sin(u*Math.PI)*sag,p=W(lx,y,lz);if(pr)wires.push(...pr,...p);pr=p;if(i>0&&i<n){bulb(lx,y-.06,lz,i);if(pen2&&i%1===0){pen.push([p[0],p[1]-.04,p[2],Math.atan2(bx-ax,bz-az)]);penC.push(MID_BC[(i+pen.length)%MID_BC.length]);}}}};
+  /* light poles down the walk side, striped, a flag on each */const PX=-25.6,PZ=[-12,-6,0,6,12,18],PH=4.6;
+  for(const pz of PZ){B(PX,g,pz,.16,PH,.16,[.95,.94,.9],IC);for(let k=0;k<5;k++)B(PX,g+.4+k*.85,pz,.17,.42,.17,[.85,.16,.14],IC);B(PX,g+PH,pz,.14,.14,.14,[.95,.8,.25],ID);B(PX,g+PH-.2,pz+.36,.02,.34,.62,MID_BC[(pz/6+6)%7|0]);B(PX,g+PH-.55,pz,.04,.6,.04,[.3,.3,.32]);}
+  /* the strings: from each booth's front corners out to the poles, and along the pole tops */
+  for(let k=0;k<5;k++){const z=-9+k*6;swag(-30.7,g+3.15,z-1.8,PX,g+PH-.05,z-3,12,.45,1);swag(-30.7,g+3.15,z+1.8,PX,g+PH-.05,z+3,12,.45,1);
+    /* bulbs round the name board, both faces, and along the awning front */for(let q=0;q<11;q++){const zz=z-1.95+q*.39;for(const ox of [-.11,.11]){bulb(-33+ox,g+5.25,zz,q);bulb(-33+ox,g+4.16,zz,q+2);}bulb(-30.62,g+2.82,zz,q+1);}
+    for(const yy of [4.4,4.7,5.0])for(const ox of [-.11,.11])for(const sz of [-1.98,1.98])bulb(-33+ox,g+yy,z+sz,k);}
+  for(let i=0;i<PZ.length-1;i++)swag(PX,g+PH-.05,PZ[i],PX,g+PH-.05,PZ[i+1],12,.35,1);
+  /* the arches at each end of the midway */for(const [az,face] of [[-13.6,Math.PI],[19.6,0]]){const x0=-31.2,x1=-24.4,H=5.4;for(const x of [x0,x1]){B(x,g,az,.3,H,.3,[.85,.16,.14],IC);for(let k=0;k<6;k++)B(x,g+.3+k*.85,az,.32,.38,.32,[.95,.94,.9],IC);}
+    B((x0+x1)/2,g+H,az,x1-x0+.6,.3,.3,[.95,.8,.25]);for(const fz of [-.17,.17]){const m=mesh(new THREE.PlaneGeometry(5.8,1.05),robSignMat('MIDWAY · GAMES OF SKILL',512,94,'#fff6e0','#b3202a'),(x0+x1)/2,0,az+fz,fz<0?Math.PI:0);m.position.y=g+H+.82;}
+    B((x0+x1)/2,g+H+.28,az,x1-x0+.4,1.1,.24,[.16,.13,.12]);for(let q=0;q<16;q++){const lx=x0-.2+q*(x1-x0+.4)/15;for(const fz of [-.2,.2]){bulb(lx,g+H+1.42,az+fz,q);bulb(lx,g+H+.22,az+fz,q+2);}}}
+  /* plush bears: three big ones hung under each game booth's awning, little ones along the booth walls */
+  for(const k of [0,2,4]){const z=-9+k*6;for(let q=0;q<3;q++){B(-30.75,g+2.32,z-1.3+q*1.3,.48,.48,.48,MID_BC[(q+k)%7],MIDBEAR,-Math.PI/2);B(-30.75,g+2.82,z-1.3+q*1.3,.01,.1,.01,[.3,.3,.32]);}
+    for(let q=0;q<6;q++){const sd=q<3?-1:1,zz=z+sd*1.62,xx=-32.4+(q%3)*.62;B(xx,g+1.55,zz,.34,.34,.34,MID_BC[(q*3+k)%7],MIDBEAR,sd<0?0:Math.PI);}}
+  /* the balloon cart by the arch */{const cx=-27.6,cz=-11.6;B(cx,g,cz,1.2,.8,.7,[.85,.16,.14]);B(cx,g+.8,cz,1.3,.06,.8,[.95,.94,.9]);for(const sx of [-.5,.5])B(cx+sx,g,cz+.38,.06,.36,.36,[.2,.2,.22],IC,0,Math.PI/2);B(cx+.5,g+.8,cz,.05,1.1,.05,[.6,.62,.66],IC);
+    for(let i=0;i<11;i++){const a=i/11*6.283,r=.2+(i%3)*.16,bx=cx+.5+Math.cos(a)*r,bz=cz+Math.sin(a)*r,by=g+2.3+(i%4)*.22;B(bx,by,bz,.24,.3,.24,MID_BC[i%7],ID);B(bx,by-.06,bz,.24,.06,.24,MID_BC[i%7],IB);wires.push(...W(bx,by,bz),...W(cx+.5,g+1.9,cz));}}
+  /* the bulbs glow, day and night: one instanced mesh */{const n=bulbs.length,im=new THREE.InstancedMesh(new THREE.SphereGeometry(.055,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),n),m4=new THREE.Matrix4(),c=new THREE.Color();
+    for(let i=0;i<n;i++){m4.makeTranslation(...bulbs[i]);im.setMatrixAt(i,m4);im.setColorAt(i,c.setRGB(...cols[i]));}im.frustumCulled=false;group.add(im);MIDW.im=im;MIDW.ic=cols;}
+  {const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(new Float32Array(wires),3));const ls=new THREE.LineSegments(ge,new THREE.LineBasicMaterial({color:0x222222}));ls.frustumCulled=false;group.add(ls);}
+  {const tri=new THREE.BufferGeometry();tri.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-.11,0,0,.11,0,0,0,-.24,0]),3));tri.computeVertexNormals();const n=pen.length,im=new THREE.InstancedMesh(tri,new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}),n),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),c=new THREE.Color(),e=new THREE.Euler();
+    for(let i=0;i<n;i++){const [x,y,z,a]=pen[i];q.setFromEuler(e.set(0,a+ry+Math.PI/2,0));m4.compose(new THREE.Vector3(x,y,z),q,new THREE.Vector3(1,1,1));im.setMatrixAt(i,m4);im.setColorAt(i,c.setRGB(...penC[i]));}im.frustumCulled=false;group.add(im);}}
+/* the barkers, the winners, the prizes */
+function midVoice(){if(MIDW.voice!==null)return MIDW.voice;try{const V=speechSynthesis.getVoices();if(!V.length)return null;const us=V.filter(v=>/en[-_]US/i.test(v.lang));MIDW.voice=us[1]||us[0]||false;}catch(e){MIDW.voice=false;}return MIDW.voice;}
+function midSay(tx){try{rideSay('ATTENDANT · '+tx);}catch(e){}try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(tx),v=midVoice();if(v)u.voice=v;u.lang='en-US';u.rate=1.15;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
+const MID_L={bark:{ring:["Step right up! Ring a bottle, win a bear!","Three rings! One neck! Everybody's a winner! Almost everybody!","Ring toss! It's easier than it looks! It is not easier than it looks!"],
+  dart:["Pop three balloons, take home a prize!","Balloon darts! Five darts, three pops, one happy customer!","Hey, you with the film cans! Pop a balloon!"],
+  star:["Shoot out the star, win the big one!","Hundred shots! One little red star! How hard can it be?","Step up, sharpshooter! The star's not getting any bigger!"],
+  any:["Step right up, step right up!","Every game a winner! Every game a chance! Mostly a chance!","Prizes! Prizes! Bears as big as your mother!"]},
+  win:["We got a winner! We got a winner!","Look at that! Pick your bear, champ!","Winner winner! Folks, we got a sharpshooter!","Ding ding ding! Somebody give this runner a bear!"],
+  lose:["Ohh! So close! Go again?","Almost had it! Next one's yours!","That one was practically a winner! Try again?","Tough luck, pal. The bears are waiting."]};
+function midPrize(tier){const B=BOOTH;if(!B.v)return;const nm=['little','nice','GREAT BIG'][tier],ci=(Math.random()*MID_BC.length)|0,cn=['pink','blue','yellow','green','purple','orange','white'][ci];MIDW.pr++;try{localStorage.setItem('wf_prizes',String(MIDW.pr));}catch(e){}
+  const m=new THREE.Mesh(MIDBEAR,new THREE.MeshLambertMaterial({color:new THREE.Color(...MID_BC[ci]),emissive:0x222222}));const s=[.35,.55,.95][tier];m.scale.setScalar(s);const p=boothW(B.v,B.lx+2.2,1.06,B.lz);m.position.copy(p);m.frustumCulled=false;scene.add(m);MIDW.anim.push({m,t:0,p:p.clone()});
+  toast('You win a '+nm+' '+cn+' bear! · '+MIDW.pr+' prize'+(MIDW.pr===1?'':'s')+' won');try{sfxBell();}catch(e){}}
+function midTick(){const now=performance.now(),dt=Math.min(.1,(now-(MIDW.lt||now))/1000);MIDW.lt=now;if(!started)return;
+  for(let i=MIDW.anim.length-1;i>=0;i--){const a=MIDW.anim[i];a.t+=dt;a.m.position.y=a.p.y+Math.min(1,a.t)*.35+Math.sin(a.t*4)*.04;a.m.rotation.y+=dt*1.6;if(a.t>4.5){scene.remove(a.m);MIDW.anim.splice(i,1);}}
+  const B=BOOTH;if(B.on){const won=!!B.won;if(won&&!MIDW.lastWon){const tier=B.on==='star'?2:B.on==='dart'?((B.pop||0)>=5?2:1):1;midPrize(tier);midSay(R0(MID_L.win));MIDW.said=now;}
+    const msg=B.msg||'';if(msg!==MIDW.lastMsg&&!won&&/ANOTHER GO|GO AGAIN/.test(msg)&&now-MIDW.said>4000){midSay(R0(MID_L.lose));MIDW.said=now;}MIDW.lastMsg=msg;MIDW.lastWon=won;return;}
+  MIDW.lastWon=false;
+  /* the barkers: when you stroll past, now and then */
+  const n=B.near;if(n&&n.v&&mode==='walk'&&now-MIDW.said>22000){const p=boothW(n.v,n.lx+3.3,0,n.lz);if(Math.hypot(p.x-P.x,p.z-P.z)<9){MIDW.said=now;midSay(R0(Math.random()<.7?MID_L.bark[n.kind]||MID_L.bark.any:MID_L.bark.any));}}}
+
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{racTick();}catch(e){if(!RAC.e2){RAC.e2=1;console.warn('rac',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{racTick();}catch(e){if(!RAC.e2){RAC.e2=1;console.warn('rac',e);}}try{midTick();}catch(e){if(!MIDW.e2){MIDW.e2=1;console.warn('midway',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
