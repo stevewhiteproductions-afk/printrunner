@@ -26112,6 +26112,8 @@ function prfHQ(){const F=prqSite();if(!F||PRF.full)return;const [lx,lz]=ffL(F,P.
 const RAC={list:[],t:0,quiet:0,lt:0,mats:null,voice:null};
 const RAC_L={
   hi:["Hey buddy.","Psst. Hey. Buddy.","Hey pal. C'mere a sec.","Ayy. It's you. Hey buddy.","Hey. Hey. Over here. Buddy.","Buddy! Just the guy.","Evenin', chief.","Hey there, big fella."],
+  lead:["Got any trash? Half-eaten sandwich? Anything?","Got any trash? An ice cream cone? Even just the cone?","Got any trash on ya? Old fries? Crusts? I ain't proud.","Got any trash? Half a hot dog? The end bit's fine.","Got any trash? Apple core? Candy wrapper with a little candy left?",
+    "Got any trash? Popcorn from the bottom of the bag? The burnt ones?","Got any trash? Melted ice cream? I'll lick it off the paper.","Got any trash? Chicken bone? Pizza crust? Gum? Okay, not gum."],
   ask:["You know where I can find some good trash?","Where's the good trash around here? The real stuff.","You look like a guy who knows where the dumpsters are.","Maybe a dumpster? Back of a Bun Voyage? I ain't picky. I'm a little picky.",
     "I hear the drive-in throws out popcorn after the late show. Whole tubs. That true?","Ever been round the back of a Bun Voyage at closing? Mustard everywhere. Beautiful.","Frank Farms. They got trimmings? Hot dog ends? Asking for me.",
     "The cat town folks got fish heads, but they guard 'em. Cats, man.","You got anything in them film cans? No? Just film? Huh.","That buggy of yours got crumbs? I can smell crumbs from here.","The Take-Up Reel. Back door. What time they put the bins out?",
@@ -26149,9 +26151,9 @@ function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now)
     if(r.st==='wander'||r.st==='pause'){if(foot&&dp<13&&now>r.cd){r.st='approach';}
       else if(r.st==='pause'){if(r.t<=0){const a=Math.random()*6.283,d=4+Math.random()*9;r.tx=r.x+Math.cos(a)*d;r.tz=r.z+Math.sin(a)*d;if(fdens(r.tx,r.tz)<.45){r.tx=r.x-Math.cos(a)*d;r.tz=r.z-Math.sin(a)*d;}r.st='wander';r.t=8;}stand=Math.sin(now/1000*.7+r.ph)>.85?1:0;}
       else{const ex=r.tx-r.x,ez=r.tz-r.z,d=Math.hypot(ex,ez);if(d<.4||r.t<=0){r.st='pause';r.t=2+Math.random()*5;}else{sp=1.1;face=Math.atan2(-ex,-ez);}}}
-    if(r.st==='approach'){if(!foot||dp>22){r.st='wander';r.t=4;r.tx=r.x;r.tz=r.z;}else if(dp>1.9){sp=2.4;face=Math.atan2(-dx,-dz);}else{r.st='talk';r.t=0;r.lines=0;racSay(r,racPick('hi',r)+' '+racPick('ask',r));r.next=now+9000+Math.random()*3000;}}
+    if(r.st==='approach'){if(!foot||dp>22){r.st='wander';r.t=4;r.tx=r.x;r.tz=r.z;}else if(dp>1.9){sp=2.4;face=Math.atan2(-dx,-dz);}else{r.st='talk';r.t=0;r.lines=0;racSay(r,racPick('hi',r)+' '+racPick('lead',r));r.next=now+7000+Math.random()*2000;r.asked=0;}}
     if(r.st==='talk'){face=Math.atan2(-dx,-dz);stand=1;if(!foot||dp>6.5){r.st='leave';r.t=3.5;racSay(r,racPick('bye',r));}
-      else if(now>r.next){if(r.lines<2){r.lines++;racSay(r,racPick('more',r));r.next=now+10000+Math.random()*4000;}else{r.st='wander';r.cd=now+90000;racSay(r,racPick('off',r));const a=Math.atan2(-dx,-dz)+Math.PI;r.tx=r.x-Math.sin(a)*14;r.tz=r.z-Math.cos(a)*14;r.t=10;}}}
+      else if(now>r.next){if(r.lines<2){r.lines++;racSay(r,racPick(r.lines===1?'ask':'more',r));r.next=now+10000+Math.random()*4000;}else{r.st='wander';r.cd=now+90000;racSay(r,racPick('off',r));const a=Math.atan2(-dx,-dz)+Math.PI;r.tx=r.x-Math.sin(a)*14;r.tz=r.z-Math.cos(a)*14;r.t=10;}}}
     if(r.st==='leave'){if(r.t>1.5&&dp>2.5){sp=2.2;face=Math.atan2(-dx,-dz);}else{face=Math.atan2(-dx,-dz);stand=1;}if(r.t<=0){r.st='pause';r.t=3;r.cd=now+60000;}}
     if(sp>0&&face!=null){let dy=face-r.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));r.yaw+=dy*Math.min(1,dt*6);r.x-=Math.sin(r.yaw)*sp*dt;r.z-=Math.cos(r.yaw)*sp*dt;}
     else if(face!=null){let dy=face-r.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));r.yaw+=dy*Math.min(1,dt*5);}
