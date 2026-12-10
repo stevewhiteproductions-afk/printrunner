@@ -3582,21 +3582,10 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
         add(ballGeo,tubeMat(B.c2),9.5,g+18.4,st.off-12,.5,.5,.5);for(let k=0;k<4;k++){const m2=add(tubeGeo,tubeMat(B.c2),9.5,g+18.4,st.off-12,2.8,.1,.1,Math.atan2(lx,lz));m2.rotation.z=k*Math.PI/4;}}
       if(g+20>maxH)maxH=g+20;}
     else{
-      // country station: white clapboard building with a gable roof and red trim, a porch on posts, lit windows, a round sign high on a pole
-      const CLAP=[.9,.88,.82],ROOF=[.36,.3,.28],TRIM=[.62,.13,.1];
-      {const [x,z]=L(-2,-9);put(IB,x,g-.6,z,10,4.4,7,CLAP,ry);put(IG,x,g+3.8,z,7.8,2.6,10.8,ROOF,ry+Math.PI/2);for(const a of [-5.5,-2,1.5]){const [cx,cz]=L(a,-9);cols.t.push(cx,cz,3.3,g+3.8,0);}
-        for(let k=0;k<5;k++){const [sx,sz]=L(-2,-5.47);put(IB,sx,g+.3+k*.72,sz,10.05,.06,.04,[.78,.76,.7],ry);}
-        add(unitBox,winLitMat,-4.4,g+1,-5.46,2.6,1.6,.06);add(unitBox,winLitMat,1.4,g+1,-5.46,2.6,1.6,.06);
-        for(const a of [-5.8,-3,-1.6,0.1,2.7]){const [wx,wz]=L(a,-5.44);put(IB,wx,g+.9,wz,.16,1.85,.06,TRIM,ry);}
-        {const [dx,dz]=L(-1.6,-5.44);put(IB,dx,g,dz,1.2,2.4,.08,TRIM,ry);}}
-      // porch roof out over the forecourt edge, on two posts, with a lamp
-      for(const a of [-6.5,2.5]){const [x,z]=L(a,-3);put(IB,x,g,z,.25,3.4,.25,CLAP,ry);cols.t.push(x,z,.25,g+3.4,0);}
-      {const [x,z]=L(-2,-4.3);put(IB,x,g+3.4,z,10.6,.25,2.8,ROOF,ry);}gasRoof(L,-7,3,-12.5,-5.5,g+4.4);gasRoof(L,-7.3,3.3,-5.7,-2.9,g+3.65,g+3.4);
-      add(ballGeo,lampHeadMat,-2,g+3.1,-3.6,.3,.3,.3);
-      // round sign on a tall pole by the road
-      {const [x,z]=L(9,st.off-11);put(IB,x,g,z,.3,9,.3,[.2,.2,.22]);put(IB,x,g+9,z,.3,.3,1.8,[.2,.2,.22],Math.atan2(lx,lz));cols.t.push(x,z,.3,g+9,0);
+      // country station: painted (hopStation); the brand's round sign stays on its pole
+      {const [x,z]=L(9,st.off-11);
         const m=add(discGeo,gasDiscMat[st.brand]||lampHeadMat,9,g+10.1,st.off-11,1,1,1,Math.atan2(lx,lz));}
-      if(g+12>maxH)maxH=g+12;}}
+      try{maxH=Math.max(maxH,hopStation(st,group,X0,Z0,cols,L,gasRoof,g));}catch(e){console.warn('hop',e);}}}
   // summit plot owned by this chunk: helipads with an H and a ring of landing lights, parked flying cars, a windsock and a red beacon
   for(const sk of skyList(X0+CS/2,Z0+CS/2,CS)){if(sk.x<X0||sk.x>=X0+CS||sk.z<Z0||sk.z>=Z0+CS)continue;const g=sk.g;
     const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1,ry=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x-X0,y,z-Z0);m.scale.set(sx,sy,sz);m.rotation.y=ry;m.frustumCulled=false;group.add(m);return m;};
@@ -25219,8 +25208,8 @@ function hayBuild(F,G,add,M,sol){HAY.F=F;HAY.G=G;HAY.st='wait';HAY.t=18;HAY.s=0;
   const wheels=[];for(const sd of [-1,1]){const rw=new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,.45,20),BLK);rw.rotation.z=Math.PI/2;rw.position.set(sd*.95,.85,-.6);T.add(rw);const hb=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.47,14),RED);hb.rotation.z=Math.PI/2;hb.position.copy(rw.position);T.add(hb);wheels.push(rw,hb);
     const fw=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,16),BLK);fw.rotation.z=Math.PI/2;fw.position.set(sd*.6,.42,1.35);T.add(fw);wheels.push(fw);add(unitBox,RED,sd*.95,1.75,-.6,.5,.08,1.5,0,T);}
   add(unitBox,BLK,0,1.85,-.75,.5,.1,.45,0,T);
-  const drv=new THREE.Group();buildFigure(drv,{jack:0x3a5a8a,shirt:0xf2efe6,jean:0x2d4f7c,cap:0xd9b85a,hair:0x5a3a20});if(drv.userData.cans)drv.userData.cans.visible=false;drv.position.set(0,.85,-.75);{const U=drv.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.4;if(L.kn)L.kn.rotation.x=-1.4;}if(U.arms){U.arms[0].sh.rotation.x=.9;U.arms[1].sh.rotation.x=.9;}}T.add(drv);
-  const ez=new THREE.Group();buildFigure(ez,{jack:0x6a8ab8,shirt:0xe8dcc0,jean:0x4a6a9a,hair:0xe8e8e8,skin:0xe0b08a,cap:0xd9c070});if(ez.userData.cans)ez.userData.cans.visible=false;ez.position.set(.95,1.78,-1.25);ez.rotation.y=Math.PI;
+  const drv=new THREE.Group();buildFigure(drv,{jack:0x3a5a8a,shirt:0xf2efe6,jean:0x2d4f7c,cap:0xd9b85a,hair:0x5a3a20});if(drv.userData.cans)drv.userData.cans.visible=false;drv.position.set(0,.85,-.75);drv.rotation.y=Math.PI;/* figures face -z; the tractor runs +z */{const U=drv.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.4;if(L.kn)L.kn.rotation.x=-1.4;}if(U.arms){U.arms[0].sh.rotation.x=.9;U.arms[1].sh.rotation.x=.9;}}T.add(drv);
+  const ez=new THREE.Group();buildFigure(ez,{jack:0x6a8ab8,shirt:0xe8dcc0,jean:0x4a6a9a,hair:0xe8e8e8,skin:0xe0b08a,cap:0xd9c070});if(ez.userData.cans)ez.userData.cans.visible=false;ez.position.set(.95,1.78,-1.25);ez.rotation.y=0;/* faces back, toward the wagon */
   {const U=ez.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.5;if(L.kn)L.kn.rotation.x=-1.3;}const bd=new THREE.Mesh(new THREE.BoxGeometry(.26,.24,.1),M(0xf2f2f2));bd.position.set(0,1.42,.17);ez.add(bd);const hat=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.04,16),M(0xd9c070));hat.position.set(0,1.82,0);ez.add(hat);}T.add(ez);
   /* the wagon: a flatbed with low rails, bales round the sides to sit on, loose hay, a hitch bar; folks already aboard */
   const W=new THREE.Group();G.add(W);add(unitBox,WD,0,.62,0,2.5,.14,5.2,0,W);for(const sd of [-1,1]){add(unitBox,WD2,sd*1.22,.95,0,.08,.5,5.2,0,W);add(unitBox,WD2,sd*1.22,1.22,0,.1,.06,5.2,0,W);for(const z of [-2.4,-.8,.8,2.4])add(unitBox,WD2,sd*1.22,.7,z,.1,.6,.1,0,W);}add(unitBox,WD2,0,.95,2.56,2.5,.5,.08,0,W);
@@ -25308,10 +25297,164 @@ function hayOn(){HAY.ride=true;try{radioQuiet();}catch(e){}try{toast('Aboard the
 function hayOff(atStand){HAY.ride=false;HAY.offT=performance.now()+4000;const F=HAY.F;if(atStand){const [x,z]=ffW(F,HAY.SX+2,HAY.SZ0+1.4);P.x=x;P.z=z;P.y=F.g+HAY.DY+.05;try{toast('End of the line · thank you for ridin\'');}catch(e){}}
   else{const o=new THREE.Vector3(HAY.seat[0]<0?-2.2:2.2,0,HAY.seat[1]);HAY.W.localToWorld(o);P.x=o.x;P.z=o.z;try{P.y=groundAt(o.x,o.z,o.y+3);}catch(e){P.y=F.g;}}}
 addEventListener('keydown',e=>{if(e.code==='KeyX'&&HAY.ride&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();hayOff(false);}},true);
+/* riding: the chase camera also feels for the tractor, the wagon, the folks, barns and trees, and slides in (to your own eyes if need be) when they block it */
+const HAYRC=new THREE.Raycaster();let hayRcN=0,hayRcT=1;
+function hayCamRay(ax,ay,az,bx,by,bz){if((++hayRcN)%3&&hayRcN>3)return hayRcT;const root=HAY.G;if(!root)return hayRcT=1;
+  const d=new THREE.Vector3(bx-ax,by-ay,bz-az),L=d.length();if(L<.05)return hayRcT=1;d.divideScalar(L);HAYRC.set(new THREE.Vector3(ax,ay,az),d);HAYRC.near=.3;HAYRC.far=L+.3;HAYRC.camera=camera;
+  let hits=[];try{hits=HAYRC.intersectObject(root,true);}catch(e){return hayRcT=1;}
+  for(const h of hits){const m=h.object;if(!m.isMesh||(m.material&&(m.material.transparent||m.material.blending===THREE.AdditiveBlending)))continue;let vis=true;for(let o=m;o;o=o.parent)if(!o.visible){vis=false;break;}if(!vis)continue;
+    return hayRcT=Math.max(0,(h.distance-.3)/L);}
+  return hayRcT=1;}
+
+// ---------- the country station, painted: a white clapboard filling station built like a canvas of the 1940s American roadside ----------
+// Everything is unlit paint: each face carries its own colour, warm and bright where a low late-afternoon sun strikes it, a deep cool
+// blue-green where it turns away, with long hard cast shadows laid down on the apron and the walls. Windows glow at dusk, a lone figure inside.
+const HOP={m:null};
+function hopMats(){if(HOP.m)return HOP.m;
+  const body=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+  const win=new THREE.MeshBasicMaterial({color:0x2f3f40,side:THREE.DoubleSide});
+  const glow=new THREE.MeshBasicMaterial({color:0xffcf78,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+  const sign=GAS_BRANDS.map(B=>{const cv=document.createElement('canvas');cv.width=1024;cv.height=128;const g=cv.getContext('2d');if(!g||!g.fillRect)return body;
+    const c=B.body.map(v=>Math.round(v*170));g.fillStyle='rgb('+c+')';g.fillRect(0,0,1024,128);g.strokeStyle='#f3ead2';g.lineWidth=6;g.strokeRect(10,10,1004,108);
+    g.fillStyle='#f6eedb';g.textAlign='center';g.textBaseline='middle';const tx=B.n+'  GASOLINE · MOTOR OIL';let fs=76;g.font='700 '+fs+'px Georgia,"Times New Roman",serif';while(g.measureText(tx).width>950&&fs>30){fs-=2;g.font='700 '+fs+'px Georgia,"Times New Roman",serif';}g.fillText(tx,512,68);
+    const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide});});
+  return HOP.m={body,win,glow,sign};}
+function hopTick(){const M=HOP.m;if(!M)return;const n=Math.min(1,Math.max(0,night));
+  M.body.color.setRGB(1-.8*n,1-.76*n,1-.64*n);M.win.color.setRGB(.18+.82*n,.25+.6*n,.25+.25*n);M.glow.opacity=n*.7;for(const s of M.sign)if(s!==M.body)s.color.setRGB(1-.45*n,1-.5*n,1-.55*n);}
+
+/* builds one station; local frame: x = -along the road, z = toward the road, y up from the lot. Returns the top height used. */
+function hopStation(st,group,X0,Z0,cols,L,gasRoof,g){
+  const M=hopMats(),B=GAS_BRANDS[st.brand],ry=Math.atan2(st.rx,st.rz);
+  const LD=new THREE.Vector3(.85,.42,-.32).normalize(),WARM=[1.12,1.0,.8],COOL=[.44,.48,.6];
+  const P=[],C=[],W=[],GL=[],casters=[];
+  const shade=(c,n)=>{const d=n[0]*LD.x+n[1]*LD.y+n[2]*LD.z;if(d>.03){const k=.6+.52*d;return [c[0]*WARM[0]*k,c[1]*WARM[1]*k,c[2]*WARM[2]*k];}return [c[0]*COOL[0],c[1]*COOL[1],c[2]*COOL[2]];};
+  const tri=(A,a,b,c,col)=>{A.push(...a,...b,...c);if(A===P)for(let i=0;i<3;i++)C.push(...col);};
+  const quad=(a,b,c,d,col,n,A=P)=>{const s=n?shade(col,n):col;tri(A,a,b,c,s);tri(A,a,c,d,s);};
+  // an axis box; cast=true lays its shadow on the apron
+  const box=(x0,x1,y0,y1,z0,z1,c,cast=true,bottom=false)=>{
+    quad([x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],c,[0,1,0]);
+    quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],c,[0,0,1]);quad([x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],c,[0,0,-1]);
+    quad([x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0],c,[1,0,0]);quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],c,[-1,0,0]);
+    if(bottom)quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],c,[0,-1,0]);
+    if(cast)casters.push([[x0,y0,z0],[x1,y0,z0],[x0,y0,z1],[x1,y0,z1],[x0,y1,z0],[x1,y1,z0],[x0,y1,z1],[x1,y1,z1]]);};
+  // a faceted round post or tank: r0 at the bottom, r1 at the top
+  const prism=(cx,cz,r0,y0,y1,c,n=8,r1=r0,cast=true,cap=true)=>{const pts=[];
+    for(let i=0;i<n;i++){const a0=i/n*6.2832,a1=(i+1)/n*6.2832,am=(a0+a1)/2,nr=[Math.cos(am),(r0-r1)/(y1-y0),Math.sin(am)],l=Math.hypot(...nr);
+      quad([cx+Math.cos(a0)*r0,y0,cz+Math.sin(a0)*r0],[cx+Math.cos(a1)*r0,y0,cz+Math.sin(a1)*r0],[cx+Math.cos(a1)*r1,y1,cz+Math.sin(a1)*r1],[cx+Math.cos(a0)*r1,y1,cz+Math.sin(a0)*r1],c,nr.map(v=>v/l));
+      if(cap&&r1>.01)tri(P,[cx,y1,cz],[cx+Math.cos(a0)*r1,y1,cz+Math.sin(a0)*r1],[cx+Math.cos(a1)*r1,y1,cz+Math.sin(a1)*r1],shade(c,[0,1,0]));
+      pts.push([cx+Math.cos(a0)*r0,y0,cz+Math.sin(a0)*r0],[cx+Math.cos(a0)*r1,y1,cz+Math.sin(a0)*r1]);}
+    if(cast)casters.push(pts);};
+  // a polygon of shadow on a plane: ground (y) or a wall facing +z (z) or +x (x), clipped to a rectangle on that plane
+  const hull=pts=>{pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+    for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}for(const p of pts.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+    return lo.slice(0,-1).concat(up.slice(0,-1));};
+  const clip=(poly,u0,u1,v0,v1)=>{for(const [k,lim,s] of [[0,u0,1],[0,u1,-1],[1,v0,1],[1,v1,-1]]){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ia=(a[k]-lim)*s>=0,ib=(b[k]-lim)*s>=0;
+      if(ia)out.push(a);if(ia!==ib){const t=(lim-a[k])/(b[k]-a[k]);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}poly=out;if(!poly.length)break;}return poly;};
+  const fan=(poly,to3,col)=>{for(let i=1;i+1<poly.length;i++)tri(P,to3(poly[0]),to3(poly[i]),to3(poly[i+1]),col);};
+  const CONC=[.8,.76,.66],SHC=[.27,.31,.39];
+  // ---- the apron: a concrete slab under the whole station
+  quad([-15,.005,-14.5],[11,.005,-14.5],[11,.005,8],[-15,.005,8],shade(CONC,[0,1,0]),null);
+  for(let x=-15;x<11;x+=3.2)quad([x,.008,-14.5],[x+.05,.008,-14.5],[x+.05,.008,8],[x,.008,8],[.55,.53,.47],null);// expansion joints
+  // ---- the building: clapboard walls with real window and door openings, so the glass sits back in the wall
+  const WH=3.9,BX0=-3,BX1=7,BZ0=-12.5,BZ1=-5.5,CLAP=[.95,.93,.86],TRIM=[.97,.96,.92],ROOF=[.6,.19,.13],GREEN=[.17,.36,.28];
+  const WR={};const wall=(axis,at,u0,u1,y0,y1,holes,nrm)=>{/* axis 'z': wall in x-y at z=at; 'x': wall in z-y at x=at */
+    const P3=(u,y,o=0)=>axis==='z'?[u,y,at+o*nrm[2]]:[at+o*nrm[0],y,u];
+    const xs=[u0,u1];for(const h of holes)xs.push(h[0],h[1]);xs.sort((a,b)=>a-b);
+    const rects=[];for(let i=0;i+1<xs.length;i++){const a=xs[i],b=xs[i+1];if(b-a<1e-3)continue;const m=(a+b)/2,h=holes.find(h=>m>h[0]&&m<h[1]);
+      if(!h)rects.push([a,b,y0,y1]);else{rects.push([a,b,y0,h[2]]);rects.push([a,b,h[3],y1]);}}
+    WR[axis+at]=rects;for(const [a,b,c,d] of rects){if(d-c<1e-3)continue;quad(P3(a,c),P3(b,c),P3(b,d),P3(a,d),CLAP,nrm);
+      for(let y=Math.ceil(c/.27)*.27;y<d-.02;y+=.27)quad(P3(a,y,.012),P3(b,y,.012),P3(b,y+.045,.012),P3(a,y+.045,.012),CLAP.map(v=>v*.74),nrm);}// the clapboard laps
+    for(const h of holes){const [a,b,c,d,kind]=h,deep=kind==='deep',dep=deep?1.45:.2,RA=deep?W:P,RC=deep?[0,0,0]:TRIM,rn=v=>deep?null:v;// reveals (a lit room behind the big front windows), trim, sill, the glass set back
+      quad(P3(a,c,-dep),P3(a,d,-dep),P3(a,d),P3(a,c),RC,rn(axis==='z'?[1,0,0]:[0,0,1]),RA);quad(P3(b,c,-dep),P3(b,d,-dep),P3(b,d),P3(b,c),RC,rn(axis==='z'?[-1,0,0]:[0,0,-1]),RA);
+      quad(P3(a,d,-dep),P3(b,d,-dep),P3(b,d),P3(a,d),RC,rn([0,-1,0]),RA);quad(P3(a,c,-dep),P3(b,c,-dep),P3(b,c),P3(a,c),RC,rn([0,1,0]),RA);
+      for(const [p,q,r,s] of [[a-.14,a,c-.05,d+.14],[b,b+.14,c-.05,d+.14],[a-.14,b+.14,d,d+.18]])quad(P3(p,r,.05),P3(q,r,.05),P3(q,s,.05),P3(p,s,.05),TRIM,nrm);
+      if(kind==='door'){quad(P3(a,c,-dep+.01),P3(b,c,-dep+.01),P3(b,d,-dep+.01),P3(a,d,-dep+.01),GREEN,nrm);
+        quad(P3(a+.12,c+1.2,-dep+.02),P3(b-.12,c+1.2,-dep+.02),P3(b-.12,d-.15,-dep+.02),P3(a+.12,d-.15,-dep+.02),[0,0,0],null,W);continue;}
+      quad(P3(a-.2,c-.08,.06),P3(b+.2,c-.08,.06),P3(b+.2,c,.06),P3(a-.2,c,.06),TRIM,[0,1,0]);quad(P3(a-.2,c-.2,.12),P3(b+.2,c-.2,.12),P3(b+.2,c-.08,.12),P3(a-.2,c-.08,.12),TRIM,nrm);// sill
+      quad(P3(a,c,-dep),P3(b,c,-dep),P3(b,d,-dep),P3(a,d,-dep),[0,0,0],null,W);
+      const mx=(a+b)/2,my=(c+d)/2;if(deep){quad(P3(mx-.04,c,.02),P3(mx+.04,c,.02),P3(mx+.04,d,.02),P3(mx-.04,d,.02),TRIM,nrm);GL.push([P3(mx,0,2.4),Math.max(1.6,(b-a)*.9)]);continue;}quad(P3(mx-.04,c,-dep+.01),P3(mx+.04,c,-dep+.01),P3(mx+.04,d,-dep+.01),P3(mx-.04,d,-dep+.01),TRIM,nrm);
+      quad(P3(a,my-.04,-dep+.01),P3(b,my-.04,-dep+.01),P3(b,my+.04,-dep+.01),P3(a,my+.04,-dep+.01),TRIM,nrm);
+      GL.push([P3(mx,0,2.4),Math.max(1.6,(b-a)*.9)]);}};
+  // front faces the road (+z); the door between two big windows
+  const FH=[[-2.4,.2,.95,2.7,'deep'],[2.9,4.0,0,2.45,'door'],[4.6,6.4,.95,2.7,'deep']];
+  wall('z',BZ1,BX0,BX1,0,WH,FH,[0,0,1]);wall('z',BZ0,BX0,BX1,0,WH,[[1,2.6,1.2,2.5]],[0,0,-1]);
+  wall('x',BX1,BZ0,BZ1,0,WH,[[-10.2,-7.9,1.1,2.6]],[1,0,0]);wall('x',BX0,BZ0,BZ1,0,WH,[[-9.8,-8.2,1.2,2.5]],[-1,0,0]);
+  casters.push([[BX0,0,BZ0],[BX1,0,BZ0],[BX0,0,BZ1],[BX1,0,BZ1],[BX0,WH,BZ0],[BX1,WH,BZ0],[BX0,WH,BZ1],[BX1,WH,BZ1]]);
+  // corner boards, the frieze under the eaves, a stone-grey foundation
+  for(const [x,z] of [[BX0,BZ0],[BX1,BZ0],[BX0,BZ1],[BX1,BZ1]])box(x-.12,x+.12,0,WH,z-.12,z+.12,TRIM,false);
+  box(BX0-.1,BX1+.1,WH-.34,WH,BZ1,BZ1+.08,TRIM,false);box(BX0-.1,BX1+.1,WH-.34,WH,BZ0-.08,BZ0,TRIM,false);
+  box(BX0-.08,BX1+.08,0,.3,BZ0-.06,BZ1+.06,[.55,.55,.52],false);
+  // the gable roof, ridge along the road, the ends clapboarded
+  const RY=WH+2.5,RZ=(BZ0+BZ1)/2,OV=.55,EY=WH-.2;
+  {const fz=BZ1+OV,bz=BZ0-OV,x0=BX0-.45,x1=BX1+.45,nF=[0,(fz-RZ),RY-EY],nB=[0,-(RZ-bz),RY-EY];const lf=Math.hypot(...nF),lb=Math.hypot(...nB);
+    quad([x0,EY,fz],[x1,EY,fz],[x1,RY,RZ],[x0,RY,RZ],ROOF,nF.map(v=>v/lf));quad([x0,EY,bz],[x1,EY,bz],[x1,RY,RZ],[x0,RY,RZ],ROOF,nB.map(v=>v/lb));
+    for(let k=1;k<9;k++){const t=k/9;for(const [zz,nn] of [[fz,nF.map(v=>v/lf)],[bz,nB.map(v=>v/lb)]]){const y=EY+(RY-EY)*t+nn[1]*.02,z=zz+(RZ-zz)*t+nn[2]*.02,y2=EY+(RY-EY)*(t+.018)+nn[1]*.02,z2=zz+(RZ-zz)*(t+.018)+nn[2]*.02;quad([x0,y,z],[x1,y,z],[x1,y2,z2],[x0,y2,z2],ROOF.map(v=>v*.72),nn);}}// shingle courses
+    box(x0,x1,EY-.22,EY,fz-.06,fz+.04,TRIM,false);box(x0,x1,EY-.22,EY,bz-.04,bz+.06,TRIM,false);box(x0,x1,RY-.04,RY+.14,RZ-.12,RZ+.12,ROOF.map(v=>v*.8),false);
+    for(const [x,s] of [[BX0,-1],[BX1,1]]){const n=[s,0,0];tri(P,[x,WH,BZ0],[x,WH,BZ1],[x,RY-.15,RZ],shade(CLAP,n));for(let y=WH+.27;y<RY-.4;y+=.27){const w=(RY-.15-y)/(RY-.15-WH)*(BZ1-BZ0)/2;quad([x+s*.012,y,RZ-w],[x+s*.012,y,RZ+w],[x+s*.012,y+.045,RZ+w],[x+s*.012,y+.045,RZ-w],CLAP.map(v=>v*.74),n);}
+      for(const [z0,z1] of [[bz,RZ],[fz,RZ]]){const yA=EY,yB=RY;const pts=[[x+s*.47,yA,z0],[x+s*.47,yB,z1]];quad([pts[0][0],pts[0][1],pts[0][2]],[pts[1][0],pts[1][1],pts[1][2]],[pts[1][0],pts[1][1]-.25,pts[1][2]],[pts[0][0],pts[0][1]-.25,pts[0][2]],TRIM,n);}}// rake boards
+    casters.push([[x0,EY,fz],[x1,EY,fz],[x0,EY,bz],[x1,EY,bz],[x0,RY,RZ],[x1,RY,RZ]]);}
+  box(4.6,5.3,RY-1.2,RY+1.1,RZ-1.1,RZ-.4,[.55,.24,.18]);box(4.5,5.4,RY+1.1,RY+1.25,RZ-1.2,RZ-.3,[.4,.36,.34],false);// brick chimney
+  // eave shadow along the lit walls: the roof's edge throws a band down the clapboard
+  {const d=OV/LD.z*LD.y;quad([BX0,EY-d,BZ1+.03],[BX1,EY-d,BZ1+.03],[BX1,EY,BZ1+.03],[BX0,EY,BZ1+.03],shade(CLAP,[0,0,-1]),null);
+   const dx=.45/LD.x*LD.y;quad([BX1+.03,WH-dx,BZ0],[BX1+.03,WH-dx,BZ1],[BX1+.03,WH,BZ1],[BX1+.03,WH,BZ0],shade(CLAP,[-1,0,0]),null);}
+  // ---- the porch roof out over the forecourt edge, on two posts with brackets; the painted sign board stands on its fascia
+  const PY=3.35,PZ0=BZ1,PZ1=-2.75,PX0=-3.4,PX1=7.4;
+  box(PX0,PX1,PY,PY+.22,PZ0,PZ1,[.92,.9,.84],true,true);box(PX0,PX1,PY+.22,PY+.3,PZ0,PZ1+.05,ROOF);box(PX0,PX1,PY-.14,PY+.22,PZ1-.06,PZ1,TRIM,false);
+  for(const x of [-2.5,6.5]){box(x-.13,x+.13,0,PY,-3.13,-2.87,TRIM);box(x-.07,x+.07,PY-.9,PY,-3.6,-3.0,TRIM,false);box(x-.07,x+.07,PY-.5,PY,-4.2,-3.0,TRIM,false);box(x-.2,x+.2,0,.15,-3.2,-2.8,[.6,.58,.54],false);}
+  {const sg=new THREE.Mesh(new THREE.PlaneGeometry(9.6,1.05),M.sign[st.brand]||M.body);sg.userData.local=[(PX0+PX1)/2,PY+.86,PZ1+.02];HOP._sg=sg;
+   box(PX0+.3,PX1-.3,PY+.3,PY+1.42,PZ1+.02-.12,PZ1+.02-.04,[.3,.3,.3]);}
+  // the porch shadow climbing the front wall: the porch roof's edge projected back along the light onto the clapboard
+  {const R=[[PX0,PY,PZ1],[PX1,PY,PZ1],[PX0,PY,PZ0],[PX1,PY,PZ0]].map(p=>{const t=(p[2]-BZ1)/LD.z;return [p[0]-LD.x*t,p[1]-LD.y*t];});
+   const poly=hull(R),sc=shade(CLAP,[0,0,-1]);for(const [a,b,c,d] of WR['z'+BZ1]){const pp=clip(poly,a,b,c,Math.min(d,PY));if(pp.length>2)fan(pp,p=>[p[0],p[1],BZ1+.03],sc);}}
+  // the porch lamp: a gooseneck over the door with an enamel shade
+  box(3.35,3.55,2.9,3.0,-5.5,-4.7,[.1,.1,.1],false);prism(3.45,-4.65,.34,2.62,2.9,[.12,.3,.22],10,.08,false);GL.push([[3.45,0,-3.6],2.6]);
+  // a lone figure inside the left window, leaning on the counter, and the counter itself
+  box(-2.3,.1,0,1.05,-6.7,-6.2,[.4,.25,.16],false);box(-1.25,-.75,1.05,1.85,-6.6,-6.35,[.2,.22,.3],false);prism(-1,-6.48,.17,1.88,2.2,[.78,.6,.46],8,.15,false);
+  prism(-1,-6.48,.23,2.18,2.24,[.85,.84,.8],10,.23,false);// his paper cap
+  for(let k=0;k<6;k++)box(4.8+k*.27,5.0+k*.27,1.05,1.45,-6.6,-6.4,[[.75,.2,.15],[.2,.4,.6],[.85,.7,.2]][k%3],false);box(4.6,6.5,1.0,1.05,-6.65,-6.3,[.4,.3,.2],false);// oil cans on a shelf in the right window
+  // ---- the pump island: a curbed concrete strip between the two bays, two tall visible-gauge pumps in the brand's colour
+  box(-2.4,-1.1,0,.2,.4,5.6,[.86,.84,.78]);
+  const BC=B.body;
+  for(const z of [1.55,4.45]){const x=-1.75;box(x-.33,x+.33,.2,.5,z-.33,z+.33,[.25,.25,.24]);prism(x,z,.3,.5,1.95,BC,10);box(x-.22,x+.22,1.0,1.4,z+.27,z+.33,[.95,.92,.82],false);
+    prism(x,z,.32,1.95,2.08,[.18,.18,.18],10);prism(x,z,.24,2.08,2.68,[.86,.82,.62],10);for(let k=0;k<4;k++)prism(x,z,.245,2.18+k*.13,2.2+k*.13,[.5,.42,.2],10,.245,false,false);
+    prism(x,z,.28,2.68,2.78,[.18,.18,.18],10);prism(x,z,.18,2.78,2.84,[.9,.9,.88],10);prism(x,z,.27,2.84,3.18,[.97,.96,.92],12,.14);
+    box(x-.04,x+.04,2.88,3.12,z-.28,z+.28,BC,false);box(x+.29,x+.33,.9,1.7,z-.05,z+.05,[.12,.12,.12],false);box(x+.33,x+.45,1.55,1.7,z-.06,z+.06,[.2,.2,.2],false);}
+  box(-2.1,-1.4,.2,.9,2.7,3.3,[.42,.48,.4]);for(let k=0;k<3;k++)prism(-1.75-.2+k*.2,3.0,.07,.9,1.12,[[.75,.2,.15],[.85,.7,.2],[.2,.4,.6]][k],6);// oil cabinet and cans
+  // ---- the yard: air post, a stack of tyres, an oil drum, a bench under the window
+  box(9.2,9.45,0,1.3,1.8,2.05,[.75,.16,.12]);prism(9.32,1.93,.18,1.3,1.55,[.75,.16,.12],8,.12);
+  for(let k=0;k<4;k++)prism(8.1,-7.1,.4,k*.24,k*.24+.22,[.09,.09,.1],12,.4);prism(8.0,-9.1,.32,0,.95,[.22,.35,.26],10);prism(8.0,-9.1,.33,.42,.48,[.16,.26,.2],10,.33,false,false);
+  box(-2.8,-.6,.42,.5,-5.25,-4.85,[.55,.4,.25]);for(const x of [-2.6,-.8])box(x-.05,x+.05,0,.42,-5.2,-4.9,[.3,.24,.16],false);
+  // the telephone pole and its wire looping to the gable
+  const TX=-12.5,TZ=5.5,TT=8.6;prism(TX,TZ,.15,0,TT,[.36,.27,.18],8,.12);box(TX-1,TX+1,TT-.7,TT-.55,TZ-.07,TZ+.07,[.33,.25,.17]);for(const dx of [-.8,-.3,.3,.8])prism(TX+dx,TZ,.05,TT-.55,TT-.4,[.6,.8,.75],6);
+  {const a=[TX+.8,TT-.42,TZ],b=[BX0-.3,RY-.8,RZ];let pr=a;for(let i=1;i<=14;i++){const t=i/14,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-Math.sin(t*Math.PI)*.9,a[2]+(b[2]-a[2])*t];
+    quad(pr,p,[p[0],p[1]-.035,p[2]],[pr[0],pr[1]-.035,pr[2]],[.06,.06,.07],null);pr=p;}}
+  // two tall poplars behind, dark against the sky, throwing long shadows across the yard
+  const TREE=[.2,.33,.18];for(const [x,z,h] of [[-7.5,-16.5,13],[12.5,-15.5,11]]){prism(x,z,.25,0,2,[.3,.22,.15],6);
+    const rs=[.4,1.7,2.1,1.9,1.5,.9,.1];for(let i=0;i+1<rs.length;i++){const y0=1.2+(h-1.2)*i/(rs.length-1),y1=1.2+(h-1.2)*(i+1)/(rs.length-1);prism(x,z,rs[i],y0,y1,TREE,9,rs[i+1],true,false);}cols.t.push(...[ffw(x,z)].flat(),.5,g+h,0);}
+  // the round sign's pole by the road, painted too (the disc itself stays the brand's sign)
+  {const sx=-9,sz=st.off-11;prism(sx,sz,.16,0,9,[.2,.2,.22],8);box(sx-.12,sx+.12,8.86,9.16,sz-.95,sz+.95,[.2,.2,.22]);}
+  // ---- cast shadows: every caster's silhouette laid on the apron along the light
+  {const sc=shade(CONC,[0,1,0]).map((v,i)=>v*[.34,.4,.55][i]);for(const pts of casters){const q=pts.map(p=>[p[0]-LD.x*p[1]/LD.y,p[2]-LD.z*p[1]/LD.y]);const h=hull(q);if(h.length>2)fan(h,p=>[p[0],.02,p[1]],sc);}}
+  // ---- the meshes, in the station's frame (local x is minus 'along', which is exactly how the group's turn maps it)
+  const mk=(A,mat,col)=>{if(!A.length)return null;const ge=new THREE.BufferGeometry();const pos=new Float32Array(A.length);for(let i=0;i<A.length;i+=3){pos[i]=A[i];pos[i+1]=A[i+1];pos[i+2]=A[i+2];}
+    ge.setAttribute('position',new THREE.BufferAttribute(pos,3));if(col)ge.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));ge.computeBoundingSphere();
+    const m=new THREE.Mesh(ge,mat);m.frustumCulled=false;return m;};
+  const G=new THREE.Group();G.position.set(st.x-X0,g-.04,st.z-Z0);G.rotation.y=ry;group.add(G);
+  G.add(mk(P,M.body,C));const wm=mk(W,M.win);if(wm)G.add(wm);
+  {const GP=[];for(const [[x,,z],r] of GL){for(let i=0;i<20;i++){const a0=i/20*6.2832,a1=(i+1)/20*6.2832;GP.push(x,.03,z,x+Math.cos(a0)*r,.03,z+Math.sin(a0)*r*.8,x+Math.cos(a1)*r,.03,z+Math.sin(a1)*r*.8);}}const gm=mk(GP,M.glow);if(gm){gm.renderOrder=2;G.add(gm);}}
+  {const sg=HOP._sg,[x,y,z]=sg.userData.local;sg.position.set(x,y,z);sg.rotation.y=0;sg.frustumCulled=false;G.add(sg);HOP._sg=null;}
+  // collision: the building, porch posts, the pumps, the poles (the old station's footprint, kept)
+  for(const a of [-5.5,-2,1.5]){const [cx,cz]=L(a,-9);cols.t.push(cx,cz,3.3,g+3.8,0);}
+  for(const a of [-6.5,2.5]){const [x,z]=L(a,-3);cols.t.push(x,z,.25,g+3.4,0);}
+  for(const f of [1.55,4.45]){const [x,z]=L(1.75,f);cols.t.push(x,z,.4,g+3.2,0);}
+  {const [x,z]=L(12.5,5.5);cols.t.push(x,z,.25,g+8.6,0);}{const [x,z]=L(9,st.off-11);cols.t.push(x,z,.3,g+9,0);}
+  gasRoof(L,-7,3,-12.5,-5.5,g+4.4);gasRoof(L,-7.4,3.4,-5.5,-2.75,g+3.65,g+3.35);
+  return g+14;
+  function ffw(x,z){return L(-x,z);}}
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
@@ -25403,7 +25546,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
       const vel=(P.bob-(MAN.userData.lb??P.bob))/1.25/Math.max(dt,1e-3);MAN.userData.lb=P.bob;MAN.userData.v=(MAN.userData.v||0)+(vel-(MAN.userData.v||0))*Math.min(1,dt*10);
       manPose(MAN.userData.v,dt,carryShow()||(GAME.job&&GAME.job.stage===1&&(GAME.job.hand?GAME.job.hand==='hands'&&!GAME.job.xfIn:true)));MAN.position.set(P.x,P.y,P.z);MAN.rotation.set(0,P.yaw,0);if(SKD.ride)skySeat(SKD.ride);
       let cx=P.x-fx*cp*4.2+rx*.55,cz=P.z-fz*cp*4.2+rz*.55,cyy=P.y+1.65-spp*4.2;
-      {const hx=P.x,hy=P.y+1.45,hz=P.z;let k=1;for(let i=1;i<=12;i++){const f2=i/12;if(camBlocked(hx+(cx-hx)*f2,hy+(cyy-hy)*f2,hz+(cz-hz)*f2)){k=Math.max(.08,(i-1.6)/12);break;}}if(!MINE_NOW){const ts=camSeg(hx,hy,hz,cx,cyy,cz);if(ts<1)k=Math.min(k,Math.max(.06,ts-.04));}
+      {const hx=P.x,hy=P.y+1.45,hz=P.z;let k=1;for(let i=1;i<=12;i++){const f2=i/12;if(camBlocked(hx+(cx-hx)*f2,hy+(cyy-hy)*f2,hz+(cz-hz)*f2)){k=Math.max(.08,(i-1.6)/12);break;}}if(!MINE_NOW){const ts=camSeg(hx,hy,hz,cx,cyy,cz);if(ts<1)k=Math.min(k,Math.max(.06,ts-.04));}if(HAY.ride){const tr=hayCamRay(hx,hy,hz,cx,cyy,cz);if(tr<1)k=Math.min(k,Math.max(.06,tr));}
        Bg.camK=(Bg.camK??1)+(k-(Bg.camK??1))*(k<(Bg.camK??1)?1:Math.min(1,dt*3));cx=hx+(cx-hx)*Bg.camK;cyy=hy+(cyy-hy)*Bg.camK;cz=hz+(cz-hz)*Bg.camK;}try{const gg=groundAt(cx,cz,cyy+.3);if(cyy<gg+.5)cyy=gg+.5;}catch(e){}
       if(SKD.ride){cyy=Math.min(cyy,P.y+1.05);}camera.position.set(cx,cyy,cz);camera.rotation.set(P.pitch,P.yaw,0);if(Bg.camK<.22)MAN.visible=false;/* pressed right up to you: look over your own shoulder, not through your head */}
     else{camera.position.set(P.x,P.y+(keys.ShiftLeft||keys.ShiftRight?1.25:1.5)+Math.sin(P.bob*2)*.05*(P.ground?1:0),P.z);camera.rotation.set(P.pitch,P.yaw,0);}
