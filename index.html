@@ -13681,7 +13681,7 @@ function ffBuild(F,group,X0,Z0,blds){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSO
   for(let k=0;k<18;k++){const lz=lanes[k%5]+(k%2?.95:-.95),lx=FF_ROWX[0]+15+hash2(k,4)*200;const f=new THREE.Group();buildFigure(f,[{jack:0xd96a3a,shirt:0xf2efe6,jean:0x2d4f7c,cap:0xe8c870},{jack:0x6a9a5a,shirt:0xf2efe6,jean:0x5a4a3a,cap:0xe8c870},{jack:0xc8c8d8,shirt:0xf2efe6,jean:0x2d4f7c,cap:0xe8c870}][k%3]);
     if(f.userData.cans)f.userData.cans.visible=false;f.position.set(lx,0,lz);f.rotation.y=k%2?Math.PI:0;/* each faces the row on their side of the lane */G.add(f);const bk=add(BVM.cyl,M(0xa8804a),.35,0,-.2,.25,.4,.25,0,f);for(let j=0;j<4;j++)add(FFM.wGeo,FFM.wien,.3+j*.03,.42,-.2,1,1,1,0,f).rotation.z=1.2;
     FF.pick.push({f,ph:hash2(k,8)*6});}
-  try{ffAttractions(F,G,add,M,sol);}catch(e){console.warn('frank farms attractions',e);}try{dcBuild(F,G,add,M,sol);}catch(e){console.warn('dog chaser',e);}
+  try{ffAttractions(F,G,add,M,sol);}catch(e){console.warn('frank farms attractions',e);}try{dcBuild(F,G,add,M,sol);}catch(e){console.warn('dog chaser',e);}try{hayBuild(F,G,add,M,sol);}catch(e){console.warn('hayride',e);}
 }
 // ---------- FRANK FARMS, the attractions: the Frank-O-Matic conveyor, the bird-zapper towers and their sweeper bots, and the Heritage Museum ----------
 function ffCanvas(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(g&&g.fillRect)try{draw(g,w,h);}catch(e){}const t=new THREE.CanvasTexture(c);return t;}
@@ -14289,7 +14289,7 @@ function ffTick(dt){const G=FF.G;if(!G||!G.parent)return;const wp=G.getWorldPosi
     const p=at(t,t.s),q=at(t,t.s+.5),r=at(t,t.s-4.4),r2=at(t,t.s-3.9);t.T.position.set(p[0],0,p[1]);t.T.rotation.y=Math.atan2(q[0]-p[0],q[1]-p[1]);t.R.position.set(r[0],0,r[1]);t.R.rotation.y=Math.atan2(r2[0]-r[0],r2[1]-r[1]);
     /* the load grows while it picks, rides full to the barn, and is gone when it comes out the far side */const sN=((t.s%t.tot)+t.tot)%t.tot;const f=sN<t.pickEnd?Math.max(.15,sN/t.pickEnd):sN<t.barnIn+8?1:sN<t.barnOut-4?1:0;t.load.scale.set(1,Math.max(.01,f),1);t.load.visible=f>.02;}
   for(const k of FF.pick){const U=k.f.userData,a=Math.sin(now*2.2+k.ph);if(U.arms){U.arms[0].sh.rotation.x=1.25+a*.45;U.arms[0].el.rotation.x=.45;U.arms[1].sh.rotation.x=.95-a*.35;U.arms[1].el.rotation.x=.3;}if(U.waist)U.waist.rotation.x=-.22+a*.05;/* reaching forward into the vine, leaning in */}
-  ffAttTick(dt,now);}
+  ffAttTick(dt,now);try{hayTick(dt);}catch(e){if(!HAY.e){HAY.e=1;console.warn('hayride',e);}}}
 
 const bvfL=(F,x,z)=>{const c=Math.cos(F.ry),s=Math.sin(F.ry),dx=x-F.x,dz=z-F.z;return [dx*c-dz*s,dx*s+dz*c];};
 const bvfW=(F,lx,lz)=>{const c=Math.cos(F.ry),s=Math.sin(F.ry);return [F.x+lx*c+lz*s,F.z-lx*s+lz*c];};
@@ -25195,6 +25195,120 @@ function c2cTick(){if(!C2C.on)return;if(mode!=='walk'||!Bg.park||!started){c2cSt
   keys.KeyW=true;keys.ShiftLeft=dc>6;}
 addEventListener('keydown',e=>{if(!C2C.on||!e.isTrusted)return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))c2cStop('Back to you');},true);
 
+/* ---------- THE HAYRIDE at Frank Farms: a boarding stand on the top road, an old red tractor pulling a hay wagon round the farm and through it
+   (the top road, the west headland, a lane between the vines, through Barn 2, the east road, home). Folks ride in the hay. On the back of the
+   tractor sits Grandpa Ezra, telling stories: a slow Southern drawl, never the same twice, half of it borrowed from Mark Twain's lesser
+   works (with hot dogs where the rams and turnips used to be), the rest his own, and he loses his place now and then. ---------- */
+const HAY={G:null,st:'wait',t:0,s:0,ride:false,q:[],said:new Set(),spk:false,nt:0};
+const HAY_PTS=[[13,63],[-146,63],[-146,-36],[98,-36],[103,-30],[103,-20],[146,-20],[150,-14],[150,57],[144,63]];
+function hayPath(){if(HAY.path)return HAY.path;const P=HAY_PTS,segs=[];let tot=0;for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push({a,b,L,s0:tot});tot+=L;}return HAY.path={segs,tot};}
+function hayAt(s){const H=hayPath();s=((s%H.tot)+H.tot)%H.tot;for(const g of H.segs)if(s<=g.s0+g.L){const u=(s-g.s0)/g.L;return [g.a[0]+(g.b[0]-g.a[0])*u,g.a[1]+(g.b[1]-g.a[1])*u];}return H.segs[0].a;}
+function hayBuild(F,G,add,M,sol){HAY.F=F;HAY.G=G;HAY.st='wait';HAY.t=18;HAY.s=0;
+  const RED=M(0xb3261e),DRED=M(0x7a1a14),BLK=M(0x1d1d1f),WD=M(0x9a7248),WD2=M(0x7a5634),HAY_=M(0xe0c060),HAY2=M(0xc8a448),WHT=M(0xf2efe6),CHR=M(0xc8ccd2);
+  /* the boarding stand: a wooden deck at wagon height along the road, a red tin roof, steps up the back, a sign, bales and a barrel or two */
+  const SX=13,SZ0=64.9,SZ1=68.4,DY=.72;add(unitBox,WD,SX,DY/2-.05,(SZ0+SZ1)/2,9,DY,SZ1-SZ0);sol(SX-4.5,SX+4.5,SZ0,SZ1,DY);for(let k=0;k<3;k++){add(unitBox,WD2,SX,(k+.5)*DY/3-.1,SZ1+.35+k*.4,2.4,(k+1)*DY/3,.4);sol(SX-1.2,SX+1.2,SZ1+.15+k*.4,SZ1+.55+k*.4,(3-k)*DY/3);}
+  for(let x=SX-4.4;x<=SX+4.41;x+=.3)add(unitBox,WD2,x,DY-.02,(SZ0+SZ1)/2,.02,.02,SZ1-SZ0);
+  for(const px of [SX-4.2,SX+4.2])for(const pz of [SZ0+.3,SZ1-.2]){add(unitBox,WD2,px,DY+1.5,pz,.2,3,.2);}
+  {const r=add(unitBox,RED,SX,DY+3.05,(SZ0+SZ1)/2,9.8,.12,4.4);r.rotation.x=-.12;for(let k=0;k<9;k++)add(unitBox,DRED,SX-4.4+k*1.1,DY+3.12,(SZ0+SZ1)/2,.06,.06,4.4).rotation.x=-.12;}
+  {const sg=new THREE.Mesh(new THREE.PlaneGeometry(6,1.1),prqSign(['HAYRIDE · ALL ABOARD','ROUND THE FARM AND THROUGH IT · STORIES FREE OF CHARGE'],768,140,'#7a1a14','#f2e6c8',{edge:'#e0c060'}));sg.position.set(SX,DY+2.4,SZ0+.18);sg.rotation.y=Math.PI;G.add(sg);const sb=sg.clone();sb.position.z=SZ1-.12;sb.rotation.y=0;G.add(sb);}
+  for(const [x,z] of [[SX-3.6,SZ1-.6],[SX+3.4,SZ1-.7],[SX+3.9,SZ0+.6]]){add(unitBox,HAY_,x,DY+.25,z,1.1,.5,.55);}add(BVM.cyl,WD,SX-3.9,DY,SZ0+.5,.32,.8,.32);
+  {const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),prqSign(['STEP ON WHEN SHE STOPS · X TO HOP OFF'],512,98,'#e0c060','#2a1a10',{edge:0}));sg.position.set(SX,DY+.9,SZ1+1.45);sg.rotation.y=0;G.add(sg);add(unitBox,WD2,SX-1.2,0,SZ1+1.4,.1,1.1,.1);add(unitBox,WD2,SX+1.2,0,SZ1+1.4,.1,1.1,.1);}
+  /* the tractor: an old red one, big black rear wheels, a tall stack; a farmhand drives, Grandpa Ezra rides the back fender facing the wagon */
+  const T=new THREE.Group();G.add(T);add(unitBox,RED,0,1.05,.5,1.1,1.1,2.4,0,T);add(unitBox,RED,0,1.3,-.55,1.5,.9,1.3,0,T);add(unitBox,BLK,0,.75,1.75,.9,.7,.15,0,T);for(let k=0;k<6;k++)add(unitBox,CHR,0,.6+k*.11,1.83,.8,.04,.02,0,T);
+  add(BVM.cyl,BLK,.3,1.6,1.1,.07,1.3,.07,0,T);add(BVM.cyl,CHR,.3,2.9,1.1,.09,.12,.09,0,T);
+  const wheels=[];for(const sd of [-1,1]){const rw=new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,.45,20),BLK);rw.rotation.z=Math.PI/2;rw.position.set(sd*.95,.85,-.6);T.add(rw);const hb=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.47,14),RED);hb.rotation.z=Math.PI/2;hb.position.copy(rw.position);T.add(hb);wheels.push(rw,hb);
+    const fw=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,16),BLK);fw.rotation.z=Math.PI/2;fw.position.set(sd*.6,.42,1.35);T.add(fw);wheels.push(fw);add(unitBox,RED,sd*.95,1.75,-.6,.5,.08,1.5,0,T);}
+  add(unitBox,BLK,0,1.85,-.75,.5,.1,.45,0,T);
+  const drv=new THREE.Group();buildFigure(drv,{jack:0x3a5a8a,shirt:0xf2efe6,jean:0x2d4f7c,cap:0xd9b85a,hair:0x5a3a20});if(drv.userData.cans)drv.userData.cans.visible=false;drv.position.set(0,.85,-.75);{const U=drv.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.4;if(L.kn)L.kn.rotation.x=-1.4;}if(U.arms){U.arms[0].sh.rotation.x=.9;U.arms[1].sh.rotation.x=.9;}}T.add(drv);
+  const ez=new THREE.Group();buildFigure(ez,{jack:0x6a8ab8,shirt:0xe8dcc0,jean:0x4a6a9a,hair:0xe8e8e8,skin:0xe0b08a,cap:0xd9c070});if(ez.userData.cans)ez.userData.cans.visible=false;ez.position.set(.95,1.78,-1.25);ez.rotation.y=Math.PI;
+  {const U=ez.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.5;if(L.kn)L.kn.rotation.x=-1.3;}const bd=new THREE.Mesh(new THREE.BoxGeometry(.26,.24,.1),M(0xf2f2f2));bd.position.set(0,1.42,.17);ez.add(bd);const hat=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.04,16),M(0xd9c070));hat.position.set(0,1.82,0);ez.add(hat);}T.add(ez);
+  /* the wagon: a flatbed with low rails, bales round the sides to sit on, loose hay, a hitch bar; folks already aboard */
+  const W=new THREE.Group();G.add(W);add(unitBox,WD,0,.62,0,2.5,.14,5.2,0,W);for(const sd of [-1,1]){add(unitBox,WD2,sd*1.22,.95,0,.08,.5,5.2,0,W);add(unitBox,WD2,sd*1.22,1.22,0,.1,.06,5.2,0,W);for(const z of [-2.4,-.8,.8,2.4])add(unitBox,WD2,sd*1.22,.7,z,.1,.6,.1,0,W);}add(unitBox,WD2,0,.95,2.56,2.5,.5,.08,0,W);
+  for(const sd of [-1,1])for(const z of [-1.7,1.7]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.2,14),BLK);w.rotation.z=Math.PI/2;w.position.set(sd*1.1,.45,z);W.add(w);wheels.push(w);}
+  for(const sd of [-1,1])for(let k=0;k<4;k++)add(unitBox,k%2?HAY_:HAY2,sd*.85,.95,-1.9+k*1.27,.62,.45,1.2,0,W);for(let k=0;k<14;k++)add(unitBox,HAY_,(Math.random()-.5)*1.4,.7,(Math.random()-.5)*4.4,.5,.06,.4,Math.random()*3,W);
+  add(unitBox,BLK,0,.55,-3.1,.1,.1,1.4,0,W);
+  const seats=[[-.85,-1.9],[-.85,-.63],[-.85,.63],[-.85,1.9],[.85,-1.9],[.85,-.63],[.85,.63],[.85,1.9]],folks=[];const PAL=[{jack:0xd96a3a,jean:0x2d4f7c,hair:0x2a1c12},{jack:0x6a9a5a,jean:0x5a4a3a,hair:0xd9b26f,cap:0xc8102e},{jack:0xe8c040,jean:0x3a3a40,hair:0x8a5a30},{jack:0x8a3a8a,jean:0x2d4f7c,hair:0x111111},{jack:0x3a8ab8,jean:0x4a4a52,hair:0x6a3a1a,cap:0x2a4a9a}];
+  const pseat=Math.floor(Math.random()*8);[0,2,3,5,7].filter(i=>i!==pseat).slice(0,4).forEach((si,k)=>{const f=new THREE.Group();buildFigure(f,Object.assign({shirt:0xf2efe6},PAL[k%PAL.length]));if(f.userData.cans)f.userData.cans.visible=false;const [x,z]=seats[si];f.position.set(x,1.18-.85,z);f.rotation.y=x<0?Math.PI/2:-Math.PI/2;
+    const U=f.userData;if(U.hips)U.hips.position.y=.85;for(const L of (U.legs||[])){if(L.th)L.th.rotation.x=1.45;if(L.kn)L.kn.rotation.x=-1.45;}W.add(f);folks.push(f);});
+  T.traverse(o=>o.frustumCulled=false);W.traverse(o=>o.frustumCulled=false);
+  Object.assign(HAY,{T,W,ez,wheels,folks,seat:seats[pseat],SX,SZ0,SZ1,DY});hayPlace();}
+function hayPlace(){const s=HAY.s,p=hayAt(s),q=hayAt(s+.6),r=hayAt(s-5.2),r2=hayAt(s-4.6);HAY.T.position.set(p[0],0,p[1]);HAY.T.rotation.y=Math.atan2(q[0]-p[0],q[1]-p[1]);HAY.W.position.set(r[0],0,r[1]);HAY.W.rotation.y=Math.atan2(r2[0]-r[0],r2[1]-r[1]);}
+/* ---- Grandpa Ezra's stories. Some lines are Twain's (Roughing It, the Jumping Frog, How I Edited an Agricultural Paper, his sayings) with hot dogs swapped in; most are his own. ---- */
+const HAY_TW=[
+ "I don't reckon them times will ever come again. There never was a more bullier old hot dog than what he was.",
+ "Grandfather fetched him from Illinois. Got him of a man by the name of Yates. Bill Yates. Maybe you might have heard of him.",
+ "His father was a deacon. Baptist. And he was a rustler, too. A man had to get up ruther early to get the start of old Thankful Yates.",
+ "It was him that put the Greens up to jinin' teams with my grandfather when he moved west.",
+ "Seth Green was prob'ly the pick of the flock. He married a Wilkerson. Sarah Wilkerson. Good cretur, she was.",
+ "She could heft a bar'l of flour as easy as I can flirt a flapjack. And spin? Don't mention it.",
+ "Miss Wagner, she had a glass eye, and she used to lend it to old Miss Wheeler that boarded with her, to receive company in.",
+ "There was a man named Wheeler got nipped by the machinery in a hot dog factory, and went through in less'n a quarter of a minute.",
+ "His widder bought the piece of carpet that had his remains wove in it, and people come a hundred mile to 'tend the funeral.",
+ "Providence don't fire no blank ca'tridges, boys. That's what my grandfather always said.",
+ "Hot dogs should never be pulled. It injures 'em. It is much better to send a boy up and let him shake the tree.",
+ "The guano is a fine bird, but great care is necessary in rearin' it.",
+ "Concernin' the pumpkin. This berry is a favorite with the natives of the interior of New England, who prefer it to the gooseberry for the makin' of fruit cake.",
+ "Now, as the warm weather approaches, and the ganders begin to spawn.",
+ "He'd bet on anything that turned up you ever see, if he could get anybody to bet on the other side.",
+ "He ketched a hot dog one day, and took him home, and said he cal'lated to educate him.",
+ "I don't see no p'ints about that hot dog that's any better'n any other hot dog.",
+ "Never put off till tomorrow what may be done day after tomorrow just as well.",
+ "Always do right. This will gratify some people, and astonish the rest.",
+ "Get your facts first, and then you can distort 'em as much as you please.",
+ "Climate is what we expect. Weather is what we get. Hot dogs is what we grow."];
+const HAY_OWN=[
+ "The first hot dog vine on this property was planted by a man called Absalom Pickens, who was blind in one eye and stubborn in the other.",
+ "Them barns there? Built in one afternoon, eighteen and seventy-one, by six men and a mule that didn't hold with it.",
+ "My daddy used to say a hot dog picked in the mornin' is worth two picked by a man who ain't had his coffee.",
+ "We had a hog once that could count to four. Went to five one Sunday and we had to sell him. Too proud.",
+ "That's the Frank-O-Matic up yonder. Fella from the city built it. Never did see him again. I believe he's still inside it.",
+ "In the drought of ninety-three the franks come up no bigger'n a cigar, and twice as hard to light.",
+ "My cousin Hezekiah courted a girl for eleven years. Turned out she was courtin' his brother. Turned out his brother was him, in a hat.",
+ "Folks ask me, Ezra, what makes a good hot dog. Patience, I tell 'em. Patience, and a whole lot of mustard you didn't ask for.",
+ "Now them crows. Them crows is organized. They got a leader. Wears a little vest. I seen it.",
+ "Back in my day the buns grew wild down by the creek, and you had to sneak up on 'em.",
+ "Widow Pruitt kept a goat that could open any gate in this county, and two in the next.",
+ "The preacher come out here once to bless the crop. Ate eleven of 'em. Blessed 'em all on the way down.",
+ "I recollect the winter the ketchup froze in the barrels and we had to chisel it out for the Fourth of July.",
+ "We don't talk about the relish. Not in front of the children.",
+ "There's a feller over in the next county claims his hot dogs is bigger. They ain't. He just stands farther back.",
+ "My grandmother could tell the weather by her knee. Her left knee said rain. Her right knee said, Ezra, mind your business.",
+ "I once rode a mule clear to Memphis on a bet. The mule won.",
+ "Old Doc Simmons said I'd never live to see sixty. He's gone now. I went to the funeral. Brought a hot dog. Seemed right.",
+ "This lane here is the oldest lane on the farm. It's got opinions.",
+ "You can tell a ripe hot dog by thumpin' it. If it thumps back, leave it be."];
+const HAY_LOST=["Uh... where was I.","Now where was I.","Hm. Lost my place there.","Where was I? Oh. Yes.","Now what was I sayin'.","Uh... where was I. Never mind. It'll come to me."];
+const HAY_OPEN=["Well now. Y'all settle in. I'll tell you about my grandfather's old hot dog.","Hold on to the hay, folks. Now, this farm.","Y'all comfortable? Good. Now let me tell you somethin' about this here land.","Well, I'll be. A full wagon. Now, where to start.","Ride's long and my memory's longer. Settle in."];
+const HAY_AND=["And that's the truth.","Mm-hm.","Course, that was a long time ago.","I'm gettin' to it.","Anyhow.","Bless his heart.","Folks still talk about it."];
+function hayStory(){const R=a=>a[(Math.random()*a.length)|0],out=[];const pick=(pool)=>{for(let k=0;k<20;k++){const l=R(pool);if(!HAY.said.has(l)){HAY.said.add(l);return l;}}HAY.said.clear();return R(pool);};
+  const n=3+((Math.random()*4)|0);for(let i=0;i<n;i++){out.push(pick(Math.random()<.5?HAY_TW:HAY_OWN));if(Math.random()<.35)out.push(R(HAY_AND));if(Math.random()<.18){out.push(R(HAY_LOST));out.push(pick(Math.random()<.5?HAY_TW:HAY_OWN));}}return out;}
+function hayDrawl(t){return t.replace(/ing\b/g,"in'").replace(/\byou all\b/gi,"y'all").replace(/\bbecause\b/g,"'cause").replace(/\bthem's\b/g,"them's");}
+function hayVoice(){if(HAY.voice!==undefined)return HAY.voice;let V=[];try{V=speechSynthesis.getVoices()||[];}catch(e){}const en=V.filter(v=>/en[-_]US/i.test(v.lang));
+  const male=en.filter(v=>/David|Guy|Christopher|Eric|Mark|Davis|Roger|Steffan|Andrew|Brian|Tony|Male|Fred|Alex|Daniel/i.test(v.name));HAY.voice=male[0]||en[0]||V.find(v=>/^en/i.test(v.lang))||null;return HAY.voice;}
+function haySay(t){const tx=hayDrawl(t);HAY.spk=true;try{rideSay('GRANDPA EZRA · '+tx);}catch(e){}const done=()=>{HAY.spk=false;HAY.gap=.5+Math.random()*1.1;};
+  if(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'&&hayVoice()){try{const u=new SpeechSynthesisUtterance(tx.replace(/'/g,''));u.voice=HAY.voice;u.lang=HAY.voice.lang;u.rate=.82;u.pitch=.72;u.onend=done;u.onerror=done;speechSynthesis.speak(u);HAY.ut=performance.now();return;}catch(e){}}
+  setTimeout(done,tx.length*70+1200);}
+function hayTick(dt){if(!HAY.G||!HAY.G.parent)return;const F=HAY.F,now=performance.now();
+  /* the wagon: waits at the stand, then goes round */
+  if(HAY.st==='wait'){HAY.t-=dt;if(HAY.ride&&HAY.t>6)HAY.t=6;if(HAY.t<=0){HAY.st='go';try{clawBeep([[220,0,.3],[196,.35,.4]],'sawtooth',.03);}catch(e){}}}
+  else{let sp=3.4;const H=hayPath(),left=H.tot-HAY.s;if(left<14)sp=Math.max(.6,3.4*left/14);
+    /* give the farm tractors room: ease off if one is just ahead */try{const p=hayAt(HAY.s+6);for(const t of FF.tr)if(Math.hypot(t.T.position.x-p[0],t.T.position.z-p[1])<4.5){sp=0;break;}}catch(e){}
+    HAY.s+=sp*dt;if(HAY.s>=H.tot){HAY.s=0;HAY.st='wait';HAY.t=25;if(HAY.ride)hayOff(true);}}
+  hayPlace();for(const w of HAY.wheels)w.rotation.x+=(HAY.st==='go'?3.4:0)*dt;
+  const wp=new THREE.Vector3();HAY.W.getWorldPosition(wp);const dW=Math.hypot(wp.x-P.x,wp.z-P.z);
+  /* hop on: step aboard from the stand while she waits */
+  if(!HAY.ride&&HAY.st==='wait'&&mode==='walk'&&now>(HAY.offT||0)){const [lx,lz]=ffL(F,P.x,P.z);if(Math.abs(lx-HAY.SX)<4.5&&lz>61.5&&lz<HAY.SZ0+1&&P.y>F.g+.4)hayOn();}
+  if(HAY.ride){const o=new THREE.Vector3(HAY.seat[0],1.18,HAY.seat[1]);HAY.W.localToWorld(o);P.x=o.x;P.z=o.z;P.y=o.y-.85+.35;P.vy=0;if(mode!=='walk')hayOff();}
+  /* Grandpa Ezra talks whenever somebody's in earshot; he waves his hands about */
+  const near=HAY.ride||dW<22;const U=HAY.ez.userData,tt=now/1000;if(U.arms&&HAY.spk){U.arms[0].sh.rotation.x=.6+Math.sin(tt*2.3)*.5;U.arms[1].sh.rotation.x=.3+Math.sin(tt*1.7+1)*.3;}
+  if(near){HAY.gap=(HAY.gap||0)-dt;if(!HAY.spk&&HAY.gap<=0){if(!HAY.q.length){HAY.q=hayStory();if(!HAY.told){HAY.told=1;HAY.q.unshift(HAY_OPEN[(Math.random()*HAY_OPEN.length)|0]);}}haySay(HAY.q.shift());}
+    if(HAY.spk&&HAY.ut&&now-HAY.ut>25000)HAY.spk=false;}
+  else if(HAY.spk&&dW>40){try{speechSynthesis.cancel();}catch(e){}HAY.spk=false;HAY.q=[];HAY.told=0;}}
+function hayOn(){HAY.ride=true;try{radioQuiet();}catch(e){}try{toast('Aboard the hayride · sit back · X hops off');}catch(e){}const c=Math.cos(HAY.F.ry);P.pitch=0;}
+function hayOff(atStand){HAY.ride=false;HAY.offT=performance.now()+4000;const F=HAY.F;if(atStand){const [x,z]=ffW(F,HAY.SX+2,HAY.SZ0+1.4);P.x=x;P.z=z;P.y=F.g+HAY.DY+.05;try{toast('End of the line · thank you for ridin\'');}catch(e){}}
+  else{const o=new THREE.Vector3(HAY.seat[0]<0?-2.2:2.2,0,HAY.seat[1]);HAY.W.localToWorld(o);P.x=o.x;P.z=o.z;try{P.y=groundAt(o.x,o.z,o.y+3);}catch(e){P.y=F.g;}}}
+addEventListener('keydown',e=>{if(e.code==='KeyX'&&HAY.ride&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();hayOff(false);}},true);
+
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
 function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}if(!spG)return;const on=started&&mode==='drive';if(spC.hidden===on)spC.hidden=!on;if(!on)return;
@@ -25228,7 +25342,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
   towAfter(dt);if(started&&mode==='drive'){MINE_NOW=null;if(TOW.on)towTick(dt);else if(CWR.on)cwRide(dt);else if(BWR.on)bwRide(dt);else if(SKB.on)skbRide(dt);else{swoopTick(dt);driveUpdate(dt);}if((Bg.mineT=(Bg.mineT||0)-dt)<=0){Bg.mineT=.5;if(GTC.size&&!Bg.fly)for(const v of gtNear(P.x,P.z)){const c=Math.cos(v.ry),s2=Math.sin(v.ry),po=v.portal||{x:-54.6,z:10},px=v.x+(po.x-po.dir*.6)*c+po.z*s2,pz=v.z-(po.x-po.dir*.6)*s2+po.z*c;
     if(Math.hypot(P.x-px,P.z-pz)<12&&(!Bg.mineHint||performance.now()-Bg.mineHint>20000)){Bg.mineHint=performance.now();toast((v.kind==='pyr'?'The pyramid':'The mine')+' is on foot only · press V to get out and walk in');}}}}
   else if(started){
-    let f=(keys.KeyW||keys.ArrowUp||(MWALK.down&&performance.now()-MWALK.t0>140)?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;if(GOLF.on||SKD.ride||BOOTH.on||MM.ride||POOL.on||FTR.on||THR.on||ATR.on||PKT.ride){f=0;s=0;}if(GOLF.ret&&!GOLF.on){f=gfRetStep(dt)?1:0;s=0;}
+    let f=(keys.KeyW||keys.ArrowUp||(MWALK.down&&performance.now()-MWALK.t0>140)?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;if(GOLF.on||SKD.ride||BOOTH.on||MM.ride||POOL.on||FTR.on||THR.on||ATR.on||PKT.ride||HAY.ride){f=0;s=0;}if(GOLF.ret&&!GOLF.on){f=gfRetStep(dt)?1:0;s=0;}
     const l=Math.hypot(f,s);if(l>1){f/=l;s/=l;}
     MINE_NOW=mineQ(P.x,P.z,P.y,0,true);const inM=MINE_NOW;
     const LD=mineLadder();let climbV=0,climbing=false;
@@ -25253,7 +25367,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     if(Bg.park&&Math.abs(P.y-Bg.park.y)<2){const dx=P.x-Bg.park.x,dz=P.z-Bg.park.z,d=Math.hypot(dx,dz);if(d<1.7&&d>1e-4){P.x=Bg.park.x+dx/d*1.7;P.z=Bg.park.z+dz/d*1.7;}}
     if(BVF.B)bvfEdge(ox,oz);gwEdge(ox,oz);try{gxEdge(ox,oz);}catch(e){}const moved=Math.hypot(P.x-ox,P.z-oz);P.walked+=moved;
     liftTick(dt);if(Bg.lift){f=0;s=0;}
-    if(Bg.lift||SKD.ride){groundAt(P.x,P.z,P.y);P.ground=true;}
+    if(Bg.lift||SKD.ride||HAY.ride){groundAt(P.x,P.z,P.y);P.ground=true;}
     else if(climbing){P.y=clamp(P.y+climbV*3.2*dt,LD.bot,LD.top);P.vy=0;P.ground=true;P.bob+=Math.abs(climbV)*dt*2;groundAt(P.x,P.z,P.y);}
     else{
     P.vy-=26*dt;
@@ -25902,7 +26016,7 @@ function radioToggle(){if(!started)return;if(!RADIO.on&&mode!=='drive'&&mode!=='
   if(RADIO.on){radioVoices();radioCtx();radioTuneIn();el.hidden=false;el.querySelector('.tx').textContent='…';toast('Radio on · WNDR 1955 AM · B turns it off');}
   else{radioSave();radioQuiet();RADIO.q=[];el.hidden=true;radioJingle('off');toast('Radio off');}}
 addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.repeat||!started||mapOpen||document.activeElement.tagName==='INPUT'||(typeof PM!=='undefined'&&PM.open)||(typeof DEV!=='undefined'&&DEV.open))return;radioToggle();});
-function radioTick(dt){if(!RADIO.on)return;const live=started&&(mode==='drive'||mode==='walk');if(!live){if(RADIO.was){RADIO.was=false;radioQuiet();RADIO.q=[];radioEl().hidden=true;}return;}
+function radioTick(dt){if(!RADIO.on||HAY.ride)return;const live=started&&(mode==='drive'||mode==='walk');if(!live){if(RADIO.was){RADIO.was=false;radioQuiet();RADIO.q=[];radioEl().hidden=true;}return;}
   if(!RADIO.was){RADIO.was=true;radioEl().hidden=false;RADIO.gap=.6;radioTuneIn();}
   RADIO.air+=dt;radioBedTick();
   if(RADIO.busy)return;if((RADIO.gap-=dt)>0)return;if(!RADIO.q.length)radioFill();const it=RADIO.q.shift();if(!it)return;
