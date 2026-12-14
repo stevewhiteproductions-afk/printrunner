@@ -10029,7 +10029,7 @@ function xrTrainBuild(S,blds){const R=S.G,Mg=prqMerger(),WD=0x6a4a2a,DK=0x2a2018
     if(i===0){const l=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0xffd070}));l.position.set(0,.55,-1.02);g.add(l);const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.3),prqSign(['RUNAWAY'],512,128,'#3a1a0a','#f2c23a',{edge:0}));pl.position.set(0,.8,-.96);pl.rotation.y=Math.PI;g.add(pl);}
     S.tr.cars.push(g);}
   xrTrainPlace(S,0);const m=Mg.mesh();if(m)R.add(m);}
-function xrTrainPlace(S,s){const T=S.tr,cv=T.cv,L=T.L;T.cars.forEach((g,i)=>{const u=(((s-i*2.3)%L)+L)%L/L,p=cv.getPointAt(u),t=cv.getTangentAt(u);g.position.copy(p);g.lookAt(p.x-t.x,p.y-t.y,p.z-t.z);});}
+function xrTrainPlace(S,s){const T=S.tr,cv=T.cv,L=T.L;T.cars.forEach((g,i)=>{const u=(((s-i*2.3)%L)+L)%L/L,p=cv.getPointAt(u),t=cv.getTangentAt(u);g.position.copy(p);g.rotation.set(Math.asin(Math.max(-1,Math.min(1,t.y))),Math.atan2(-t.x,-t.z),0,'YXZ');});}
 function xrCarSee(S,on){const g=S.tr&&S.tr.cars[0];if(!g||!g.userData.body)return;for(const m of g.userData.body){m.material.transparent=on;m.material.opacity=on?.16:1;m.material.depthWrite=!on;m.material.needsUpdate=true;}}
 function trainStart(S){const T=S.tr;xrCarSee(S,true);Object.assign(T,{ph:'go',s:0,v:0,t:0,cave:0,said:{},splash:0});for(const r of T.rocks){r.m.visible=false;r.m.position.y=r.y0;r.vy=0;}thrHud('<b>RUNAWAY ORE TRAIN</b> · hold on to your hat · <span class="k">mouse looks around · X to bail</span>');rideSay('RUNAWAY ORE TRAIN · The brakeman quit in 1889. Nobody has replaced him.');}
 function trainAmb(S,dt){const T=S.tr,t=performance.now()*.001;if(T.wheel)T.wheel.rotation.z+=dt*(T.ph==='go'?3:.6);
