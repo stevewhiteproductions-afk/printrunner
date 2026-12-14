@@ -10805,7 +10805,7 @@ function rhqNear(x,z){if(Math.abs(x)>9400||Math.abs(z)>9400)return null;const F=
 function rhqIn(F,x,z,m=0){const [lx,lz]=ffL(F,x,z);return lx>RHQ_FOOT[0]-m&&lx<RHQ_FOOT[1]+m&&lz>RHQ_FOOT[2]-m&&lz<RHQ_FOOT[3]+m;}
 function rhqTerrain(o,x,z){const F=rhqNear(x,z);if(!F)return o;const [lx,lz]=ffL(F,x,z),e=Math.max(RHQ_FOOT[0]-lx,lx-RHQ_FOOT[1],RHQ_FOOT[2]-lz,lz-RHQ_FOOT[3],0),w=sm(34,0,e);if(w<=0)return o;return o+(F.g-.06-o)*w;}
 function rhqPlaces(){const F=RHQS.site||rhqSite();if(!F)return [];const [x,z]=ffW(F,0,48),[lx,lz]=ffW(F,0,-8);return [{x,z,lx,lz,name:'WNDR Broadcast House · 1955 on your dial'}];}
-function rhqInside(){const B=RHQ.B;if(!B)return 0;const F=B.F,[lx,lz]=ffL(F,P.x,P.z),y=P.y-F.g;if(lx>-24&&lx<24&&lz>-22&&lz<0&&y<11)return 1;if(lx>24&&lx<66&&lz>-52&&(lz<0&&y<19||lz<14&&y<8.6))return 2;return 0;}
+function rhqInside(){const B=RHQ.B;if(!B)return 0;const F=B.F,[lx,lz]=ffL(F,P.x,P.z),y=P.y-F.g;if(lx>-24&&lx<24&&lz>-22&&lz<0&&y<11)return 1;if(lx>24&&lx<66&&lz>-52&&(lz<0&&y<19||lz<14&&y<10.6))return 2;return 0;}
 /* textures */
 function rhqTex(kind){RHQ.tx=RHQ.tx||{};if(RHQ.tx[kind])return RHQ.tx[kind];let t;
   if(kind==='win'||kind==='lit'){t=prqCanvas(256,512,(g,w,h)=>{const cw=w/8,rh=h/16;g.fillStyle=kind==='lit'?'#000':'#2a2f36';g.fillRect(0,0,w,h);let sd=kind==='lit'?71:3;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
@@ -10919,11 +10919,19 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
     B.slots.push({k,x,z,ry,seat:true,st:'A',tl,cur:null});}
   sign(['WNDR'],3,1.2,-12,3.4,ZB+.6,0,'#2a1c12','#d8b060');
   /* the studio line: a desk telephone in the middle of the news desk, with a lamp that lights up while a caller is on the air */
-  {const ph=new THREE.Group();ph.position.set(-12,.78,-27.6);B.G.add(ph);const bk=new THREE.MeshLambertMaterial({color:0x111111});const bxm=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);ph.add(o);return o;};
-    bxm(.26,.1,.2,0,.05,0,bk);const hs=new THREE.Group();hs.position.set(0,.14,0);ph.add(hs);{const o=new THREE.Mesh(new THREE.BoxGeometry(.3,.04,.06),bk);hs.add(o);for(const sx of [-.13,.13]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.045,.04,.06,10),bk);c.position.set(sx,-.03,0);hs.add(c);}}
-    const dl=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.01,16),new THREE.MeshLambertMaterial({color:0xf2efe6}));dl.position.set(0,.09,.08);dl.rotation.x=-.5;ph.add(dl);
-    const lamp=new THREE.Mesh(new THREE.SphereGeometry(.07,12,9),new THREE.MeshBasicMaterial({color:0x3a1208}));lamp.position.set(.26,.18,0);ph.add(lamp);const pst=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.12,6),new THREE.MeshLambertMaterial({color:0xc8c8c8}));pst.position.set(.26,.06,0);ph.add(pst);
-    const offM=prqSign(['STUDIO LINE'],320,60,'#2a1208','#6a3020',{edge:0}),onM=prqSign(['CALLER ON THE LINE'],320,60,'#ff3a1a','#fff4e8',{edge:0});const sg=new THREE.Mesh(new THREE.PlaneGeometry(.7,.13),offM);sg.position.set(0,.12,.3);sg.rotation.x=-.25;ph.add(sg);
+  {const ph=new THREE.Group();ph.position.set(-12,.79,-27.6);ph.scale.setScalar(1.35);B.G.add(ph);const bk=new THREE.MeshPhongMaterial({color:0x121212,shininess:80,specular:0x555555}),wt=new THREE.MeshLambertMaterial({color:0xf2efe6}),ad=(geo,m,x,y,z,rx=0,ry=0,rz=0,par=ph)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);par.add(o);return o;};
+    /* the body: a low base and a rounded dome, the rotary dial on its sloping front */
+    ad(new THREE.BoxGeometry(.24,.03,.22),bk,0,.015,0);const dm=ad(new THREE.SphereGeometry(.12,20,12,0,Math.PI*2,0,Math.PI/2),bk,0,.03,0);dm.scale.set(1,.62,.95);
+    const dial=new THREE.Group();dial.position.set(0,.075,.085);dial.rotation.x=-.85;ph.add(dial);ad(new THREE.CylinderGeometry(.055,.055,.012,24),bk,0,0,0,Math.PI/2,0,0,dial);
+    ad(new THREE.CylinderGeometry(.05,.05,.004,24),new THREE.MeshLambertMaterial({color:0xc8c8c8}),0,0,.007,Math.PI/2,0,0,dial);for(let k=0;k<10;k++){const a=-Math.PI*.15+k*Math.PI*1.45/9;ad(new THREE.CylinderGeometry(.009,.009,.006,8),bk,Math.cos(a)*.036,Math.sin(a)*.036,.01,Math.PI/2,0,0,dial);}
+    ad(new THREE.CylinderGeometry(.018,.018,.006,14),wt,0,0,.011,Math.PI/2,0,0,dial);
+    /* the cradle prongs and the handset lying across them */
+    for(const sx of [-.085,.085])ad(new THREE.BoxGeometry(.03,.05,.05),bk,sx,.1,-.01);
+    const hs=new THREE.Group();hs.position.set(0,.135,-.01);ph.add(hs);ad(new THREE.BoxGeometry(.2,.024,.034),bk,0,.012,0,0,0,0,hs);for(const sx of [-.11,.11]){ad(new THREE.CylinderGeometry(.03,.024,.05,16),bk,sx,-.005,0,0,0,0,hs);ad(new THREE.BoxGeometry(.03,.03,.034),bk,sx*.85,.005,0,0,0,sx<0?.6:-.6,hs);}
+    /* the coiled cord, from the handset round to the back of the phone */
+    {const pts=[];for(let i=0;i<=60;i++){const u=i/60,a=u*Math.PI*14;pts.push(new THREE.Vector3(-.13-.03*Math.sin(u*Math.PI),.12-.1*u+.008*Math.sin(a),-.02-.1*u+.008*Math.cos(a)));}ad(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.004,5,false),bk,0,0,0);}
+    const lamp=ad(new THREE.SphereGeometry(.035,12,9),new THREE.MeshBasicMaterial({color:0x3a1208}),.0,.115,.09);lamp.position.set(0,.03,.125);
+    const offM=prqSign(['STUDIO LINE'],320,60,'#2a1208','#6a3020',{edge:0}),onM=prqSign(['CALLER ON THE LINE'],320,60,'#ff3a1a','#fff4e8',{edge:0});const sg=new THREE.Mesh(new THREE.PlaneGeometry(.42,.075),offM);sg.position.set(0,.02,.2);sg.rotation.x=-1.2;ph.add(sg);
     B.phone={ph,hs,lamp,sg,offM,onM,x:-12,z:-27.6};}
   /* Studio B: three standing mics, a sound-effects table and the jingle piano */
   const SB=[['b0',5.5,-28.6],['b1',12,-28.6],['b2',18.5,-28.6]];for(const [k,x,z] of SB){const mz=z+.75;Ic(.18,.03,x,0,mz,0x2a2a2a);Ic(.015,1.55,x,0,mz,0xc8c8c8);Ip('b',.12,.22,.07,x,1.62,mz,0xd8d8d8);const tl=mesh(new THREE.SphereGeometry(.03,6,5),new THREE.MeshBasicMaterial({color:0x3a0a08}),x+.09,1.62,mz);
@@ -10946,8 +10954,8 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
       bx(1.25,.9,.75,0,0,0,0x4a4e54);bx(1.25,1.15,.3,0,.9,-.22,0x5a5e66);bx(1.15,1.05,.02,0,.95,-.06,0x2a2d32);bx(1.3,.06,.8,0,.9,0,0x8a8f96);
       for(const sx of [-.3,.3]){const r=new THREE.Group();r.position.set(sx,1.65,-.03);g.add(r);const d=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.02,28),rlM);d.rotation.x=Math.PI/2;r.add(d);const tp=new THREE.Mesh(new THREE.CylinderGeometry(sx<0?.22:.15,sx<0?.22:.15,.025,24),tapeM);tp.rotation.x=Math.PI/2;r.add(tp);
         for(let k=0;k<3;k++){const h2=new THREE.Mesh(new THREE.BoxGeometry(.05,.2,.03),hubM);h2.rotation.z=k*2.094;h2.position.set(Math.sin(k*2.094)*.13,Math.cos(k*2.094)*.13,.01);r.add(h2);}const hb=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.04,12),hubM);hb.rotation.x=Math.PI/2;r.add(hb);T.reels.push(r);}
-      bx(.5,.08,.06,0,1.18,0,0x2a2a2a);for(let k=0;k<4;k++)bx(.08,.05,.08,-.3+k*.2,.95,.25,[0x2a2a2a,0xc8302a,0x2a2a2a,0x2a2a2a][k]);
-      T.needles.push(meter(g,-.2,1.2,-.04,.3),meter(g,.2,1.2,-.04,.3));bx(.9,.06,.02,0,.5,.38,0xd8b060);B.tape.push(T);}
+      bx(.5,.05,.05,0,1.33,-.04,0x2a2a2a);for(let k=0;k<4;k++)bx(.08,.05,.08,-.3+k*.2,.95,.25,[0x2a2a2a,0xc8302a,0x2a2a2a,0x2a2a2a][k]);
+      T.needles.push(meter(g,-.2,1.13,-.035,.3),meter(g,.2,1.13,-.035,.3));bx(.9,.06,.02,0,.5,.38,0xd8b060);B.tape.push(T);}
     /* the big meter bridges, hung just inside each window */
     for(const [cx,st] of [[-12,'A'],[12,'B']]){const g=new THREE.Group();g.position.set(cx,0,-22.75);B.G.add(g);const T={st,reels:[],needles:[],lv:[0,0],big:1};const fr=new THREE.Mesh(new THREE.BoxGeometry(2.6,.95,.08),new THREE.MeshLambertMaterial({color:0x3a2414}));fr.position.set(0,4.05,0);g.add(fr);
       for(const sx of [-.62,.62])T.needles.push(meter(g,sx,4.08,.045,1.05));for(const sx of [-1.1,1.1]){const rod=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.95,6),new THREE.MeshLambertMaterial({color:0x8a8f96}));rod.position.set(sx,5.0,0);g.add(rod);}B.tape.push(T);}}
@@ -10956,12 +10964,12 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
   const AX0=24,AX1=66,AZ0=-52,AZ1=0,AH=20;
   Bx(.5,AH,AZ1-AZ0,AX1-.25,0,(AZ0+AZ1)/2,LIME);Bx(AX1-AX0,AH,.5,(AX0+AX1)/2,0,AZ0+.25,LIME);Bx(AX1-AX0,1,AZ1-AZ0,(AX0+AX1)/2,AH-1,(AZ0+AZ1)/2,LIM2);
   Bx(.5,AH-PH,AZ1-AZ0,AX0+.25,PH,(AZ0+AZ1)/2,LIME);Bx(.5,PH,6,AX0+.25,0,-49,LIME);
-  sol(AX0,31.5,AZ1-.5,AZ1,AH);sol(36.5,AX1,AZ1-.5,AZ1,AH);sol(31.5,36.5,AZ1-.5,AZ1,AH,4.6);Bx(31.5-AX0,AH,.5,(AX0+31.5)/2,0,-.25,LIME);Bx(AX1-36.5,AH,.5,(36.5+AX1)/2,0,-.25,LIME);Bx(5,AH-4.6,.5,34,4.6,-.25,LIME);
+  sol(AX0,24.6,AZ1-.5,AZ1,AH);sol(24.6,28.55,AZ1-.5,AZ1,7);sol(24.6,28.55,AZ1-.5,AZ1,AH,9.6);sol(28.55,31.5,AZ1-.5,AZ1,AH);sol(36.5,AX1,AZ1-.5,AZ1,AH);sol(31.5,36.5,AZ1-.5,AZ1,AH,4.6);Bx(31.5-28.55,AH,.5,(28.55+31.5)/2,0,-.25,LIME);Bx(28.55-AX0,7,.5,(AX0+28.55)/2,0,-.25,LIME);Bx(28.55-AX0,AH-9.6,.5,(AX0+28.55)/2,9.6,-.25,LIME);Bx(AX1-36.5,AH,.5,(36.5+AX1)/2,0,-.25,LIME);Bx(5,AH-4.6,.5,34,4.6,-.25,LIME);
   sol(AX1-.5,AX1,AZ0,AZ1,AH);sol(AX0,AX1,AZ0,AZ0+.5,AH);sol(AX0,AX1,AZ0,AZ1,AH+1,AH);sol(AX0,AX0+.5,AZ0,-46,AH);
   for(let x=AX0+2;x<AX1;x+=3.5)if(x<31||x>37)Bx(.7,AH+.4,.4,x,0,.2,0xe4dcc8);for(let z=AZ0+2;z<0;z+=3.5)Bx(.4,AH+.4,.7,AX1+.2,0,z,0xe4dcc8);
   for(const x of [32.6,35.4])Bx(.3,4.6,.3,x,0,.15,GOLD);Bx(5.4,.3,.3,34,4.6,.15,GOLD);for(let k=0;k<3;k++){Pt('b',.1,4.2,1,32.3+k*1.7,2.1,-.75,0x2a2014);}
   /* the Music Hall lobby: an annex across the front of the hall, with its own doors, box office and marquee on the plaza */
-  {const NZ=14,NH=9,DX0=39.5,DX1=50.5;
+  {const NZ=14,NH=11,DX0=39.5,DX1=50.5;
    Bx(DX0-AX0,NH,.5,(AX0+DX0)/2,0,NZ-.25,LIME);Bx(AX1-DX1,NH,.5,(DX1+AX1)/2,0,NZ-.25,LIME);Bx(DX1-DX0,NH-4.6,.5,45,4.6,NZ-.25,LIME);sol(AX0,DX0,NZ-.5,NZ,NH);sol(DX1,AX1,NZ-.5,NZ,NH);sol(DX0,DX1,NZ-.5,NZ,NH,4.6);
    Bx(.5,NH,NZ,AX1-.25,0,NZ/2,LIME);sol(AX1-.5,AX1,0,NZ,NH);Bx(.5,NH,NZ,AX0+.25,0,NZ/2,LIME);sol(AX0,AX0+.5,0,NZ,NH);Bx(AX1-AX0,1,NZ,(AX0+AX1)/2,NH,NZ/2,LIM2);sol(AX0,AX1,0,NZ,NH+1,NH);
    for(let x=AX0+1.5;x<AX1;x+=3.5)if(x<DX0-.6||x>DX1+.6)Bx(.7,NH+1.4,.4,x,0,NZ+.2,0xe4dcc8);Bx(AX1-AX0+.6,.5,.6,(AX0+AX1)/2,NH+.6,NZ+.1,GOLD);
@@ -10975,8 +10983,8 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
    /* inside: carpet, red walls, posters, the refreshment stand, a round velvet settee, chandeliers, the usher at the auditorium doors */
    Ib(AX1-AX0-1,.03,NZ-.9,(AX0+AX1)/2,.1,NZ/2,CARP);for(let x=26;x<66;x+=3)Ib(.18,.035,NZ-.9,x,.1,NZ/2,0x8a2a2a);Ib(AX1-AX0-1,.3,NZ-.9,(AX0+AX1)/2,NH-.35,NZ/2,0x2a1414);
    Ib(DX0-AX0-.6,NH-.4,.2,(AX0+DX0)/2+.3,0,NZ-.6,0x5a1a1a);Ib(AX1-DX1-.6,NH-.4,.2,(DX1+AX1)/2-.3,0,NZ-.6,0x5a1a1a);Ib(.2,NH-.4,NZ-1,AX1-.6,0,NZ/2,0x5a1a1a);Ib(.2,NH-.4,NZ-1,AX0+.6,0,NZ/2,0x5a1a1a);
-   for(let x=AX0+3;x<AX1-1;x+=4)if(x<31||x>37)Ib(.25,NH-.4,.25,x,0,.6,GOLD);
-   [['THE GIANT RACCOON','HE CAME FOR THE BINS','#2a6a3a'],['REEL 4: THE RETURN','IT WAS ON A JOURNEY','#8a1a1a'],['POTUS BIGFOOT','THE MOTION PICTURE','#1a3a6a'],['SODA FALLS AFTER DARK','IT IS NOT A WATERFALL','#6a2a6a']].forEach(([t1,t2,c],k)=>{const x=[28,33.5,56.5,61.5][k];Ib(1.8,2.6,.08,x,1.2,NZ-.72,GOLD);sign(['NOW SHOWING',t1,t2],1.6,2.4,x,2.5,NZ-.78,Math.PI,c,'#f2e2b0',{edge:'#d8b060',sub:.45});});
+   for(let x=AX0+3;x<AX1-1;x+=4)if(x>29&&(x<31||x>37))Ib(.25,NH-.4,.25,x,0,.6,GOLD);
+   [['THE GIANT RACCOON','HE CAME FOR THE BINS','#2a6a3a'],['REEL 4: THE RETURN','IT WAS ON A JOURNEY','#8a1a1a'],['POTUS BIGFOOT','THE MOTION PICTURE','#1a3a6a'],['SODA FALLS AFTER DARK','IT IS NOT A WATERFALL','#6a2a6a']].forEach(([t1,t2,c],k)=>{const x=[31,35.5,56.5,61.5][k];Ib(1.8,2.6,.08,x,1.2,NZ-.72,GOLD);sign(['NOW SHOWING',t1,t2],1.6,2.4,x,2.5,NZ-.78,Math.PI,c,'#f2e2b0',{edge:'#d8b060',sub:.45});});
    Ib(11,1.1,1,57.5,0,3.6,0x8a1a1a);Ib(11.2,.1,1.2,57.5,1.1,3.6,GOLD);sol(52,63,3.1,4.1,1.2);Ib(11,2.2,.6,57.5,0,1.2,0x5a1a1a);sign(['REFRESHMENTS'],5,.6,57.5,4.8,1.0,0,'#1a1410','#ffd23f');
    {const pc=mesh(new THREE.BoxGeometry(1.1,1.0,.8),new THREE.MeshBasicMaterial({color:0xfff0a0,transparent:true,opacity:.75}),54,1.7,1.3);B.glow.push(pc);Ib(1.2,.12,.9,54,2.2,1.3,0xc8302a);Ib(1.2,.12,.9,54,1.15,1.3,0xc8302a);const cs=mesh(new THREE.BoxGeometry(3,.7,.7),new THREE.MeshBasicMaterial({color:0xcfe8ff,transparent:true,opacity:.3}),59.5,1.55,3.6);}
    Ic(1.8,.45,45,0,7,0x8a1a1a);Ic(1.9,.08,45,.45,7,GOLD);Ic(.3,1.6,45,.45,7,GOLD);Pt('s',.35,.35,.35,45,2.2,7,GOLD);sol(43.3,46.7,5.3,8.7,.5);
@@ -10986,7 +10994,7 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
    {const f=new THREE.Group();buildFigure(f,{fixed:1,fem:true,jack:0x8a1a1a,jean:0x8a1a1a,cap:0x8a1a1a,shirt:0xf2efe6,skin:FIG_SKIN[6]});f.position.set(57.5,0,2.4);f.rotation.y=Math.PI;G.add(f);}}
   /* inside: carpet, red walls with gold stripes, the stage, the screen in a gold proscenium, the arches overhead, the seats */
   Ib(AX1-AX0-1,.03,AZ1-AZ0-1,(AX0+AX1)/2,0,(AZ0+AZ1)/2,CARP);for(let z=-50;z<-1;z+=3)Ib(41,.035,.18,(AX0+AX1)/2,0,z,0x8a2a2a);
-  {const RW=0x5a1a1a,z0=AZ0+.6,z1=AZ1-.6,xl=AX0+.62;Ib(AX1-AX0-1,AH-1,.2,(AX0+AX1)/2,0,z0,RW);Ib(31.3-AX0,AH-1,.2,(AX0+31.3)/2,0,z1,RW);Ib(AX1-36.7,AH-1,.2,(36.7+AX1)/2,0,z1,RW);Ib(5.4,AH-5.6,.2,34,4.6,z1,RW);
+  {const RW=0x5a1a1a,z0=AZ0+.6,z1=AZ1-.6,xl=AX0+.62;Ib(AX1-AX0-1,AH-1,.2,(AX0+AX1)/2,0,z0,RW);Ib(31.3-28.6,AH-1,.2,(28.6+31.3)/2,0,z1,RW);Ib(28.6-AX0,7,.2,(AX0+28.6)/2,0,z1,RW);Ib(28.6-AX0,AH-10.6,.2,(AX0+28.6)/2,9.6,z1,RW);Ib(AX1-36.7,AH-1,.2,(36.7+AX1)/2,0,z1,RW);Ib(5.4,AH-5.6,.2,34,4.6,z1,RW);
     for(let x=AX0+3;x<AX1-2;x+=4){Ib(.25,AH-1,.25,x,0,z0+.12,GOLD);if(x<31||x>37)Ib(.25,AH-1,.25,x,0,z1-.12,GOLD);}Ib(.2,AH-1,37.5,xl,0,(AZ0+.5-14)/2,RW);Ib(.2,AH-1,5.5,xl,0,-3.25,RW);Ib(.2,AH-5.6,8,xl,4.6,-10,RW);}
   Ib(9,1.2,AZ1-AZ0-1,61,0,(AZ0+AZ1)/2,0x3a2414);Ib(.6,.6,AZ1-AZ0-1,56.2,0,(AZ0+AZ1)/2,0x3a2414);sol(56.5,AX1,AZ0,AZ1,1.2);sol(55.9,56.5,AZ0,AZ1,.6);
   plane(16,12,screenMat,65.35,9.2,-26,-Math.PI/2);B.scr=G.children[G.children.length-1];
@@ -11002,14 +11010,20 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
   /* the projection booth: a gallery across the back of the hall, up a grand red-carpeted stair with gold rails and globe lamps;
      inside, twin projectors at their ports, a rewind bench, racks of film cans; a beam of light from the ports to the screen while a picture runs */
   {const BX0=24.62,BX1=30.3,BZ0=-38,BZ1=-15,BY=7,WOOD=0x3a2414,RED=0x8a1a1a;
-   /* the stair: from the floor at the back corner up toward the gallery */
-   const N=28,run=12,z0=-50.6,sw0=24.75,sw1=28.4;for(let k=0;k<N;k++){const za=z0+k*run/N,zb=za+run/N,h=(k+1)*BY/N;Ib(sw1-sw0,h,zb-za,(sw0+sw1)/2,0,(za+zb)/2,0x5a3a22);Ib(sw1-sw0-.9,.02,zb-za,(sw0+sw1)/2,h,(za+zb)/2,RED);Ib(sw1-sw0,.05,.06,(sw0+sw1)/2,h-.02,za+.03,GOLD);sol(sw0,sw1,za,zb+.02,h);}
-   {const L=Math.hypot(run,BY),an=Math.atan2(BY,run);for(const x of [sw0+.08,sw1-.08]){Ip('b',.08,.08,L,x,BY/2+1.0,z0+run/2,GOLD,0,-an,0);Ip('b',.04,.04,L,x,BY/2+.5,z0+run/2,0xb8903a,0,-an,0);for(let k=0;k<=8;k++){const zz=z0+.2+k*(run-.4)/8,hh=(zz-z0)/run*BY;Ic(.025,1.0,x,hh,zz,GOLD);}}
-     for(const x of [sw0+.08,sw1-.08]){Ib(.3,1.3,.3,x,0,z0+.1,GOLD);const gl=mesh(new THREE.SphereGeometry(.2,12,9),new THREE.MeshBasicMaterial({color:0xfff0c8}),x,1.5,z0+.1);B.glow.push(gl);}}
-   /* the gallery floor, its columns, the railing at the stair head */
-   Ib(BX1-BX0,.35,BZ1-BZ0+.4,(BX0+BX1)/2,BY-.35,(BZ0+BZ1)/2-.2,0x5a3a22);sol(BX0,BX1,BZ0-.4,BZ1,BY,BY-.4);for(const z of [-36,-27,-18])Ic(.25,BY-.35,BX1-.5,0,z,GOLD);
+   /* the stair: in the Music Hall lobby, along its left wall, rising from the front doors' side up to a landing, through an arch in the hall's
+      front wall and out onto the gallery that runs along the back of the hall to the booth */
+   const N=28,run=11.4,z0=13.1,sw0=24.75,sw1=28.4;for(let k=0;k<N;k++){const za=z0-k*run/N,zb=za-run/N,h=(k+1)*BY/N;Ib(sw1-sw0,h,za-zb,(sw0+sw1)/2,0,(za+zb)/2,0x5a3a22);Ib(sw1-sw0-.9,.02,za-zb,(sw0+sw1)/2,h,(za+zb)/2,RED);Ib(sw1-sw0,.05,.06,(sw0+sw1)/2,h-.02,za-.03,GOLD);sol(sw0,sw1,zb-.02,za,h);}
+   Ib(sw1-sw0,BY,z0-run,(sw0+sw1)/2,0,(z0-run)/2,0x5a3a22);Ib(sw1-sw0-.9,.02,z0-run,(sw0+sw1)/2,BY,(z0-run)/2,RED);sol(sw0,sw1,0,z0-run+.02,BY);
+   {const L=Math.hypot(run,BY),an=Math.atan2(BY,run);for(const x of [sw0+.08,sw1-.08]){Ip('b',.08,.08,L,x,BY/2+1.0,z0-run/2,GOLD,0,an,0);Ip('b',.04,.04,L,x,BY/2+.5,z0-run/2,0xb8903a,0,an,0);for(let k=0;k<=8;k++){const zz=z0-.2-k*(run-.4)/8,hh=(z0-zz)/run*BY;Ic(.025,1.0,x,hh,zz,GOLD);}}
+     for(const x of [sw0+.08,sw1-.08]){Ib(.3,1.3,.3,x,0,z0-.1,GOLD);const gl=mesh(new THREE.SphereGeometry(.2,12,9),new THREE.MeshBasicMaterial({color:0xfff0c8}),x,1.5,z0-.1);B.glow.push(gl);}
+     sol(sw1-.1,sw1,0,z0-run,BY+1.05);Ib(.08,.08,z0-run,sw1-.08,BY+1.0,(z0-run)/2,GOLD);sign(['PROJECTION BOOTH ↑'],2.4,.34,sw1+.02,2.6,z0-1.6,Math.PI/2,'#1a1410','#d8b060');}
+   /* the arch through the hall's front wall at the landing */
+   for(const x of [sw0-.05,sw1+.05])Ib(.25,2.8,.7,x,BY,-.25,GOLD);Ib(sw1-sw0+.6,.3,.7,(sw0+sw1)/2,BY+2.7,-.25,GOLD);
+   /* the gallery floor, along the back of the hall from the arch to the booth, its columns and the railing on the open side */
+   Ib(BX1-BX0,.35,-(BZ0-.4),(BX0+BX1)/2,BY-.35,(BZ0-.4)/2,0x5a3a22);sol(BX0,BX1,BZ0-.4,0,BY,BY-.4);for(const z of [-36,-27,-18,-9,-2.5])Ic(.25,BY-.35,BX1-.5,0,z,GOLD);
+   Ib(.08,.08,15,BX1-.06,BY+1.0,-7.5,GOLD);for(let z=-14.5;z<0;z+=1.2)Ic(.025,1.0,BX1-.06,BY,z,GOLD);sol(BX1-.12,BX1,BZ1,0,BY+1.05);
    /* the booth room */
-   const RY=BY,RH=3.6,WL=0x4a3424;Ib(.25,RH,BZ1-BZ0,BX1-.12,RY,(BZ0+BZ1)/2,WL);sol(BX1-.25,BX1,BZ0,BZ1,RY+RH);Ib(BX1-BX0,RH,.25,(BX0+BX1)/2,RY,BZ1-.12,WL);sol(BX0,BX1,BZ1-.25,BZ1,RY+RH);
+   const RY=BY,RH=3.6,WL=0x4a3424;Ib(.25,RH,BZ1-BZ0,BX1-.12,RY,(BZ0+BZ1)/2,WL);sol(BX1-.25,BX1,BZ0,BZ1,RY+RH);Ib(BX1-BX0-2.2,RH,.25,(BX0+2.2+BX1)/2,RY,BZ1-.12,WL);Ib(2.2,RH-2.4,.25,BX0+1.1,RY+2.4,BZ1-.12,WL);sol(BX0+2.2,BX1,BZ1-.25,BZ1,RY+RH);sol(BX0,BX0+2.2,BZ1-.25,BZ1,RY+RH,RY+2.4);sign(['PROJECTION BOOTH'],2.2,.32,BX0+1.1,RY+2.7,BZ1+.02,0,'#1a1410','#d8b060');
    Ib(BX1-BX0-2.2,RH,.25,(BX0+2.2+BX1)/2,RY,BZ0+.12,WL);Ib(2.2,RH-2.4,.25,BX0+1.1,RY+2.4,BZ0+.12,WL);sol(BX0+2.2,BX1,BZ0,BZ0+.25,RY+RH);
    Ib(BX1-BX0,.25,BZ1-BZ0,(BX0+BX1)/2,RY+RH,(BZ0+BZ1)/2,WOOD);sol(BX0,BX1,BZ0,BZ1,RY+RH+.25,RY+RH);
    for(const z of [-36.5,-26.5,-16.5])Ib(.4,.3,8.6,BX1+.05,RY+RH,z+5,GOLD);Ib(.5,.5,BZ1-BZ0+.4,BX1+.1,RY+RH+.2,(BZ0+BZ1)/2,0x5a1a1a);
@@ -11034,7 +11048,7 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
    /* click: the projectors and the stair plaque */
    const ex=FL&&(FL.extra||(FL.extra=[]));if(ex){const mk=(x,y,z,w,h,d,fl)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({visible:false}));o.position.set(x,y,z);o.userData.fl={...fl,obj:o};G.add(o);ex.push(o);};
      mk(BX1-1.3,RY+1.3,-26,1.6,1.6,7.4,{cap:'The WNDR projectors',card:{st:'bronze',top:'IN THE BOOTH',t:'THE TWIN ARC PROJECTORS',b:'Installed 1931 for the orchestra’s newsreels; still running every picture in the hall. Carbon-arc lamps, 6,000-foot reels, and a changeover bell the projectionist swears is in B-flat.'}});
-     mk(sw0+.2,1.2,z0+.1,.5,1.4,.5,{cap:'The grand stair',card:{st:'bronze',top:'THE GRAND STAIR',t:'TO THE BOOTH',b:'Built so the conductor could walk up and thank the projectionist after every concert. He did, every Sunday, for twenty-one years. The projectionist never once came down.'}});}}
+     mk(sw0+.2,1.2,z0-.1,.5,1.4,.5,{cap:'The grand stair',card:{st:'bronze',top:'THE GRAND STAIR',t:'TO THE BOOTH',b:'Built so the conductor could walk up and thank the projectionist after every concert. He did, every Sunday, for twenty-one years. The projectionist never once came down.'}});}}
   /* a few in the audience */
   for(let k=0;k<12;k++){const f=new THREE.Group();buildFigure(f,{});rhqPose(f,true);const r=(k*7)%18;let z=-50+.62*((k*29)%76);if(Math.abs(z+26)<1.5)z-=2.2;f.position.set(31+r*1.15-.05,f.position.y+.02,z);f.rotation.y=-Math.PI/2;G.add(f);}
   /* the people in the lobby: the receptionist, an usher by the Music Hall door, visitors at the windows */
@@ -11084,7 +11098,7 @@ function rhqTick(dt){const B=RHQ.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch
       let ty=0;if(cur&&RHQ.isCall&&/^(g\d|rb)$/.test(cur)&&s.st==='A'&&B.phone){let a=Math.atan2(-(B.phone.x-s.x),-(B.phone.z-s.z))-s.ry;a=Math.atan2(Math.sin(a),Math.cos(a));ty=Math.max(-1.1,Math.min(1.1,a));}else if(cur){const o=B.slots.find(q=>q.cur===cur&&q.st===s.st&&q!==s);if(o){let a=Math.atan2(-(o.x-s.x),-(o.z-s.z))-s.ry;a=Math.atan2(Math.sin(a),Math.cos(a));ty=Math.max(-1.1,Math.min(1.1,a));}}U.head.rotation.y+=(ty-U.head.rotation.y)*.06;U.chest.rotation.x=.02*Math.sin(t*1.3+s.x);}}
   if(B.tape&&view){for(const T of B.tape){const on=T.st==='A'?onA:onB;for(let k=0;k<T.needles.length;k++){const tg=on?.5+.32*Math.abs(Math.sin(t*(7.3+k*1.9)+k))*(.6+.4*Math.sin(t*2.1+k*3))+.12*Math.sin(t*23+k*5):.02+.015*Math.sin(t*3+k);T.lv[k]+=(tg-T.lv[k])*(tg>T.lv[k]?.45:.12);T.needles[k].rotation.z=.78-1.56*Math.max(0,Math.min(1.05,T.lv[k]));}
     for(let k=0;k<T.reels.length;k++)T.reels[k].rotation.z-=dt*(RADIO.on?2.4:.9)*(k?1.35:1);}}
-  {const P2=B.phone,callOn=!!(cur&&RHQ.isCall&&/^(g\d|rb)$/.test(cur));if(callOn)onA=true;if(P2){const bl=callOn&&((t*3)|0)%2===0;P2.lamp.material.color.setHex(callOn?(bl?0xff3a1a:0xa82010):0x3a1208);P2.sg.material=callOn?P2.onM:P2.offM;}}
+  {const P2=B.phone,callOn=!!(cur&&RHQ.isCall&&/^(g\d|rb)$/.test(cur));if(callOn)onA=true;if(P2){const bl=callOn&&((t*3)|0)%2===0;P2.lamp.material.color.setHex(callOn?(bl?0xff3a1a:0xa82010):0x3a1208);P2.hs.position.y=.135+(callOn?.004*Math.sin(t*40):0);P2.sg.material=callOn?P2.onM:P2.offM;}}
   B.oa[0].material=rhqOnAir(onA&&RADIO.on);B.oa[1].material=rhqOnAir(onB&&RADIO.on);
   if(B.beams){const on=!!(movie&&movie.video&&!movie.video.paused);for(const b of B.beams)b.visible=on;for(const p of B.ports)p.material.color.setHex(on?0xfff4d8:0x3a3020);if(on)for(const r of B.reels)r.rotation.y+=dt*1.6;}
   if(B.rec){const U=B.rec.userData;U.head.rotation.y=.25*Math.sin(t*.4);}
@@ -26934,7 +26948,7 @@ function mugRack(K,sd){const x0=-2.45,z0=-.95,wood=0x6a4426;K.box(1.5,.05,.4,x0,
   const idx=MUGS.map((_,i)=>i);let r=((sd*104729)>>>0)%2147483647||7;for(let i=idx.length-1;i>0;i--){r=(r*16807)%2147483647;const j=r%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]];}
   const mugs=HOME.pins||[];let k=0;for(const y of [.59,1.09])for(let q=0;q<4;q++){const j=idx[k++],x=x0-.5+q*.33;const mat=[new THREE.MeshLambertMaterial({map:mugTex(j)}),new THREE.MeshLambertMaterial({color:0x4a2a14}),new THREE.MeshLambertMaterial({color:new THREE.Color(MUGS[j].c)})];
     const m=K.mesh(new THREE.CylinderGeometry(.07,.065,.17,20),mat,x,y+.085,z0-.04);m.rotation.y=Math.PI/2*0+(((q*7+k)%5)-2)*.12;m.userData.pin=1000+j;mugs.push(m);
-    const h=K.mesh(new THREE.TorusGeometry(.045,.012,6,14),new THREE.MeshLambertMaterial({color:new THREE.Color(MUGS[j].c)}),x+.075,y+.085,z0-.04);h.rotation.y=Math.PI/2;}
+    const h=K.mesh(new THREE.TorusGeometry(.045,.013,8,16,Math.PI),new THREE.MeshLambertMaterial({color:new THREE.Color(MUGS[j].c)}),x+.064,y+.085,z0-.04);h.rotation.z=-Math.PI/2;}
   HOME.pins=mugs;}
 /* ---------- a little bookcase by the front window in some shops. Pull a book and it slides out and you see the cover.
    It is almost always POTUS BIGFOOT. ---------- */
