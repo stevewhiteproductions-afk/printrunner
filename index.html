@@ -26553,18 +26553,12 @@ function prfHQ(){const F=prqSite();if(!F||PRF.full)return;const [lx,lz]=ffL(F,P.
    gravel in a coffee can, where a fella can find some good trash. Walk off and it takes it personally. ---------- */
 const RAC={list:[],t:0,quiet:0,lt:0,mats:null,voice:null};
 const RAC_L={
-  hi:["Hey buddy.","Psst. Hey. Buddy.","Hey pal. Come here a sec.","Ayy. It's you. Hey buddy.","Hey. Hey. Over here. Buddy.","Buddy! Just the guy.","Evenin', chief.","Hey there, big fella."],
-  lead:["Got any trash? Half-eaten sandwich? Anything?","Got any trash? An ice cream cone? Even just the cone?","Got any trash on ya? Old fries? Crusts? I ain't proud.","Got any trash? Half a hot dog? The end bit's fine.","Got any trash? Apple core? Candy wrapper with a little candy left?",
-    "Got any trash? Popcorn from the bottom of the bag? The burnt ones?","Got any trash? Melted ice cream? I'll lick it off the paper.","Got any trash? Chicken bone? Pizza crust? Gum? Okay, not gum."],
-  ask:["You know where I can find some good trash?","Where's the good trash around here? The real stuff.","You look like a guy who knows where the dumpsters are.","Maybe a dumpster? Back of a Bun Voyage? I ain't picky. I'm a little picky.",
-    "I hear the drive-in throws out popcorn after the late show. Whole tubs. That true?","Ever been round the back of a Bun Voyage at closing? Mustard everywhere. Beautiful.","Frank Farms. They got trimmings? Hot dog ends? Asking for me.",
-    "The cat town folks got fish heads, but they guard 'em. Cats, man.","You got anything in them film cans? No? Just film? Huh.","That buggy of yours got crumbs? I can smell crumbs from here.","The Take-Up Reel. Back door. What time they put the bins out?",
-    "Moonbase got a dumpster? Space trash. Never had space trash.","You seen a dumpster with the lid open? Asking for a friend. The friend is me."],
-  more:["So. Trash. You gonna help or what?","I'm just sayin', a guy's gotta eat.","Don't look at me like that. I wash my food first. Mostly.","Robot town's no good. Everything gets recycled. Recycled! Where's the joy?",
-    "I had half a chili dog once. Best day of my life. Well. Second best. The first was the other half.","You ever been in a dumpster? It's like a library. But for food.","I could show you a good bin. For a small fee. The fee is your sandwich."],
-  bye:["Wait... where ya going?","Hey! Buddy! We was talkin'!","Fine. Fine. I'll find it myself. ...Where is it though?","Wait up! I got a bottle cap I could trade ya!","Rude. Very rude. ...Come back if ya find a dumpster.",
-    "Where ya going? Is it a dumpster? Is it?","Oh sure. Leave. Everybody leaves. ...Bring snacks next time.","Hey! You didn't say where the trash is!"],
-  off:["Alright. I'm gonna go check the Bun Voyage.","Eh. I'll ask the possum. Possum knows things.","Okay. I'm off. Big night. Lotta bins.","Good talk. Real good talk. Nothin' learned, but good talk."]};
+  hi:["Hey buddy.","Hey buddy.","Hey. Buddy."],
+  lead:["Got any trash?","Got any trash?","Got any trash? Anything?"],
+  ask:["Anything?","Hot dog?","Soda?","Hot dog? Anything?"],
+  more:["Anything?","Hot dog?","Soda?","Trash?"],
+  bye:["Hey buddy...","Trash?","Anything?"],
+  off:["...Trash.","Hot dog.","Okay. Buddy."]};
 function racMats(){if(RAC.mats)return RAC.mats;const L=c=>new THREE.MeshLambertMaterial({color:c});return RAC.mats={fur:L(0x7a7670),dk:L(0x2a2826),lt:L(0xd8d4cc),nose:L(0x111111),eye:new THREE.MeshBasicMaterial({color:0x111111}),hl:new THREE.MeshBasicMaterial({color:0xffffff})};}
 /* a raccoon: front is -z like everyone else; the body hinges at the hips so it can stand up */
 function racMesh(){const M=racMats(),G=new THREE.Group(),m=(geo,mat,x,y,z,p=G)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);p.add(o);return o;};
@@ -26775,7 +26769,7 @@ function dumpTick(){const now=performance.now(),dt=Math.min(.1,(now-(DUMP.lt||no
       if(r.t<.7){const u=r.t/.7;m.position.set(D.x+Math.sin(r.a)*u*1.6,D.y+1.35+Math.sin(u*Math.PI)*.6-u*1.35,D.z+Math.cos(r.a)*u*1.6);m.rotation.set(-.4*(1-u),r.a+Math.PI,0);}
       else{const w=(r.t-.7)*1.5,x=D.x+Math.sin(r.a)*(1.6+w),z=D.z+Math.cos(r.a)*(1.6+w);if(!r.gy||((r.gn=(r.gn||0)+1)%8===0)){try{r.gy=groundAt(x,z,(r.gy||D.y)+2);}catch(e){r.gy=D.y;}}
         m.position.set(x,r.gy+Math.abs(Math.sin(r.t*9+r.ph))*.03,z);m.rotation.set(0,r.a+Math.PI,Math.sin(r.t*9+r.ph)*.08);
-        if(Math.hypot(x-P.x,z-P.z)<2.2&&mode==='walk'&&now-DUMP.said>15000){DUMP.said=now;const tx=R0(["Busy. Very busy.","Can't talk. Got a sandwich.","Outta the way, pal. Comin' through.","Not now. I'm workin'.","Finders keepers."]);try{rideSay('RACCOON · '+tx);}catch(e){}
+        if(Math.hypot(x-P.x,z-P.z)<2.2&&mode==='walk'&&now-DUMP.said>15000){DUMP.said=now;const tx=R0(["Hey buddy.","Trash.","Hot dog?","Soda?","Mine."]);try{rideSay('RACCOON · '+tx);}catch(e){}
           try{const u=new SpeechSynthesisUtterance(tx);u.lang='en-US';u.rate=1.12;u.pitch=r.pitch;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
         if(w>r.len){scene.remove(m);D.rs.splice(i,1);}}}}}
 
@@ -26959,7 +26953,7 @@ function pinUI(){if(PINC.el)return PINC.el;const d=document.createElement('div')
 function pinOpen(i,obj){if(i===3000)return flOpen(obj.userData.fl);if(i>=2000)return bookOpen(i-2000,obj);const mug=i>=1000,j=mug?i-1000:i,d=pinUI(),cv=d.querySelector('#pinCv'),g=cv.getContext('2d');if(g&&g.arc){g.clearRect(0,0,560,560);if(mug)mugDraw(g,560,j);else pinDraw(g,560,j);}d.querySelector('#pinCap').textContent=mug?'Souvenir mug · '+(MUGS[j].n||MUGS[j].t.replace(/\n/g,' ')):'No. '+(j+1)+' of '+PINS.length+' · '+(PINS[j].n||PINS[j].r)+(PINS[j].r.endsWith(' THE')||PINS[j].r.endsWith('CLIMBED')?' '+PINS[j].b:'');d.style.display='flex';PINC.on=i;
   const w=d.querySelector('#pinWrap');w.style.transform='scale(.15) rotate(-40deg)';requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transform='scale(1) rotate(-4deg)';}));try{const A=audio();if(A){const o=A.createOscillator(),gn=A.createGain();o.frequency.value=1800;gn.gain.setValueAtTime(.06,A.currentTime);gn.gain.exponentialRampToValueAtTime(.001,A.currentTime+.12);o.connect(gn);gn.connect(A.destination);o.start();o.stop(A.currentTime+.13);}}catch(e){}}
 function pinClose(){const d=PINC.el;if(!d||PINC.on===null)return;const w=d.querySelector('#pinWrap');w.style.transform='scale(.15) rotate(30deg)';if(PINC.bk){PINC.bk.userData.out=false;}PINC.on=null;setTimeout(()=>{if(PINC.on===null)d.style.display='none';},260);}
-function pinPick(){let L=null;if(PKT.on==='shop')L=HOME.pins;else if(!PKT.on&&mode==='walk'&&typeof FL!=='undefined')L=FL.live;if(!L||!L.length){PINC.hitObj=null;return -1;}const rc=PINC.rc||(PINC.rc=new THREE.Raycaster());rc.setFromCamera({x:0,y:0},camera);rc.far=3.4;const h=rc.intersectObjects(L,true)[0];if(!h){PINC.hitObj=null;return -1;}
+function pinPick(){let L=null;if(PKT.on==='shop')L=HOME.pins;else if(!PKT.on&&mode==='walk'&&typeof FL!=='undefined')L=FL.live;if(!L||!L.length){PINC.hitObj=null;return -1;}const rc=PINC.rc||(PINC.rc=new THREE.Raycaster());rc.setFromCamera({x:0,y:0},camera);rc.far=3.4;try{if(HDM.G&&!PKT.on&&Math.hypot(P.x-HDM.site.x,P.z-HDM.site.z)<9)rc.far=12;}catch(e){}const h=rc.intersectObjects(L,true)[0];if(!h){PINC.hitObj=null;return -1;}
   const f=flFind(h.object);if(f){PINC.hitObj=f;return 3000;}PINC.hitObj=h.object;return h.object.userData.pin!==undefined?h.object.userData.pin:-1;}
 addEventListener('mousedown',e=>{if(e.button!==0)return;if(PINC.on!==null){e.stopImmediatePropagation();e.preventDefault();pinClose();return;}if((PKT.on&&PKT.on!=='shop')||HOME.slotView)return;const i=pinPick();if(i>=0){e.stopImmediatePropagation();e.preventDefault();pinOpen(i,PINC.hitObj);}},true);
 addEventListener('keydown',e=>{if(PINC.on!==null&&(e.code==='Escape'||e.code==='KeyE')){e.preventDefault();e.stopImmediatePropagation();pinClose();}},true);
@@ -27598,7 +27592,7 @@ function hdmBuild(s){const G=new THREE.Group();const gy=(x,z)=>{try{return groun
   const dog=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1.05,14),BZ);dog.rotation.z=Math.PI/2;dog.position.y=.3;top.add(dog);for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.12,12,9),BZ);e.position.set(sx*.525,.3,0);top.add(e);}
   for(let k=0;k<5;k++){const m=new THREE.Mesh(new THREE.TorusGeometry(.06,.012,5,10,Math.PI),BZD);m.position.set(-.36+k*.18,.41,0);m.rotation.y=Math.PI/2;top.add(m);}
   for(const sx of [-.09,.09]){flBox(top,.07,.09,.16,.62+sx*.0,0,.12+sx,BZD);}
-  flBox(G,.08,.5,.08,0,1.48+.32,-.25,BZD);const fl2=new THREE.Mesh(new THREE.PlaneGeometry(.22,.14),prqSign(['1972'],120,76,'#5a3e1e','#f0d090',{edge:0}));fl2.position.set(0,2.0,-.25);G.add(fl2);
+  const yr=new THREE.Mesh(new THREE.PlaneGeometry(.56,.2),prqSign(['1 9 7 2'],280,100,'#6a6a70','#f0d090',{edge:0}));yr.position.set(0,.225,.527);G.add(yr);
   /* a bench facing it, a wreath on an easel, wildflowers */
   {const b=new THREE.Group();b.position.set(0,0,2.6);b.rotation.y=Math.PI;G.add(b);b.position.y=gy(s.x+Math.sin(s.ry)*2.6,s.z+Math.cos(s.ry)*2.6)-y0;flBox(b,1.5,.06,.4,0,.42,0,0x6a4426);flBox(b,1.5,.35,.05,0,.5,-.19,0x6a4426);for(const sx of [-.65,.65]){flBox(b,.06,.42,.4,sx,0,0,0x3a3a3a);}}
   {const w=new THREE.Group();w.position.set(-1.25,0,.9);w.rotation.y=.4;G.add(w);for(const sx of [-.2,.2])flBox(w,.03,1.1,.03,sx,0,0,0x6a4426);const ring=new THREE.Mesh(new THREE.TorusGeometry(.32,.08,6,16),flM(0x2a5a2a));ring.position.y=1.0;w.add(ring);const rb=flBox(w,.08,.25,.02,0,.62,.06,0xc8302a);for(let k=0;k<6;k++){const f=flSph(w,.05,Math.cos(k)*.32,1.0+Math.sin(k)*.32,.06,k%2?0xf2c21b:0xc8302a);}}
