@@ -3231,6 +3231,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
      {const [x,z]=T(0,0);cols.t.push(x,z,plinth?1.9*s:.5*s,g,0);}};
    // the ROBO-CLINIC: a corrugated quonset hut beside the cinema where robots mend robots. An aisle down the middle to walk; operating tables one side
    // (a robot laid out, a surgeon welding, sparks), assembly stands the other (hoisted on a hook, a head or an arm taken off, the socket welded, the part put back)
+   const robSheep=(bx,bz,g)=>{const X=bx+16,Z=bz+16,HG=new THREE.Group();HG.position.set(X-X0,g,Z-Z0);group.add(HG);try{eweExt(HG,X,Z,g,blds,group);}catch(e){console.warn('dreamland',e);}};
    const robRepair=(bx,bz,g)=>{const X=bx+16,Z=bz+16,HG=new THREE.Group();HG.position.set(X-X0,g,Z-Z0);group.add(HG);const L=26,R=6.6;
      const add=(geo,mat,x,y,z,par=HG)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.frustumCulled=false;par.add(m);return m;},M=c=>new THREE.MeshLambertMaterial({color:c});
      const box=(w,h,d,mat,x,y,z,par=HG)=>{const m=add(unitBox,typeof mat==='number'?M(mat):mat,x,y,z,par);m.scale.set(w,h,d);return m;};
@@ -3280,6 +3281,8 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
      if(!rt.sb){let bd=1e9;rt.sb=[1e9,1e9];for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++){const i=Math.floor(rt.x/32)+a,j=Math.floor(rt.z/32)+b;if(a*a+b*b>=bd||(i===rt.cb[0]&&j===rt.cb[1])||!blockU(i,j)||!robotTown(i*32+16,j*32+16))continue;sample(i*32+16,j*32+16);if(S_t<.45||S_c>.2||S_i>.2)continue;bd=a*a+b*b;rt.sb=[i,j];}}
      if(!rt.hb){let bd=1e9;rt.hb=[1e9,1e9];for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const i=rt.cb[0]+a,j=rt.cb[1]+b;if(a*a+b*b>=bd||(a===0&&b===0)||(i===rt.sb[0]&&j===rt.sb[1])||!blockU(i,j)||!robotTown(i*32+16,j*32+16))continue;sample(i*32+16,j*32+16);if(S_t<.45||S_c>.2||S_i>.2)continue;bd=a*a+b*b;rt.hb=[i,j];}}
      if(rt.hb[0]*32===bx&&rt.hb[1]*32===bz){robRepair(bx,bz,g);return;}
+     if(!rt.eb){let bd=1e9,mb=[1e9,1e9];try{mb=robMallBlocks(rt);}catch(e){}rt.eb=[1e9,1e9];for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){const i=rt.cb[0]+a,j=rt.cb[1]+b;if(a*a+b*b>=bd||(a===0&&b===0)||(i===rt.sb[0]&&j===rt.sb[1])||(i===rt.hb[0]&&j===rt.hb[1])||(i===mb[0]&&j===mb[1])||!blockU(i,j)||!robotTown(i*32+16,j*32+16))continue;sample(i*32+16,j*32+16);if(S_t<.45||S_c>.2||S_i>.2)continue;bd=a*a+b*b;rt.eb=[i,j];}}
+     if(rt.eb[0]*32===bx&&rt.eb[1]*32===bz){robSheep(bx,bz,g);return;}/* and its club: DREAMLAND */
      try{const mb=robMallBlocks(rt);if(mb[0]*32===bx&&mb[1]*32===bz)r=.4;}catch(e){}/* every robot town has its strip mall: Radio Hut and Bearingmart *//* the block beside the cinema: the Robo-Clinic */
      if(rt.sb[0]*32===bx&&rt.sb[1]*32===bz){/* the next block in from the cinema is the town's big square: a white robot sat in the dust, head in its hand */
        B(0,g-.12,0,22,.2,22,[.56,.58,.6]);B(0,g-.02,0,15,.32,15,[.8,.7,.52],IC);B(0,g+.3,0,15.4,.08,15.4,[.42,.44,.47],IC);
@@ -8054,6 +8057,205 @@ function rbxSiteOf(rt){if(RBX.seed!==SEED){RBX.clear();RBXN.clear();RBX.seed=SEE
 function rbxNear(x,z){if(!RBXN)return [];const ci=Math.floor(x/128),cj=Math.floor(z/128),k=ci*65536+cj;let L=RBXN.get(k);if(L)return L;const nest=RBX.busy>0||RBA.busy>0;RBXN.set(k,[]);L=[];
   try{for(const rt of robotTownList(ci*128+64,cj*128+64,1300)){const s2=rbxSiteOf(rt);if(s2&&Math.abs(s2.x-ci*128-64)<170&&Math.abs(s2.z-cj*128-64)<170)L.push(s2);}}catch(e){}
   if(RBXN.size>20000)RBXN.clear();if(nest)RBXN.delete(k);else RBXN.set(k,L);return L;}
+/* ---- DREAMLAND (Dec 15): every robot town has a club. Outside it is a dark box with DREAMLAND in neon and a Tesla coil on the roof;
+   inside (a pocket, so it can be far bigger than its block) there is a lobby with a long bar, then the hall.
+   The bar serves craft oils, bottle and can, under neon signs for the brands; the bartender is one robot with eight arms, twenty
+   feet tip to tip. Beside the bar they sell small stuffed electric sheep. In the hall a few hundred robots stand watching the
+   Electric Sheep Revue: seven electric sheep on their hind legs in a chorus line, wool studded with coloured bulbs that chase in
+   time, a power cord for a tail and a lightning bolt on the chest. The set is a row of steel pylons and sagging power lines against
+   a sunset, with a huge Tesla coil each side throwing sparks. Techno, four on the floor, 128 to the minute, and four dance numbers
+   that come round again: the kick line, the sway and spin, the wave, and the finale. ---- */
+const EWE={list:new Map(),out:null,next:0,nz:null,PAL:[0xff3b6b,0xffd23a,0x35e0ff,0x7dff5a,0xff8a2a,0xc06bff]};
+function eweGeo(){if(eweGeo.g)return eweGeo.g;const WOOL=0xf2f1ea,DK=0x2a2e36,CH=0x9aa3ad;
+  const b=prqMerger();/* the body, standing upright, facing +z */
+  b.put('s',1,1.15,.86,0,1.3,0,WOOL);b.put('s',.7,.6,.6,0,1.78,.05,WOOL);for(const sx of [-1,1]){b.put('s',.5,.5,.5,sx*.36,1.62,.02,WOOL);b.put('s',.52,.5,.52,sx*.3,.98,-.04,WOOL);b.put('s',.4,.4,.4,sx*.2,1.3,.34,WOOL);}
+  b.put('s',.5,.44,.5,0,.9,-.3,WOOL);b.put('s',.36,.3,.34,0,2.42,.06,WOOL);
+  b.put('s',.44,.52,.48,0,2.12,.16,DK);b.put('b',.26,.2,.24,0,2,.42,DK);b.put('b',.2,.03,.04,0,1.95,.545,CH);for(const sx of [-1,1]){b.put('b',.3,.08,.16,sx*.34,2.2,.12,DK,0,0,sx*-.35);}
+  b.put('c',.03,.42,.03,.1,2.72,.05,CH,0,0,-.2);b.put('c',.03,.42,.03,-.1,2.72,.05,CH,0,0,.2);
+  for(const sx of [-1,1]){b.put('c',.13,.74,.13,sx*.78,1.56,.04,DK,0,0,sx*-1.25);b.put('b',.16,.14,.16,sx*1.14,1.68,.04,0xf2c21b);}
+  /* the bolt on the chest, the battery on the back, the cord and plug for a tail */
+  b.put('b',.07,.3,.03,.05,1.5,.47,0xffd23a,0,0,.5);b.put('b',.07,.3,.03,-.04,1.3,.47,0xffd23a,0,0,.5);b.put('b',.16,.05,.03,0,1.4,.47,0xffd23a);
+  b.put('b',.4,.5,.16,0,1.4,-.5,0x1f6f3a);b.put('b',.1,.06,.06,-.1,1.68,-.5,CH);b.put('b',.1,.06,.06,.1,1.68,-.5,0xb5462f);
+  b.put('c',.05,.6,.05,0,.82,-.72,0x14161a,0,1.05);b.put('b',.14,.1,.18,0,.66,-1.02,0x14161a);for(const sx of [-1,1])b.put('b',.02,.02,.12,sx*.04,.66,-1.16,CH);
+  const leg=prqMerger();leg.put('c',.17,.78,.17,0,-.39,0,DK);leg.put('b',.2,.12,.26,0,-.78,.03,0xf2c21b);
+  /* the bulbs, in three sets that take the colours in turn; the eyes and the antenna tips ride with them */
+  const sets=[prqMerger(),prqMerger(),prqMerger()];let k=0;
+  for(const [x,y,z] of [[0,1.85,.34],[.3,1.7,.3],[-.3,1.7,.3],[.5,1.4,.22],[-.5,1.4,.22],[.24,1.12,.42],[-.24,1.12,.42],[0,.92,.42],[.46,1,.2],[-.46,1,.2],[.52,1.36,-.2],[-.52,1.36,-.2],[.3,1.86,-.2],[-.3,1.86,-.2],[0,2.56,.16],[.26,.78,-.2],[-.26,.78,-.2],[0,1.62,.44]])sets[k++%3].put('s',.1,.1,.1,x,y,z,0xffffff);
+  sets[0].put('s',.07,.07,.05,.13,2.16,.39,0xffffff);sets[0].put('s',.07,.07,.05,-.13,2.16,.39,0xffffff);sets[1].put('s',.07,.07,.07,.142,2.93,.05,0xffffff);sets[2].put('s',.07,.07,.07,-.142,2.93,.05,0xffffff);
+  return eweGeo.g={body:b.mesh().geometry,leg:leg.mesh().geometry,sets:sets.map(s=>s.mesh().geometry)};}
+function eweCoil(G,x,y0,z,sx,sc=1){const Cg=prqMerger(),YL=0xf2c21b,add=(geo,mat,px,py,pz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);G.add(m);return m;},S=sc;
+  Cg.box(1.7*S,.5*S,1.7*S,x,y0,z,0x23262a);Cg.box(1.8*S,.08*S,1.8*S,x,y0+.5*S,z,YL);for(let k=0;k<5;k++)Cg.cyl((.78-k*.04)*S,.07*S,x,y0+(.62+k*.12)*S,z,0xb87333);
+  Cg.cyl(.3*S,3.2*S,x,y0+.58*S,z,0xb87333);for(let k=0;k<16;k++)Cg.cyl(.315*S,.05*S,x,y0+(.74+k*.19)*S,z,0x8a4f1f);Cg.cyl(.12*S,.3*S,x,y0+3.78*S,z,0x9aa3ad);G.add(Cg.mesh());const yt=y0+4.24*S;
+  const tor=add(new THREE.TorusGeometry(.82*S,.3*S,10,22),new THREE.MeshLambertMaterial({color:0xc8d0d8,emissive:0x35506a,emissiveIntensity:.6}),x,yt,z);tor.rotation.x=Math.PI/2;
+  const glow=add(new THREE.SphereGeometry(1.25*S,12,8),new THREE.MeshBasicMaterial({color:0x8fd8ff,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}),x,yt,z);
+  const NB=4,NS=8,pos=new Float32Array(NB*NS*6),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xd6f2ff,transparent:true,opacity:.95,fog:false}));ln.frustumCulled=false;G.add(ln);
+  const ln2=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x7fb8ff,transparent:true,opacity:.5,fog:false}));ln2.frustumCulled=false;ln2.position.set(.03,.03,0);G.add(ln2);
+  return {x,y:yt,z,sx,pos,lg,glow,tor,NB,NS,t:0,S};}
+function eweNeon(lines,col,w=256,h=128,font='italic 700'){const k=lines.join('|')+col+w;EWE.neon=EWE.neon||new Map();let m=EWE.neon.get(k);if(m)return m;const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const q=c.getContext('2d');
+  if(q&&q.fillRect){q.scale(2,2);q.textAlign='center';q.textBaseline='middle';q.lineJoin='round';const n=lines.length;let sz=Math.min(h*.72/n,64);q.font=font+' '+sz+'px Limelight, "Barlow Condensed", Georgia, serif';let mw=0;for(const l of lines)mw=Math.max(mw,q.measureText(l).width);if(mw>w*.84){sz*=w*.84/mw;q.font=font+' '+sz+'px Limelight, "Barlow Condensed", Georgia, serif';}
+    for(let pass=0;pass<3;pass++){q.shadowColor=col;q.shadowBlur=[22,10,0][pass];q.strokeStyle=pass<2?col:'#ffffff';q.lineWidth=[5,3.2,1.1][pass];lines.forEach((l,i)=>q.strokeText(l,w/2,h/2+(i-(n-1)/2)*sz*1.08));
+      if(pass===0){q.lineWidth=3;const r=14;q.beginPath();q.moveTo(8+r,8);q.arcTo(w-8,8,w-8,h-8,r);q.arcTo(w-8,h-8,8,h-8,r);q.arcTo(8,h-8,8,8,r);q.arcTo(8,8,w-8,8,r);q.closePath();q.stroke();}}}
+  m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false});EWE.neon.set(k,m);return m;}
+/* the stage and everything on it, built into a group of its own: local z -9.8 (back wall) to -3.4 (the footlights) */
+function eweStage(HG){const Mg=prqMerger(),YL=0xf2c21b,PIT=0x1a1c22,add=(geo,mat,x,y,z,par=HG)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);par.add(m);return m;};
+  Mg.box(19.8,1,6.4,0,0,-6.6,0x2a2622);Mg.box(19.8,.06,6.4,0,1,-6.6,0x14161a);Mg.box(19.8,.3,.16,0,1,-3.44,YL);
+  for(const sx of [-1,1]){Mg.box(.5,7.4,.6,sx*9.9,0,-3.5,PIT);Mg.box(.54,.14,.64,sx*9.9,3,-3.5,YL);Mg.box(.54,.14,.64,sx*9.9,5.4,-3.5,YL);}Mg.box(20.3,1.2,.5,0,7.1,-3.5,PIT);Mg.box(20.3,.12,.54,0,7.06,-3.5,YL);Mg.box(20.2,8.4,.2,0,0,-9.9,0x0c0c12);HG.add(Mg.mesh());
+  /* the backdrop: a sunset and hills; it glows of its own accord so the pylons stand black against it */
+  {const c=document.createElement('canvas');c.width=512;c.height=192;const q=c.getContext('2d');if(q&&q.fillRect){const gr=q.createLinearGradient(0,0,0,192);gr.addColorStop(0,'#1a1440');gr.addColorStop(.45,'#7a2a6a');gr.addColorStop(.78,'#ff7a3a');gr.addColorStop(1,'#ffd27a');q.fillStyle=gr;q.fillRect(0,0,512,192);
+     q.fillStyle='#ffe9a8';q.beginPath();q.arc(256,178,34,0,6.3);q.fill();q.fillStyle='#2a1838';q.beginPath();q.moveTo(0,192);for(let x=0;x<=512;x+=16)q.lineTo(x,168-Math.sin(x*.018)*12-Math.sin(x*.05+1)*6);q.lineTo(512,192);q.fill();
+     q.fillStyle='rgba(255,255,255,.8)';for(let k=0;k<40;k++)q.fillRect((k*97)%512,(k*53)%70,1.5,1.5);}
+   add(new THREE.PlaneGeometry(19.6,6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),fog:false}),0,4.06,-9.75);}
+  /* pylons and power lines, flat like scenery, black */
+  {const Sg=prqMerger(),K=0x0c0d10,zz=-9.2,seg=(x1,y1,x2,y2,t=.07)=>{const dx=x2-x1,dy=y2-y1;Sg.put('b',t,Math.hypot(dx,dy),t,(x1+x2)/2,(y1+y2)/2,zz,K,0,0,Math.atan2(-dx,dy));};
+   const TX=[-6.2,0,6.2],arms=[[3.5,1.5],[4.3,1.15],[5.05,.8]];
+   for(const tx of TX){const B=1,T=.22,H=5.5,y0=1.06,w=y=>B+(T-B)*(y/H);seg(tx-B,y0,tx-T,y0+H,.09);seg(tx+B,y0,tx+T,y0+H,.09);
+     for(let k=0;k<6;k++){const ya=k*H/6,yb=(k+1)*H/6;seg(tx-w(ya),y0+ya,tx+w(yb),y0+yb,.05);seg(tx+w(ya),y0+ya,tx-w(yb),y0+yb,.05);seg(tx-w(yb),y0+yb,tx+w(yb),y0+yb,.05);}
+     for(const [ay,aw] of arms){seg(tx-aw,y0+ay,tx+aw,y0+ay,.08);seg(tx-aw,y0+ay,tx-w(ay+.5),y0+ay+.5,.05);seg(tx+aw,y0+ay,tx+w(ay+.5),y0+ay+.5,.05);for(const sx of [-1,1])seg(tx+sx*aw,y0+ay,tx+sx*aw,y0+ay-.28,.06);}}
+   const span=(xa,xb,y,sag)=>{const N=8;for(let k=0;k<N;k++){const u0=k/N,u1=(k+1)/N,f=u=>y-sag*4*u*(1-u);seg(xa+(xb-xa)*u0,f(u0),xa+(xb-xa)*u1,f(u1),.03);}};
+   for(const [ay,aw] of arms)for(const sx of [-1,1]){const y=1.06+ay-.28;span(TX[0]+sx*aw,TX[1]+sx*aw,y,.5);span(TX[1]+sx*aw,TX[2]+sx*aw,y,.5);span(-9.6,TX[0]+sx*aw,y+(sx<0?.1:.25),.3);span(TX[2]+sx*aw,9.6,y+(sx>0?.1:.25),.3);}
+   const m=Sg.mesh();m.material=new THREE.MeshBasicMaterial({color:K,fog:false});HG.add(m);}
+  const coils=[-1,1].map(sx=>eweCoil(HG,sx*8.3,1.06,-5.2,sx));
+  /* the chorus line */
+  const G0=eweGeo(),wool=new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x4a4a56,emissiveIntensity:.7}),bm=[0,1,2,3,4,5].map(k=>new THREE.MeshBasicMaterial({color:EWE.PAL[k],fog:false})),sheep=[];
+  for(let i=0;i<7;i++){const S=new THREE.Group();S.position.set((i-3)*1.75,1.06,-6.3);HG.add(S);const body=new THREE.Group();S.add(body);add(G0.body,wool,0,0,0,body);
+    for(let k=0;k<3;k++)add(G0.sets[k],bm[(i%2)*3+k],0,0,0,body);const legs=[-1,1].map(sx=>add(G0.leg,wool,sx*.24,.8,0,S));sheep.push({S,body,legs,i});}
+  const fl=prqMerger(),fsets=[prqMerger(),prqMerger(),prqMerger()];for(let k=0;k<33;k++){fl.box(.2,.14,.2,-9.2+k*.575,1.06,-3.62,0x14161a);fsets[k%3].put('s',.16,.12,.16,-9.2+k*.575,1.24,-3.62,0xffffff);}
+  for(let k=0;k<39;k++)fsets[k%3].put('s',.14,.14,.14,-9.5+k*.5,7.02,-3.2,0xffffff);
+  HG.add(fl.mesh());fsets.forEach((s,k)=>{const m=s.mesh();m.material=bm[k];HG.add(m);});
+  {const s2=add(new THREE.PlaneGeometry(9,.8),eweNeon(['THE LIVE WIRES · COUNT THEM · 7'],'#ffd23a',512,48,'700'),0,7.72,-3.2);s2.renderOrder=2;}
+  const w=add(new THREE.PlaneGeometry(14,4.4),new THREE.MeshBasicMaterial({color:0x6a4aa8,transparent:true,opacity:.28,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}),0,1.075,-6.3);w.rotation.x=-Math.PI/2;w.renderOrder=1;
+  return {sheep,coils,bm,wash:w};}
+/* the club from the street */
+function eweExt(HG,X,Z,g,blds,group){const Mg=prqMerger(),YL=0xf2c21b,WALL=0x23202e,add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);HG.add(m);return m;};
+  Mg.box(24,.2,24,0,-.12,0,0x6f747a);Mg.box(21,8,16,0,0,-2,WALL);for(const y of [2.6,5.2,7.86])Mg.box(21.1,.14,16.1,0,y,-2,0x3a3550);
+  Mg.box(13,1.7,.7,0,8,5.7,WALL);Mg.box(7,1.3,.7,0,9.7,5.7,WALL);Mg.box(13.2,.14,.8,0,9.66,5.7,YL);Mg.box(7.2,.14,.8,0,10.96,5.7,YL);for(const sx of [-1,1])for(let k=0;k<4;k++)Mg.box(.5,8-k*.01,.2,sx*(7.4+k*.8),0,6.02,k%2?0x3a3550:0x2d2940);
+  Mg.box(3,3.1,.12,0,0,6.04,0x050508);for(const sx of [-1,1])Mg.box(.2,3.2,.26,sx*1.6,0,6.06,YL);Mg.box(3.4,.2,.26,0,3.1,6.06,YL);
+  Mg.box(9,.55,2.8,0,3.5,7.4,0x14121c);Mg.box(9.1,.1,2.9,0,3.44,7.4,YL);Mg.box(9.1,.1,2.9,0,4.03,7.4,YL);
+  for(const sx of [-1,1]){Mg.box(2.2,2.8,.12,sx*5,.9,6.05,0x0c0c12);Mg.box(2.4,.12,.16,sx*5,.82,6.06,YL);Mg.box(2.4,.12,.16,sx*5,3.68,6.06,YL);}
+  blds.push({x0:X-10.5,x1:X+10.5,z0:Z-10,z1:Z+6,top:g+8});HG.add(Mg.mesh());
+  const bm=[0,1,2].map(k=>new THREE.MeshBasicMaterial({color:EWE.PAL[k],fog:false})),fs=[prqMerger(),prqMerger(),prqMerger()];
+  for(let k=0;k<19;k++){fs[k%3].put('s',.16,.16,.16,-4.5+k*.5,3.42,8.82,0xffffff);if(k<6){fs[k%3].put('s',.16,.16,.16,-4.52,3.42,6.2+k*.5,0xffffff);fs[(k+1)%3].put('s',.16,.16,.16,4.52,3.42,6.2+k*.5,0xffffff);}}
+  for(let k=0;k<27;k++)fs[k%3].put('s',.14,.14,.14,-6.5+k*.5,8.02,6.12,0xffffff);fs.forEach((s,k)=>{const m=s.mesh();m.material=bm[k];HG.add(m);});
+  add(new THREE.PlaneGeometry(12.4,2.5),eweNeon(['DREAMLAND'],'#ff4fd8',512,104),0,6.35,6.08).renderOrder=2;
+  add(new THREE.PlaneGeometry(8.7,.5),robSignMat('ELECTRIC SHEEP REVUE · NIGHTLY · CRAFT OILS',1024,64,'#141026','#7df9ff'),0,3.76,8.82).renderOrder=2;
+  add(new THREE.PlaneGeometry(2,2.6),eweNeon(['TONIGHT','THE LIVE','WIRES'],'#35e0ff',192,250,'700'),-5,2.3,6.13).renderOrder=2;add(new THREE.PlaneGeometry(2,2.6),eweNeon(['7 ELECTRIC','SHEEP','7'],'#ffd23a',192,250,'700'),5,2.3,6.13).renderOrder=2;
+  const coil=eweCoil(HG,0,8,-2,0,.8);EWE.list.set(X+','+Z,{grp:group,HG,x:X,z:Z,g,bm,coils:[coil],said:false});}
+/* the way in: the door under the canopy */
+function eweDoors(){if(!EWE.list.size||PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool)return false;
+  for(const S of EWE.list.values()){if(!S.grp.parent)continue;if(Math.abs(P.x-S.x)<1.35&&P.z>S.z+6&&P.z<S.z+7.05&&Math.abs(P.y-S.g)<2){pktEnter('dream',{x:S.x,z:S.z,ry:0,g:S.g},[S.x,S.z+9.6,S.g+.15]);return true;}}return false;}
+/* the inside: lobby (z 14.4 to 26) with the bar and the sheep stand, then the hall (z -17 to 14) */
+function dreamBuild(K){const {G,box,cyl,put}=K,YL=0xf2c21b,PUR=0x1c1828,DK=0x0c0c12,BRASS=0xb8923a,CH=0x9aa3ad;
+  const labs=[],lab=(x,z,t,r=2)=>labs.push({x,z,t,r});
+  K.floor(-14.4,14.4,-17,14.4,0,0x17151e);K.floor(-12.4,12.4,14.4,26.4,0,0x2a1c34);for(let x=-11;x<12;x+=2)for(let z=15;z<26;z+=2)if(((x+11)/2+(z-15)/2)%2<1)box(1.96,.012,1.96,x,0,z+.5,0x3a2648);
+  K.wall(-14.4,14.4,-17.4,-17,0,9.4,DK);for(const sx of [-1,1])K.wall(sx>0?14:-14.4,sx>0?14.4:-14,-17,14.4,0,9.4,PUR);
+  for(const [x0,x1] of [[-14.4,-6.2],[-3.8,3.8],[6.2,14.4]])K.wall(x0,x1,14,14.4,0,9.4,PUR);for(const sx of [-1,1]){box(2.4,6.4,.4,sx*5,3,14.2,PUR);K.solid(sx*5-1.2,sx*5+1.2,14,14.4,9.4,3);box(2.7,.16,.5,sx*5,3,14.2,YL);for(const dx of [-1.25,1.25])box(.16,3,.5,sx*5+dx,0,14.2,YL);}
+  K.ceil(-14.4,14.4,-17,14.4,9.4,0x08080c);for(const sx of [-1,1])K.wall(sx>0?12:-12.4,sx>0?12.4:-12,14.4,26.4,0,4.6,PUR);
+  for(const [x0,x1] of [[-12.4,-1.5],[1.5,12.4]])K.wall(x0,x1,26,26.4,0,4.6,PUR);box(3,1.6,.4,0,3,26.2,PUR);box(3.3,.16,.5,0,3,26.2,YL);K.ceil(-12.4,12.4,14.4,26.4,4.6,0x120e18);
+  for(const sx of [-1,1]){box(.3,9.4,.3,sx*13.8,0,-4,0x2a2540);box(.3,9.4,.3,sx*13.8,0,6,0x2a2540);for(let z=-14;z<14;z+=4)box(.08,.5,1.6,sx*13.92,2.2,z,0x4a2a6a);}
+  /* the stage */
+  const SG=new THREE.Group();SG.position.set(0,0,-6.6);G.add(SG);const ST=eweStage(SG);K.solid(-9.9,9.9,-16.6,-10,1.06,-1);for(const sx of [-1,1]){K.wall(sx>0?10.15:-14,sx>0?14:-10.15,-10.5,-10.1,0,9.4,DK);}
+  /* the house: a few hundred robots on their feet, a centre aisle, glow bulbs held up here and there */
+  const spots=[];for(let r=0;r<17;r++){const z=-8.2+r*1.14;for(let c=0;c<24;c++){const x=-12.6+c*1.095+(((r*7+c*13)%9)-4)*.035;if(Math.abs(x)<1.35)continue;if(r>14&&Math.abs(Math.abs(x)-5)<1.9)continue;spots.push([x,z+(((r*5+c*11)%7)-3)*.05,.88+((r*31+c*17)%11)*.035,(r*3+c*7)%7]);}}
+  const N=spots.length,crowd=new THREE.InstancedMesh(rbxBotGeo(),new THREE.MeshLambertMaterial({vertexColors:true}),N),cc=new THREE.Color(),PALB=[0xd8dde2,0xf2c21b,0x6fb7e9,0xe0705a,0x9bd08a,0xc9a2ea,0xb8c0c8];crowd.frustumCulled=false;
+  spots.forEach((s,i)=>{crowd.setColorAt(i,cc.setHex(PALB[s[3]]));});G.add(crowd);
+  const hold=spots.map((s,i)=>i).filter(i=>i%6===2),glow=new THREE.InstancedMesh(new THREE.SphereGeometry(.08,6,5),new THREE.MeshBasicMaterial({fog:false}),hold.length);glow.frustumCulled=false;hold.forEach((si,i)=>glow.setColorAt(i,cc.setHex(EWE.PAL[i%6])));G.add(glow);
+  /* light beams off a truss, and the mirror ball */
+  box(20,.3,.3,0,8.6,-9.2,0x2a2c30);const beams=[];for(let k=0;k<6;k++){const cg=new THREE.ConeGeometry(1.5,10,14,1,true);cg.translate(0,-5,0);const b=K.mesh(cg,new THREE.MeshBasicMaterial({color:EWE.PAL[k],transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}),-8+k*3.2,8.5,-9.2);b.renderOrder=3;beams.push(b);box(.4,.4,.5,-8+k*3.2,8.2,-9.2,0x14161a);}
+  const ball=K.mesh(new THREE.IcosahedronGeometry(.7,1),new THREE.MeshPhongMaterial({color:0xdfe6ee,emissive:0x6a6a8a,emissiveIntensity:.6,flatShading:true,shininess:90}),0,7.6,2);box(.04,1.1,.04,0,8.3,2,CH);
+  /* ---- the lobby ---- */
+  K.mesh(new THREE.PlaneGeometry(7,1.5),eweNeon(['DREAMLAND'],'#ff4fd8',512,104),0,3.7,14.62).renderOrder=2;
+  for(const sx of [-1,1])K.mesh(new THREE.PlaneGeometry(2.2,.5),eweNeon(['THE HALL'],'#35e0ff',256,56,'700'),sx*5,3.42,14.62).renderOrder=2;
+  /* the bar along the east side: counter, brass rail, stools, taps, the back bar with its bottles and cans */
+  box(1,1.08,8.4,9,0,19,0x2a1a12);box(1.2,.07,8.6,8.95,1.08,19,0x15100c);box(.06,.06,8.4,8.42,.28,19,BRASS);for(let z=15.2;z<23;z+=1.9)box(.06,.28,.06,8.42,0,z,BRASS);K.solid(8.5,9.5,14.8,23.2,1.16,-1);
+  box(.5,3.4,8.6,11.75,0,19,0x1a1410);K.solid(11.5,12,14.7,23.3,3.4,-1);const BC=[0x8a4a16,0x2f6f3a,0x14161a,0xb5462f,0xc8ccd4,0x2f5f9a,0xd8b23a,0x6a2a6a];
+  for(let s=0;s<4;s++){const y=.9+s*.62;box(.5,.04,8.4,11.45,y,19,0x3a2a1a);for(let k=0;k<30;k++){const z=15.05+k*.272,c=BC[(k*3+s*5)%8];if((k+s)%3===0){cyl(.06,.15,11.4,y+.04,z,c);cyl(.062,.02,11.4,y+.19,z,CH);}else{cyl(.058,.22,11.4,y+.04,z,c);cyl(.022,.11,11.4,y+.26,z,c);box(.02,.1,.09,11.34,y+.1,z,0xe8e2d2);}}}
+  for(let k=0;k<4;k++){const z=17.9+k*.26;box(.06,.34,.06,9.1,1.15,z,CH);put('b',.05,.16,.05,9.02,1.52,z,[0xb5462f,0xf2c21b,0x2f6f3a,0x14161a][k],0,0,.3);}box(.3,.12,1.2,9.1,1.15,18.3,CH);
+  for(const [z,c,can] of [[15.6,0x8a4a16,0],[16.4,0xb5462f,1],[20.2,0x2f6f3a,0],[20.6,0xc8ccd4,1],[21.9,0x14161a,0],[22.5,0xd8b23a,1]]){if(can){cyl(.06,.15,8.8,1.15,z,c);}else{cyl(.058,.22,8.8,1.15,z,c);cyl(.022,.11,8.8,1.37,z,c);}put('c',.16,.01,.16,8.8,1.155,z,0xe8e2d2);}
+  for(let k=0;k<5;k++){const z=15.6+k*1.75;cyl(.2,.06,7.9,.72,z,0x6a1a22);cyl(.04,.72,7.9,0,z,CH);cyl(.22,.03,7.9,0,z,CH);}
+  for(const [k,z] of [[0,15.6],[2,19.1],[3,20.85]]){const m=K.mesh(rbxBotGeo(),new THREE.MeshLambertMaterial({color:PALB[(k*2+1)%7],vertexColors:true}),7.9,.5,z);m.rotation.y=-Math.PI/2;}
+  /* neon for the brands on the wall behind the bar, and the menu */
+  {const BR=[[['OLD SUMP','STOUT'],'#ff8a2a'],[['SLIPSTREAM','10W-30 LAGER'],'#35e0ff'],[['PISTON BROKE','I.P.A.'],'#7dff5a'],[['GALVANIZED','GOLD'],'#ffd23a'],[['DRY SUMP','PILSNER'],'#ff3b6b'],[['VISCOUS','CIRCLE'],'#c06bff']];
+   BR.forEach(([l,c],i)=>{const m=K.mesh(new THREE.PlaneGeometry(1.25,.62),eweNeon(l,c),11.48,3.75,15.55+i*1.38);m.rotation.y=-Math.PI/2;m.renderOrder=2;box(.04,.7,1.3,11.52,3.4,15.55+i*1.38,0x0a0a0e);});
+   const m2=K.mesh(new THREE.PlaneGeometry(2.1,1.05),eweNeon(['ZINC','& TONIC'],'#35e0ff'),7.7,3.2,14.63);m2.renderOrder=2;const m3=K.mesh(new THREE.PlaneGeometry(2.1,1.05),eweNeon(['CRANKCASE','RESERVE'],'#ff8a2a'),10.2,3.2,14.63);m3.renderOrder=2;
+   const mn=K.sign(['CRAFT OILS','BOTTLE · CAN · DRAUGHT','NO WATER SERVED'],2.6,1.2,11.48,3.8,23.9,-Math.PI/2,'#141026','#ffd23a');}
+  /* the bartender: one robot, eight arms, about twenty feet tip to tip, on a rail behind the bar */
+  const BT=new THREE.Group();BT.position.set(10.5,0,19);G.add(BT);const M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0,emissiveIntensity:e?.8:0}),ub=new THREE.BoxGeometry(1,1,1),uc=new THREE.CylinderGeometry(.5,.5,1,14),us=new THREE.SphereGeometry(.5,14,10);
+  const part=(geo,mat,sx,sy,sz,x,y,z,par)=>{const m=new THREE.Mesh(geo,mat);m.scale.set(sx,sy,sz);m.position.set(x,y,z);par.add(m);return m;},STL=M(0xb8c0c8),DKS=M(0x2a2e36),BRS=M(BRASS);
+  box(.2,.06,8,10.5,0,19,0x3a3a40);part(uc,DKS,.9,.3,.9,0,.2,0,BT);part(uc,STL,.7,1.25,.7,0,.95,0,BT);part(uc,BRS,.86,.1,.86,0,1.1,0,BT);part(uc,BRS,.86,.1,.86,0,1.5,0,BT);part(ub,M(0x14161a),.5,.5,.06,-.34,1.3,0,BT).rotation.y=Math.PI/2;
+  part(us,STL,.62,.56,.62,0,1.92,0,BT);part(ub,new THREE.MeshBasicMaterial({color:0x35e0ff,fog:false}),.06,.1,.42,-.3,1.95,0,BT);part(ub,M(0x8a1420),.06,.12,.3,-.36,1.6,0,BT);part(uc,M(CH),.03,.4,.03,0,2.38,0,BT);const tip=part(us,new THREE.MeshBasicMaterial({color:0xff3b6b,fog:false}),.09,.09,.09,0,2.6,0,BT);
+  const ITEM=[['c',0x8a4a16,.12,.3],['c',0xb5462f,.13,.16],['c',0xc8ccd4,.14,.3],['b',0xe8e2d2,.3,.03],['c',0x9fd0e8,.12,.18],['c',0xf2c21b,.16,.2],['c',0x2f6f3a,.12,.3],['b',0x9aa3ad,.08,.16]],arms=[];
+  for(const s of [-1,1])for(let j=0;j<4;j++){const A=new THREE.Group();A.rotation.order='YXZ';A.position.set(0,1.56-(j%2)*.36,s*.28);BT.add(A);const lean=[.12,.42,.72,.98][j],pit=[.34,.02,.22,-.12][j],bend=[.3,.5,.75,.9][j];
+    part(us,BRS,.26,.26,.26,0,0,0,A);part(ub,STL,.13,.13,1.75,0,0,.875,A);const E=new THREE.Group();E.position.set(0,0,1.75);E.rotation.order='YXZ';A.add(E);part(us,BRS,.2,.2,.2,0,0,0,E);part(ub,DKS,.1,.1,1.4,0,0,.7,E);
+    const H=new THREE.Group();H.position.set(0,0,1.42);E.add(H);part(ub,BRS,.16,.06,.12,0,.05,0,H);part(ub,BRS,.16,.06,.12,0,-.05,0,H);const it=ITEM[(s>0?0:4)+j],im=part(it[0]==='c'?uc:ub,M(it[1]),it[2],it[3],it[0]==='c'?it[2]:.22,0,it[0]==='c'?it[3]/2+.02:0,.1,H);
+    arms.push({A,E,H,im,s,j,yaw:(s>0?0:Math.PI)-s*lean,pit,bend,ph:j*1.7+(s>0?0:.9)});}
+  /* the sheep stand: small stuffed electric sheep, on a table and three shelves */
+  {const plush=(x,y,z,ry,sc)=>{const c=Math.cos(ry),s=Math.sin(ry),p=(type,sx,sy,sz,lx,ly,lz,col)=>put(type,sx*sc,sy*sc,sz*sc,x+(lx*c+lz*s)*sc,y+ly*sc,z+(-lx*s+lz*c)*sc,col,ry);
+     p('s',.4,.3,.3,0,.24,0,0xf2f1ea);p('s',.24,.22,.26,.14,.33,.02,0xf2f1ea);p('s',.24,.22,.26,-.12,.32,-.02,0xf2f1ea);p('s',.17,.17,.16,.27,.34,0,0x2a2e36);p('b',.05,.03,.12,.27,.42,0,0x2a2e36);
+     for(const [lx,lz] of [[.12,.08],[.12,-.08],[-.12,.08],[-.12,-.08]])p('c',.05,.14,.05,lx,.07,lz,0x2a2e36);p('c',.02,.14,.02,-.24,.22,0,0x14161a);p('b',.05,.04,.05,-.3,.16,0,0x14161a);
+     [[.05,.4,.1,0],[-.08,.38,-.1,1],[.16,.3,-.13,2],[-.16,.28,.12,3],[0,.3,.15,4]].forEach(([lx,ly,lz,k])=>p('s',.045,.045,.045,lx,ly,lz,EWE.PAL[(k+((x*7+z*3)|0))%6]));};
+   box(2.8,.9,1.2,10.2,0,24.6,0x3a2648);box(3,.06,1.3,10.2,.9,24.6,0x15100c);K.solid(8.8,11.6,24,25.2,1,-1);for(let k=0;k<6;k++)plush(9.1+k*.44,.96,24.4+(k%2)*.3,-Math.PI/2+((k*5)%3-1)*.4,1);
+   for(let s=0;s<3;s++){box(.4,.04,2.6,11.75,1.5+s*.6,24.7,0x3a2a1a);for(let k=0;k<6;k++)plush(11.72,1.54+s*.6,23.6+k*.44,Math.PI+((k+s)%3-1)*.25,.85);}
+   const mm=K.mesh(new THREE.PlaneGeometry(2.6,.8),eweNeon(['STUFFED','ELECTRIC SHEEP'],'#7dff5a',256,80),11.96,3.6,24.7);mm.rotation.y=-Math.PI/2;mm.renderOrder=2;
+   K.sign(['TAKE ONE HOME · $12','BATTERIES NOT INCLUDED'],2,.5,10.2,.5,23.98,Math.PI,'#141026','#ffd23a');const v=K.mesh(rbxBotGeo(),new THREE.MeshLambertMaterial({color:0xc9a2ea,vertexColors:true}),10.9,0,25.55);v.rotation.y=Math.PI/2;}
+  /* odds and ends: rope posts to the hall doors, a coat check hatch on the west side */
+  for(const sx of [-1,1])for(const dx of [-1.5,1.5]){cyl(.05,.95,sx*5+dx,0,15.4,BRASS);cyl(.18,.04,sx*5+dx,0,15.4,BRASS);}
+  box(.3,1.1,3.4,-11.8,0,19,0x2a1a12);box(.5,.06,3.6,-11.75,1.1,19,0x15100c);box(.1,1.6,3.4,-11.95,1.3,19,0x08080c);K.solid(-12,-11.5,17.2,20.8,1.2,-1);K.sign(['CASE CHECK'],1.6,.36,-11.92,3.2,19,Math.PI/2,'#141026','#35e0ff');
+  lab(7,19,'The bar. Craft oils, bottle and can. The bartender has eight arms, twenty feet from tip to tip, and is using all of them.',2.6);
+  lab(9,24.2,'Small stuffed electric sheep, twelve dollars. Batteries not included.',1.9);lab(-10,19,'Case check. They will hold your toolbox.',1.8);
+  lab(0,11,'The hall. A few hundred robots on their feet, and on stage the Electric Sheep Revue.',3);lab(0,-7.6,'Front and centre. Seven electric sheep, a Tesla coil each side, the pylons behind.',2.6);
+  K.zone(-1.4,1.4,25.55,26.4,()=>pktBack('Back out onto the street. You can still feel the kick drum.'));
+  const mx=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),v3=new THREE.Vector3(),s3=new THREE.Vector3();let near=null;
+  EWE.in={ST,G};
+  K.anim((t,dt,lx,lz)=>{const bt=EWE.bt||t*128/60,beat=Math.abs(Math.sin(bt*Math.PI));
+    for(let i=0;i<N;i++){const s=spots[i],ph=s[3]*.9+i*.37,jump=Math.max(0,Math.sin(bt*Math.PI+((i%3)?0:Math.PI/2)))*.07*(1+(i%4)*.3);e4.set(0,Math.sin(bt*Math.PI/2+ph)*.12,Math.sin(bt*Math.PI/2+ph)*.05);q4.setFromEuler(e4);mx.compose(v3.set(s[0],jump,s[1]),q4,s3.set(s[2],s[2],s[2]));crowd.setMatrixAt(i,mx);}
+    crowd.instanceMatrix.needsUpdate=true;
+    hold.forEach((si,i)=>{const s=spots[si];mx.makeTranslation(s[0]+Math.sin(bt*Math.PI/2+i)*.25,1.75*s[2]+beat*.16,s[1]);glow.setMatrixAt(i,mx);});glow.instanceMatrix.needsUpdate=true;
+    beams.forEach((b,k)=>{b.rotation.x=.5+Math.sin(bt*Math.PI/8+k)*.35;b.rotation.z=Math.sin(bt*Math.PI/4+k*1.3)*.6;b.material.opacity=.05+.05*Math.pow(1-(bt%1),2);});ball.rotation.y=t*.5;
+    /* the bartender: slides along the rail, every arm busy */
+    BT.position.z=19+Math.sin(t*.22)*1.1;tip.material.color.setHex(EWE.PAL[Math.floor(bt)%6]);
+    for(const a of arms){const w=.8+a.j*.23;a.A.rotation.y=a.yaw+Math.sin(t*w+a.ph)*.13;a.A.rotation.x=-a.pit+Math.sin(t*w*.7+a.ph)*.08;a.E.rotation.y=-a.s*a.bend+Math.sin(t*w*1.3+a.ph)*.22;a.E.rotation.x=.25+Math.sin(t*w+a.ph*2)*.12;
+      if(a.j===2&&a.s>0){a.H.rotation.z=Math.sin(t*22)*.5;a.H.position.y=Math.sin(t*22)*.06;}else if(a.j===0)a.H.rotation.x=.9+Math.sin(t*.9+a.ph)*.7;else if(a.j===3)a.E.rotation.y=-a.s*a.bend+Math.sin(t*3.2+a.ph)*.35;}
+    let b=null,bd=1e9;for(const l of labs){const d=Math.hypot(lx-l.x,lz-l.z);if(d<l.r&&d<bd){bd=d;b=l;}}if(b&&b!==near){near=b;rideSay(b.t);}else if(!b)near=null;});}
+function eweBolt(c,big){const p=c.pos;let o=0;for(let b=0;b<c.NB;b++){const a=Math.random()*6.283,r0=.95+Math.random()*.15;let x=c.x+Math.cos(a)*r0,y=c.y+(Math.random()-.5)*.3,z=c.z+Math.sin(a)*r0;
+    const len=(big?3.4:1.6)+Math.random()*(big?2.2:1.6),toward=b===0&&big;let dx=toward?-c.sx:Math.cos(a),dy=toward?.1:(Math.random()-.35)*1.1,dz=toward?.15:Math.sin(a);const n=Math.hypot(dx,dy,dz);dx/=n;dy/=n;dz/=n;
+    for(let s=0;s<c.NS;s++){const st=len/c.NS,nx=x+dx*st+(Math.random()-.5)*.42,ny=y+dy*st+(Math.random()-.5)*.42,nz=z+dz*st+(Math.random()-.5)*.42;p[o++]=x;p[o++]=y;p[o++]=z;p[o++]=nx;p[o++]=ny;p[o++]=nz;x=nx;y=ny;z=nz;}}
+  c.lg.attributes.position.needsUpdate=true;}
+function eweMusic(d){const a=audio();if(!a)return null;if(!EWE.out||EWE.ctx!==a){EWE.ctx=a;EWE.out=a.createGain();EWE.out.gain.value=0;EWE.out.connect(a.destination);EWE.next=0;
+    const n=a.sampleRate*.4|0,bf=a.createBuffer(1,n,a.sampleRate),ch=bf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;EWE.nz=bf;}
+  const vol=d<48?Math.pow(1-d/48,1.3)*.5:0,t0=a.currentTime;EWE.out.gain.setTargetAtTime(vol,t0,.25);if(vol<=.001){EWE.next=0;return a;}
+  const sp=60/128/4;if(!EWE.next||EWE.next<t0-.25)EWE.next=Math.ceil((t0+.02)/sp)*sp;
+  const env=(node,t,pk,dur)=>{const v=a.createGain();v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(pk,t+.005);v.gain.exponentialRampToValueAtTime(.0001,t+dur);node.connect(v);v.connect(EWE.out);return v;};
+  const noise=(t,type,f,pk,dur)=>{const s=a.createBufferSource();s.buffer=EWE.nz;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;s.connect(fl);env(fl,t,pk,dur);s.start(t);s.stop(t+dur+.02);};
+  const tone=(t,type,f0,f1,pk,dur,lp)=>{const o=a.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.8);let n=o;if(lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(lp,t);fl.frequency.exponentialRampToValueAtTime(lp*.35,t+dur);fl.Q.value=6;o.connect(fl);n=fl;}env(n,t,pk,dur);o.start(t);o.stop(t+dur+.03);};
+  let guard=0;while(EWE.next<t0+.16&&guard++<12){const t=EWE.next,st=Math.round(t/sp),s=st%16,bar=Math.floor(st/16),num=Math.floor(st/128)%4,last=(st%128)>=120;
+    const root=[55,55,65.41,49][bar%4]*(num===3?1.122:1);
+    if(s%4===0&&!(last&&s>0))tone(t,'sine',150,42,.95,.24);/* the kick */
+    if(s%4===2)noise(t,'highpass',7500,num?.22:.14,.05);if(num===3&&s%2===1)noise(t,'highpass',9000,.08,.03);if((s===4||s===12)&&num>0)noise(t,'bandpass',1700,.3,.13);
+    if(!last){if(s%4===2||s%8===7||(num>=2&&s%4===3))tone(t,'sawtooth',root*(s%8===7?2:1),root*(s%8===7?2:1),.3,.13,900);
+      if(num===1||num===3){const ar=[4,6,8,6,4,5,8,10][(st>>1)%8];if(s%2===0)tone(t,'square',root*ar,root*ar,.05,.09,2400);}
+      if(num===2&&s%8===0)tone(t,'triangle',root*8,root*12,.09,.3);}
+    else if(s%2===0)noise(t,'bandpass',600+s*350,.2,.07);/* the fill before the next number */
+    EWE.next+=sp;}
+  return a;}
+function eweAnim(S,bt,dt){const num=Math.floor(bt/32)%4,b=bt%32,fr=bt%1,ib=Math.floor(bt),bow=b>30?Math.sin((b-30)/2*Math.PI):0,hit=Math.pow(1-fr,3);
+  for(let k=0;k<S.bm.length;k++)S.bm[k].color.setHex(EWE.PAL[(Math.floor(bt*2)+k*((k<3)?1:5)+(k>2?3:0))%6]);if(S.wash)S.wash.material.opacity=.2+.16*hit;
+  if(S.sheep)for(const sh of S.sheep){const i=sh.i,G=sh.S,B=sh.body;let x=(i-3)*1.75,y=1.06+Math.abs(Math.sin(bt*Math.PI))*.07,z=-6.3,ry=0,rz=0,rx=0,kl=0,kr=0;
+    if(num===0){const kv=Math.sin(fr*Math.PI)*1.35;if(ib%2===0)kl=kv;else kr=kv;rx=-.1*Math.sin(fr*Math.PI);}
+    else if(num===1){const sw=Math.sin(bt*Math.PI/2);x+=sw*.55;rz=-sw*.16;kl=Math.max(0,sw)*.45;kr=Math.max(0,-sw)*.45;const sp8=b%8;if(sp8>=6)ry=(sp8-6)/2*Math.PI*2*(i%2?1:-1);}
+    else if(num===2){const ph=((bt*.5-i*.16)%1+1)%1,j=ph<.5?Math.sin(ph*2*Math.PI):0;y+=j*.75;kl=kr=j*.8;rx=-j*.25;rz=Math.sin(bt*Math.PI+i)*.06;}
+    else{const f2=(bt*2)%1,kv=Math.sin(f2*Math.PI)*1.5;if(Math.floor(bt*2)%2===0)kl=kv;else kr=kv;z+=Math.sin(bt*Math.PI/4)*.7;x+=Math.sin(bt*Math.PI/4)*(i-3)*.1;rx=-.14*Math.sin(f2*Math.PI);}
+    if(bow>0){rx=bow*.6;kl*=1-bow;kr*=1-bow;ry*=1-bow;}
+    G.position.set(x,y,z);G.rotation.y=ry;B.rotation.set(rx,0,rz);sh.legs[0].rotation.x=-kl;sh.legs[1].rotation.x=-kr;}
+  for(const c of S.coils){c.t-=dt;if(c.t<=0){const big=fr<.14&&ib%4===0||bow>.2||num===3&&fr<.12;c.t=.05+Math.random()*.06;eweBolt(c,big);c.glow.material.opacity=big?.34:.08+Math.random()*.12;c.glow.scale.setScalar(big?1.5:1+Math.random()*.2);c.tor.material.emissiveIntensity=big?1.6:.5+Math.random()*.4;}}}
+function eweTick(dt){const inside=PKT.on==='dream'&&EWE.in&&EWE.in.G===PKT.G;if(!inside&&!EWE.list.size){if(EWE.out)try{EWE.out.gain.setTargetAtTime(0,EWE.ctx.currentTime,.2);}catch(e){}return;}
+  let best=null,bd=1e9;for(const [key,S] of EWE.list){if(!S.grp.parent){EWE.list.delete(key);continue;}const d=Math.hypot(P.x-S.x,P.z-S.z);S.d=d;if(d<bd){bd=d;best=S;}}
+  /* the music: full in the hall, softer in the lobby, a thump through the wall from the street */
+  let md=999;if(inside){const lz=ffL(PKT.PK,P.x,P.z)[1];md=lz>14?9+(lz-14)*1.1:0;}else if(best&&!PKT.on&&Math.abs(P.y-best.g)<30)md=20+bd*1.25;
+  let a=null;try{a=eweMusic(md);}catch(e){}const bt=(a?a.currentTime:performance.now()/1000)*128/60;EWE.bt=bt;
+  if(inside){eweAnim(EWE.in.ST,bt,dt);return;}
+  for(const S of EWE.list.values()){if(S.d>170)continue;eweAnim(S,bt,dt);
+    if(!S.said&&S.d<19&&mode==='walk'){S.said=true;try{rideSay('DREAMLAND. The Electric Sheep Revue, nightly. Craft oils at the bar. The door is under the canopy.');}catch(e){}}}}
 function rbxBotGeo(){if(rbxBotGeo.g)return rbxBotGeo.g;const cg=prqMerger();cg.box(.46,.6,.34,0,.3,0,0xffffff);cg.box(.34,.3,.3,0,.94,0,0xffffff);cg.box(.2,.05,.02,0,1.08,-.16,0x222222);cg.put('c',.03,.24,.03,0,1.36,0,0x999999);cg.put('s',.09,.09,.09,0,1.5,0,0xff5a3a);for(const sx of [-1,1]){cg.put('b',.1,.52,.1,sx*.3,.62,0,0xdddddd);cg.box(.14,.3,.2,sx*.13,0,0,0x444444);}return rbxBotGeo.g=cg.mesh().geometry;}
 /* the wash conveyor: x, z, height above the lot */
 const CW_PATH=[[-28,35,0],[-28,-24,0],[-12,-24,3.2],[-12,6,3.2],[-12,17,0],[-12,36,0]],CW_LEN=135;
@@ -8761,7 +8963,7 @@ function pktBack(say){const b=PKT.back;pktLeave(b[0],b[1],say,b[2]);}
 function pktTick(dt){const now=performance.now();
   if(!PKT.on){try{subWorld(dt);}catch(e){}if(!started||mode!=='walk'||now<PKT.cool||THR.on||ATR.on||POOL.on)return;
     /* the three ways in */
-    if(rmDoors())return;if(homeDoors())return;if(bathDoors())return;
+    if(rmDoors())return;if(homeDoors())return;if(bathDoors())return;if(eweDoors())return;
     {const B=PMZ.B;if(B&&B.M.panel&&Math.abs(P.y-B.F.g)<2.5){const [lx,lz]=ffL(B.F,P.x,P.z),pn=B.M.panel,px=(pn.gx-13)*PMZ_U,pz=(pn.gz-13)*PMZ_U;if(Math.abs(lx-px)<1.05&&Math.abs(lz-pz)<1.05){const w=ffW(B.F,(pn.cx-13)*PMZ_U,(pn.cz-13)*PMZ_U);pktEnter('splice',B.F,[w[0],w[1],B.F.g+.1]);return;}}}
     if(PRQ.G&&PRQ.F&&Math.abs(P.x-PRQ.F.x)<120&&Math.abs(P.z-PRQ.F.z)<120){if(PKT.props.hq!==PRQ.G){PKT.props.hq=PRQ.G;const g=new THREE.Group();g.position.set(-9.95,.07,-45.4);PRQ.G.add(g);const a=(geo,c,x,y,z)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);g.add(m);return m;};a(new THREE.BoxGeometry(1.3,.05,1.3),0x3a2a1a,0,0,0);for(let q=0;q<4;q++)a(new THREE.BoxGeometry(.28,.02,1.26),q%2?0x5a4028:0x4a3420,-.45+q*.3,.03,0);a(new THREE.TorusGeometry(.1,.02,6,12),0xa8873a,0,.06,.4).rotation.x=Math.PI/2;}
       const [lx,lz]=ffL(PRQ.F,P.x,P.z);if(Math.hypot(lx+9.95,lz+45.4)<.6&&Math.abs(P.y-PRQ.F.g)<1.5){const w=ffW(PRQ.F,-9.95,-43.2);pktEnter('backway',PRQ.F,[w[0],w[1],PRQ.F.g+.15]);return;}}
@@ -9715,7 +9917,7 @@ function rglCable(U){const p=U.pane.position,L=Math.max(.05,p.length());U.cable.
 addEventListener('keydown',e=>{if((e.code!=='Period'&&e.code!=='NumpadDecimal')||e.repeat||!started)return;const tg=document.activeElement&&document.activeElement.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;rglCall();});
 /* ---------- the corner map steps aside indoors: in any building you walk into, and in the secret places ---------- */
 const HUDIN={t:0,on:null};
-function hudMapTick(dt){if(MALL.fbed&&PKT.on!=='mall')fcAmbOff();if((HUDIN.t-=dt)>0)return;HUDIN.t=.3;let inside=false;try{inside=!!(typeof PKT!=='undefined'&&PKT.on)||(started&&mode==='walk'&&indoors());}catch(e){}
+function hudMapTick(dt){if(MALL.fbed&&PKT.on!=='mall')fcAmbOff();if((HUDIN.t-=dt)>0)return;HUDIN.t=.3;let inside=false;try{inside=!!(typeof PKT!=='undefined'&&PKT.on)||(started&&mode==='walk'&&indoors())||!!(typeof UFO!=='undefined'&&(UFO.ride||UFO.canSit));}catch(e){}
   if(inside===HUDIN.on)return;HUDIN.on=inside;const el=document.getElementById('tr');if(el){el.style.transition='opacity .4s';el.style.opacity=inside?'0':'';el.style.pointerEvents=inside?'none':'';}}
 
 /* ---------- the food court's own noise ---------- */
@@ -10620,6 +10822,7 @@ function moonInterior(K){const st=moonSt(),R=MOON.rooms=[];MOON.it={};MOON.vault
 PKT_DEF.moon={off:[0,0],spawn:[0,29.5,0,-1],tint:['#9fd0ff',.05],hello:()=>{const st=moonSt(),n=Object.keys(st.b).length;return n>=MOON_IT.length?'MOONBASE · LEVEL B. THE VAULT IS FULL: ALL EIGHT SPECIMENS RECOVERED.':'MOONBASE · LEVEL B. EIGHT SPECIMENS TO RECOVER ('+n+' IN THE VAULT). LISTEN TO THE GEIGER COUNTER: HOT ONES GO IN LEAD BOXES FROM THE RACK IN THE HUB.';},build:K=>moonInterior(K)};
 PKT_DEF.antq={off:[-40,30],spawn:[0,12.3,0,-1],tint:['#ffcf8a',.05],hello:'Second Reel Antiques. High shelves, three aisles, and a bell that rang when you came in. Walk up to anything to hear about it · the door behind you leads back out',build:K=>antqBuild(K)};
 PKT_DEF.bijou={off:[15.5,-27],spawn:[5.4,-17.4,-.4,1],tint:['#000',0],hello:()=>{const n=bijSt().found.length;return 'Inside the old theater. No power: your headlamp is on. This is backstage; the house is through there. '+(n>=9?'You have seen all nine things wrong with the place.':'Look it over: '+n+' of 9 things wrong with the place noted so far.')+' The gap behind you leads back out.';},build:K=>bijouBuild(K)};
+PKT_DEF.dream={off:[0,0],spawn:[0,22.6,0,-1],tint:['#2a1040',.05],hello:'DREAMLAND. The bar is on your right, the hall is straight ahead through either door. The show never stops.',build:K=>dreamBuild(K)};
 function moonRack(){const r=MOON.ui.rack;if(!r)return;r.forEach((m,i)=>{m.visible=i>=MOON.boxes;});}
 function moonPanel(){const P2=MOON.ui.pan;if(!P2)return;const z=MOON.puz;for(const k of MOON_PROC){const on=z.ctrl||z.seq.includes(k);P2[k].l.material.color.setHex(on?0x5dff7a:0x3a2a14);P2[k].m.rotation.x=on&&k!=='fire'?.8:0;}}
 function moonClock(){const C=MOON.ui.clk;if(!C)return;const g=C.g,z=MOON.puz,n=z.run>=0?z.run:z.clock;g.fillStyle='#0a0c0a';g.fillRect(0,0,256,128);g.fillStyle=z.silo?'#5dff7a':z.run>=0?'#ff5a3a':'#f2d23a';g.font='700 26px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(z.silo?'LIFT-OFF WINDOW OPEN':'T-MINUS',128,30);
@@ -18717,6 +18920,7 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
   if(SWP.puz||SWP.menu){const lh=document.getElementById('lockHint');if(lh&&!lh.hidden)lh.hidden=true;}
   /* down there it's always the same light, day or night */
   if(PKT.on==='bijou'){/* no power in the old theater: next to nothing but what the headlamp throws */hemi.color.setHex(0x98a2b4);hemi.groundColor.setHex(0x3a332a);hemi.intensity=.34;sun.color.setHex(0x98a2b4);sun.intensity=.1;fog.color.setHex(0x040506);renderer.setClearColor(0x040506);}
+  if(PKT.on==='dream'){/* club light: low and violet, the stage does the rest */hemi.color.setHex(0xc4b4ff);hemi.groundColor.setHex(0x4a3868);hemi.intensity=.66;sun.color.setHex(0xb8a0ff);sun.intensity=.3;fog.color.setHex(0x07060c);renderer.setClearColor(0x07060c);}
   if(PKT.on==='antq'){/* the store's own lamps: the same warm light at any hour */hemi.color.setHex(0xfff2dc);hemi.groundColor.setHex(0xa08a6a);hemi.intensity=1.02;sun.color.setHex(0xfff0dc);sun.intensity=.62;fog.color.setHex(0x1a1410);renderer.setClearColor(0x1a1410);}
   if(PKT.on==='swp'||PKT.on==='soda'){hemi.color.copy(DAY.hs);hemi.groundColor.copy(DAY.hg);hemi.intensity=.78;sun.color.copy(DAY.sun);sun.intensity=.9;fog.color.setHex(PKT.on==='soda'?0x2a2018:0x1c1610);renderer.setClearColor(fog.color);}try{homeLight();}catch(e){if(!HOME.err){HOME.err=1;console.warn('home',e);}}
   let act=null;
@@ -23390,7 +23594,7 @@ function thZone(){for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.
 let IND=0,INDv=1,TZ='';const IN_SKY=new THREE.Color(0xfff0dc),IN_GND=new THREE.Color(0x8a6a58);
 function inDib(){for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}return false;}
 // inside a theater's walls (far beacons are not drawn through the roof)
-function indoors(){if(typeof RHQ!=='undefined'&&RHQ.B&&rhqInside())return true;if(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq'||PKT.on==='bijou')return true;if(BVF.B&&bvfInside())return true;if(typeof ctvBuilt!=='undefined'&&ctvBuilt.size)for(const b of ctvBuilt.values()){if(Math.hypot(P.x-b.cv.x,P.z-b.cv.z)<CTV_R+.5&&P.y<b.cv.g+12)return true;}/* in the big top: through your own eyes */if(exBuilt.size&&inExc())return true;for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}for(const d of catThBuilt.values())if(P.x>d.x0&&P.x<d.x1&&P.z>d.z0&&P.z<d.z1&&P.y<d.y+4)return true;for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.z-t.fz,u=dx*t.ux+dz*t.uz,w=-(dx*t.nx+dz*t.nz);if(u>-11.5&&u<11.5&&w>.2&&w<35.2&&P.y<t.g+12)return true;}return false;}
+function indoors(){if(typeof RHQ!=='undefined'&&RHQ.B&&rhqInside())return true;if(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq'||PKT.on==='bijou'||PKT.on==='dream')return true;if(BVF.B&&bvfInside())return true;if(typeof ctvBuilt!=='undefined'&&ctvBuilt.size)for(const b of ctvBuilt.values()){if(Math.hypot(P.x-b.cv.x,P.z-b.cv.z)<CTV_R+.5&&P.y<b.cv.g+12)return true;}/* in the big top: through your own eyes */if(exBuilt.size&&inExc())return true;for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}for(const d of catThBuilt.values())if(P.x>d.x0&&P.x<d.x1&&P.z>d.z0&&P.z<d.z1&&P.y<d.y+4)return true;for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.z-t.fz,u=dx*t.ux+dz*t.uz,w=-(dx*t.nx+dz*t.nz);if(u>-11.5&&u<11.5&&w>.2&&w<35.2&&P.y<t.g+12)return true;}return false;}
 const thAvail=t=>!(GAME.thDone[t.key]!==undefined&&GAME.clock-GAME.thDone[t.key]<DAYLEN);
 function marqueeTexOld(t){const cv=document.createElement('canvas');cv.width=1024;cv.height=256;const g=cv.getContext('2d');if(!g||!g.fillRect)return lampHeadMat;
   g.fillStyle='#111018';g.fillRect(0,0,1024,256);g.fillStyle='#fff6d8';g.fillRect(18,18,988,220);
@@ -28548,8 +28752,8 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     fog.color.setRGB(.012,.01,.008);if(day>0){const fc=skyMat.uniforms.bot.value;fog.color.lerp(fc,day*.85);}renderer.setClearColor(fog.color);fog.near=3+day*20;fog.far=30+day*170;water.visible=false;Bg.inMine=true;
     {hemi.intensity*=.08+.92*day;sun.intensity*=day;const gm=v.kind!=='pyr';MINE_EM.value=gm?.2+.46*day:.66;pyLamp.intensity=(gm?.22:.7)*(1-day*.7);pyLamp.position.set(camera.position.x,camera.position.y+.25,camera.position.z);
      const dv=camera.getWorldDirection(_mlv);mineLamp.intensity=(gm?1.9:1.05)*(1-day*.8);mineLamp.distance=gm?34:20;mineLamp.decay=gm?.9:1.7;mineLamp.angle=gm?.62:.45;mineLamp.penumbra=gm?.55:.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}}else if(Bg.inMine){Bg.inMine=false;water.visible=true;setView(VIEW);}
-  const hlDark=PKT.on==='bijou'||(TZ==='mall'&&typeof MALL!=='undefined'&&MALL.room&&/^(stars|forest|prescott)$/.test(MALL.room.g)),hlK=PKT.on==='bijou'?1.4:hlDark?.75:sm(.3,.65,night)*(1-sm(.2,.55,IND)*sm(.55,.8,INDv));if(!MINE_NOW&&started&&mode==='walk'&&hlK>.02&&!(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq'||(typeof HOME!=='undefined'&&HOME.slotView))){const dv=camera.getWorldDirection(_mlv),k=hlK;mineLamp.intensity=1.5*k;mineLamp.distance=PKT.on==='bijou'?55:36;mineLamp.decay=PKT.on==='bijou'?.8:1.1;mineLamp.angle=PKT.on==='bijou'?.82:.6;mineLamp.penumbra=.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}// a headlamp after dark, on foot
-  flyHum();boatSnd();radioTick(dt);prqTick(dt);try{pqmTick();}catch(e){if(!PQM.e2){PQM.e2=1;console.warn('known world',e);}}rbaTick(dt);rbxTick(dt);thrTick(dt);atrTick(dt);pmzTick(dt);try{xrTick(dt);}catch(e){if(!window.__xrErr){window.__xrErr=1;console.warn('new rides',e);}}try{bwTick(dt);}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{skbTick(dt);}catch(e){if(!window.__skbErr){window.__skbErr=1;console.warn('skyway',e);}}try{0;}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{mallTick(dt);}catch(e){if(!window.__mlErr){window.__mlErr=1;console.warn('mall',e);}}try{fhTick(dt);}catch(e){if(!window.__fhErr){window.__fhErr=1;console.warn('fountainhead',e);}}try{fulTick(dt);}catch(e){if(!window.__fulErr){window.__fulErr=1;console.warn('fullerton',e);}}try{sfTick(dt);}catch(e){if(!window.__sfErr){window.__sfErr=1;console.warn('soda falls',e);}}try{rhqTick(dt);}catch(e){if(!window.__rhqErr){window.__rhqErr=1;console.warn('wndr',e);}}try{lostTick(dt);}catch(e){if(!window.__lsErr){window.__lsErr=1;console.warn('lost level',e);}}try{moonTick(dt);}catch(e){if(!window.__mnErr){window.__mnErr=1;console.warn('moonbase',e);}}try{gufTick(dt);}catch(e){if(!window.__gfErr){window.__gfErr=1;console.warn('guffaws',e);}}try{rglTick(dt);}catch(e){if(!window.__rgErr){window.__rgErr=1;console.warn('rocket glass',e);}}try{hudMapTick(dt);}catch(e){}try{mgtTick(dt);}catch(e){}try{edgeTurn(dt);}catch(e){}pktTick(dt);leisTick(dt);punchTick(dt);try{ambTick(dt);}catch(e){if(!window.__ambErr){window.__ambErr=1;console.warn('ambience',e);}}thSettle();{const w=dt<.021?1:((thWarm.n=(thWarm.n|0)+1)%6?0:.01);/* warming waits its turn when frames are already slow */if(w&&thWarm(P.x,P.z,9900,w)&&STUDIO)thWarm(STUDIO.x,STUDIO.z,15000,w);}spdTick();stream(started?(mode==='drive'&&Math.abs(Bg.v)>45?11:5):8);
+  const hlDark=PKT.on==='bijou'||(TZ==='mall'&&typeof MALL!=='undefined'&&MALL.room&&/^(stars|forest|prescott)$/.test(MALL.room.g)),hlK=PKT.on==='bijou'?1.4:hlDark?.75:sm(.3,.65,night)*(1-sm(.2,.55,IND)*sm(.55,.8,INDv));if(!MINE_NOW&&started&&mode==='walk'&&hlK>.02&&!(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq'||PKT.on==='dream'||(typeof HOME!=='undefined'&&HOME.slotView))){const dv=camera.getWorldDirection(_mlv),k=hlK;mineLamp.intensity=1.5*k;mineLamp.distance=PKT.on==='bijou'?55:36;mineLamp.decay=PKT.on==='bijou'?.8:1.1;mineLamp.angle=PKT.on==='bijou'?.82:.6;mineLamp.penumbra=.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}// a headlamp after dark, on foot
+  flyHum();boatSnd();radioTick(dt);prqTick(dt);try{pqmTick();}catch(e){if(!PQM.e2){PQM.e2=1;console.warn('known world',e);}}rbaTick(dt);rbxTick(dt);try{eweTick(dt);}catch(e){if(!EWE.err){EWE.err=1;console.warn('dreamland',e);}}thrTick(dt);atrTick(dt);pmzTick(dt);try{xrTick(dt);}catch(e){if(!window.__xrErr){window.__xrErr=1;console.warn('new rides',e);}}try{bwTick(dt);}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{skbTick(dt);}catch(e){if(!window.__skbErr){window.__skbErr=1;console.warn('skyway',e);}}try{0;}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{mallTick(dt);}catch(e){if(!window.__mlErr){window.__mlErr=1;console.warn('mall',e);}}try{fhTick(dt);}catch(e){if(!window.__fhErr){window.__fhErr=1;console.warn('fountainhead',e);}}try{fulTick(dt);}catch(e){if(!window.__fulErr){window.__fulErr=1;console.warn('fullerton',e);}}try{sfTick(dt);}catch(e){if(!window.__sfErr){window.__sfErr=1;console.warn('soda falls',e);}}try{rhqTick(dt);}catch(e){if(!window.__rhqErr){window.__rhqErr=1;console.warn('wndr',e);}}try{lostTick(dt);}catch(e){if(!window.__lsErr){window.__lsErr=1;console.warn('lost level',e);}}try{moonTick(dt);}catch(e){if(!window.__mnErr){window.__mnErr=1;console.warn('moonbase',e);}}try{gufTick(dt);}catch(e){if(!window.__gfErr){window.__gfErr=1;console.warn('guffaws',e);}}try{rglTick(dt);}catch(e){if(!window.__rgErr){window.__rgErr=1;console.warn('rocket glass',e);}}try{hudMapTick(dt);}catch(e){}try{mgtTick(dt);}catch(e){}try{edgeTurn(dt);}catch(e){}pktTick(dt);leisTick(dt);punchTick(dt);try{ambTick(dt);}catch(e){if(!window.__ambErr){window.__ambErr=1;console.warn('ambience',e);}}thSettle();{const w=dt<.021?1:((thWarm.n=(thWarm.n|0)+1)%6?0:.01);/* warming waits its turn when frames are already slow */if(w&&thWarm(P.x,P.z,9900,w)&&STUDIO)thWarm(STUDIO.x,STUDIO.z,15000,w);}spdTick();stream(started?(mode==='drive'&&Math.abs(Bg.v)>45?11:5):8);
   {const on=mode==='drive'&&(night>.2||GA_ug===1||GA_ceil<Infinity);headL.intensity=on?Math.max(night,.6)*4:0;
    if(on){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);headL.position.set(P.x+fx*2.2,P.y+1.2,P.z+fz*2.2);headL.target.position.set(P.x+fx*26,P.y-1.5+Math.sin(Bg.pitch)*-20,P.z+fz*26);headL.target.updateMatrixWorld();}}
   if(mode==='drive'){if(!Bg.cam){buggy.position.set(P.x,P.y,P.z);buggy.rotation.set(0,P.yaw,0);camera.position.set(P.x+Math.sin(P.yaw)*9,P.y+3.5,P.z+Math.cos(P.yaw)*9);}else camera.position.copy(Bg.cam);
