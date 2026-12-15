@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>PRINTRUNNER</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=VT323&family=IM+Fell+English+SC&family=IM+Fell+English:ital@1&family=UnifrakturMaguntia&family=Barlow+Condensed:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Shrikhand&family=VT323&family=IM+Fell+English+SC&family=IM+Fell+English:ital@1&family=UnifrakturMaguntia&family=Barlow+Condensed:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: full-bleed WebGL canvas, HUD chips pinned to safe-area corners, start/pause card on the left third. Single dark look on purpose. */
 :root{
@@ -2091,16 +2091,61 @@ function bathNear(x,z){const F=bathSite();if(!F||Math.abs(x-F.x)>170||Math.abs(z
 function bathPlaces(){const F=bathSite();if(!F)return [];const [x,z]=ffW(F,-12,4);return [{x,z,lx:F.x,lz:F.z,name:'Bath Row · '+F.city}];}
 /* k, name, x0,x1, z0,z1, height, wall colour, sign colours; s=1 fronts north (the south row) */
 const BATH_LOTS=[
- {k:'hotel',n:'THE SPRINGS HOTEL',x0:-78,x1:-50,z0:-40,z1:-6,h:17,c:0x8f4b38,bg:'#2a1a14',fg:'#f2d9a0'},
- {k:'arcW',n:'BATH ROW ARCADE',x0:-48,x1:-30,z0:-46,z1:-6,h:9,c:0xd9cfb4,bg:'#1d3b36',fg:'#f2efe2'},
- {k:'arcE',n:'SHOPS · THROUGH TO THE LANE',x0:-26,x1:-8,z0:-46,z1:-6,h:9,c:0xd9cfb4,bg:'#1d3b36',fg:'#f2efe2'},
- {k:'theater',n:'CLOSED',x0:8,x1:23,z0:-48,z1:-6,h:11,c:0x77726a,bg:'#3a352e',fg:'#b8ae98'},
- {k:'camera',n:'CAMERA EXCHANGE',x0:25,x1:35,z0:-28,z1:-6,h:7,c:0x3f6b63,bg:'#f2efe2',fg:'#1d3b36'},
- {k:'records',n:'WAX & WIRE RECORDS',x0:35,x1:45,z0:-26,z1:-6,h:8,c:0xc9a13b,bg:'#15171b',fg:'#f2c21b'},
- {k:'neon',n:'GLOWORKS NEON',x0:47,x1:78,z0:-36,z1:-6,h:8,c:0x2f3a4a,bg:'#0d1118',fg:'#ff5fa2'},
- {k:'flatiron',n:'THE FLATIRON CAFE',x0:-78,x1:-52,z0:14,z1:44,h:13,c:0xb8b2a2,bg:'#23262b',fg:'#f2efe2',s:1},
- {k:'supply',n:'MERIDIAN THEATER SUPPLY',x0:-50,x1:-8,z0:14,z1:46,h:9,c:0x7a3f2e,bg:'#f2efe2',fg:'#7a1f14',s:1},
- {k:'cafeteria',n:'THE TERRACE CAFETERIA',x0:8,x1:40,z0:14,z1:42,h:10,c:0xe6dcc0,bg:'#1f5a3c',fg:'#f6efd6',s:1}];
+ {k:'hotel',n:'THE SPRINGS HOTEL',x0:-78,x1:-50,z0:-40,z1:-6,h:17,c:0x8f4b38,bg:'#2a1a14',fg:'#f2d9a0',st:'brick',t:0xd8cdb4,brk2:.1,brd:.16},
+ {k:'arcW',n:'BATH ROW ARCADE',x0:-48,x1:-30,z0:-46,z1:-6,h:9,c:0xd9cfb4,bg:'#1d3b36',fg:'#f2efe2',st:'deco',t:0x2f6f73,aw:0x1d3b36},
+ {k:'arcE',n:'SHOPS · THROUGH TO THE LANE',x0:-26,x1:-8,z0:-46,z1:-6,h:9,c:0xd9cfb4,bg:'#1d3b36',fg:'#f2efe2',st:'deco',t:0x2f6f73,aw:0x1d3b36},
+ {k:'theater',n:'CLOSED',x0:8,x1:23,z0:-48,z1:-6,h:11,c:0x77726a,bg:'#3a352e',fg:'#b8ae98',st:'deco',t:0x8f897c,brk2:.5,brd:.85},
+ {k:'camera',n:'CAMERA EXCHANGE',x0:25,x1:35,z0:-28,z1:-6,h:7,c:0x3f6b63,bg:'#f2efe2',fg:'#1d3b36',st:'deco',t:0xf2efe2,aw:0xf2efe2,aw2:0x1d3b36},
+ {k:'records',n:'WAX & WIRE RECORDS',x0:35,x1:45,z0:-26,z1:-6,h:8,c:0xc9a13b,bg:'#15171b',fg:'#f2c21b',st:'brick',t:0x23262b,aw:0xb5462f,aw2:0xf2efe2},
+ {k:'neon',n:'GLOWORKS NEON',x0:47,x1:78,z0:-36,z1:-6,h:8,c:0x2f3a4a,bg:'#0d1118',fg:'#ff5fa2',st:'deco',t:0xc8ccd4},
+ {k:'flatiron',n:'THE FLATIRON CAFE',x0:-78,x1:-52,z0:14,z1:44,h:13,c:0xb8b2a2,bg:'#23262b',fg:'#f2efe2',s:1,st:'brick',t:0xe8e2d2,aw:0x23262b,brk2:.05},
+ {k:'supply',n:'MERIDIAN THEATER SUPPLY',x0:-50,x1:-8,z0:14,z1:46,h:9,c:0x7a3f2e,bg:'#f2efe2',fg:'#7a1f14',s:1,st:'brick',t:0xe2d6bc,brk:.12,brk2:.08},
+ {k:'cafeteria',n:'THE TERRACE CAFETERIA',x0:8,x1:40,z0:14,z1:42,h:10,c:0xe6dcc0,bg:'#1f5a3c',fg:'#f6efd6',s:1,st:'deco',t:0x1f5a3c,aw:0x1f5a3c,aw2:0xf6efd6}];
+/* Bath Row's signs (Dec 15): every one is set in Limelight, an old deco display face, on a plate with rounded corners and a thin inner line.
+   The words are sized to fit the plate with room to spare, never cut off; if the face has not loaded yet the plate is redrawn when it has. */
+const BATH_SG=[];
+function bathSign(lines,w,h,bg,fg){BATH.sm=BATH.sm||{};const k=lines.join('|')+w+'x'+h+bg+fg;if(BATH.sm[k])return BATH.sm[k];
+  const cw=Math.min(2048,Math.max(256,Math.round(w*140))),ch=Math.max(64,Math.round(cw*h/w)),c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.anisotropy=4;
+  const rr=(x,y,ww,hh,r)=>{g.beginPath();g.moveTo(x+r,y);g.lineTo(x+ww-r,y);g.quadraticCurveTo(x+ww,y,x+ww,y+r);g.lineTo(x+ww,y+hh-r);g.quadraticCurveTo(x+ww,y+hh,x+ww-r,y+hh);g.lineTo(x+r,y+hh);g.quadraticCurveTo(x,y+hh,x,y+hh-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();};
+  const draw=()=>{if(!g||!g.fillRect)return;g.clearRect(0,0,cw,ch);const R=ch*.3,inl=ch*.085;rr(1,1,cw-2,ch-2,R);g.fillStyle=bg;g.fill();rr(inl,inl,cw-inl*2,ch-inl*2,Math.max(2,R-inl));g.strokeStyle=fg;g.lineWidth=Math.max(2,ch*.035);g.stroke();
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=fg;const n=lines.length,maxW=cw-ch*.95,rowH=(ch-inl*2-ch*.16)/n;
+    lines.forEach((tx,i)=>{let sz=rowH*(n>1?.82:.74);do{g.font=sz+'px Limelight,"Barlow Condensed","Arial Narrow",sans-serif';if(g.measureText(tx).width<=maxW)break;sz-=1.5;}while(sz>9);g.fillText(tx,cw/2,inl+ch*.08+rowH*(i+.5)+sz*.04);});t.needsUpdate=true;};
+  BATH_SG.push(draw);draw();
+  if(!bathSign.asked){bathSign.asked=1;try{document.fonts.load('64px Limelight').then(()=>{for(const d of BATH_SG)d();}).catch(()=>{});}catch(e){}}
+  return BATH.sm[k]=new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.5});}
+/* a broken pane: what is left of the glass round a jagged hole, with cracks running out from it. Four of them, shared. */
+function bathBroken(n){BATH.bk=BATH.bk||[];const i=((n%4)+4)%4;if(BATH.bk[i])return BATH.bk[i];const W=128,H=160,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');let s=i*977+13;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+  if(g&&g.fillRect){g.fillStyle='#2c4250';g.fillRect(0,0,W,H);g.fillStyle='rgba(190,220,235,.10)';g.beginPath();g.moveTo(0,H);g.lineTo(W*.55,0);g.lineTo(W*.8,0);g.lineTo(W*.2,H);g.fill();
+    const cx=W*(.3+R()*.4),cy=H*(.3+R()*.4),P=[];const N=11;for(let k=0;k<N;k++){const a=k/N*6.2832+R()*.3,r=(k%2?.16:.38)*W*(.7+R()*.7);P.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r*1.2]);}
+    g.globalCompositeOperation='destination-out';g.beginPath();P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.globalCompositeOperation='source-over';
+    g.strokeStyle='rgba(215,235,245,.85)';g.lineWidth=1.2;for(let k=0;k<N;k+=2){const p=P[k],a=Math.atan2(p[1]-cy,p[0]-cx);g.beginPath();g.moveTo(p[0],p[1]);let x=p[0],y=p[1];for(let q=0;q<4;q++){x+=Math.cos(a+(R()-.5)*.7)*W*.16;y+=Math.sin(a+(R()-.5)*.7)*W*.16;g.lineTo(x,y);}g.stroke();}
+    g.strokeStyle='rgba(215,235,245,.6)';g.lineWidth=1;g.beginPath();P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke();}
+  const t=new THREE.CanvasTexture(c);return BATH.bk[i]=new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.3,color:0xb8c4cc});}
+/* GHOST SIGNS: advertisements painted straight onto the brick two and three generations ago and never painted out. Each wall is drawn
+   once: the brick, then the old panels over it, then the weather taken out of the paint in blotches and streaks, then the mortar lines
+   back over the top so the wall shows through. Panels: [x,y,w,h as fractions, ground, lettering, [lines], strength]. */
+function bathGhost(k,w,h,brick,panels){BATH.gs=BATH.gs||{};if(BATH.gs[k])return BATH.gs[k];const cw=1024,ch=Math.max(160,Math.round(cw*h/w)),c=document.createElement('canvas'),p=document.createElement('canvas');c.width=p.width=cw;c.height=p.height=ch;
+  const g=c.getContext('2d'),q=p.getContext('2d'),t=new THREE.CanvasTexture(c);t.anisotropy=4;const F=['800 SZpx "Barlow Condensed","Arial Narrow",Impact,sans-serif','SZpx "IM Fell English SC",Georgia,serif','SZpx Limelight,"Barlow Condensed",sans-serif'];
+  const draw=()=>{if(!g||!g.fillRect||!q)return;let s=k.length*7919+w*131+13;const R=()=>(s=(s*16807)%2147483647)/2147483647,bh=ch/Math.round(h/.075/1)*1||8,BH=Math.max(6,ch/Math.max(8,Math.round(h/.09))),BW=BH*2.7;
+    g.fillStyle=brick;g.fillRect(0,0,cw,ch);for(let y=0,r=0;y<ch;y+=BH,r++)for(let x=-(r%2)*BW/2;x<cw;x+=BW){const v=R();g.fillStyle=v<.5?'rgba(0,0,0,'+(.04+v*.22)+')':'rgba(255,220,190,'+((v-.5)*.2)+')';g.fillRect(x+1,y+1,BW-2,BH-2);}
+    q.clearRect(0,0,cw,ch);q.textAlign='center';q.textBaseline='middle';
+    for(const P of panels){const x=P[0]*cw,y=P[1]*ch,pw=P[2]*cw,ph=P[3]*ch,L=P[6];q.globalAlpha=Math.min(1,(P[7]||.82)+.12);q.fillStyle=P[4];q.fillRect(x,y,pw,ph);q.strokeStyle=P[5];q.lineWidth=Math.max(2,ph*.02);q.strokeRect(x+ph*.05,y+ph*.05,pw-ph*.1,ph-ph*.1);q.fillStyle=P[5];
+      const tot=L.reduce((a,l)=>a+(l[1]||1),0),u=ph*.8/tot;let yy=y+ph*.1;for(const l of L){const lh=u*(l[1]||1);let sz=lh*.84;do{q.font=F[l[2]||0].replace('SZ',sz.toFixed(1));if(q.measureText(l[0]).width<=pw*.86)break;sz-=1.5;}while(sz>8);q.fillText(l[0],x+pw/2,yy+lh/2);yy+=lh;}}
+    /* the weather: blotches worn right through, rain streaks, a general thinning */
+    q.globalAlpha=1;q.globalCompositeOperation='destination-out';for(let i=0;i<230;i++){q.globalAlpha=.1+R()*.42;q.beginPath();q.ellipse(R()*cw,R()*ch,3+R()*R()*40,2+R()*R()*24,R()*3,0,7);q.fill();}
+    for(let i=0;i<90;i++){q.globalAlpha=.08+R()*.22;q.fillRect(R()*cw,R()*ch,1+R()*4,20+R()*ch*.4);}for(let y=0;y<ch;y+=BH){q.globalAlpha=.1+R()*.2;q.fillRect(0,y-1,cw,1.8);}
+    q.globalCompositeOperation='source-over';q.globalAlpha=1;g.globalAlpha=.95;g.drawImage(p,0,0);g.globalAlpha=1;
+    g.fillStyle='rgba(38,28,22,.26)';for(let y=0,r=0;y<ch;y+=BH,r++){g.fillRect(0,y,cw,1.4);for(let x=-(r%2)*BW/2;x<cw;x+=BW)g.fillRect(x,y,1.4,BH);}t.needsUpdate=true;};
+  BATH_SG.push(draw);draw();return BATH.gs[k]=new THREE.MeshLambertMaterial({map:t});}
+/* THE MONGOOSE GANG's tags. They are mongooses, so everything is sprayed about knee high. */
+function bathTag(n){BATH.tg=BATH.tg||[];const i=((n%5)+5)%5;if(BATH.tg[i])return BATH.tg[i];const W=320,H=160,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);
+  const C=[['#ff3fa0','#1a0a14'],['#b6ff3a','#0e1a08'],['#3fd8ff','#08141a'],['#ffd23a','#1a1408'],['#ff6a2a','#1a0c06']][i],WORD=['MONGOOSE','MNGS','GOOSE WUZ HERE','M·G RULES','MONGOOSE 4 EVER'][i];
+  const draw=()=>{if(!g||!g.fillRect)return;g.clearRect(0,0,W,H);g.save();g.translate(W/2,H*.5);g.rotate(-.07+i*.03);g.transform(1,0,-.22,1,0,0);g.textAlign='center';g.textBaseline='middle';let sz=84;do{g.font=sz+'px Shrikhand,"Barlow Condensed",Impact,sans-serif';sz-=3;}while(g.measureText(WORD).width>W*.86&&sz>14);
+    g.lineJoin='round';g.strokeStyle=C[1];g.lineWidth=sz*.22;g.strokeText(WORD,0,-8);g.fillStyle=C[0];g.fillText(WORD,0,-8);g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.6;g.strokeText(WORD,-2,-10);g.restore();
+    /* drips, and the mark: a long low body, a pointed nose, a long tail */
+    g.fillStyle=C[0];for(let d=0;d<5;d++){const x=W*(.16+d*.17+((i*37+d*53)%17)/170),len=10+((i*29+d*41)%34);g.fillRect(x,H*.6,2.6,len);g.beginPath();g.arc(x+1.3,H*.6+len,2.6,0,7);g.fill();}
+    g.fillStyle=C[1];g.strokeStyle=C[0];g.lineWidth=2;g.beginPath();g.moveTo(W*.62,H*.9);g.quadraticCurveTo(W*.72,H*.76,W*.84,H*.84);g.lineTo(W*.9,H*.87);g.lineTo(W*.84,H*.9);g.quadraticCurveTo(W*.74,H*.96,W*.62,H*.93);g.quadraticCurveTo(W*.52,H*.99,W*.44,H*.9);g.quadraticCurveTo(W*.54,H*.93,W*.62,H*.9);g.fill();g.stroke();t.needsUpdate=true;};
+  BATH_SG.push(draw);draw();return BATH.tg[i]=new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.22});}
 function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='bath')BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src==='bath')ch.cols.b.splice(i,1);
   const G=new THREE.Group();G.position.set(F.x-X0,F.g,F.z-Z0);G.rotation.y=F.ry;group.add(G);const Mg=prqMerger(),Bx=Mg.box,Cy=Mg.cyl;
   const sol=(x0,x1,z0,z1,top)=>{const a=ffW(F,x0,z0),b=ffW(F,x1,z1),o={x0:Math.min(a[0],b[0]),x1:Math.max(a[0],b[0]),z0:Math.min(a[1],b[1]),z1:Math.max(a[1],b[1]),top:F.g+top,bot:F.g-.5,src:'bath'};blds.push(o);bigSolid(o);};
@@ -2113,21 +2158,62 @@ function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(
   for(const z of [3.3,4.7])Bx(168,.012,.09,0,.05,z,RAIL);
   for(let i=0;i<6;i++){Bx(.5,.012,3.4,-2.5+i,.05,-.1,0xe8e4d8);Bx(.5,.012,3.4,-2.5+i,.05,8.1,0xe8e4d8);}
   /* street lamps down both walks */
-  for(let x=-76;x<=76;x+=19)for(const z of [-2.5,10.5]){if(Math.abs(x)<6)continue;Cy(.07,4.2,x,.12,z,DK);Mg.put('s',.42,.42,.42,x,4.5,z,0xfff2c8);Bx(.5,.05,.5,x,4.2,z,DK);}
-  /* the buildings, as shells: walls, a parapet, a door, rows of windows, a name over the door */
-  for(const L of BATH_LOTS){const w=L.x1-L.x0,d=L.z1-L.z0,cx=(L.x0+L.x1)/2,cz=(L.z0+L.z1)/2,fz=L.s?L.z0:L.z1,dir=L.s?-1:1;
+  /* lamps stand on the lines between lots, so none is ever in front of a name */
+  for(const [z,X] of [[-2.5,[-80,-49,-28,-7,7,24,46,80]],[10.5,[-80,-51,-7,7,42,80]]])for(const x of X){Cy(.07,4.2,x,.12,z,DK);Mg.put('s',.42,.42,.42,x,4.5,z,0xfff2c8);Bx(.5,.05,.5,x,4.2,z,DK);}
+  /* the buildings: walls and a parapet, then a front with some character to it. Street level: a bulkhead, display windows between
+     pilasters, a transom over them, the door in the middle bay, an awning on some. Then a clear band for the name (nothing is ever
+     set in front of it), a belt course, upper windows with frames, sills and lintels, and a cornice: dentils on the brick ones,
+     a stepped deco crown on the others. A few panes are broken or boarded, most of them on the theater. */
+  const GL=0x2c4250,GL2=0x3a5564,dim=c=>{const r=(c>>16&255)*.62|0,g2=(c>>8&255)*.62|0,b2=(c&255)*.62|0;return r<<16|g2<<8|b2;};
+  for(const L of BATH_LOTS){const w=L.x1-L.x0,d=L.z1-L.z0,cx=(L.x0+L.x1)/2,cz=(L.z0+L.z1)/2,fz=L.s?L.z0:L.z1,dir=L.s?-1:1,ry=L.s?Math.PI:0,T=L.t||0xe2d6bc,zf=o=>fz+dir*o,th=L.k==='theater';
     Bx(w,L.h,d,cx,0,cz,L.c);Bx(w+.4,.5,d+.4,cx,L.h,cz,DK);sol(L.x0,L.x1,L.z0,L.z1,L.h+.5);
-    Bx(2.2,2.7,.12,cx,.12,fz+dir*.04,L.k==='theater'?0x6b5536:DK);
-    for(let y=4.4;y+1.8<L.h;y+=3.3)for(let x=L.x0+2;x<=L.x1-2+.01;x+=3)Bx(1.1,1.6,.1,x,y,fz+dir*.03,WIN);
-    const sw=Math.min(w-1.5,Math.max(5,L.n.length*.52));mesh(new THREE.PlaneGeometry(sw,1.05),prqSign([L.n],Math.min(2048,Math.round(sw*150)),158,L.bg,L.fg,{edge:0}),cx,3.5,fz+dir*.12,L.s?Math.PI:0);}
+    const nb=Math.max(3,Math.round(w/4.2))|1,bw=w/nb,mid=(nb-1)/2;
+    /* pilasters: street level, and again above the name band */
+    for(let i=0;i<=nb;i++){const x=clamp(L.x0+i*bw,L.x0+.2,L.x1-.2);Bx(.38,2.82,.18,x,.12,zf(.09),T);Bx(.5,.16,.24,x,.12,zf(.12),dim(T));if(L.h>7.5)Bx(.3,L.h-4.9,.12,x,4.5,zf(.06),T);}
+    /* street level */
+    for(let i=0;i<nb;i++){const xc=L.x0+(i+.5)*bw,gw=bw-.62;
+      if(th){/* the theater: boarded doors in the middle, empty poster cases either side */if(i!==mid&&Math.abs(i-mid)>.5){Bx(1.5,2,.08,xc,.7,zf(.04),0x2a2622);Bx(1.7,2.2,.05,xc,.6,zf(.02),dim(T));}continue;}
+      if(i===mid){Bx(1.9,2.3,.12,xc,.12,zf(.05),DK);Bx(.9,2,.06,xc-.45,.3,zf(.12),GL);Bx(.9,2,.06,xc+.45,.3,zf(.12),GL);Bx(2.1,.34,.06,xc,2.52,zf(.04),GL2);Bx(.08,.5,.14,xc+.82,1.1,zf(.16),0xc9a348);continue;}
+      Bx(gw+.1,.52,.12,xc,.12,zf(.06),dim(L.c));
+      const brk=hash2(L.x0*3+i,L.z0+7)<(L.brk||0);
+      if(brk){Bx(gw,1.78,.04,xc,.66,zf(.02),0x0b0d10);const m=mesh(new THREE.PlaneGeometry(gw,1.78),bathBroken((i+L.x0)|0),xc,1.55,zf(.07),ry);m.renderOrder=1;}
+      else{Bx(gw,1.78,.06,xc,.66,zf(.03),GL);Bx(.07,1.78,.09,xc,.66,zf(.05),T);}
+      Bx(gw,.36,.06,xc,2.5,zf(.03),GL2);Bx(gw+.14,.07,.1,xc,2.44,zf(.05),T);
+      if(L.aw)Mg.put('b',gw+.3,.07,1.35,xc,2.62,zf(.72),(i%2&&L.aw2)?L.aw2:L.aw,0,dir*.42);}
+    /* the belt course above the name band */
+    Bx(w+.3,.2,.32,cx,4.3,zf(.1),T);Bx(w+.2,.1,.22,cx,2.94,zf(.08),T);
+    /* upper windows */
+    let fl=0;for(let y=5.1;y+2<L.h;y+=3.3,fl++)for(let i=0;i<nb;i++){const xc=L.x0+(i+.5)*bw,ww=Math.min(1.5,bw-1.5);
+      const r=hash2(L.x0*5+i*3+fl,L.z0-fl*11),brk=r<(L.brk2||0),brd=!brk&&r<(L.brd||0);
+      Bx(ww+.3,1.95,.08,xc,y-.12,zf(.04),T);Bx(ww+.55,.12,.3,xc,y-.24,zf(.13),T);Bx(ww+.5,.18,.2,xc,y+1.72,zf(.09),T);if(L.st==='deco')Bx(.24,.34,.24,xc,y+1.72,zf(.11),T);
+      if(brd){Bx(ww,1.6,.08,xc,y,zf(.07),0x6b5536);for(let q=0;q<3;q++)Bx(ww+.1,.06,.03,xc,y+.3+q*.5,zf(.12),0x4e3d26);}
+      else if(brk){Bx(ww,1.6,.04,xc,y,zf(.05),0x0b0d10);mesh(new THREE.PlaneGeometry(ww,1.6),bathBroken((i*7+fl+L.x0)|0),xc,y+.8,zf(.1),ry).renderOrder=1;}
+      else{Bx(ww,1.6,.1,xc,y,zf(.05),WIN);Bx(.06,1.6,.12,xc,y,zf(.06),T);Bx(ww,.06,.12,xc,y+.78,zf(.06),T);}}
+    /* the crown */
+    if(L.st==='deco'){Bx(w+.5,.3,.4,cx,L.h-.3,zf(.14),T);Bx(w*.5,.95,.5,cx,L.h+.5,zf(-.25),L.c);Bx(w*.5+.3,.14,.6,cx,L.h+1.45,zf(-.25),T);Bx(w*.24,.8,.5,cx,L.h+1.59,zf(-.25),L.c);Bx(w*.24+.3,.14,.6,cx,L.h+2.39,zf(-.25),T);for(const dx of [-.5,0,.5])Bx(.14,2.2,.1,cx+dx,L.h-.4,zf(.03),T);}
+    else{Bx(w+.7,.36,.56,cx,L.h-.36,zf(.22),T);Bx(w+.4,.16,.36,cx,L.h-.6,zf(.14),T);for(let x=L.x0+.3;x<L.x1-.1;x+=.62)Bx(.26,.24,.22,x,L.h-.86,zf(.12),T);}
+    /* the name, on its own clear band and standing proud of everything on the wall */
+    if(!th){const sw=Math.min(w-1.4,Math.max(4.6,L.n.length*.37+1.5));mesh(new THREE.PlaneGeometry(sw,1.12),bathSign([L.n],sw,1.12,L.bg,L.fg),cx,3.63,zf(.3),ry).renderOrder=2;}}
+  /* ghost signs on the blank side walls, and the Mongoose Gang's tags along the bottom of them. wall: x, facing (+1 east, -1 west), z0..z1, y0..y1 */
+  {const K='#f1e6c4',Y='#e7c04a',W=(k,x,f,z0,z1,y0,y1,brick,P)=>{const m=mesh(new THREE.PlaneGeometry(z1-z0,y1-y0),bathGhost(k,z1-z0,y1-y0,brick,P),x+f*.06,(y0+y1)/2,(z0+z1)/2,f*Math.PI/2);return m;};
+   W('hotelE',-50,1,-39,-7,9.8,16.4,'#8f4b38',[[.02,.06,.5,.88,'#15171b',K,[['THE SPRINGS HOTEL',1.3,2],['ROOMS 50¢ & UP',1],['HOT MINERAL BATHS ON EVERY FLOOR',.6,1]]],[.55,.1,.43,.8,'#1f3a5a',Y,[["DR. OTTO'S",.8,1],['SPRING TONIC',1.3],['FOR THE NERVES · THE LIVER · THE OUTLOOK',.5,1]],.74]]);
+   W('theaterW',8,-1,-46,-8,1,10.2,'#77726a',[[.03,.05,.6,.62,'#15171b',K,[['PHOTOPLAYS',1.4,2],['& VAUDEVILLE',.9],['MIGHTY PIPE ORGAN',.7,1],['COOLED BY SPRING AIR',.6,1]]],[.66,.08,.31,.5,'#7a1f14',K,[['MATINEES',.9],['DAILY',.9],['10¢',1.4,2]],.78],[.03,.7,.94,.26,'#3a2a18',Y,[["BLANSTON'S BOOTS & HARNESS · EST. 1888",1,1]],.6]]);
+   W('arcadeE',-8,1,-44,-8,.9,8.3,'#b9ad92',[[.03,.06,.56,.86,'#1d3b36',K,[['MERIDIAN',1.2,2],['DRY GOODS',1.2],['NOTIONS · HATS · GLOVES',.6,1]]],[.62,.14,.35,.7,'#a8391f',K,[['DRINK',.6,1],['SODA FALLS',1],['GINGER BEER',1],['5¢',1.1,2]],.76]]);
+   W('supplyE',-8,1,16,44,.9,8.3,'#7a3f2e',[[.03,.08,.5,.82,'#e9dfc4','#7a1f14',[["FRANKFURT'S FINEST",1,1],['WIENERS 5¢',1.4],['EAT TWO',.8,2]],.7],[.56,.12,.41,.74,'#15171b',Y,[['TURBO',.9],['ENCABULATOR',1.1],['SALES & SERVICE',.6,1]],.8]]);
+   W('cafW',8,-1,16,40,.9,9.2,'#b3a88c',[[.03,.06,.94,.5,'#1f3a5a',K,[['TAKE THE TROLLEY TO BATH ROW',1.2,2],['A CAR EVERY TWELVE MINUTES',.7,1]]],[.03,.6,.6,.34,'#15171b',Y,[['SPRING LANE BATH HOUSE',1],["LADIES' HOURS 9 TO 12",.7,1]],.7]]);
+   const TG=(n,x,f,z,y,sz)=>{sz*=1.55;mesh(new THREE.PlaneGeometry(sz,sz/2),bathTag(n),x+f*.1,y+.2,z,f*Math.PI/2).renderOrder=2;};
+   TG(0,8,-1,-12,.62,1.7);TG(2,8,-1,-30,.5,1.3);TG(1,-8,1,-20,.55,1.4);TG(3,-8,1,-38,.5,1.2);TG(4,-8,1,22,.6,1.6);TG(1,8,-1,34,.5,1.2);TG(0,-30,1,-14,.55,1.3);TG(2,-26,-1,-30,.5,1.2);
+   /* and one across the boarded doors of the theater */
+   mesh(new THREE.PlaneGeometry(1.8,.9),bathTag(4),15.5,.75,-5.86).renderOrder=2;}
   /* the arcade's passage under a glass roof */
   {const gl=mesh(new THREE.BoxGeometry(4,.12,40),new THREE.MeshLambertMaterial({color:0xbfe6ee,transparent:true,opacity:.35,depthWrite:false}),-28,8.8,-26);gl.renderOrder=2;Bx(4,.6,.4,-28,8.4,-6.2,0x1d3b36);Bx(4,.03,40,-28,.02,-26,0xd8d2c0);}
   /* the theater: a dead marquee and blade sign for now, the stage house rising at the back */
   {Bx(15,4,10,15.5,11,-43,0x6a655e);Bx(13,.7,3.2,15.5,4.3,-4.4,0x4a453e);Bx(1.3,6.5,.5,15.5,5.2,-5.6,0x4a453e);Bx(1.5,.3,.7,15.5,11.7,-5.6,0x3a352e);
-   for(const x of [11,13.2,17.8,20])Bx(1.9,2.7,.1,x,.12,-5.93,0x6b5536);}
+   for(const x of [11,13.2,17.8,20])Bx(1.9,2.7,.1,x,.12,-5.93,0x6b5536);
+   mesh(new THREE.PlaneGeometry(7.2,.62),bathSign(['CLOSED'],7.2,.62,'#3a352e','#b8ae98'),15.5,4.65,-2.76);}
   /* the spring plaza: paving, the old bathhouse under its dome, the fountain */
   {Bx(34,.06,34,61,.02,31,0xc8bfae);Cy(9,6.5,61,0,37,0xe4dccb);Cy(9.4,.5,61,6.5,37,0x2f6f73);mesh(new THREE.SphereGeometry(8.2,28,12,0,6.2832,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0x4f9a96}),61,7,37);sol(52,70,28,46,8);
-   Bx(2.4,3,.14,61,.02,27.94,DK);mesh(new THREE.PlaneGeometry(7,1.05),prqSign(['MIRÓ SPRINGS BATHS · 1909'],1050,158,'#f2efe2','#2f6f73',{edge:0}),61,4,27.9,Math.PI);
+   Bx(2.4,3,.14,61,.02,27.94,DK);mesh(new THREE.PlaneGeometry(9,1.25),bathSign(['MIRÓ SPRINGS BATHS · 1909'],9,1.25,'#f2efe2','#2f6f73'),61,4.1,27.88,Math.PI);
    Cy(3.2,.6,61,0,20,0xd8d2c0);Cy(2.8,.1,61,.5,20,0x6fc3d6);Cy(.35,1.6,61,.5,20,0xd8d2c0);Cy(1.1,.12,61,2.1,20,0xd8d2c0);sol(57.8,64.2,16.8,23.2,.6);}
   /* one streetcar left on the dead track */
   {Bx(12,2.5,2.5,-30,.55,4,0xb5462f);Bx(12.3,.25,2.8,-30,3.05,4,0xe9dfc4);Bx(12,.9,2.54,-30,1.9,4,0xe9dfc4);for(let i=0;i<7;i++)Bx(1.1,.75,2.58,-34.8+i*1.6,1.95,4,WIN);for(const x of [-33.5,-26.5])Bx(2,.5,2,x,.08,4,DK);sol(-36,-24,2.75,5.25,3.3);}
