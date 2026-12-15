@@ -2229,9 +2229,171 @@ function antqBuild(K){const put=K.put,box=K.box,cyl=K.cyl,L=ANTQ.L=[];ANTQ.near=
   tin(['BATH ROW'],2.6,.5,-5.5,3.3,13.9,Math.PI,'#15171b','#f6f2e4');lab(-5.5,12.6,'A destination blind off the old streetcar. It still says BATH ROW · not for sale, she says',1.6);
   /* say what you are standing by */
   K.anim(()=>{const [lx,lz]=ffL(PKT.PK,P.x,P.z);let b=null,bd=1e9;for(const q of L){const d=Math.hypot(lx-q[0],lz-q[1]);if(d<q[3]&&d<bd){bd=d;b=q;}}if(b&&b!==ANTQ.near){ANTQ.near=b;rideSay(b[2]);}else if(!b&&bd>3)ANTQ.near=null;});}
-/* the way in: the antique store's door on Bath Row */
+/* ---------- THE OLD THEATER, INSIDE (Dec 15): the house on Bath Row as it stands today. No power: it is black in there and your headlamp
+   comes on by itself. The way in is a gap in the boards at the back of the stage house. Everything is where it would be:
+     stage level   backstage, the stage and its torn screen, steps down into the house
+     the house     a raked floor of seventeen rows in three blocks, two aisles, a hole in the ceiling with daylight and a puddle under it
+     the front     standee rail, lobby with the concession stand and the seized popper, the vestibule and its boarded doors
+     upstairs      a stair with a tread gone up to the mezzanine, the balcony, and a second stair to the projection booth
+     below         a spiral stair backstage down to the trap room under the stage, on into the crawlspace under the whole floor
+                   (brick piers, three of them failing), and down again to the boiler room deep under the screen
+   Nine things are wrong with the place. Walk up to each and it is noted; the tally is kept (wf_bijou). Nothing can be bought or mended yet.
+   Local frame: x across (-7.5..7.5), z from the back wall (-21) to the street doors (+21); y = 0 is the lobby floor. */
+const BIJ={st:null,near:null,L:[],P:[]};
+function bijSt(){if(!BIJ.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_bijou')||'null');}catch(e){}BIJ.st={found:(d&&d.found)||[]};}return BIJ.st;}
+function bijSave(){if(window.__wiped)return;try{localStorage.setItem('wf_bijou',JSON.stringify(BIJ.st));}catch(e){}}
+function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[],PR=BIJ.P=[];BIJ.near=null;
+  /* the shell is its own mesh, lit per pixel so the lamp throws a proper pool of light; colour is mottled by position for stain and peel */
+  const Pp=[],Cc=[],Nn=[];
+  const quad=(o,u,v,col,rough=.3,tint=0)=>{const ul=Math.hypot(u[0],u[1],u[2]),vl=Math.hypot(v[0],v[1],v[2]),nu=Math.max(1,Math.round(ul/1.3)),nv=Math.max(1,Math.round(vl/1.3));
+    let nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;const r=(col>>16&255)/255,g=(col>>8&255)/255,b=(col&255)/255;
+    const at=(i,j)=>{const x=o[0]+u[0]*i/nu+v[0]*j/nv,y=o[1]+u[1]*i/nu+v[1]*j/nv,z=o[2]+u[2]*i/nu+v[2]*j/nv,n1=fbm(x*.33+y*.27+3,z*.33-y*.19+7,3),n2=fbm(x*1.7+y*1.3,z*1.7+y*.9+40,2),k=1-rough*(1.5*n1+.5*n2-.55),dk=tint&&n1>.6?1-tint*(n1-.6)*2.2:1;return [x,y,z,clamp(r*k*dk,0,1),clamp(g*k*dk*(tint&&n1>.6?.97:1),0,1),clamp(b*k*dk*(tint&&n1>.6?.9:1),0,1)];};
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=at(i,j),b2=at(i+1,j),c=at(i+1,j+1),d=at(i,j+1);for(const q of [a,b2,c,a,c,d]){Pp.push(q[0],q[1],q[2]);Cc.push(q[3],q[4],q[5]);Nn.push(nx,ny,nz);}}};
+  const fl=(x0,x1,z0,z1,y,col,r,t)=>quad([x0,y,z1],[x1-x0,0,0],[0,0,z0-z1],col,r,t),cl=(x0,x1,z0,z1,y,col,r,t)=>quad([x0,y,z0],[x1-x0,0,0],[0,0,z1-z0],col,r,t);
+  const wz=(x0,x1,z,y0,y1,f,col,r,t)=>f>0?quad([x0,y0,z],[x1-x0,0,0],[0,y1-y0,0],col,r,t):quad([x1,y0,z],[x0-x1,0,0],[0,y1-y0,0],col,r,t);/* a wall across the house, facing +z or -z */
+  const wx=(x,z0,z1,y0,y1,f,col,r,t)=>f>0?quad([x,y0,z1],[0,0,z0-z1],[0,y1-y0,0],col,r,t):quad([x,y0,z0],[0,0,z1-z0],[0,y1-y0,0],col,r,t);/* a wall along the house, facing +x or -x */
+  const SO=(x0,x1,z0,z1,top,bot)=>K.solid(x0,x1,z0,z1,top,bot);
+  /* a floor you can stand on, with its underside */
+  const FL=(x0,x1,z0,z1,y,col,r=.3,t=.5)=>{fl(x0,x1,z0,z1,y,col,r,t);cl(x0,x1,z0,z1,y-.22,0x3a3028,.3);SO(x0,x1,z0,z1,y,y-.22);};
+  const OCH=0xc9a86a,CRM=0xd8c9a0,WAIN=0x4a3020,WOOD=0x5a3d28,DKW=0x2e2018,CARP=0x4a1c1c,CONC=0x6a6862,BRK=0x7a4634,PLY=0x6b5536,SEAT=0xb07a3a,SEAT2=0x9a5f2a,STG=0x3a2c20,IRON=0x2a2c30,RUST=0x7a4a2a,DUST=0xcfc6b0;
+  const lab=(x,y,z,t,r=1.9)=>L.push([x,y,z,t,r]),prob=(id,x,y,z,t,r=2.6)=>PR.push([id,x,y,z,t,r]);
+  const rake=z=>z>=9?0:z<=-9?-1.8:-1.8*(9-z)/18,rowY=i=>-(i+1)*.1;/* the house floor: level at the back, falling to the stage */
+  /* ================= the outer walls, all the way down to the boiler room and up to the roof ================= */
+  for(const sx of [-1,1]){const x=sx*7.5;wx(x,-12,11,-1.9,9,-sx,OCH,.42,.7);wx(x,11,21,0,9,-sx,CRM,.4,.6);wx(x,-21,-12,-.8,12,-sx,0x5a544a,.35);wx(x,-21,-12,-7.8,-.8,-sx,CONC,.35,.6);wx(x,-12,9,-4.3,-1.9,-sx,BRK,.4,.5);
+    SO(sx>0?7.5:-7.9,sx>0?7.9:-7.5,-21.4,21.4,13,-9);}
+  wz(-7.5,7.5,-21,-7.8,12,1,0x5a544a,.38,.5);SO(-7.9,4.4,-21.4,-21,13,-9);SO(6.4,7.9,-21.4,-21,13,-9);SO(4.4,6.4,-21.4,-21,13,1.5);SO(4.4,6.4,-21.4,-21,-.85,-9);
+  wz(-7.5,7.5,21,0,9,-1,CRM,.4,.6);SO(-7.9,7.9,21,21.4,13,-9);
+  /* ================= stage level ================= */
+  /* the stage floor, with the stair well cut out of its north-west corner */
+  FL(-4.9,7.5,-21,-12,-.8,STG,.35,.4);FL(-7.5,-4.9,-18.62,-12,-.8,STG,.35,.4);FL(-7.5,-7.2,-21,-18.4,-.8,STG,.3);
+  cl(-7.5,7.5,-21,-12,12,0x2a2622,.3);wz(-7.5,7.5,-12.2,9,12,-1,0x2a2622,.3);/* the stage house above the proscenium */for(let z=-20;z<-12.5;z+=1.6)box(15,.14,.14,0,10.6,z,IRON);for(const x of [-5,-2,1,4])box(.05,3.4,.05,x,7.2,-16.5,0x5a5448);
+  /* the apron out into the house, and the pit rail */
+  FL(-5.4,5.4,-12,-10.8,-.8,STG,.3);box(10.8,1,.12,0,-1.8,-10.74,WAIN);box(13,.9,.08,0,-1.8,-9.5,WAIN);box(13,.06,.16,0,-.9,-9.5,DKW);SO(-6.5,6.5,-9.55,-9.45,-.86,-2);
+  /* the proscenium: a carved wood arch round a 10 m opening, the crest above it, plaster above that */
+  for(const sx of [-1,1]){wz(sx>0?5:-7.5,sx>0?7.5:-5,-12,-.8,9,1,OCH,.42,.7);box(.5,6.6,.5,sx*5,-.8,-12,WOOD);box(.7,.4,.7,sx*5,5.8,-12,DKW);box(.62,.3,.62,sx*5,-.8,-12,DKW);SO(sx>0?5:-7.5,sx>0?7.5:-5,-12.2,-11.8,12,-.85);
+    /* the door beside the stage, in a carved surround with an oval over it, as in the old photograph */
+    box(1.5,2.5,.1,sx*6.25,-.8,-11.74,0x7a3a2a);box(1.8,.24,.16,sx*6.25,1.7,-11.72,WOOD);box(.16,2.6,.16,sx*5.45,-.8,-11.72,WOOD);box(.16,2.6,.16,sx*7.05,-.8,-11.72,WOOD);put('c',.9,.08,.6,sx*6.25,2.5,-11.7,WOOD,0,Math.PI/2);put('c',.62,.1,.4,sx*6.25,2.5,-11.69,0x8f9a9a,0,Math.PI/2);
+    /* steps up from the house to the stage at each side */
+    for(let k=0;k<5;k++){const z=-9.9-k*.38,y=-1.8+(k+1)*.2;box(1.5,y+1.8,.38,sx*6.6,-1.8,z,DKW);SO(sx*6.6-.75,sx*6.6+.75,z-.19,z+.19,y,-2);}
+    /* a speaker cabinet on the wall, the cloth hanging out of it */
+    box(.5,1.5,1.1,sx*7.2,3.4,-6,DKW);box(.04,1.2,.85,sx*6.94,3.55,-6,0x8a7a5a);put('b',.03,.5,.4,sx*6.9,3.3,-5.8,0x6a5a3a,0,0,sx*.3);}
+  wz(-5,5,-12,5.8,9,1,OCH,.42,.7);box(10.6,.5,.6,0,5.8,-12,WOOD);box(3,.9,.3,0,6.3,-11.8,WOOD);put('k',1.6,.7,.3,0,7.4,-11.8,DKW);put('c',1,.1,.7,0,6.75,-11.62,0x8a7a4a,0,Math.PI/2);SO(-5,5,-12.2,-11.8,12,5.8);
+  /* the screen: red, in black masking, torn corner to corner, one half hanging */
+  {const sm=new THREE.MeshLambertMaterial({color:0x8a2420,side:THREE.DoubleSide}),bm=new THREE.MeshLambertMaterial({color:0x0c0c0e,side:THREE.DoubleSide});
+   const g1=new THREE.BufferGeometry();g1.setAttribute('position',new THREE.Float32BufferAttribute([-4.4,.2,0, 4.4,.2,0, 4.4,5,0,  -4.4,.2,0, -4.4,5,0, -.3,5,0,  -4.4,.2,0, -.3,5,0, 1.2,3.1,0],3));g1.computeVertexNormals();const m1=new THREE.Mesh(g1,sm);m1.position.set(0,-.8,-15);K.G.add(m1);
+   const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute([4.4,5,0, .4,5,0, 2.2,2.6,.9,  4.4,5,0, 2.2,2.6,.9, 3.9,1.5,.5],3));g2.computeVertexNormals();const m2=new THREE.Mesh(g2,sm);m2.position.set(0,-.8,-15);K.G.add(m2);
+   for(const [w,h,x,y] of [[9.6,.4,0,5.0],[9.6,.4,0,-.2],[.4,5.6,-4.6,-.2],[.4,5.6,4.6,-.2]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),bm);m.position.set(x,-.8+y+h/2+(h>1?0:0),-15.02);K.G.add(m);}
+   box(9.6,.1,.1,0,4.75,-15.05,IRON);for(const x of [-4.7,4.7])box(.1,6,.1,x,-.8,-15.05,IRON);}
+  /* what is left of the curtain, and the clutter backstage */
+  for(const sx of [-1,1])for(let k=0;k<5;k++)put('b',.34,5.6-k*.3,.16,sx*(4.9-k*.3),2.1-k*.15,-12.6-k*.04,0x4a1420,0,0,sx*.03*k);
+  box(1.6,1.1,.9,1.5,-.8,-19.8,0x4a3a2a);box(1.2,.7,.8,2.6,-.8,-18.9,0x5a4a36);box(.1,2.6,1.8,-2,-.8,-20.4,PLY);put('b',2.4,.08,1.2,-1,-.2,-19.2,0x6a5a46,.4,.2);cyl(.3,.9,6.6,-.8,-14,RUST);cyl(.3,.9,6.9,-.8,-14.8,0x4a5a5a);
+  for(let k=0;k<6;k++)put('b',.5+k*.1,.3,.4,-3+k*.3,-.6+((k*7)%3)*.1,-17.5+((k*5)%4)*.3,[DUST,0x8a8478,PLY][k%3],k*.9,k*.3);box(.5,2,.12,3.3,-.8,-20.86,0x3a3a3a);for(let k=0;k<5;k++)box(.3,.08,.1,3.3,-.6+k*.36,-20.8,0x5a5a5a);
+  /* ================= the house ================= */
+  /* seventeen rows, each a step down toward the stage; the front cross aisle; the level standee space at the back */
+  FL(-7.5,7.5,9,11,0,CARP,.35,.5);for(let i=0;i<18;i++){const z1=9-i,z0=z1-1,y=rowY(i);FL(-7.5,7.5,z0,z1,y,i%2?0x4a3a2c:0x463628,.35,.5);wz(-7.5,7.5,z1,y,y+.1,-1,DKW,.2);}
+  FL(-7.5,7.5,-9.5,-9,-1.8,0x4a3a2c,.35,.5);FL(-7.5,7.5,-12,-9.5,-1.8,0x4a3a2c,.35,.5);
+  for(const ax of [-3.8,3.8])for(let i=0;i<18;i++)box(1.1,.012,1,ax,rowY(i),8.5-i,CARP);
+  /* seats: tan velvet on iron standards; some torn out, some folded forward, plaster dust on the lot */
+  {let s=71;const R=()=>(s=(s*16807)%2147483647)/2147483647;const seat=(x,y,z,broke)=>{const c=R()<.5?SEAT:SEAT2;if(broke>.93)return;const tilt=broke>.86?.9:.12;put('b',.5,.62,.09,x,y+.78,z+.22,c,0,-tilt);put('b',.5,.09,.46,x,y+.42,z+(broke>.8?.16:0),c,0,broke>.8?1.2:0);put('b',.06,.5,.5,x-.28,y+.25,z,IRON);if(R()<.25)put('b',.2+R()*.2,.02,.16,x+(R()-.5)*.2,y+.48,z,DUST,R()*3);};
+   for(let i=0;i<17;i++){const z=8.45-i,y=rowY(i);for(let k=0;k<11;k++)seat(-3+k*.6,y,z,R());for(const sx of [-1,1])for(let k=0;k<5;k++)seat(sx*(4.75+k*.56),y,z,R());}
+   /* wainscot, and the old gas brackets along the walls */
+   for(const sx of [-1,1]){for(let i=0;i<18;i++)box(.07,1.25,1,sx*7.46,rowY(i),8.5-i,WAIN);for(const z of [6,0,-6]){box(.1,.5,.3,sx*7.4,rake(z)+2.6,z,0x8a7a4a);put('s',.26,.3,.26,sx*7.2,rake(z)+3.1,z,0x6a6a5a);}}
+   /* the standee rail behind the last row */
+   box(13,.9,.1,0,0,9.06,WAIN);box(13.1,.07,.2,0,.9,9.06,DKW);SO(-6.5,-4.5,9,9.12,.96,-.3);SO(-3.1,3.1,9,9.12,.96,-.3);SO(4.5,6.5,9,9.12,.96,-.3);
+   /* fallen plaster and lath in the aisles and across the seats under the hole */
+   for(let k=0;k<70;k++){const x=1.8+(R()-.5)*7,z=-2+(R()-.5)*8;put('b',.2+R()*.6,.05+R()*.06,.2+R()*.5,x,rake(z)+.06+R()*.5,z,R()<.7?DUST:0x8a7a5a,R()*6,R()*.5,R()*.5);}
+   for(let k=0;k<60;k++){const x=(R()-.5)*14,z=-11+R()*21;put('b',.1+R()*.3,.03,.1+R()*.3,x,rake(z)+.03,z,DUST,R()*6);}}
+  /* the ceiling: ornate plaster with a painted centrepiece, and the hole the roof has been coming through for years */
+  for(const [x0,x1,z0,z1] of [[-7.5,.6,-12,11],[3.6,7.5,-12,11],[.6,3.6,-12,-3.6],[.6,3.6,-.4,11]])cl(x0,x1,z0,z1,9,0xb8ad94,.55,.9);
+  for(const [w,d,x,z,c] of [[8,13,0,-1,0x9a8a6a],[6.6,11.4,0,-1,0x6a3a34],[5,9.6,0,-1,0x9a8a6a],[3.6,7.6,-1.6,-1,0x4a5a6a]])box(w,.06,d,x-(x?0:1.6),8.9-(c===0x4a5a6a?.06:0),z+(c===0x4a5a6a?4:0),c);
+  for(const sx of [-1,1])box(.5,.4,23,sx*7.2,8.6,-.5,0x9a8a6a);box(14.4,.4,.5,0,8.6,10.7,0x9a8a6a);
+  for(let k=0;k<9;k++)put('b',.06,.05,1.6+((k*7)%5)*.3,.9+k*.3,8.9,-2+((k*3)%4-2)*.2,0x7a6a4a,(k%3-1)*.5,0,.3);/* lath hanging at the hole */
+  {const beam=K.mesh(new THREE.CylinderGeometry(1.1,1.9,10.9,20,1,true),new THREE.MeshBasicMaterial({color:0xbfd6ee,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}),2.1,3.5,-2);beam.renderOrder=4;
+   const sky=K.mesh(new THREE.PlaneGeometry(3,3.2),new THREE.MeshBasicMaterial({color:0xcfe3f2,fog:false}),2.1,9.4,-2);sky.rotation.x=Math.PI/2;
+   const pud=K.mesh(new THREE.CircleGeometry(1.7,24),new THREE.MeshBasicMaterial({color:0x3a4a56,transparent:true,opacity:.55,depthWrite:false}),2.1,rake(-2)+.02,-2);pud.rotation.x=-Math.PI/2;pud.scale.set(1.2,.8,1);
+   const drip=K.mesh(new THREE.SphereGeometry(.035,6,4),new THREE.MeshBasicMaterial({color:0xcfe3f2}),2.3,8,-1.8);K.anim(t=>{const u=(t*.55)%1;drip.position.y=9-u*u*(9-rake(-2));beam.material.opacity=.06+.015*Math.sin(t*.7);});}
+  /* ================= the front of the house ================= */
+  /* the wall between house and lobby, with two doorways; the balcony's underside overhead */
+  for(const [x0,x1] of [[-7.5,-4.6],[-3,3],[4.6,7.5]]){wz(x0,x1,11,0,3.4,-1,OCH,.42,.7);wz(x0,x1,11.3,0,3.4,1,CRM,.4,.6);SO(x0,x1,11,11.3,3.4,-.3);}
+  for(const sx of [-1,1]){wz(sx>0?3:-4.6,sx>0?4.6:-3,11,2.5,3.4,-1,OCH,.4);wz(sx>0?3:-4.6,sx>0?4.6:-3,11.3,2.5,3.4,1,CRM,.4);box(1.7,.14,.4,sx*3.8,2.5,11.15,WOOD);for(const dx of [-.8,.8])box(.14,2.5,.4,sx*3.8+dx,0,11.15,WOOD);put('b',.06,2.2,.8,sx*3.2,1.1,11.5,0x4a2a22,sx*.5);}
+  FL(-7.5,7.5,11.3,21,0,0x6a5a4a,.4,.6);for(let x=-7;x<7.5;x+=1)for(let z=12;z<21;z+=1)if(((x+7)+(z-12))%2<1)box(.98,.012,.98,x+.5,0,z+.5,0x3a342e);
+  cl(-5.3,7.5,11.3,21,3.38,0xa89a80,.5,.9);cl(-7.5,-5.3,11.3,12.2,3.38,0xa89a80,.5);
+  /* the concession stand along the east wall, and the popper that seized years ago */
+  box(1,1.05,5,6.4,0,15.5,WOOD);box(1.1,.06,5.1,6.4,1.05,15.5,DKW);box(.04,.7,4.6,5.88,.2,15.5,0x7a8a8a);SO(5.9,6.9,13,18,1.1,-.3);
+  {const x=6.4,z=14;box(.7,.7,.6,x,1.11,z,0x7a2a22);for(const dx of [-.33,.33])for(const dz of [-.28,.28])box(.04,.7,.04,x+dx,1.11,z+dz,0x6a5a2a);box(.74,.1,.64,x,1.81,z,0x7a2a22);put('c',.26,.18,.26,x,1.5,z,0x1a1a1a,0,0,.5);put('b',.3,.02,.3,x,1.13,z,0x2a2018);
+   box(1.1,1.6,.05,6.4,1.6,18.3,0x2a2a2a);box(.9,.5,.06,7.3,2.2,15.5,0x8a7a5a);for(let k=0;k<4;k++)cyl(.07,.22,6.2+((k*3)%2)*.3,1.11,16+k*.5,[0x7a2a22,0x2a5a6a][k%2]);}
+  /* the ticket booth in the vestibule, the boarded street doors, the burnt transformer for the sign */
+  wz(-7.5,-1.6,18.6,0,3.4,-1,CRM,.4,.6);wz(1.6,7.5,18.6,0,3.4,-1,CRM,.4,.6);wz(-7.5,-1.6,18.8,0,3.4,1,CRM,.4,.6);wz(1.6,7.5,18.8,0,3.4,1,CRM,.4,.6);SO(-7.5,-1.6,18.6,18.8,3.4,-.3);SO(1.6,7.5,18.6,18.8,3.4,-.3);
+  box(1.4,1.1,1.4,0,0,19.9,WOOD);box(1.5,.08,1.5,0,2.4,19.9,DKW);for(const [dx,dz] of [[-.66,-.66],[.66,-.66],[-.66,.66],[.66,.66]])box(.07,1.3,.07,dx,1.1,19.9+dz,DKW);SO(-.7,.7,19.2,20.6,2.5,-.3);
+  for(const x of [-4.6,-2.7,2.7,4.6]){box(1.7,2.6,.08,x,0,20.94,PLY);for(let k=0;k<3;k++)box(1.8,.14,.04,x,.5+k*.8,20.88,0x4e3d26);}
+  box(.5,.6,.24,-7.3,1.6,20,0x1a1a1a);box(.1,1.4,.04,-7.4,2.2,20,0x1a1a1a);put('b',.5,.5,.02,-7.36,1.65,20.13,0x0a0a0a,0,0,.2);
+  /* the stair to the mezzanine, up the west wall toward the street: one tread gone, no rail */
+  for(let k=0;k<18;k++){const z=12.2+k*.38,y=(k+1)*.2;if(k===7){/* the broken one: snapped in the middle, both halves hanging, but it still takes your weight at the wall */put('b',1,.06,.36,-6.95,y-.14,z+.19,WOOD,0,0,-.35);put('b',.9,.06,.36,-5.85,y-.2,z+.19,WOOD,0,0,.5);}else box(2.1,.06,.38,-6.4,y-.06,z+.19,WOOD);box(2.1,.2,.03,-6.4,y-.2,z,DKW);SO(-7.5,-5.35,z,z+.38,y,y-.2);}
+  box(.06,3.8,7,-5.33,0,15.6,0x8a7a5a);
+  /* ================= upstairs ================= */
+  /* the mezzanine over the lobby (the stair comes up through its west side), its broken street windows, the balcony stepping down from it */
+  FL(-5.3,7.5,11.3,21,3.6,0x5a4a3a,.4,.6);FL(-7.5,-5.3,19.04,21,3.6,0x5a4a3a,.4);FL(-7.5,-5.3,11.3,12.2,3.6,0x5a4a3a,.4);
+  cl(-7.5,7.5,11.3,13,9,0xa89a80,.5,.9);cl(-7.5,7.5,13,21,6.2,0xa89a80,.5,.9);cl(-7.5,7.5,13,21,9,0x3a3a38,.3);/* the booth's own ceiling */box(.08,1,6.8,-5.3,3.6,15.6,WAIN);SO(-5.36,-5.24,12.2,19.04,4.6,3.4);
+  for(const x of [-5,-2.5,0,2.5,5]){box(1.5,1.9,.06,x,4.2,20.95,x===0||x===5?PLY:0x0c1218);box(1.7,.1,.1,x,4.1,20.9,WOOD);box(1.7,.1,.1,x,6.1,20.9,WOOD);if(x!==0&&x!==5){const m=K.mesh(new THREE.PlaneGeometry(1.5,1.9),bathBroken((x+9)|0),x,5.15,20.9);m.rotation.y=Math.PI;}}
+  for(let i=0;i<6;i++){const z1=11.3-i*1.55,z0=z1-1.55,y=4.1-i*.3;FL(-7.5,7.5,z0,z1,y,0x4a3a2c,.35,.5);wz(-7.5,7.5,z1,y,y+.3,-1,DKW,.2);if(i<5){let s2=i*31+5;for(let k=0;k<20;k++){s2=(s2*16807)%2147483647;const b=s2/2147483647,x=-6.9+k*.72;if(Math.abs(Math.abs(x)-3.8)<.6||b>.9)continue;put('b',.5,.6,.09,x,y+.76,z0+.95,SEAT,0,-.12);put('b',.5,.09,.44,x,y+.42,z0+.72,SEAT2);}}}
+  box(15,1.05,.16,0,2.6,2.06,WAIN);box(15,.08,.3,0,3.65,2.06,DKW);SO(-7.5,7.5,2,2.14,3.75,2.2);wz(-7.5,7.5,2,2.1,2.75,-1,OCH,.4,.6);
+  /* the wall the booth looks through, with its ports; the booth stair up the east wall */
+  wz(-7.5,5.4,13,6.4,9,-1,OCH,.42,.7);wz(-7.5,5.4,13.2,6.4,9,1,0x4a4a46,.3);SO(-7.5,5.4,13,13.2,9,6.2);for(const x of [-2,0,2]){box(.5,.36,.24,x,7.4,13.1,0x0a0a0a);box(.7,.06,.3,x,7.36,13.1,IRON);}
+  for(let k=0;k<14;k++){const z=13.4+k*.5,y=3.6+(k+1)*.2;box(1.9,.06,.5,6.5,y-.06,z+.25,WOOD);SO(5.5,7.5,z,z+.5,y,y-.2);}box(.06,3,7,5.47,3.6,16.9,0x4a4a46);SO(5.4,5.5,13.4,19.6,9,3.6);
+  FL(-7.5,5.5,13.2,21,6.4,0x3a3a38,.3,.4);FL(5.5,7.5,20.4,21,6.4,0x3a3a38,.3);
+  /* the booth: two machines on their pedestals, both stripped; the rewind bench; cans; a fire shutter half down */
+  for(const x of [-2,2]){box(.6,1,.7,x,6.4,14.6,IRON);put('b',.5,.6,1,x,7.7,14.5,0x2a2d33);put('b',.46,.56,.6,x,7.75,15.3,0x3a3d42);put('c',.2,.3,.2,x,7.7,13.9,0x5a5a5a,0,Math.PI/2);for(const dz of [-.3,.5])put('c',.8,.05,.8,x+.3,8.35,14.5+dz,0x4a4a4a,0,0,Math.PI/2);put('b',.3,.3,.02,x-.26,7.75,15.3,0x0a0a0a);SO(x-.4,x+.4,14,15.6,8.4,6.3);}
+  box(3,.9,.7,-5.6,6.4,17,WOOD);for(const dx of [-.9,.9]){cyl(.03,.5,-5.6+dx,7.3,17,IRON);put('c',.6,.03,.6,-5.6+dx,7.7,17,0x8a8a8a,0,Math.PI/2);}SO(-7.1,-4.1,16.6,17.4,7.4,6.3);for(let k=0;k<7;k++)put('c',.36,.055,.36,-6.6+(k%2)*.5,6.43+((k/2)|0)*.06,19.5,0x8fa4b8,k);
+  box(.9,1.9,.1,-6.9,6.4,20.9,0x3a3a3a);box(.5,.7,.1,4.6,7.2,13.26,0x5a2a22);
+  /* ================= below ================= */
+  /* the spiral stair backstage: twenty-eight iron treads round a column, down past the trap room to the boiler room */
+  {const cx=-6.05,cz=-19.6;cyl(.11,7.4,cx,-7.8,cz,IRON);for(let k=0;k<=28;k++){const a=k*Math.PI/6,x=cx+Math.cos(a)*.74,z=cz+Math.sin(a)*.74,y=-.8-k*.25;put('b',.86,.05,.5,x,y-.025,z,k%7===3?RUST:IRON,-a+Math.PI/2);put('b',.03,.9,.03,cx+Math.cos(a)*1.14,y+.45,cz+Math.sin(a)*1.14,IRON);SO(x-.42,x+.42,z-.42,z+.42,y,y-.12);}
+   for(const [x,z,w,d] of [[-6.05,-18.42,2.3,.05],[-4.92,-19.6,.05,2.3]])box(w,.9,d,x,-.8,z,IRON);lab(-5,-.8,-18.2,'A spiral stair, iron, going down into the dark under the stage.');}
+  /* the trap room under the stage (the stair well cut out of it), open on the house side into the crawlspace */
+  FL(-4.9,7.5,-21,-12,-4.3,CONC,.4,.6);FL(-7.5,-4.9,-18.62,-12,-4.3,CONC,.4,.6);FL(-7.5,-7.2,-21,-18.4,-4.3,CONC,.4);
+  for(const x of [-3,2,6])for(const z of [-18,-14]){box(.3,3.25,.3,x,-4.3,z,WOOD);SO(x-.15,x+.15,z-.15,z+.15,-1.05,-4.4);}box(1.4,1,.8,3,-4.3,-19.5,0x4a3a2a);put('b',1.8,.5,.5,0,-4.05,-16.5,0x6a1a22,.3);for(let k=0;k<4;k++)put('b',.4,1.6,.04,5+k*.3,-3.5,-20.6+k*.05,[0x2a5a6a,0x6a5a2a,0x5a2a4a,0x3a5a3a][k],0,-.2);
+  for(const [x0,x1] of [[-7.5,-3],[-1.5,1.5],[3,7.5]]){wz(x0,x1,-12,-4.3,-1.9,-1,BRK,.4,.5);wz(x0,x1,-11.7,-4.3,-1.9,1,BRK,.4,.5);SO(x0,x1,-12,-11.7,-1.05,-4.4);}
+  /* the crawlspace: earth floor under the whole house, the joists overhead, a grid of brick piers. Three have failed. */
+  FL(-7.5,7.5,-11.7,9,-4.3,0x5a4a3a,.5,.6);wz(-7.5,7.5,9,-4.3,0,-1,BRK,.4,.5);SO(-7.5,7.5,9,9.4,-.2,-4.4);
+  for(let z=-10;z<9;z+=1.2)box(15,.2,.1,0,rake(z)-.42,z,0x4a3a2a);
+  {const BAD={'-3,0':1,'3,-6':2,'0,6':3};for(const x of [-6,-3,0,3,6])for(const z of [-9,-6,-3,0,3,6]){const top=rake(z)-.45,h=top+4.3,bad=BAD[x+','+z];
+     if(!bad){box(.62,h,.62,x,-4.3,z,BRK);box(.8,.14,.8,x,-4.3,z,CONC);box(.74,.1,.74,x,top-.1,z,CONC);SO(x-.31,x+.31,z-.31,z+.31,top,-4.4);}
+     else{put('b',.62,h*.55,.62,x,-4.3+h*.275,z,BRK,0,0,.08);put('b',.62,h*.4,.62,x+.2,-4.3+h*.74,z,BRK,.2,0,-.16);for(let k=0;k<7;k++)put('b',.22,.08,.11,x+.5+((k*7)%5)*.14,-4.26+((k*3)%2)*.08,z-.4+((k*5)%6)*.15,BRK,k);
+       cyl(.06,h-.05,x-.7,-4.3,z,RUST);box(.4,.06,.4,x-.7,top-.08,z,IRON);box(.4,.05,.4,x-.7,-4.3,z,IRON);SO(x-.31,x+.5,z-.31,z+.31,top-.6,-4.4);}}
+   box(.2,.2,14,5,-4.2,-1,RUST);box(.16,.16,9,-5,-3.9,2,0x4a5a5a);put('b',.5,.3,.4,5.2,-4.15,3,0x3a5a6a);}
+  /* the boiler room, deep under the screen: the old fire-tube boiler on its saddles, the coal bin, the split feed pipe and the water */
+  FL(-7.5,7.5,-21,-12,-7.8,0x4a4844,.4,.7);wz(-7.5,7.5,-12,-7.8,-4.5,-1,CONC,.4,.6);SO(-7.5,7.5,-12,-11.7,-4.5,-9);cl(-4.9,7.5,-21,-12,-4.52,0x3a3632,.3);cl(-7.5,-4.9,-18.4,-12,-4.52,0x3a3632,.3);
+  {put('c',2.4,6,2.4,1.5,-6.2,-16.5,0x3a3632,0,0,Math.PI/2);for(const x of [-.6,3.6])box(.5,.9,2.2,x,-7.8,-16.5,BRK);for(let k=0;k<9;k++)put('c',2.46,.08,2.46,-1.2+k*.68,-6.2,-16.5,RUST,0,0,Math.PI/2);put('c',2.2,.2,2.2,-1.6,-6.2,-16.5,IRON,0,0,Math.PI/2);put('b',.1,.7,.6,-1.72,-6.5,-16.5,0x1a1a1a);put('c',.4,.05,.4,-1.75,-5.6,-16.5,0xc8ccd4,0,0,Math.PI/2);
+   cyl(.22,3.4,4.2,-7.8,-17.8,IRON);put('c',.3,3,.3,3,-4.9,-17.8,IRON,0,0,Math.PI/2);put('c',.14,6,.14,1.5,-4.8,-14.6,RUST,0,0,Math.PI/2);put('c',.14,2.6,.14,-1.4,-6.1,-14.6,RUST);put('s',.3,.3,.3,-1.4,-4.8,-14.6,RUST);
+   SO(-1.8,4.6,-17.8,-15.2,-4.9,-9);box(3,1.2,2.4,5.6,-7.8,-19.6,0x2a2622);for(let k=0;k<24;k++)put('s',.3,.22,.3,4.5+((k*37)%22)/10,-7.1+((k*13)%5)/10,-20.4+((k*53)%16)/10,0x0c0c0e);SO(4.1,7.1,-20.8,-18.4,-6.6,-9);
+   const pud=K.mesh(new THREE.PlaneGeometry(9,5.4),new THREE.MeshBasicMaterial({color:0x2a3a44,transparent:true,opacity:.6,depthWrite:false}),0,-7.78,-15.4);pud.rotation.x=-Math.PI/2;
+   const jet=K.mesh(new THREE.CylinderGeometry(.02,.05,1.1,6),new THREE.MeshBasicMaterial({color:0xbfd6e6,transparent:true,opacity:.7}),-1.2,-5.9,-14.2);jet.rotation.x=.9;K.anim(t=>{jet.scale.y=.8+.3*Math.sin(t*9);jet.material.opacity=.5+.2*Math.sin(t*13);});
+   box(.9,1.5,.2,-3.4,-7.6,-12.1,0x3a3a3a);for(let k=0;k<3;k++)put('c',.24,.03,.24,-3.7+k*.3,-6.5,-12.24,0xd8d2c0,0,Math.PI/2);}
+  /* ================= the nine things wrong, and a few things worth a look ================= */
+  prob('roof',2.1,rake(-2),-2,'THE ROOF. Daylight through the ceiling, a puddle under it, and plaster down across three rows. It has been raining in here for years.',3);
+  prob('piers',-3,-4.3,0,'THE PIERS. This one has cracked through and slid. Somebody propped the joists with a screw jack and left. Two more are the same.',2.4);
+  prob('stairs',-6.4,0,13,'THE STAIRS. A tread gone and no handrail. They hold. For now.',2.2);
+  prob('plumbing',-.5,-7.8,-14.4,'THE PLUMBING. The feed pipe has split and the boiler stands in its own water. Spring water, by the smell.',3);
+  prob('sign',-6.6,0,19.9,'THE SIGN. The neon transformer, burnt black on the vestibule wall. The blade outside has not lit since 1964.',2.2);
+  prob('windows',0,3.6,19.6,'THE WINDOWS. Every pane on the street side is broken or boarded.',3);
+  prob('popper',5.4,0,14,'THE POPPER. Seized solid, the kettle burnt through. It wants a new one.',2);
+  prob('projector',0,6.4,15.6,'THE PROJECTORS. Two of them, both stripped: no lamps, a cracked lens, the belts perished. The ports still look straight down at the screen.',3.2);
+  prob('screen',0,-.8,-13.4,'THE SCREEN. Torn corner to corner, one half hanging.',3);
+  lab(5.4,-.8,-19.4,'Backstage. The boards you came through are behind you. The stage is ahead, past what is left of the screen.',1.6);lab(0,0,10,'The back of the house. Seventeen rows down to the stage, tan velvet under an inch of plaster dust.',2);
+  lab(0,0,15.5,'The lobby. Checkerboard tile, a concession stand, and the street doors boarded from outside.',2.2);lab(0,3.3,5,'The balcony. From up here the hole in the ceiling is almost close enough to touch.',2.5);lab(3,-4.3,-16,'The trap room, under the stage. Props nobody came back for.',2.4);lab(2,-7.8,-19,'The boiler room. The boiler is the size of a locomotive and about as likely to move.',2.4);lab(4,-4.3,3,'The crawlspace. Earth underfoot, the floor of the house overhead on its brick piers.',2.6);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));
+  const shell=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,shininess:3,specular:0x0a0a0a,side:THREE.DoubleSide}));shell.frustumCulled=false;K.G.add(shell);
+  /* the way back out */
+  K.zone(4.5,6.3,-20.95,-20.45,()=>{pktBack('Out through the boards, into the alley behind the theater.');});
+  K.anim(()=>{const [lx,lz]=ffL(PKT.PK,P.x,P.z),ly=P.y-PKT.PK.Y;let b=null,bd=1e9;
+    for(const q of PR){const d=Math.hypot(lx-q[1],lz-q[3]);if(d<q[5]&&Math.abs(ly-q[2])<2.2&&d<bd){bd=d;b=q;}}
+    if(!b)for(const q of L){const d=Math.hypot(lx-q[0],lz-q[2]);if(d<q[4]&&Math.abs(ly-q[1])<2.2&&d<bd){bd=d;b=q;}}
+    if(b&&b!==BIJ.near){BIJ.near=b;if(b.length===6){const nw=!st.found.includes(b[0]);if(nw){st.found.push(b[0]);bijSave();try{sfxBell();}catch(e){}}rideSay(b[4]+(nw?'  ·  noted: '+st.found.length+' of 9 things wrong with the place':''));if(nw&&st.found.length===9)setTimeout(()=>toast('The whole survey: nine things wrong, and you have seen every one'),4600);}else rideSay(b[3]);}
+    else if(!b)BIJ.near=null;});}
+/* the ways in: the antique store's door on Bath Row, and the gap in the boards behind the theater */
 function bathDoors(){const B=BATH.B;if(!B||PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool)return false;const F=B.F,[lx,lz]=ffL(F,P.x,P.z);
-  if(Math.abs(lx+40)<1.15&&lz>12.7&&lz<14.5&&Math.abs(P.y-F.g)<2){const w=ffW(F,-40,12.2);pktEnter('antq',{x:F.x,z:F.z,ry:0,g:F.g},[w[0],w[1],F.g+.15]);return true;}return false;}
+  if(Math.abs(lx+40)<1.15&&lz>12.7&&lz<14.5&&Math.abs(P.y-F.g)<2){const w=ffW(F,-40,12.2);pktEnter('antq',{x:F.x,z:F.z,ry:0,g:F.g},[w[0],w[1],F.g+.15]);return true;}
+  if(Math.abs(lx-20.9)<1.1&&lz<-47.55&&lz>-49.4&&Math.abs(P.y-F.g)<2){const w=ffW(F,20.9,-50.4);pktEnter('bijou',{x:F.x,z:F.z,ry:0,g:F.g},[w[0],w[1],F.g+.15]);return true;}return false;}
 function bathTick(){const B=BATH.B;if(!B||!started||(PKT&&PKT.on))return;const [lx,lz]=ffL(B.F,P.x,P.z),t=performance.now()/1000;
   if(Math.abs(lx-22)<4.5&&Math.abs(lz-49.6)<6&&Math.abs(P.y-B.F.g)<4&&t>(BATH.sayT||0)){BATH.sayT=t+90;rideSay('Zephyr Gasoline. These pumps last sold a gallon in 1964, at 19.9 cents. They are for looking at now.');}}
 function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='bath')BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src==='bath')ch.cols.b.splice(i,1);
@@ -2298,7 +2460,9 @@ function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(
   /* the theater: a dead marquee and blade sign for now, the stage house rising at the back */
   {Bx(15,4,10,15.5,11,-43,0x6a655e);Bx(13,.7,3.2,15.5,4.3,-4.4,0x4a453e);Bx(1.3,6.5,.5,15.5,5.2,-5.6,0x4a453e);Bx(1.5,.3,.7,15.5,11.7,-5.6,0x3a352e);
    for(const x of [11,13.2,17.8,20])Bx(1.9,2.7,.1,x,.12,-5.93,0x6b5536);
-   mesh(new THREE.PlaneGeometry(7.2,.62),bathSign(['CLOSED'],7.2,.62,'#3a352e','#b8ae98'),15.5,4.65,-2.76);}
+   mesh(new THREE.PlaneGeometry(7.2,.62),bathSign(['CLOSED'],7.2,.62,'#3a352e','#b8ae98'),15.5,4.65,-2.76);
+   /* round the back: the stage door, boarded, with two boards pulled off. The gap is the way in. */
+   Bx(2.2,2.6,.08,20.9,.02,-48.05,0x0a0b0c);for(const [x,r] of [[20.05,.02],[20.3,-.03],[21.75,.03]])Mg.put('b',.24,2.5,.05,x,1.3,-48.12,0x6b5536,0,0,r);Mg.put('b',.24,2.3,.05,21.3,.14,-49.2,0x6b5536,.5,Math.PI/2);Mg.put('b',.24,2.2,.05,20.6,.5,-48.35,0x5a472c,0,.5,1.1);for(const y of [.6,1.9])Bx(2.3,.14,.05,20.9,y,-48.14,0x4e3d26);Bx(2.5,.2,.2,20.9,2.7,-48.1,0x4a453e);}
   /* the spring plaza: paving, the old bathhouse under its dome, the fountain */
   {Bx(34,.06,34,61,.02,31,0xc8bfae);Cy(9,6.5,61,0,37,0xe4dccb);Cy(9.4,.5,61,6.5,37,0x2f6f73);mesh(new THREE.SphereGeometry(8.2,28,12,0,6.2832,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0x4f9a96}),61,7,37);sol(52,70,28,46,8);
    Bx(2.4,3,.14,61,.02,27.94,DK);mesh(new THREE.PlaneGeometry(9,1.25),bathSign(['MIRÓ SPRINGS BATHS · 1909'],9,1.25,'#f2efe2','#2f6f73'),61,4.1,27.88,Math.PI);
@@ -10319,6 +10483,7 @@ function moonInterior(K){const st=moonSt(),R=MOON.rooms=[];MOON.it={};MOON.vault
   moonRack();moonPanel();}
 PKT_DEF.moon={off:[0,0],spawn:[0,29.5,0,-1],tint:['#9fd0ff',.05],hello:()=>{const st=moonSt(),n=Object.keys(st.b).length;return n>=MOON_IT.length?'MOONBASE · LEVEL B. THE VAULT IS FULL: ALL EIGHT SPECIMENS RECOVERED.':'MOONBASE · LEVEL B. EIGHT SPECIMENS TO RECOVER ('+n+' IN THE VAULT). LISTEN TO THE GEIGER COUNTER: HOT ONES GO IN LEAD BOXES FROM THE RACK IN THE HUB.';},build:K=>moonInterior(K)};
 PKT_DEF.antq={off:[-40,30],spawn:[0,12.3,0,-1],tint:['#ffcf8a',.05],hello:'Second Reel Antiques. High shelves, three aisles, and a bell that rang when you came in. Walk up to anything to hear about it · the door behind you leads back out',build:K=>antqBuild(K)};
+PKT_DEF.bijou={off:[15.5,-27],spawn:[5.4,-19.5,-.4,1],tint:['#000',0],hello:()=>{const n=bijSt().found.length;return 'Inside the old theater. No power: your headlamp is on. This is backstage; the house is through there. '+(n>=9?'You have seen all nine things wrong with the place.':'Look it over: '+n+' of 9 things wrong with the place noted so far.')+' The gap behind you leads back out.';},build:K=>bijouBuild(K)};
 function moonRack(){const r=MOON.ui.rack;if(!r)return;r.forEach((m,i)=>{m.visible=i>=MOON.boxes;});}
 function moonPanel(){const P2=MOON.ui.pan;if(!P2)return;const z=MOON.puz;for(const k of MOON_PROC){const on=z.ctrl||z.seq.includes(k);P2[k].l.material.color.setHex(on?0x5dff7a:0x3a2a14);P2[k].m.rotation.x=on&&k!=='fire'?.8:0;}}
 function moonClock(){const C=MOON.ui.clk;if(!C)return;const g=C.g,z=MOON.puz,n=z.run>=0?z.run:z.clock;g.fillStyle='#0a0c0a';g.fillRect(0,0,256,128);g.fillStyle=z.silo?'#5dff7a':z.run>=0?'#ff5a3a':'#f2d23a';g.font='700 26px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(z.silo?'LIFT-OFF WINDOW OPEN':'T-MINUS',128,30);
@@ -18415,6 +18580,7 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
   {const D=SWP.desc;if(D&&D.done){SWP.desc=null;Bg.lift=null;P.vy=0;swpGo(D.B);}else if(D&&D.t>1.5){const B=D.B,g=B.S.g,m=B.W(0,0),a=D.t*.4+B.S.ry,cy=Math.min(g-1.1,P.y+3.4);camera.position.set(m[0]+Math.sin(a)*3.6,cy,m[1]+Math.cos(a)*3.6);camera.lookAt(P.x,P.y+.9,P.z);}}
   if(SWP.puz||SWP.menu){const lh=document.getElementById('lockHint');if(lh&&!lh.hidden)lh.hidden=true;}
   /* down there it's always the same light, day or night */
+  if(PKT.on==='bijou'){/* no power in the old theater: next to nothing but what the headlamp throws */hemi.color.setHex(0x8a94a8);hemi.groundColor.setHex(0x1a1612);hemi.intensity=.13;sun.color.setHex(0x8a94a8);sun.intensity=.03;fog.color.setHex(0x040506);renderer.setClearColor(0x040506);}
   if(PKT.on==='antq'){/* the store's own lamps: the same warm light at any hour */hemi.color.setHex(0xfff2dc);hemi.groundColor.setHex(0xa08a6a);hemi.intensity=1.02;sun.color.setHex(0xfff0dc);sun.intensity=.62;fog.color.setHex(0x1a1410);renderer.setClearColor(0x1a1410);}
   if(PKT.on==='swp'||PKT.on==='soda'){hemi.color.copy(DAY.hs);hemi.groundColor.copy(DAY.hg);hemi.intensity=.78;sun.color.copy(DAY.sun);sun.intensity=.9;fog.color.setHex(PKT.on==='soda'?0x2a2018:0x1c1610);renderer.setClearColor(fog.color);}try{homeLight();}catch(e){if(!HOME.err){HOME.err=1;console.warn('home',e);}}
   let act=null;
@@ -23088,7 +23254,7 @@ function thZone(){for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.
 let IND=0,INDv=1,TZ='';const IN_SKY=new THREE.Color(0xfff0dc),IN_GND=new THREE.Color(0x8a6a58);
 function inDib(){for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}return false;}
 // inside a theater's walls (far beacons are not drawn through the roof)
-function indoors(){if(typeof RHQ!=='undefined'&&RHQ.B&&rhqInside())return true;if(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq')return true;if(BVF.B&&bvfInside())return true;if(typeof ctvBuilt!=='undefined'&&ctvBuilt.size)for(const b of ctvBuilt.values()){if(Math.hypot(P.x-b.cv.x,P.z-b.cv.z)<CTV_R+.5&&P.y<b.cv.g+12)return true;}/* in the big top: through your own eyes */if(exBuilt.size&&inExc())return true;for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}for(const d of catThBuilt.values())if(P.x>d.x0&&P.x<d.x1&&P.z>d.z0&&P.z<d.z1&&P.y<d.y+4)return true;for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.z-t.fz,u=dx*t.ux+dz*t.uz,w=-(dx*t.nx+dz*t.nz);if(u>-11.5&&u<11.5&&w>.2&&w<35.2&&P.y<t.g+12)return true;}return false;}
+function indoors(){if(typeof RHQ!=='undefined'&&RHQ.B&&rhqInside())return true;if(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq'||PKT.on==='bijou')return true;if(BVF.B&&bvfInside())return true;if(typeof ctvBuilt!=='undefined'&&ctvBuilt.size)for(const b of ctvBuilt.values()){if(Math.hypot(P.x-b.cv.x,P.z-b.cv.z)<CTV_R+.5&&P.y<b.cv.g+12)return true;}/* in the big top: through your own eyes */if(exBuilt.size&&inExc())return true;for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}for(const d of catThBuilt.values())if(P.x>d.x0&&P.x<d.x1&&P.z>d.z0&&P.z<d.z1&&P.y<d.y+4)return true;for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.z-t.fz,u=dx*t.ux+dz*t.uz,w=-(dx*t.nx+dz*t.nz);if(u>-11.5&&u<11.5&&w>.2&&w<35.2&&P.y<t.g+12)return true;}return false;}
 const thAvail=t=>!(GAME.thDone[t.key]!==undefined&&GAME.clock-GAME.thDone[t.key]<DAYLEN);
 function marqueeTexOld(t){const cv=document.createElement('canvas');cv.width=1024;cv.height=256;const g=cv.getContext('2d');if(!g||!g.fillRect)return lampHeadMat;
   g.fillStyle='#111018';g.fillRect(0,0,1024,256);g.fillStyle='#fff6d8';g.fillRect(18,18,988,220);
@@ -28246,7 +28412,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     fog.color.setRGB(.012,.01,.008);if(day>0){const fc=skyMat.uniforms.bot.value;fog.color.lerp(fc,day*.85);}renderer.setClearColor(fog.color);fog.near=3+day*20;fog.far=30+day*170;water.visible=false;Bg.inMine=true;
     {hemi.intensity*=.08+.92*day;sun.intensity*=day;const gm=v.kind!=='pyr';MINE_EM.value=gm?.2+.46*day:.66;pyLamp.intensity=(gm?.22:.7)*(1-day*.7);pyLamp.position.set(camera.position.x,camera.position.y+.25,camera.position.z);
      const dv=camera.getWorldDirection(_mlv);mineLamp.intensity=(gm?1.9:1.05)*(1-day*.8);mineLamp.distance=gm?34:20;mineLamp.decay=gm?.9:1.7;mineLamp.angle=gm?.62:.45;mineLamp.penumbra=gm?.55:.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}}else if(Bg.inMine){Bg.inMine=false;water.visible=true;setView(VIEW);}
-  const hlDark=TZ==='mall'&&typeof MALL!=='undefined'&&MALL.room&&/^(stars|forest|prescott)$/.test(MALL.room.g),hlK=hlDark?.75:sm(.3,.65,night)*(1-sm(.2,.55,IND)*sm(.55,.8,INDv));if(!MINE_NOW&&started&&mode==='walk'&&hlK>.02&&!(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq'||(typeof HOME!=='undefined'&&HOME.slotView))){const dv=camera.getWorldDirection(_mlv),k=hlK;mineLamp.intensity=1.5*k;mineLamp.distance=36;mineLamp.decay=1.1;mineLamp.angle=.6;mineLamp.penumbra=.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}// a headlamp after dark, on foot
+  const hlDark=PKT.on==='bijou'||(TZ==='mall'&&typeof MALL!=='undefined'&&MALL.room&&/^(stars|forest|prescott)$/.test(MALL.room.g)),hlK=hlDark?.75:sm(.3,.65,night)*(1-sm(.2,.55,IND)*sm(.55,.8,INDv));if(!MINE_NOW&&started&&mode==='walk'&&hlK>.02&&!(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq'||(typeof HOME!=='undefined'&&HOME.slotView))){const dv=camera.getWorldDirection(_mlv),k=hlK;mineLamp.intensity=1.5*k;mineLamp.distance=36;mineLamp.decay=1.1;mineLamp.angle=.6;mineLamp.penumbra=.6;mineLamp.position.set(camera.position.x,camera.position.y+.15,camera.position.z);mineLamp.target.position.set(camera.position.x+dv.x*8,camera.position.y+dv.y*8,camera.position.z+dv.z*8);mineLamp.target.updateMatrixWorld();}// a headlamp after dark, on foot
   flyHum();boatSnd();radioTick(dt);prqTick(dt);try{pqmTick();}catch(e){if(!PQM.e2){PQM.e2=1;console.warn('known world',e);}}rbaTick(dt);rbxTick(dt);thrTick(dt);atrTick(dt);pmzTick(dt);try{xrTick(dt);}catch(e){if(!window.__xrErr){window.__xrErr=1;console.warn('new rides',e);}}try{bwTick(dt);}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{skbTick(dt);}catch(e){if(!window.__skbErr){window.__skbErr=1;console.warn('skyway',e);}}try{0;}catch(e){if(!window.__bwErr){window.__bwErr=1;console.warn('bearing works',e);}}try{mallTick(dt);}catch(e){if(!window.__mlErr){window.__mlErr=1;console.warn('mall',e);}}try{fhTick(dt);}catch(e){if(!window.__fhErr){window.__fhErr=1;console.warn('fountainhead',e);}}try{fulTick(dt);}catch(e){if(!window.__fulErr){window.__fulErr=1;console.warn('fullerton',e);}}try{sfTick(dt);}catch(e){if(!window.__sfErr){window.__sfErr=1;console.warn('soda falls',e);}}try{rhqTick(dt);}catch(e){if(!window.__rhqErr){window.__rhqErr=1;console.warn('wndr',e);}}try{lostTick(dt);}catch(e){if(!window.__lsErr){window.__lsErr=1;console.warn('lost level',e);}}try{moonTick(dt);}catch(e){if(!window.__mnErr){window.__mnErr=1;console.warn('moonbase',e);}}try{gufTick(dt);}catch(e){if(!window.__gfErr){window.__gfErr=1;console.warn('guffaws',e);}}try{rglTick(dt);}catch(e){if(!window.__rgErr){window.__rgErr=1;console.warn('rocket glass',e);}}try{hudMapTick(dt);}catch(e){}try{mgtTick(dt);}catch(e){}try{edgeTurn(dt);}catch(e){}pktTick(dt);leisTick(dt);punchTick(dt);try{ambTick(dt);}catch(e){if(!window.__ambErr){window.__ambErr=1;console.warn('ambience',e);}}thSettle();{const w=dt<.021?1:((thWarm.n=(thWarm.n|0)+1)%6?0:.01);/* warming waits its turn when frames are already slow */if(w&&thWarm(P.x,P.z,9900,w)&&STUDIO)thWarm(STUDIO.x,STUDIO.z,15000,w);}spdTick();stream(started?(mode==='drive'&&Math.abs(Bg.v)>45?11:5):8);
   {const on=mode==='drive'&&(night>.2||GA_ug===1||GA_ceil<Infinity);headL.intensity=on?Math.max(night,.6)*4:0;
    if(on){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);headL.position.set(P.x+fx*2.2,P.y+1.2,P.z+fz*2.2);headL.target.position.set(P.x+fx*26,P.y-1.5+Math.sin(Bg.pitch)*-20,P.z+fz*26);headL.target.updateMatrixWorld();}}
