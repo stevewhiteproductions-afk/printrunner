@@ -9914,7 +9914,7 @@ function moonInterior(K){const st=moonSt(),R=MOON.rooms=[];MOON.it={};MOON.vault
   room('geo',-23,-11.3,8,18,3.4,{e:[[13,2.2]]},'THE GEOLOGY LAB. SOMETHING ON THE FAR BENCH IS MAKING THE GEIGER COUNTER VERY EXCITED.');
   room('reac',-23,-11.3,-2,7.7,4.5,{e:[[3,2.2]]},'THE REACTOR ROOM. THE CORE HUMS. HOT STUFF: BRING A LEAD BOX.',0x6a7078,0xc8ccc0);
   room('crew',11.3,23,8,18,3.2,{w:[[13,2.2]]},'CREW QUARTERS. BUNKS, LOCKERS, AND A BULLETIN BOARD BY THE DOOR.',0x8a6a4a);
-  room('mess',11.3,23,-2,7.7,3.2,{w:[[3,2.2]]},'THE MESS HALL. TODAY\'S SPECIAL IS CHALKED ON THE BOARD.',0xd8d0c0);
+  room('mess',11.3,23,-2,7.7,3.2,{w:[[3,2.2]]},'THE MESS HALL. TODAY\'S SPECIAL IS CHALKED ON THE BOARD, AND THE TELEVISION IS ON.',0xd8d0c0);
   room('c2',-1.5,1.5,-10,-2.3,3.2,{n:[[0,3.6]],s:[[0,2.4]],w:[[-4,2]],e:[[-4,2]]},'THE SOUTH CORRIDOR. THE CONTROL ROOM DOOR IS SEALED. A LAUNCH PANEL IS SET IN THE WALL BESIDE IT.');
   room('film',-13,-1.8,-10,-2.6,3,{e:[[-4,2]]},'THE FILM VAULT. CANS OF TEST FOOTAGE, FLOOR TO CEILING.',0x5a4a3a,0xb8a888);
   room('shop',1.8,13,-10,-2.6,3.2,{w:[[-4,2]]},'THE WORKSHOP. HALF-BUILT GADGETS EVERYWHERE.',0x8a8478);
@@ -9954,7 +9954,42 @@ function moonInterior(K){const st=moonSt(),R=MOON.rooms=[];MOON.it={};MOON.vault
    K.box(1.4,.5,.9,20.5,0,15,0x5a6068);}
   /* mess hall: tables, a fridge, the chalkboard */
   {for(const x of [14.5,18.5])for(const z of [0,5]){K.box(2.6,.75,1.1,x,0,z,0xd8352a);K.box(2.6,.06,1.2,x,.75,z,0xf2f0ea);K.box(2.6,.45,.35,x,0,z-.85,0x5a6068);K.box(2.6,.45,.35,x,0,z+.85,0x5a6068);}
-   for(const x of [14.5,18.5])for(const z of [0,5])SO(x,z,2.6,2.1,.8);SO(22.4,6.6,1,.8,2.1);SO(20,3,1.2,.9,.95);K.box(1,2.1,.8,22.4,0,6.6,0xe8e6de);K.sign(["TODAY: MOON CHEESE","(SAMPLE ONLY · DO NOT EAT)"],3,1,17,1.9,7.68,Math.PI,'#24261f','#eeeadc');K.box(1.2,.9,.9,20,0,3,0x8a8f98);}
+   for(const x of [14.5,18.5])for(const z of [0,5])SO(x,z,2.6,2.1,.8);SO(22.4,6.6,1,.8,2.1);SO(20,3,1.2,.9,.95);K.box(1,2.1,.8,22.4,0,6.6,0xe8e6de);K.sign(["TODAY: MOON CHEESE","(SAMPLE ONLY · DO NOT EAT)"],3,1,17,1.9,7.68,Math.PI,'#24261f','#eeeadc');K.box(1.2,.9,.9,20,0,3,0x8a8f98);
+   /* the mess-hall television (Dec 15): a walnut console set on splayed legs against the east wall, rabbit ears on top.
+      It is tuned to the one broadcast everybody on Level B wants: a grainy black-and-white picture, live from the Moon.
+      Now and then the picture drops to the MOONBASE TV stand-by card. Drawn about 12 times a second, only while you are down here. */
+   {const TX=22.42,TZ=.2,wood=0x6b4226,cream=0xe9e1cc,dk=0x1b1a18,brass=0xc9a348;
+    K.box(.52,.78,1.14,TX,.32,TZ,wood);K.box(.56,.04,1.18,TX,1.1,TZ,0x4a2c18);K.box(.04,.6,.74,TX-.265,.43,TZ-.16,cream);
+    for(const [dx,dz,lx,lz] of [[-.2,-.48,-.06,-.07],[-.2,.48,-.06,.07],[.2,-.48,.06,-.07],[.2,.48,.06,.07]]){const l=K.mesh(new THREE.CylinderGeometry(.03,.016,.36,8),moonMat(dk),TX+dx+lx,.17,TZ+dz+lz);l.rotation.set(-lz*2.2,0,lx*2.2);K.mesh(new THREE.CylinderGeometry(.02,.02,.02,8),moonMat(brass),TX+dx+lx*1.9,.01,TZ+dz+lz*1.9);}
+    /* the control side: two knobs over a slatted speaker */
+    for(const y of [.98,.84]){const k=K.mesh(new THREE.CylinderGeometry(.045,.045,.04,16).rotateZ(Math.PI/2),moonMat(brass),TX-.275,y,TZ+.4);const p=K.mesh(new THREE.BoxGeometry(.012,.05,.012),moonMat(dk),TX-.297,y+.012,TZ+.4);}
+    for(let i=0;i<6;i++)K.box(.02,.022,.2,TX-.262,.44+i*.05,TZ+.4,brass);
+    /* rabbit ears */
+    K.box(.12,.04,.16,TX,1.14,TZ,dk);for(const s of [-1,1]){const r=K.mesh(new THREE.CylinderGeometry(.007,.007,.74,6),moonMat(0xc8ccd2),TX,1.48,TZ+s*.2);r.rotation.x=s*.52;K.mesh(new THREE.SphereGeometry(.018,8,6),moonMat(0xc8ccd2),TX,1.8,TZ+s*.385);}
+    SO(TX,TZ,.62,1.24,1.15);
+    const cv=document.createElement('canvas');cv.width=256;cv.height=192;const g=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv);
+    const scr=K.mesh(new THREE.PlaneGeometry(.66,.5),new THREE.MeshBasicMaterial({map:tx}),TX-.287,.73,TZ-.16);scr.rotation.y=-Math.PI/2;
+    const ST=[];for(let i=0;i<46;i++)ST.push([(i*97)%256,(i*53)%112,i%3===0?1.4:.8]);
+    const draw=t=>{if(!g||!g.fillRect)return;const W=256,H=192,ph=t%38,card=ph>30,roll=(t*46)%(H+60)-30;
+      if(card){g.fillStyle='#8f9296';g.fillRect(0,0,W,H);for(let i=0;i<8;i++){const c=28+i*28;g.fillStyle='rgb('+c+','+c+','+c+')';g.fillRect(i*32,128,32,36);}
+        g.strokeStyle='#15171b';g.lineWidth=3;for(const r of [58,40,22]){g.beginPath();g.arc(128,66,r,0,7);g.stroke();}g.beginPath();g.moveTo(58,66);g.lineTo(198,66);g.moveTo(128,4);g.lineTo(128,126);g.stroke();
+        g.fillStyle='#15171b';g.fillRect(0,164,W,28);g.fillStyle='#e8eaee';g.textAlign='center';g.textBaseline='middle';g.font='700 15px "Barlow Condensed","Arial Narrow",sans-serif';g.fillText('MOONBASE TV · PLEASE STAND BY',128,179);}
+      else{g.fillStyle='#06080b';g.fillRect(0,0,W,H);g.fillStyle='#dfe3e8';for(const s of ST)g.fillRect(s[0],s[1],s[2],s[2]);
+        /* the Earth, half lit */g.fillStyle='#c9ced4';g.beginPath();g.arc(206,36,15,0,7);g.fill();g.fillStyle='#7d838a';g.beginPath();g.arc(201,32,5,0,7);g.arc(211,41,4,0,7);g.fill();g.fillStyle='#06080b';g.beginPath();g.arc(214,31,15,0,7);g.fill();
+        /* the ground and its craters */const gr=g.createLinearGradient(0,118,0,H);gr.addColorStop(0,'#b9bdc2');gr.addColorStop(1,'#5d6166');g.fillStyle=gr;g.beginPath();g.moveTo(0,126);g.quadraticCurveTo(128,108,W,124);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+        g.fillStyle='rgba(40,43,48,.55)';for(const [x,y,a,b] of [[40,150,20,5],[150,166,28,6],[222,140,14,3.5],[96,134,10,2.5]]){g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill();}
+        /* the lander */g.strokeStyle='#e8eaee';g.lineWidth=2;g.beginPath();g.moveTo(44,112);g.lineTo(30,132);g.moveTo(76,112);g.lineTo(90,132);g.moveTo(60,112);g.lineTo(60,130);g.stroke();g.fillStyle='#d2d6db';g.fillRect(42,94,36,18);g.fillStyle='#9a9fa6';g.fillRect(48,80,24,14);g.fillStyle='#06080b';g.fillRect(55,84,10,6);g.fillStyle='#e8eaee';g.fillRect(26,131,10,2);g.fillRect(86,131,10,2);g.fillRect(55,130,10,2);g.beginPath();g.moveTo(74,80);g.lineTo(84,66);g.lineTo(88,70);g.fill();
+        /* the pennant */g.fillStyle='#e8eaee';g.fillRect(118,96,2,34);g.beginPath();g.moveTo(120,97);g.lineTo(142,103+Math.sin(t*2)*1.2);g.lineTo(120,110);g.fill();g.fillStyle='#3a3d42';g.font='700 9px sans-serif';g.textAlign='left';g.textBaseline='middle';g.fillText('M',123,104);
+        /* somebody out for a walk: long slow hops */const u=(ph%15)/15,ax=150+u*86,hop=Math.abs(Math.sin(u*Math.PI*5)),ay=140-hop*13,lg=Math.sin(u*Math.PI*10)*4;
+        g.fillStyle='rgba(20,22,26,.5)';g.beginPath();g.ellipse(ax,143,7-hop*3,1.8,0,0,7);g.fill();g.fillStyle='#f2f4f7';g.fillRect(ax-5,ay-20,10,13);g.fillRect(ax-8,ay-19,3,10);g.fillRect(ax+5,ay-18,3,8+hop*2);g.fillRect(ax-5,ay-7,4,8);g.fillRect(ax+1,ay-7,4,8);g.fillRect(ax-5+lg*.3,ay,5,2);g.fillRect(ax+1-lg*.3,ay,5,2);
+        g.beginPath();g.arc(ax,ay-25,6.5,0,7);g.fill();g.fillStyle='#3a3d42';g.fillRect(ax-1,ay-28,6,5);g.fillStyle='#c9ced4';g.fillRect(ax-9,ay-20,3,11);
+        g.fillStyle='rgba(6,8,11,.72)';g.fillRect(0,168,W,24);g.fillStyle='#f2f4f7';g.textAlign='center';g.textBaseline='middle';g.font='700 14px "Barlow Condensed","Arial Narrow",sans-serif';g.fillText('LIVE · FROM THE MOON',128,181);}
+      /* the tube: snow, scan lines, a rolling bar, dark corners */
+      g.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<150;i++)g.fillRect((Math.random()*W)|0,(Math.random()*H)|0,1,1);g.fillStyle='rgba(0,0,0,.4)';for(let i=0;i<110;i++)g.fillRect((Math.random()*W)|0,(Math.random()*H)|0,2,1);
+      g.fillStyle='rgba(0,0,0,.2)';for(let y=0;y<H;y+=3)g.fillRect(0,y,W,1);g.fillStyle='rgba(255,255,255,.07)';g.fillRect(0,roll,W,26);
+      if(Math.random()<.04){const y=(Math.random()*H)|0;g.drawImage(cv,0,y,W,10,6,y,W,10);}
+      const vg=g.createRadialGradient(128,96,70,128,96,168);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.8)');g.fillStyle=vg;g.fillRect(0,0,W,H);g.fillStyle='rgba(150,190,255,.05)';g.fillRect(0,0,W,H);tx.needsUpdate=true;};
+    let nx=0;draw(0);K.anim(t=>{if(t<nx)return;nx=t+.08;draw(t);});}}
   /* film vault: shelves of cans, a projector */
   {for(const z of [-9.6,-3])for(const y of [.4,1.1,1.8,2.5]){K.box(9,.06,.6,-7.5,y,z,0x5a4a3a);for(let i=0;i<10;i++)K.put('c',.5,.12,.5,-11.6+i*.9,y+.12,z,0x8a8f98);}
    for(const z of [-9.6,-3])SO(-7.5,z,9,.6,2.6);K.box(1.4,.9,.9,-11,0,-6,0x3a3d42);SO(-11,-6,1.4,.9,.95);K.box(.3,1,.3,-4,0,-6,0x2a2d33);SO(-4,-6,.6,.9,1.4);K.box(.5,.4,.8,-4,1,-6,0x2a2d33);K.cyl(.25,.08,-4,1.55,-6.3,0x8a8f98);K.cyl(.25,.08,-4,1.55,-5.7,0x8a8f98);}
