@@ -2100,7 +2100,8 @@ const BATH_LOTS=[
  {k:'neon',n:'GLOWORKS NEON',x0:47,x1:62,z0:-36,z1:-6,h:8,c:0x2f3a4a,bg:'#0d1118',fg:'#ff5fa2',st:'deco',t:0xc8ccd4},
  {k:'appliance',n:"HONEST AL'S WASHERS & DRYERS",x0:63,x1:78,z0:-30,z1:-6,h:6.5,c:0x6f8f9a,bg:'#f2efe2',fg:'#a8391f',st:'brick',t:0xe9dfc4,brk:.3},
  {k:'flatiron',n:'THE FLATIRON CAFE',x0:-78,x1:-52,z0:14,z1:44,h:13,c:0xb8b2a2,bg:'#23262b',fg:'#f2efe2',s:1,st:'brick',t:0xe8e2d2,aw:0x23262b,brk2:.05},
- {k:'supply',n:'MERIDIAN THEATER SUPPLY',x0:-50,x1:-8,z0:14,z1:46,h:9,c:0x7a3f2e,bg:'#f2efe2',fg:'#7a1f14',s:1,st:'brick',t:0xe2d6bc,brk:.12,brk2:.08},
+ {k:'antq',n:'SECOND REEL ANTIQUES',x0:-50,x1:-30,z0:14,z1:46,h:11.5,c:0x5f6b52,bg:'#2a1a14',fg:'#f2d9a0',s:1,st:'deco',t:0xe2d6bc,open:1},
+ {k:'supply',n:'MERIDIAN THEATER SUPPLY',x0:-28,x1:-8,z0:14,z1:46,h:9,c:0x7a3f2e,bg:'#f2efe2',fg:'#7a1f14',s:1,st:'brick',t:0xe2d6bc,brk:.12,brk2:.08},
  {k:'cafeteria',n:'THE TERRACE CAFETERIA',x0:8,x1:40,z0:14,z1:42,h:10,c:0xe6dcc0,bg:'#1f5a3c',fg:'#f6efd6',s:1,st:'deco',t:0x1f5a3c,aw:0x1f5a3c,aw2:0xf6efd6}];
 /* Bath Row's signs (Dec 15): every one is set in Limelight, an old deco display face, on a plate with rounded corners and a thin inner line.
    The words are sized to fit the plate with room to spare, never cut off; if the face has not loaded yet the plate is redrawn when it has. */
@@ -2147,6 +2148,90 @@ function bathTag(n){BATH.tg=BATH.tg||[];const i=((n%5)+5)%5;if(BATH.tg[i])return
     g.fillStyle=C[0];for(let d=0;d<5;d++){const x=W*(.16+d*.17+((i*37+d*53)%17)/170),len=10+((i*29+d*41)%34);g.fillRect(x,H*.6,2.6,len);g.beginPath();g.arc(x+1.3,H*.6+len,2.6,0,7);g.fill();}
     g.fillStyle=C[1];g.strokeStyle=C[0];g.lineWidth=2;g.beginPath();g.moveTo(W*.62,H*.9);g.quadraticCurveTo(W*.72,H*.76,W*.84,H*.84);g.lineTo(W*.9,H*.87);g.lineTo(W*.84,H*.9);g.quadraticCurveTo(W*.74,H*.96,W*.62,H*.93);g.quadraticCurveTo(W*.52,H*.99,W*.44,H*.9);g.quadraticCurveTo(W*.54,H*.93,W*.62,H*.9);g.fill();g.stroke();t.needsUpdate=true;};
   BATH_SG.push(draw);draw();return BATH.tg[i]=new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.22});}
+/* ---------- SECOND REEL ANTIQUES (Dec 15): the first Bath Row building you can walk into. A tall old sales floor, 18 m by 28 m under a
+   pressed-tin ceiling, with shelving down both walls, two double-sided runs making three aisles, and tables in the middle one.
+   The stock is this world's own past: film (cans, reels, a projector, a clapper, a megaphone, theater seats, marquee letters,
+   a popper), hot dogs (figurines in every size, shakers, a cookie jar, a wiener dog, a toy cart), dishware in the shape of
+   places you have driven past (a Moonbase teapot, a pyramid butter dish, a drive-in platter, a cat creamer, a robot cookie jar,
+   ball-bearing shakers, a trolley butter dish, a buggy gravy boat), and tin signs for everything from Zephyr Gasoline to the
+   Turbo Encabulator. Stand by a piece and it tells you what it is and what Mrs Vane wants for it. Nothing can be bought yet.
+   Local frame: x across (-9..9), z from the back wall (-14) to the street door (+14). */
+const ANTQ={near:null,sayT:0,L:[]};
+function antqBuild(K){const put=K.put,box=K.box,cyl=K.cyl,L=ANTQ.L=[];ANTQ.near=null;
+  const WOOD=0x6b4a2e,PLANK=0x7a5636,PLAS=0xd8cdb4,BRK=0x7a3f2e,TIN=0xe9e2cf,DKW=0x3f2c1c,BRASS=0xc9a348,CRM=0xf6f2e4,RED=0xb5352a,GRN=0x2f7a4a,CHR=0xc8ccd4,DK=0x23262b;
+  const tag=(x,y,z)=>put('b',.09,.06,.005,x,y,z,0xf2d23a,.3),lab=(x,z,t,r=1.5)=>L.push([x,z,t,r]);
+  const tin=(lines,w,h,x,y,z,ry,bg,fg)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),bathSign(lines,w,h,bg,fg));m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=2;K.G.add(m);return m;};
+  /* the room */
+  K.floor(-9,9,-14,14,0,PLANK);for(let x=-8.5;x<9;x+=1)box(.03,.012,28,x,.001,0,DKW);K.ceil(-9.3,9.3,-14.3,14.3,6.5,TIN);for(let z=-12;z<=12;z+=4)box(18,.3,.3,0,6.2,z,WOOD);for(let x=-6;x<=6;x+=3)for(let z=-13;z<14;z+=2)box(.04,.02,1.9,x,6.48,z,0xcfc6ae);
+  K.wall(-9.3,9.3,-14.3,-14,0,6.5,PLAS);K.wall(-9.3,-9,-14,14,0,6.5,PLAS);K.wall(9,9.3,-14,14,0,6.5,PLAS);K.wall(-9.3,-1.15,14,14.3,0,6.5,PLAS);K.wall(1.15,9.3,14,14.3,0,6.5,PLAS);box(2.3,3.8,.3,0,2.7,14.15,PLAS);
+  for(const [x0,x1,z0,z1] of [[-9,9,-14,-13.94],[-9,-8.94,-14,14],[8.94,9,-14,14]])box(x1-x0,1.1,z1-z0,(x0+x1)/2,0,(z0+z1)/2,BRK);
+  box(2.3,.14,.2,0,2.62,13.95,DKW);box(.14,2.7,.2,-1.15,0,13.95,DKW);box(.14,2.7,.2,1.15,0,13.95,DKW);tin(['EXIT · BATH ROW'],1.5,.34,0,2.98,13.9,Math.PI,'#2f7a4a','#f6f2e4');
+  for(const x of [-6,6])for(const z of [-9,-2,5]){box(.02,2,1.6,x<0?-8.96:8.96,3.6,z,0x9fc4d6);box(.05,2.1,.08,x<0?-8.94:8.94,3.55,z,DKW);box(.05,.08,1.7,x<0?-8.94:8.94,4.6,z,DKW);}
+  for(const x of [-6,0,6])for(const z of [-10,-4,2,8]){cyl(.015,1.4,x,5.0,z,DK);put('s',.5,.36,.5,x,4.86,z,0xfff2c8);put('k',.62,.18,.62,x,5.06,z,GRN);}
+  K.zone(-1.1,1.1,13.45,14.2,()=>{pktBack('Back out on Bath Row.');});
+  /* the counter by the door, the till, and Mrs Vane */
+  box(3.4,1,.8,5.6,0,10.6,WOOD);box(3.5,.06,.9,5.6,1,10.6,DKW);box(3.2,.7,.02,5.6,.15,10.19,0x9fc4d6);K.solid(3.9,7.3,10.2,11,1.06,-1);
+  box(.5,.34,.4,6.6,1.06,10.6,BRASS);box(.44,.24,.1,6.6,1.4,10.74,BRASS);box(.3,.12,.02,6.6,1.52,10.69,CRM);cyl(.05,.2,6.9,1.2,10.5,BRASS,);put('s',.14,.08,.14,4.5,1.1,10.5,BRASS);
+  const vane=K.fig(5.9,0,11.6,Math.PI,{jack:0x5a3a52,shirt:0xf2efe6,jean:0x3a3340,hair:0xd8d4cc,skin:0xe0b08a});
+  tin(['SECOND REEL ANTIQUES','EVERYTHING HERE WAS SOMEBODY’S ONCE'],5.2,1,5.4,3.3,13.9,Math.PI,'#2a1a14','#f2d9a0');
+  lab(5.6,9.6,'Mrs Vane, at the till: "Take your time, dear. It has all waited this long."',1.8);
+  /* ---- small pieces, each built round a point ---- */
+  const hotdog=(x,y,z,s,ry=0)=>{put('b',.9*s,.2*s,.36*s,x,y+.1*s,z,0xd9a25a,ry);put('c',.2*s,1.04*s,.2*s,x,y+.24*s,z,0xb5452a,ry,0,Math.PI/2);for(let k=-2;k<=2;k++)put('b',.12*s,.03*s,.05*s,x+Math.cos(ry)*k*.17*s,y+.35*s,z-Math.sin(ry)*k*.17*s,0xf2c21b,ry+(k%2?.6:-.6));};
+  const cans=(x,y,z,n)=>{for(let k=0;k<n;k++)put('c',.36,.055,.36,x+(k%2)*.02,y+.03+k*.06,z,[CHR,0x8fa4b8,0xb8a078][k%3],k*.7);};
+  const reel=(x,y,z,r=.32,ry=0)=>{for(const d of [-.035,.035])put('c',r*2,.012,r*2,x+Math.sin(ry)*d,y+r,z+Math.cos(ry)*d,CHR,ry,Math.PI/2);put('c',r*1.6,.06,r*1.6,x,y+r,z,0x2a2420,ry,Math.PI/2);put('c',.1,.1,.1,x,y+r,z,CHR,ry,Math.PI/2);};
+  const plates=(x,y,z,n,c=CRM)=>{for(let k=0;k<n;k++)put('c',.3,.02,.3,x,y+.012+k*.022,z,k%3?c:0xdfe8ee);};
+  const teapotMoon=(x,y,z)=>{put('s',.5,.44,.5,x,y+.2,z,CRM);put('c',.52,.05,.52,x,y+.14,z,RED);put('c',.06,.26,.06,x+.3,y+.26,z,CRM,0,0,-.9);put('b',.05,.2,.05,x-.3,y+.24,z,CRM);put('b',.14,.05,.05,x-.25,y+.34,z,CRM);put('b',.14,.05,.05,x-.25,y+.14,z,CRM);put('s',.09,.09,.09,x,y+.45,z,RED);for(let k=0;k<5;k++)put('c',.05,.01,.05,x+Math.sin(k*1.25)*.24,y+.26,z+Math.cos(k*1.25)*.24,0x9fe4ff,k*1.25,Math.PI/2);};
+  const pyramidDish=(x,y,z)=>{put('b',.6,.04,.6,x,y+.02,z,0xe6d7a8);put('k',.66,.42,.66,x,y+.25,z,0xd9b86a,Math.PI/4);put('k',.2,.13,.2,x,y+.4,z,BRASS,Math.PI/4);};
+  const screenPlatter=(x,y,z)=>{put('b',.8,.46,.03,x,y+.42,z,CRM,0,-.12);put('b',.84,.5,.02,x,y+.42,z-.02,DK,0,-.12);for(const d of [-.3,.3])put('b',.04,.24,.04,x+d,y+.1,z-.04,DK);put('b',.7,.03,.4,x,y+.015,z+.1,0x6a8a4a);};
+  const catCreamer=(x,y,z,c=0xe8d8b8)=>{put('s',.3,.3,.4,x,y+.16,z,c);put('s',.2,.2,.2,x,y+.34,z+.16,c);for(const d of [-.06,.06])put('k',.07,.1,.07,x+d,y+.47,z+.16,c);put('c',.04,.3,.04,x,y+.3,z-.22,c,0,-.5);put('c',.05,.12,.05,x,y+.36,z+.28,c,0,1.2);for(const d of [-.045,.045])put('s',.03,.03,.02,x+d,y+.37,z+.255,0x2f7a4a);};
+  const robotJar=(x,y,z)=>{put('b',.36,.4,.3,x,y+.2,z,0x9aa6b0);put('b',.28,.24,.26,x,y+.54,z,0xb8c4ce);put('c',.02,.16,.02,x,y+.74,z,DK);put('s',.06,.06,.06,x,y+.84,z,RED);for(const d of [-.07,.07])put('s',.06,.06,.03,x+d,y+.57,z+.13,0xf2d23a);put('b',.16,.03,.02,x,y+.48,z+.135,DK);for(const d of [-.22,.22])put('b',.07,.26,.08,x+d,y+.24,z,0x8a96a0);};
+  const bearings=(x,y,z)=>{for(const d of [-.11,.11]){put('s',.19,.19,.19,x+d,y+.095,z,0xdfe6ee);put('c',.04,.01,.04,x+d,y+.19,z,DK);}};
+  const trolleyDish=(x,y,z)=>{put('b',.6,.2,.24,x,y+.14,z,0xb5462f);put('b',.64,.05,.28,x,y+.27,z,0xe9dfc4);put('b',.6,.08,.245,x,y+.19,z,0xe9dfc4);for(const d of [-.2,.2])put('c',.08,.26,.08,x+d,y+.04,z,DK,0,Math.PI/2);put('b',.66,.03,.3,x,y+.015,z,CRM);};
+  const buggyBoat=(x,y,z)=>{put('b',.5,.14,.26,x,y+.16,z,0xe8802a);put('b',.2,.1,.22,x-.06,y+.28,z,0x2a2d33);for(const dx of [-.17,.17])for(const dz of [-.15,.15])put('c',.14,.07,.14,x+dx,y+.07,z+dz,DK,0,Math.PI/2);put('c',.05,.16,.05,x+.28,y+.2,z,0xe8802a,0,0,-1.1);};
+  const wiener=(x,y,z,ry=0)=>{const c=Math.cos(ry),s=Math.sin(ry);put('c',.16,.56,.16,x,y+.16,z,0x8a5a32,ry,0,Math.PI/2);put('s',.17,.16,.16,x+c*.34,y+.22,z-s*.34,0x8a5a32);put('c',.05,.14,.05,x+c*.46,y+.2,z-s*.46,0x6a4222,ry,0,Math.PI/2);for(const k of [-.2,.2])for(const d of [-.05,.05])put('c',.04,.1,.04,x+c*k+s*d,y+.05,z-s*k+c*d,0x6a4222);put('c',.03,.16,.03,x-c*.32,y+.22,z+s*.32,0x6a4222,ry,0,.7);};
+  const shaker=(x,y,z)=>{for(const d of [-.07,.07]){put('b',.1,.16,.07,x+d,y+.08,z,0xd9a25a);put('c',.06,.2,.06,x+d,y+.14,z,d<0?0xb5452a:0xf2c21b);put('c',.05,.02,.05,x+d,y+.25,z,CHR);}};
+  const cup=(x,y,z,c)=>{put('c',.11,.1,.11,x,y+.05,z,c);put('b',.03,.06,.02,x+.07,y+.05,z,c);};
+  /* ---- shelving: a unit along z from z0 to z1, its open side facing +x (f=1) or -x (f=-1), with four boards ---- */
+  const BY=[.32,1.02,1.72,2.42];
+  const shelf=(x,z0,z1,f)=>{const n=Math.round((z1-z0)/2),d=.52;box(d,.06,z1-z0,x,2.98,(z0+z1)/2,DKW);for(let i=0;i<=n;i++)box(d,3,.06,x,0,z0+(z1-z0)*i/n,DKW);for(const y of BY)box(d,.04,z1-z0,x,y-.04,(z0+z1)/2,WOOD);box(.03,3,z1-z0,x-f*.25,0,(z0+z1)/2,0x4a3524);};
+  /* what goes on the boards, bay by bay: each entry puts one arrangement at (x, board height, z) */
+  const STOCK=[(x,y,z)=>{hotdog(x,y,z-.28,.34,1.57);hotdog(x,y,z+.02,.5,1.57);hotdog(x,y,z+.36,.26,1.57);tag(x,y+.04,z+.52);},(x,y,z)=>{cans(x,y,z-.3,5);cans(x,y,z+.25,3);},(x,y,z)=>{plates(x,y,z-.32,9);plates(x,y,z+.02,6,0xdfe8ee);for(let k=0;k<3;k++)cup(x,y,z+.3+k*.13,[CRM,0x9fc4d6,0xd9a25a][k]);},
+    (x,y,z)=>{teapotMoon(x,y,z-.2);bearings(x,y,z+.4);},(x,y,z)=>{catCreamer(x,y,z-.3);catCreamer(x,y,z+.02,0x3a3a40);shaker(x,y,z+.38);},(x,y,z)=>{robotJar(x,y,z-.24);trolleyDish(x,y,z+.3);},
+    (x,y,z)=>{reel(x,y,z-.3,.26,1.57);reel(x,y,z+.02,.2,1.57);cans(x,y,z+.42,2);},(x,y,z)=>{pyramidDish(x,y,z-.26);buggyBoat(x,y,z+.3);},(x,y,z)=>{wiener(x,y,z-.2,1.57);hotdog(x,y,z+.36,.3,1.57);},
+    (x,y,z)=>{screenPlatter(x,y,z-.1);shaker(x,y,z+.5);},(x,y,z)=>{for(let k=0;k<5;k++)put('b',.05+k%2*.02,.3+k%3*.05,.2,x,y+.16+k%3*.025,z-.4+k*.07,[0x7a1f14,0x1f3a5a,0x2f6a3a,0x6a4a1a,0x3a2a4a][k],.1);put('c',.2,.26,.2,x,y+.13,z+.3,0x2f6f73);put('k',.12,.14,.12,x,y+.33,z+.3,0x2f6f73);},
+    (x,y,z)=>{put('b',.34,.24,.3,x,y+.12,z-.26,0x5a4636);put('c',.2,.02,.2,x,y+.2,z-.1,CHR,0,Math.PI/2);put('k',.3,.26,.3,x,y+.36,z-.26,BRASS,0,.5);put('b',.28,.2,.22,x,y+.1,z+.3,DK);put('c',.12,.1,.12,x+.1,y+.1,z+.42,CHR,0,Math.PI/2);}];
+  let si=0;const fill=(x,z0,z1,f)=>{shelf(x,z0,z1,f);const n=Math.round((z1-z0)/2);for(let i=0;i<n;i++)for(const y of BY){const z=z0+(z1-z0)*(i+.5)/n;try{STOCK[(si++*5+((y*3)|0))%STOCK.length](x+f*.02,y,z);}catch(e){}}};
+  fill(-8.66,-13,7,1);fill(8.66,-13,7,-1);for(const x of [-3.3,3.3]){fill(x-.27,-11,5,-1);fill(x+.27,-11,5,1);K.solid(x-.56,x+.56,-11.05,5.05,3.1,-1);}
+  K.solid(-9,-8.38,-13.05,7.05,3.1,-1);K.solid(8.38,9,-13.05,7.05,3.1,-1);
+  lab(-8,-9,'Hot dog figurines, one in every size they ever made · $4 to $60');lab(8,-9,'Film cans, most with something still in them · $12 each, no peeking');lab(-8,0,'A Moonbase teapot. The portholes are the wrong blue, which is how you know it is real · $85');lab(8,0,'A robot cookie jar from Sprocket Falls. It has opinions about cookies · $70');
+  lab(-3.9,-6,'A cat creamer from Kittering, and its black twin · $30 the pair');lab(3.9,-6,'A ball-bearing salt and pepper set from the Bearing Works · $18');lab(-2.7,0,'The Pyramid of Sekhmet as a butter dish · $40');lab(2.7,0,'A drive-in screen platter. Serves six, or one double feature · $55');
+  /* ---- the middle aisle: tables ---- */
+  const table=(x,z,w,d)=>{box(w,.06,d,x,.84,z,WOOD);for(const dx of [-w/2+.08,w/2-.08])for(const dz of [-d/2+.08,d/2-.08])box(.07,.84,.07,x+dx,0,z+dz,DKW);put('b',w+.2,.01,d+.2,x,.905,z,0x8a2a3a);K.solid(x-w/2,x+w/2,z-d/2,z+d/2,.92,-1);};
+  table(0,-8,1.5,2.6);hotdog(0,.92,-8.9,.9,0);wiener(-.3,.92,-8.1,.4);for(let k=0;k<6;k++)shaker(-.5+k*.2,.92,-7.5+((k*7)%5)*.1);put('b',.5,.32,.36,.3,1.08,-7.05,0xd9a25a);put('c',.2,.56,.2,.3,1.28,-7.05,0xb5452a,0,0,Math.PI/2);put('b',.52,.03,.38,.3,1.25,-7.05,0xf2c21b);tag(.62,.96,-6.8);
+  lab(0,-8,'The big one is a hot dog cookie jar. The lid is the mustard · $120. The small ones are salt and pepper · $9',1.7);
+  table(0,-2.5,1.5,2.6);teapotMoon(-.3,.92,-3.3);pyramidDish(.3,.92,-3.2);trolleyDish(-.3,.92,-2.4);buggyBoat(.35,.92,-2.4);catCreamer(-.3,.92,-1.7);robotJar(.3,.92,-1.7);plates(0,.92,-2.8,5);
+  lab(0,-2.5,'Dishware in the shape of places: a trolley butter dish, a buggy gravy boat, the Moonbase again · $25 to $85',1.7);
+  table(0,3,1.5,2.4);cans(-.4,.92,2.3,7);cans(.35,.92,2.4,4);reel(0,.92,3,.36,0);reel(-.4,.92,3.6,.22,.5);put('b',.34,.03,.24,.36,.94,3.5,DK);for(let k=0;k<5;k++)put('b',.06,.034,.24,.24+k*.06,.955,3.5,k%2?CRM:DK);put('b',.36,.05,.03,.36,1.02,3.38,DK,0,0,.35);
+  lab(0,3,'Reels, cans and a clapper off some picture nobody finished. The last take is still chalked on it · $45',1.7);
+  /* ---- the big pieces along the back wall and by the door ---- */
+  {const x=-5.5,z=-12.6;box(.7,1,.6,x,0,z,DKW);put('b',.5,.44,.3,x,1.24,z,0x2a2d33);put('b',.3,.36,.34,x-.36,1.26,z,0x3a3d42);put('c',.16,.26,.16,x+.36,1.26,z,CHR,0,0,Math.PI/2);put('c',.2,.06,.2,x+.5,1.26,z,0x9fc4d6,0,0,Math.PI/2);reel(x-.12,1.48,z,.3,1.57);reel(x+.22,1.5,z,.3,1.57);for(const d of [-.2,.2])put('b',.04,.3,.04,x+d,1.02,z,DK);K.solid(x-.4,x+.4,z-.35,z+.35,1.9,-1);tag(x+.2,1.04,z+.31);
+   lab(x,z+1.2,'A 35 millimetre projector, lamp house and all. No lamp. "It ran the last show at the house up the street" · $1,400',1.9);}
+  {const x=-1.5,z=-12.9;for(const d of [-.3,.3]){box(.52,.1,.5,x+d,.42,z,RED);box(.52,.6,.1,x+d,.42,z-.26,RED);box(.05,.44,.5,x+d-.28,0,z,DK);box(.05,.44,.5,x+d+.28,0,z,DK);box(.06,.2,.44,x+d-.28,.5,z+.02,DKW);box(.06,.2,.44,x+d+.28,.5,z+.02,DKW);}K.solid(x-.62,x+.62,z-.34,z+.3,1.05,-1);lab(x,z+1.1,'A pair of theater seats, row G. The springs remember everybody · $90 the pair',1.6);}
+  {const x=2.2,z=-12.8;box(1.2,.5,.8,x,0,z,0x8a6a42);for(let k=0;k<26;k++){const lx=x-.5+(k%7)*.16,lz=z-.28+((k/7)|0)*.17;put('b',.13,.3,.02,lx,.62+((k*5)%3)*.02,lz,CRM,((k*7)%5-2)*.08,-.25);put('b',.07,.16,.006,lx,.64,lz+.012,RED,((k*7)%5-2)*.08,-.25);}K.solid(x-.6,x+.6,z-.4,z+.4,.8,-1);tin(['MARQUEE LETTERS','50¢ EACH · NO Qs LEFT'],1.5,.5,x,1.35,z-.44,0,'#f6f2e4','#a8391f');lab(x,z+1.1,'A crate of marquee letters. Plenty of E, no Q · 50 cents each',1.6);}
+  {const x=5.8,z=-12.5;/* the popper */box(.9,.9,.7,x,0,z,RED);for(const d of [-.3,.3])put('c',.36,.06,.36,x+d,.18,z+.38,DK,0,Math.PI/2);const gm=new THREE.Mesh(new THREE.BoxGeometry(.86,.8,.66),new THREE.MeshLambertMaterial({color:0xdff0f6,transparent:true,opacity:.28,depthWrite:false}));gm.position.set(x,1.3,z);gm.renderOrder=3;K.G.add(gm);for(const dx of [-.43,.43])for(const dz of [-.33,.33])box(.04,.8,.04,x+dx,.9,z+dz,BRASS);box(.94,.12,.74,x,1.7,z,RED);put('c',.3,.2,.3,x,1.42,z,CHR);put('c',.03,.24,.03,x,1.58,z,CHR);for(let k=0;k<26;k++)put('s',.07,.06,.07,x-.3+((k*37)%60)/100,.93+((k*13)%8)/100,z-.22+((k*53)%44)/100,0xf6edc8);
+   tin(['POPCORN'],.8,.2,x,1.76,z+.38,0,'#b5352a','#f6e9a8');K.solid(x-.48,x+.48,z-.38,z+.4,1.85,-1);tag(x+.3,.94,z+.36);lab(x,z+1.3,'A 1930s popcorn machine. The kettle turns. Mrs Vane: "It works. Probably." · $850',1.9);}
+  {const x=-6.6,z=10.2;/* megaphone, director's chair */put('k',.5,.9,.5,x,.36,z,0xb5352a,0,0,Math.PI/2);put('c',.12,.16,.12,x-.5,.36,z,DK,0,0,Math.PI/2);box(.04,.7,.04,x+1,0,z-.25,DKW);box(.04,.7,.04,x+1.5,0,z-.25,DKW);box(.04,1.1,.04,x+1,0,z+.25,DKW);box(.04,1.1,.04,x+1.5,0,z+.25,DKW);box(.54,.03,.5,x+1.25,.52,z,0x1f3a5a);box(.54,.3,.03,x+1.25,.8,z+.25,0x1f3a5a);K.solid(x+.9,x+1.6,z-.3,z+.3,1.1,-1);lab(x+.6,z-1,'A megaphone and a canvas chair. The name on the back has been unpicked · $65 the two',1.7);}
+  {const x=-3.6,z=11.2;/* a hot dog cart, toy sized, on a stand */box(.7,.7,.5,x,0,z,DKW);put('b',.5,.22,.26,x,.86,z,CRM);put('b',.54,.03,.3,x,1.24,z,RED);for(const d of [-.2,.2])put('b',.02,.28,.02,x+d,1.1,z,CHR);for(const d of [-.16,.16])put('c',.14,.03,.14,x+d,.76,z+.15,DK,0,Math.PI/2);hotdog(x,.98,z,.22,0);K.solid(x-.38,x+.38,z-.28,z+.28,1.3,-1);lab(x,z-1,'A tin hot dog cart, clockwork. Wind it and the umbrella goes round · $140',1.5);}
+  /* ---- tin and enamel signs: the back wall, and high on the side walls above the shelving ---- */
+  const S=[['ZEPHYR GASOLINE'],['DRINK SODA FALLS','GINGER BEER 5¢'],['TURBO ENCABULATOR','AUTHORIZED DEALER'],['PRINT RUNNERS GUILD','LOCAL 35'],['WANDERFIELD PICTURES','STAGE DOOR'],['THE CORONET','NOW SHOWING'],['TAKE THE TROLLEY','TO BATH ROW'],['KITTERING DAIRY','CATS PREFER IT'],['GERN BLANSTON','FOR MAYOR'],['MOONBASE','VISITORS WELCOME'],["FRANKFURT'S FINEST",'WIENERS 5¢'],['WANTED','THE MONGOOSE GANG'],['BEARING WORKS','GATE 2'],['TWILIGHT DRIVE-IN','SPEAKERS ON POSTS']];
+  const PAL=[['#2f7a4a','#f6f2e4'],['#a8391f','#f6f2e4'],['#15171b','#f2c21b'],['#1f3a5a','#f2d9a0'],['#f6f2e4','#7a1f14'],['#2a1a14','#f2d9a0'],['#1d3b36','#f2efe2'],['#f6f2e4','#1f3a5a'],['#7a1f14','#f6f2e4'],['#f2f0ea','#d8352a'],['#e9dfc4','#7a1f14'],['#f2d23a','#15171b'],['#3a3d42','#f2d23a'],['#1f3a5a','#f6f2e4']];
+  S.forEach((ln,i)=>{const w=2.5,h=ln.length>1?.9:.6,p=PAL[i%PAL.length];if(i<5)tin(ln,w,h,-7+i*3.5,4.4+(i%2)*.7,-13.92,0,p[0],p[1]);else if(i<10)tin(ln,w,h,-8.92,4.1+(i%2)*.8,-11+(i-5)*4.6,Math.PI/2,p[0],p[1]);else tin(ln,w,h,8.92,4.1+(i%2)*.8,-11+(i-10)*4.6,-Math.PI/2,p[0],p[1]);});
+  tin(['BATH ROW'],2.6,.5,-5.5,3.3,13.9,Math.PI,'#15171b','#f6f2e4');lab(-5.5,12.6,'A destination blind off the old streetcar. It still says BATH ROW · not for sale, she says',1.6);
+  /* say what you are standing by */
+  K.anim(()=>{const [lx,lz]=ffL(PKT.PK,P.x,P.z);let b=null,bd=1e9;for(const q of L){const d=Math.hypot(lx-q[0],lz-q[1]);if(d<q[3]&&d<bd){bd=d;b=q;}}if(b&&b!==ANTQ.near){ANTQ.near=b;rideSay(b[2]);}else if(!b&&bd>3)ANTQ.near=null;});}
+/* the way in: the antique store's door on Bath Row */
+function bathDoors(){const B=BATH.B;if(!B||PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool)return false;const F=B.F,[lx,lz]=ffL(F,P.x,P.z);
+  if(Math.abs(lx+40)<1.15&&lz>12.7&&lz<14.5&&Math.abs(P.y-F.g)<2){const w=ffW(F,-40,12.2);pktEnter('antq',{x:F.x,z:F.z,ry:0,g:F.g},[w[0],w[1],F.g+.15]);return true;}return false;}
 function bathTick(){const B=BATH.B;if(!B||!started||(PKT&&PKT.on))return;const [lx,lz]=ffL(B.F,P.x,P.z),t=performance.now()/1000;
   if(Math.abs(lx-22)<4.5&&Math.abs(lz-49.6)<6&&Math.abs(P.y-B.F.g)<4&&t>(BATH.sayT||0)){BATH.sayT=t+90;rideSay('Zephyr Gasoline. These pumps last sold a gallon in 1964, at 19.9 cents. They are for looking at now.');}}
 function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='bath')BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src==='bath')ch.cols.b.splice(i,1);
@@ -2176,7 +2261,7 @@ function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(
     /* street level */
     for(let i=0;i<nb;i++){const xc=L.x0+(i+.5)*bw,gw=bw-.62;
       if(th){/* the theater: boarded doors in the middle, empty poster cases either side */if(i!==mid&&Math.abs(i-mid)>.5){Bx(1.5,2,.08,xc,.7,zf(.04),0x2a2622);Bx(1.7,2.2,.05,xc,.6,zf(.02),dim(T));}continue;}
-      if(i===mid){Bx(1.9,2.3,.12,xc,.12,zf(.05),DK);Bx(.9,2,.06,xc-.45,.3,zf(.12),GL);Bx(.9,2,.06,xc+.45,.3,zf(.12),GL);Bx(2.1,.34,.06,xc,2.52,zf(.04),GL2);Bx(.08,.5,.14,xc+.82,1.1,zf(.16),0xc9a348);continue;}
+      if(i===mid){Bx(1.9,2.3,.12,xc,.12,zf(.05),DK);Bx(.9,2,.06,xc-.45,.3,zf(.12),GL);Bx(.9,2,.06,xc+.45,.3,zf(.12),GL);Bx(2.1,.34,.06,xc,2.52,zf(.04),GL2);Bx(.08,.5,.14,xc+.82,1.1,zf(.16),0xc9a348);if(L.open)mesh(new THREE.PlaneGeometry(.62,.3),bathSign(['OPEN'],.62,.3,'#f6f2e4','#2f7a4a'),xc-.45,1.75,zf(.2),ry).renderOrder=2;continue;}
       Bx(gw+.1,.52,.12,xc,.12,zf(.06),dim(L.c));
       const brk=hash2(L.x0*3+i,L.z0+7)<(L.brk||0);
       if(brk){Bx(gw,1.78,.04,xc,.66,zf(.02),0x0b0d10);const m=mesh(new THREE.PlaneGeometry(gw,1.78),bathBroken((i+L.x0)|0),xc,1.55,zf(.07),ry);m.renderOrder=1;}
@@ -8376,7 +8461,7 @@ function pktBack(say){const b=PKT.back;pktLeave(b[0],b[1],say,b[2]);}
 function pktTick(dt){const now=performance.now();
   if(!PKT.on){try{subWorld(dt);}catch(e){}if(!started||mode!=='walk'||now<PKT.cool||THR.on||ATR.on||POOL.on)return;
     /* the three ways in */
-    if(rmDoors())return;if(homeDoors())return;
+    if(rmDoors())return;if(homeDoors())return;if(bathDoors())return;
     {const B=PMZ.B;if(B&&B.M.panel&&Math.abs(P.y-B.F.g)<2.5){const [lx,lz]=ffL(B.F,P.x,P.z),pn=B.M.panel,px=(pn.gx-13)*PMZ_U,pz=(pn.gz-13)*PMZ_U;if(Math.abs(lx-px)<1.05&&Math.abs(lz-pz)<1.05){const w=ffW(B.F,(pn.cx-13)*PMZ_U,(pn.cz-13)*PMZ_U);pktEnter('splice',B.F,[w[0],w[1],B.F.g+.1]);return;}}}
     if(PRQ.G&&PRQ.F&&Math.abs(P.x-PRQ.F.x)<120&&Math.abs(P.z-PRQ.F.z)<120){if(PKT.props.hq!==PRQ.G){PKT.props.hq=PRQ.G;const g=new THREE.Group();g.position.set(-9.95,.07,-45.4);PRQ.G.add(g);const a=(geo,c,x,y,z)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);g.add(m);return m;};a(new THREE.BoxGeometry(1.3,.05,1.3),0x3a2a1a,0,0,0);for(let q=0;q<4;q++)a(new THREE.BoxGeometry(.28,.02,1.26),q%2?0x5a4028:0x4a3420,-.45+q*.3,.03,0);a(new THREE.TorusGeometry(.1,.02,6,12),0xa8873a,0,.06,.4).rotation.x=Math.PI/2;}
       const [lx,lz]=ffL(PRQ.F,P.x,P.z);if(Math.hypot(lx+9.95,lz+45.4)<.6&&Math.abs(P.y-PRQ.F.g)<1.5){const w=ffW(PRQ.F,-9.95,-43.2);pktEnter('backway',PRQ.F,[w[0],w[1],PRQ.F.g+.15]);return;}}
@@ -10233,6 +10318,7 @@ function moonInterior(K){const st=moonSt(),R=MOON.rooms=[];MOON.it={};MOON.vault
     for(const k in MOON.door){const d=MOON.door[k];d.o.top=MOON.puz[k]?-1e9:PKT.PK.Y+3;const tg=d.y0+(MOON.puz[k]?2.9:0),dd=tg-d.m.position.y;if(Math.abs(dd)>.002)d.m.position.y+=Math.sign(dd)*Math.min(Math.abs(dd),dt*1.5);}});
   moonRack();moonPanel();}
 PKT_DEF.moon={off:[0,0],spawn:[0,29.5,0,-1],tint:['#9fd0ff',.05],hello:()=>{const st=moonSt(),n=Object.keys(st.b).length;return n>=MOON_IT.length?'MOONBASE · LEVEL B. THE VAULT IS FULL: ALL EIGHT SPECIMENS RECOVERED.':'MOONBASE · LEVEL B. EIGHT SPECIMENS TO RECOVER ('+n+' IN THE VAULT). LISTEN TO THE GEIGER COUNTER: HOT ONES GO IN LEAD BOXES FROM THE RACK IN THE HUB.';},build:K=>moonInterior(K)};
+PKT_DEF.antq={off:[-40,30],spawn:[0,12.3,0,-1],tint:['#ffcf8a',.05],hello:'Second Reel Antiques. High shelves, three aisles, and a bell that rang when you came in. Walk up to anything to hear about it · the door behind you leads back out',build:K=>antqBuild(K)};
 function moonRack(){const r=MOON.ui.rack;if(!r)return;r.forEach((m,i)=>{m.visible=i>=MOON.boxes;});}
 function moonPanel(){const P2=MOON.ui.pan;if(!P2)return;const z=MOON.puz;for(const k of MOON_PROC){const on=z.ctrl||z.seq.includes(k);P2[k].l.material.color.setHex(on?0x5dff7a:0x3a2a14);P2[k].m.rotation.x=on&&k!=='fire'?.8:0;}}
 function moonClock(){const C=MOON.ui.clk;if(!C)return;const g=C.g,z=MOON.puz,n=z.run>=0?z.run:z.clock;g.fillStyle='#0a0c0a';g.fillRect(0,0,256,128);g.fillStyle=z.silo?'#5dff7a':z.run>=0?'#ff5a3a':'#f2d23a';g.font='700 26px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(z.silo?'LIFT-OFF WINDOW OPEN':'T-MINUS',128,30);
@@ -23001,7 +23087,7 @@ function thZone(){for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.
 let IND=0,INDv=1,TZ='';const IN_SKY=new THREE.Color(0xfff0dc),IN_GND=new THREE.Color(0x8a6a58);
 function inDib(){for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}return false;}
 // inside a theater's walls (far beacons are not drawn through the roof)
-function indoors(){if(typeof RHQ!=='undefined'&&RHQ.B&&rhqInside())return true;if(PKT.on==='home'||PKT.on==='shop')return true;if(BVF.B&&bvfInside())return true;if(typeof ctvBuilt!=='undefined'&&ctvBuilt.size)for(const b of ctvBuilt.values()){if(Math.hypot(P.x-b.cv.x,P.z-b.cv.z)<CTV_R+.5&&P.y<b.cv.g+12)return true;}/* in the big top: through your own eyes */if(exBuilt.size&&inExc())return true;for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}for(const d of catThBuilt.values())if(P.x>d.x0&&P.x<d.x1&&P.z>d.z0&&P.z<d.z1&&P.y<d.y+4)return true;for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.z-t.fz,u=dx*t.ux+dz*t.uz,w=-(dx*t.nx+dz*t.nz);if(u>-11.5&&u<11.5&&w>.2&&w<35.2&&P.y<t.g+12)return true;}return false;}
+function indoors(){if(typeof RHQ!=='undefined'&&RHQ.B&&rhqInside())return true;if(PKT.on==='home'||PKT.on==='shop'||PKT.on==='antq')return true;if(BVF.B&&bvfInside())return true;if(typeof ctvBuilt!=='undefined'&&ctvBuilt.size)for(const b of ctvBuilt.values()){if(Math.hypot(P.x-b.cv.x,P.z-b.cv.z)<CTV_R+.5&&P.y<b.cv.g+12)return true;}/* in the big top: through your own eyes */if(exBuilt.size&&inExc())return true;for(const d of dibBuilt.values()){const dx=P.x-d.x,dz=P.z-d.z,c=Math.cos(d.ry),s2=Math.sin(d.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<7.9&&Math.abs(lz)<6.45&&P.y<d.g+4.3)return true;}for(const d of catThBuilt.values())if(P.x>d.x0&&P.x<d.x1&&P.z>d.z0&&P.z<d.z1&&P.y<d.y+4)return true;for(const d of thBuilt.values()){const t=d.t,dx=P.x-t.fx,dz=P.z-t.fz,u=dx*t.ux+dz*t.uz,w=-(dx*t.nx+dz*t.nz);if(u>-11.5&&u<11.5&&w>.2&&w<35.2&&P.y<t.g+12)return true;}return false;}
 const thAvail=t=>!(GAME.thDone[t.key]!==undefined&&GAME.clock-GAME.thDone[t.key]<DAYLEN);
 function marqueeTexOld(t){const cv=document.createElement('canvas');cv.width=1024;cv.height=256;const g=cv.getContext('2d');if(!g||!g.fillRect)return lampHeadMat;
   g.fillStyle='#111018';g.fillRect(0,0,1024,256);g.fillStyle='#fff6d8';g.fillRect(18,18,988,220);
