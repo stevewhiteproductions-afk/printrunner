@@ -2237,7 +2237,7 @@ function antqBuild(K){const put=K.put,box=K.box,cyl=K.cyl,L=ANTQ.L=[];ANTQ.near=
      upstairs      a stair each side of the lobby (one with a tread gone) up to the mezzanine lounge, the balcony, and a stair across the booth's front wall
      rest rooms    through an arch in the lobby's east wall, down a hall: ladies and gentlemen, two stalls and two basins each
      cellar        a door under the west lobby stair, steps down under the back of the house and out into the crawlspace
-     below         a spiral stair backstage down to the trap room under the stage, on into the crawlspace under the whole floor
+     below         two wooden flights against the back wall, down to the trap room under the stage, on into the crawlspace under the whole floor
                    (brick piers, three of them failing), and down again to the boiler room deep under the screen
    Nine things are wrong with the place. Walk up to each and it is noted; the tally is kept (wf_bijou). Nothing can be bought or mended yet.
    Local frame: x across (-7.5..7.5), z from the back wall (-21) to the street doors (+27); y = 0 is the lobby floor. */
@@ -2263,13 +2263,13 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   const sg=(lines,w,h,x,y,z,ry,bg,fg)=>{const m0=bathSign(lines,w,h,bg,fg),m=K.mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:m0.map||null,transparent:true}),x,y,z);m.rotation.y=ry;return m;};
   const rake=z=>z>=9?0:z<=-9?-1.8:-1.8*(9-z)/18,rowY=i=>-(i+1)*.1;/* the house floor: level at the back, falling to the stage */
   /* ================= the outer walls, all the way down to the boiler room and up to the roof ================= */
-  for(const sx of [-1,1]){const x=sx*7.5;wx(x,-12,11,-1.9,9,-sx,OCH,.42,.7);if(sx<0)wx(x,11,27,0,9,-sx,CRM,.4,.6);else{wx(x,11,12.9,0,9,-1,CRM,.4,.6);wx(x,14.5,27,0,9,-1,CRM,.4,.6);wx(x,12.9,14.5,2.4,9,-1,CRM,.4,.6);}wx(x,-21,-12,-.8,12,-sx,0x5a544a,.35);wx(x,-21,-12,-7.8,-.8,-sx,CONC,.35,.6);wx(x,-12,9,-4.3,-1.9,-sx,BRK,.4,.5);
-    if(sx<0)SO(-7.9,-7.5,-21.4,27.4,13,-9);else{SO(7.5,7.9,-21.4,12.9,13,-9);SO(7.5,7.9,14.5,27.4,13,-9);SO(7.5,7.9,12.9,14.5,13,2.4);}}
+  for(const sx of [-1,1]){const x=sx*7.5;wx(x,-12,11,-1.9,9,-sx,OCH,.42,.7);if(sx<0)wx(x,11,27,0,9,-sx,CRM,.4,.6);else{wx(x,11,12.9,0,9,-1,CRM,.4,.6);wx(x,14.5,27,0,9,-1,CRM,.4,.6);wx(x,12.9,14.5,2.4,9,-1,CRM,.4,.6);}wx(x,-21,-12,-.8,12,-sx,0x5a544a,.35);if(sx>0)wx(x,-21,-12,-7.8,-.8,-sx,CONC,.35,.6);else{wx(x,-21,-17.9,-7.8,-.8,1,CONC,.35,.6);wx(x,-16.1,-12,-7.8,-.8,1,CONC,.35,.6);wx(x,-17.9,-16.1,-5.6,-.8,1,CONC,.35,.6);}wx(x,-12,9,-4.3,-1.9,-sx,BRK,.4,.5);
+    if(sx<0){SO(-7.9,-7.5,-21.4,-17.9,13,-9);SO(-7.9,-7.5,-16.1,27.4,13,-9);SO(-7.9,-7.5,-17.9,-16.1,13,-5.6);}else{SO(7.5,7.9,-21.4,12.9,13,-9);SO(7.5,7.9,14.5,27.4,13,-9);SO(7.5,7.9,12.9,14.5,13,2.4);}}
   wz(-7.5,7.5,-21,-7.8,12,1,0x5a544a,.38,.5);SO(-7.9,4.4,-21.4,-21,13,-9);SO(6.4,7.9,-21.4,-21,13,-9);SO(4.4,6.4,-21.4,-21,13,1.5);SO(4.4,6.4,-21.4,-21,-.85,-9);
   wz(-7.5,7.5,27,0,9,-1,CRM,.4,.6);SO(-7.9,7.9,27,27.4,13,-9);
   /* ================= stage level ================= */
   /* the stage floor, with the stair well cut out of its north-west corner */
-  FL(-4.9,7.5,-21,-12,-.8,STG,.35,.4);FL(-7.5,-4.9,-18.62,-12,-.8,STG,.35,.4);FL(-7.5,-7.2,-21,-18.4,-.8,STG,.3);
+  FL(-2.5,7.5,-21,-12,-.8,STG,.35,.4);FL(-7.5,-2.5,-19.7,-12,-.8,STG,.35,.4);
   cl(-7.5,7.5,-21,-12,12,0x2a2622,.3);wz(-7.5,7.5,-12.2,9,12,-1,0x2a2622,.3);/* the stage house above the proscenium */for(let z=-20;z<-12.5;z+=1.6)box(15,.14,.14,0,10.6,z,IRON);for(const x of [-5,-2,1,4])box(.05,3.4,.05,x,7.2,-16.5,0x5a5448);
   /* the apron out into the house, and the pit rail */
   FL(-5.4,5.4,-12,-10.8,-.8,STG,.3);box(10.8,1,.12,0,-1.8,-10.74,WAIN);box(13,.9,.08,0,-1.8,-9.5,WAIN);box(13,.06,.16,0,-.9,-9.5,DKW);SO(-6.5,6.5,-9.55,-9.45,-.86,-2);
@@ -2290,7 +2290,7 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
    box(9.6,.1,.1,0,4.75,-15.05,IRON);for(const x of [-4.7,4.7])box(.1,6,.1,x,-.8,-15.05,IRON);}
   /* what is left of the curtain, and the clutter backstage */
   for(const sx of [-1,1])for(let k=0;k<5;k++)put('b',.34,5.6-k*.3,.16,sx*(4.9-k*.3),2.1-k*.15,-12.6-k*.04,0x4a1420,0,0,sx*.03*k);
-  box(1.6,1.1,.9,1.5,-.8,-19.8,0x4a3a2a);box(1.2,.7,.8,2.6,-.8,-18.9,0x5a4a36);box(.1,2.6,1.8,-2,-.8,-20.4,PLY);put('b',2.4,.08,1.2,-1,-.2,-19.2,0x6a5a46,.4,.2);cyl(.3,.9,6.6,-.8,-14,RUST);cyl(.3,.9,6.9,-.8,-14.8,0x4a5a5a);
+  box(1.6,1.1,.9,1.5,-.8,-19.8,0x4a3a2a);box(1.2,.7,.8,2.6,-.8,-18.9,0x5a4a36);box(.1,2.6,1.8,.4,-.8,-20.4,PLY);put('b',2.4,.08,1.2,-1,-.2,-19.2,0x6a5a46,.4,.2);cyl(.3,.9,6.6,-.8,-14,RUST);cyl(.3,.9,6.9,-.8,-14.8,0x4a5a5a);
   for(let k=0;k<6;k++)put('b',.5+k*.1,.3,.4,-3+k*.3,-.6+((k*7)%3)*.1,-17.5+((k*5)%4)*.3,[DUST,0x8a8478,PLY][k%3],k*.9,k*.3);box(.5,2,.12,3.3,-.8,-20.86,0x3a3a3a);for(let k=0;k<5;k++)box(.3,.08,.1,3.3,-.6+k*.36,-20.8,0x5a5a5a);
   /* ================= the house ================= */
   /* seventeen rows, each a step down toward the stage; the front cross aisle; the level standee space at the back */
@@ -2388,11 +2388,19 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   box(3,.9,.7,-5.6,6.4,17,WOOD);for(const dx of [-.9,.9]){cyl(.03,.5,-5.6+dx,7.3,17,IRON);put('c',.6,.03,.6,-5.6+dx,7.7,17,0x8a8a8a,0,Math.PI/2);}SO(-7.1,-4.1,16.6,17.4,7.4,6.3);for(let k=0;k<7;k++)put('c',.36,.055,.36,-6.6+(k%2)*.5,6.43+((k/2)|0)*.06,18.3,0x8fa4b8,k);
   box(.9,1.9,.1,-6.9,6.4,18.92,0x3a3a3a);box(.5,.7,.1,4.6,7.2,13.26,0x5a2a22);
   /* ================= below ================= */
-  /* the spiral stair backstage: twenty-eight iron treads round a column, down past the trap room to the boiler room */
-  {const cx=-6.05,cz=-19.6;cyl(.11,7.4,cx,-7.8,cz,IRON);for(let k=0;k<=28;k++){const a=k*Math.PI/6,x=cx+Math.cos(a)*.74,z=cz+Math.sin(a)*.74,y=-.8-k*.25;put('b',.86,.05,.5,x,y-.025,z,k%7===3?RUST:IRON,-a+Math.PI/2);put('b',.03,.9,.03,cx+Math.cos(a)*1.14,y+.45,cz+Math.sin(a)*1.14,IRON);SO(x-.42,x+.42,z-.42,z+.42,y,y-.12);}
-   for(const [x,z,w,d] of [[-6.05,-18.42,2.3,.05],[-4.92,-19.6,.05,2.3]])box(w,.9,d,x,-.8,z,IRON);lab(-5,-.8,-18.2,'A spiral stair, iron, going down into the dark under the stage.');}
+  /* the back stairs: two plain wooden flights against the back wall, one over the other. The first goes down west from the stage to the
+     trap room; turn round at the bottom and the second goes down east into the boiler room. */
+  {const RS=3.5/16,TR=.28,SL=Math.atan(3.5/(16*TR));
+   for(let k=0;k<15;k++){const x1=-2.5-k*TR,x0=x1-TR,y=-.8-(k+1)*RS;box(TR+.02,.05,1.3,x0+TR/2,y-.05,-20.35,WOOD);box(.03,RS,1.3,x1,y,-20.35,DKW);SO(x0,x1,-21,-19.7,y,y-.22);}
+   for(let k=0;k<15;k++){const x0=-6.7+k*TR,x1=x0+TR,y=-4.3-(k+1)*RS;box(TR+.02,.05,1.3,x0+TR/2,y-.05,-19.05,WOOD);box(.03,RS,1.3,x0,y,-19.05,DKW);SO(x0,x1,-19.7,-18.4,y,y-.22);}
+   put('b',5.4,.26,.06,-4.6,-2.72,-19.73,DKW,0,0,SL);put('b',5.4,.26,.06,-4.6,-6.22,-18.43,DKW,0,0,-SL);put('b',5.4,.26,.06,-4.6,-6.22,-19.67,DKW,0,0,-SL);
+   /* a pipe rail round the well on the stage, and round the lower well in the trap room */
+   box(5,.05,.05,-5,.08,-19.7,IRON);for(let x=-7.4;x<-2.4;x+=1.24)box(.05,.9,.05,x,-.8,-19.7,IRON);SO(-7.5,-2.5,-19.74,-19.66,.12,-1);
+   box(4.2,.05,.05,-4.6,-3.42,-18.4,IRON);for(let x=-6.7;x<-2.4;x+=1.05)box(.05,.9,.05,x,-4.3,-18.4,IRON);SO(-6.7,-2.5,-18.44,-18.36,-3.4,-4.4);
+   box(.05,.05,1.3,-2.5,-3.42,-19.05,IRON);SO(-2.54,-2.46,-19.7,-18.4,-3.4,-4.4);SO(-6.7,-2.5,-19.74,-19.66,-3.4,-4.4);
+   lab(-1.5,-.8,-20.3,'The back stairs, wooden, going down under the stage: one flight to the trap room, a second on down to the boiler room.',1.3);}
   /* the trap room under the stage (the stair well cut out of it), open on the house side into the crawlspace */
-  FL(-4.9,7.5,-21,-12,-4.3,CONC,.4,.6);FL(-7.5,-4.9,-18.62,-12,-4.3,CONC,.4,.6);FL(-7.5,-7.2,-21,-18.4,-4.3,CONC,.4);
+  FL(-2.5,7.5,-21,-12,-4.3,CONC,.4,.6);FL(-7.5,-2.5,-21,-19.7,-4.3,CONC,.4,.6);FL(-7.5,-6.7,-19.7,-18.4,-4.3,CONC,.4);FL(-7.5,-2.5,-18.4,-12,-4.3,CONC,.4,.6);
   for(const x of [-3,2,6])for(const z of [-18,-14]){box(.3,3.25,.3,x,-4.3,z,WOOD);SO(x-.15,x+.15,z-.15,z+.15,-1.05,-4.4);}box(1.4,1,.8,3,-4.3,-19.5,0x4a3a2a);put('b',1.8,.5,.5,0,-4.05,-16.5,0x6a1a22,.3);for(let k=0;k<4;k++)put('b',.4,1.6,.04,5+k*.3,-3.5,-20.6+k*.05,[0x2a5a6a,0x6a5a2a,0x5a2a4a,0x3a5a3a][k],0,-.2);
   for(const [x0,x1] of [[-7.5,-3],[-1.5,1.5],[3,7.5]]){wz(x0,x1,-12,-4.3,-1.9,-1,BRK,.4,.5);wz(x0,x1,-11.7,-4.3,-1.9,1,BRK,.4,.5);SO(x0,x1,-12,-11.7,-1.05,-4.4);}
   /* the crawlspace: earth floor under the whole house, the joists overhead, a grid of brick piers. Three have failed. */
@@ -2404,13 +2412,29 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
        cyl(.06,h-.05,x-.7,-4.3,z,RUST);box(.4,.06,.4,x-.7,top-.08,z,IRON);box(.4,.05,.4,x-.7,-4.3,z,IRON);SO(x-.31,x+.5,z-.31,z+.31,top-.6,-4.4);}}
    box(.2,.2,14,5,-4.2,-1,RUST);box(.16,.16,9,-5,-3.9,2,0x4a5a5a);put('b',.5,.3,.4,5.2,-4.15,3,0x3a5a6a);}
   /* the boiler room, deep under the screen: the old fire-tube boiler on its saddles, the coal bin, the split feed pipe and the water */
-  FL(-7.5,7.5,-21,-12,-7.8,0x4a4844,.4,.7);wz(-7.5,7.5,-12,-7.8,-4.5,-1,CONC,.4,.6);SO(-7.5,7.5,-12,-11.7,-4.5,-9);cl(-4.9,7.5,-21,-12,-4.52,0x3a3632,.3);cl(-7.5,-4.9,-18.4,-12,-4.52,0x3a3632,.3);
+  FL(-7.5,7.5,-21,-12,-7.8,0x4a4844,.4,.7);wz(-7.5,7.5,-12,-7.8,-4.5,-1,CONC,.4,.6);SO(-7.5,7.5,-12,-11.7,-4.5,-9);
   {put('c',2.4,6,2.4,1.5,-6.2,-16.5,0x3a3632,0,0,Math.PI/2);for(const x of [-.6,3.6])box(.5,.9,2.2,x,-7.8,-16.5,BRK);for(let k=0;k<9;k++)put('c',2.46,.08,2.46,-1.2+k*.68,-6.2,-16.5,RUST,0,0,Math.PI/2);put('c',2.2,.2,2.2,-1.6,-6.2,-16.5,IRON,0,0,Math.PI/2);put('b',.1,.7,.6,-1.72,-6.5,-16.5,0x1a1a1a);put('c',.4,.05,.4,-1.75,-5.6,-16.5,0xc8ccd4,0,0,Math.PI/2);
    cyl(.22,3.4,4.2,-7.8,-17.8,IRON);put('c',.3,3,.3,3,-4.9,-17.8,IRON,0,0,Math.PI/2);put('c',.14,6,.14,1.5,-4.8,-14.6,RUST,0,0,Math.PI/2);put('c',.14,2.6,.14,-1.4,-6.1,-14.6,RUST);put('s',.3,.3,.3,-1.4,-4.8,-14.6,RUST);
    SO(-1.8,4.6,-17.8,-15.2,-4.9,-9);box(3,1.2,2.4,5.6,-7.8,-19.6,0x2a2622);for(let k=0;k<24;k++)put('s',.3,.22,.3,4.5+((k*37)%22)/10,-7.1+((k*13)%5)/10,-20.4+((k*53)%16)/10,0x0c0c0e);SO(4.1,7.1,-20.8,-18.4,-6.6,-9);
    const pud=K.mesh(new THREE.PlaneGeometry(9,5.4),new THREE.MeshBasicMaterial({color:0x2a3a44,transparent:true,opacity:.6,depthWrite:false}),0,-7.78,-15.4);pud.rotation.x=-Math.PI/2;
    const jet=K.mesh(new THREE.CylinderGeometry(.02,.05,1.1,6),new THREE.MeshBasicMaterial({color:0xbfd6e6,transparent:true,opacity:.7}),-1.2,-5.9,-14.2);jet.rotation.x=.9;K.anim(t=>{jet.scale.y=.8+.3*Math.sin(t*9);jet.material.opacity=.5+.2*Math.sin(t*13);});
    box(.9,1.5,.2,-3.4,-7.6,-12.1,0x3a3a3a);for(let k=0;k<3;k++)put('c',.24,.03,.24,-3.7+k*.3,-6.5,-12.24,0xd8d2c0,0,Math.PI/2);}
+  /* ================= the coal tunnel: out of the boiler room's west wall, under the side street, to the foot of a shaft. An iron ladder
+     goes up the shaft to a hatch in the ground across the street. This is how the coal came in, and it is a second way in and out. ================= */
+  {const X0=-22.9,X1=-7.5,ZA=-17.9,ZB=-16.1;
+   FL(X0,X1,ZA,ZB,-7.8,0x4a4844,.45,.7);cl(-21.5,X1,ZA,ZB,-5.6,BRK,.45,.6);wz(X0,X1,ZA,-7.8,-5.6,1,BRK,.45,.6);wz(X0,X1,ZB,-7.8,-5.6,-1,BRK,.45,.6);
+   SO(X0-.4,X1,ZA-.4,ZA,1,-9);SO(X0-.4,X1,ZB,ZB+.4,1,-9);SO(X0-.4,X0,ZA-.4,ZB+.4,1,-9);
+   wx(X0,ZA,ZB,-7.8,0,1,BRK,.45,.6);wx(-21.5,ZA,ZB,-5.6,0,-1,BRK,.45,.6);wz(X0,-21.5,ZA,-5.6,0,1,BRK,.45,.6);wz(X0,-21.5,ZB,-5.6,0,-1,BRK,.45,.6);cl(X0,-21.5,ZA,ZB,0,0x2a2c30,.2);
+   {const slit=K.mesh(new THREE.PlaneGeometry(1.3,.05),new THREE.MeshBasicMaterial({color:0xcfe3f2,side:THREE.DoubleSide,fog:false}),-22.2,-.02,-17);slit.rotation.x=Math.PI/2;const s2=K.mesh(new THREE.PlaneGeometry(.04,1.5),new THREE.MeshBasicMaterial({color:0xcfe3f2,side:THREE.DoubleSide,fog:false}),-21.56,-.02,-17);s2.rotation.x=Math.PI/2;}
+   for(const z of [-17.3,-16.7])box(13.4,.05,.06,-14.6,-7.8,z,RUST);for(let x=-20.5;x<-8;x+=.9)box(.12,.03,1,x,-7.8,-17,0x3a2c20);
+   for(let x=-19.6;x<-8;x+=2.9){for(const z of [ZA+.09,ZB-.09])box(.14,2.2,.14,x,-7.8,z,WOOD);box(.16,.14,1.8,x,-5.76,-17,WOOD);}
+   for(let k=0;k<26;k++)put('s',.12+((k*7)%5)*.03,.1,.14,-8.2-((k*37)%140)/10,-7.74,(k%2?ZA+.2:ZB-.2)+((k*13)%5-2)*.03,0x0c0c0e);
+   put('b',.05,1.3,.05,-9.3,-7.2,ZB-.12,WOOD,0,.25);put('b',.26,.34,.03,-9.3,-7.72,ZB-.3,IRON,0,.25);box(.5,.4,.4,-12.4,-7.8,ZA+.3,RUST);
+   /* the ladder */
+   for(const z of [-17.25,-16.75])box(.05,7.75,.05,X0+.12,-7.8,z,IRON);for(let y=-7.5;y<-.1;y+=.3)box(.03,.03,.5,X0+.12,y,-17,RUST);
+   lab(-8.6,-7.8,-17,'A tunnel in the west wall, cart rails in the floor. This is how the coal came in, from across the street.',1.1);
+   lab(-20.4,-7.8,-17,'The foot of a shaft. An iron ladder goes up to a hatch, with a line of daylight round its edge. Step to the ladder to climb out.',1.1);
+   K.zone(X0,-22.2,-17.6,-16.4,()=>{const w=ffW(PKT.site,-4.4,-44);PKT.back=[w[0],w[1],PKT.site.g+.15];pktBack('Up the ladder and out through the coal hatch, across the street from the theater.');P.yaw=-Math.PI/2;P.pitch=0;/* come up facing the theater, back to the hatch */});}
   /* ================= the rest rooms: through an arch in the east wall of the lobby, down a short hall, ladies on the left and gentlemen
      on the right. Two stalls and two basins each. Cracked tile, a basin off the wall, a door off its hinge, but every fixture is still here. ================= */
   {const TL=0x8f9c90,TW=0xaab6a6,PT=0xc9c4a8,PORC=0xd8d6cc,STL=0x4f6258,CHR=0x8f9a9a;
@@ -2459,7 +2483,7 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));
   const shell=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,shininess:3,specular:0x0a0a0a,side:THREE.DoubleSide}));shell.frustumCulled=false;K.G.add(shell);
   /* the way back out */
-  K.zone(4.5,6.3,-20.95,-20.45,()=>{pktBack('Out through the boards, into the alley behind the theater.');});
+  K.zone(4.5,6.3,-20.95,-20.45,()=>{const w=ffW(PKT.site,20.9,-50.4);PKT.back=[w[0],w[1],PKT.site.g+.15];pktBack('Out through the boards, into the alley behind the theater.');});
   K.anim(()=>{const [lx,lz]=ffL(PKT.PK,P.x,P.z),ly=P.y-PKT.PK.Y;let b=null,bd=1e9;
     for(const q of PR){const d=Math.hypot(lx-q[1],lz-q[3]);if(d<q[5]&&Math.abs(ly-q[2])<2.2&&d<bd){bd=d;b=q;}}
     if(!b)for(const q of L){const d=Math.hypot(lx-q[0],lz-q[2]);if(d<q[4]&&Math.abs(ly-q[1])<2.2&&d<bd){bd=d;b=q;}}
@@ -2468,7 +2492,9 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
 /* the ways in: the antique store's door on Bath Row, and the gap in the boards behind the theater */
 function bathDoors(){const B=BATH.B;if(!B||PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool)return false;const F=B.F,[lx,lz]=ffL(F,P.x,P.z);
   if(Math.abs(lx+40)<1.15&&lz>12.7&&lz<14.5&&Math.abs(P.y-F.g)<2){const w=ffW(F,-40,12.2);pktEnter('antq',{x:F.x,z:F.z,ry:0,g:F.g},[w[0],w[1],F.g+.15]);return true;}
-  if(Math.abs(lx-20.9)<1.1&&lz<-47.55&&lz>-49.4&&Math.abs(P.y-F.g)<2){const w=ffW(F,20.9,-50.4);pktEnter('bijou',{x:F.x,z:F.z,ry:0,g:F.g},[w[0],w[1],F.g+.15]);return true;}return false;}
+  if(Math.abs(lx-20.9)<1.1&&lz<-47.55&&lz>-49.4&&Math.abs(P.y-F.g)<2){const w=ffW(F,20.9,-50.4);pktEnter('bijou',{x:F.x,z:F.z,ry:0,g:F.g},[w[0],w[1],F.g+.15]);return true;}
+  /* the coal hatch across the side street: down the ladder into the tunnel */
+  if(Math.abs(lx+6.7)<.75&&Math.abs(lz+44)<.7&&Math.abs(P.y-F.g)<2){const w=ffW(F,-4.4,-44),site={x:F.x,z:F.z,ry:0,g:F.g},o=ffW(site,PKT_DEF.bijou.off[0],PKT_DEF.bijou.off[1]);PKT.PK={x:o[0],z:o[1],ry:0,Y:site.g+350};PKT.site=site;pktMake('bijou',[w[0],w[1],F.g+.15],[-20.6,-17,1,0]);P.y=PKT.PK.Y-7.75;P.vy=0;rideSay('You lift the iron door and go down the ladder. A coal tunnel, running east under the street toward the theater. No light: your headlamp is on.');return true;}return false;}
 function bathTick(){const B=BATH.B;if(!B||!started||(PKT&&PKT.on))return;const [lx,lz]=ffL(B.F,P.x,P.z),t=performance.now()/1000;
   if(Math.abs(lx-22)<4.5&&Math.abs(lz-49.6)<6&&Math.abs(P.y-B.F.g)<4&&t>(BATH.sayT||0)){BATH.sayT=t+90;rideSay('Zephyr Gasoline. These pumps last sold a gallon in 1964, at 19.9 cents. They are for looking at now.');}}
 function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='bath')BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src==='bath')ch.cols.b.splice(i,1);
@@ -2538,6 +2564,18 @@ function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(
    mesh(new THREE.PlaneGeometry(7.2,.62),bathSign(['CLOSED'],7.2,.62,'#3a352e','#b8ae98'),15.5,4.65,-2.76);
    /* round the back: the stage door, boarded, with two boards pulled off. The gap is the way in. */
    Bx(2.2,2.6,.08,20.9,.02,-48.05,0x0a0b0c);for(const [x,r] of [[20.05,.02],[20.3,-.03],[21.75,.03]])Mg.put('b',.24,2.5,.05,x,1.3,-48.12,0x6b5536,0,0,r);Mg.put('b',.24,2.3,.05,21.3,.14,-49.2,0x6b5536,.5,Math.PI/2);Mg.put('b',.24,2.2,.05,20.6,.5,-48.35,0x5a472c,0,.5,1.1);for(const y of [.6,1.9])Bx(2.3,.14,.05,20.9,y,-48.14,0x4e3d26);Bx(2.5,.2,.2,20.9,2.7,-48.1,0x4a453e);}
+/* the coal hatch (Dec 15): across the side street from the theater, in the strip between the walk and the arcade's side wall. Two iron
+     doors in a concrete curb, one propped open; brush piled either side and the usual rubbish. Step onto it to go down. */
+  {let s=911;const R=()=>(s=(s*16807)%2147483647)/2147483647,HX=-6.7,HZ=-44,IR=0x3a3d42;
+   Bx(1.9,.12,1.8,HX,.02,HZ,0x8a857a);Bx(1.5,.02,1.4,HX,.135,HZ,0x050505);Bx(.74,.05,1.4,HX-.38,.15,HZ,IR);Mg.put('b',.74,.05,1.4,HX+.6,.48,HZ,IR,0,0,1.15);Mg.put('b',.05,.6,.05,HX+.34,.4,HZ-.55,0x7a4a2a,0,0,.45);
+   for(const z of [-.5,.5])Bx(.1,.03,.16,HX-.38,.2,HZ+z,0x7a4a2a);Mg.put('c',.16,.03,.16,HX-.2,.215,HZ,0x7a4a2a);
+   for(const [cx,cz,n] of [[-6.9,-46.4,36],[-6.7,-41.7,24]]){for(let k=0;k<n;k++){const l=.9+R()*1.6;Mg.put('b',l,.035+R()*.03,.035+R()*.03,cx+(R()-.5)*1.3,.12+R()*.8,cz+(R()-.5)*1.7,[0x5a4632,0x6b5536,0x4a3a2a,0x77705e][k%4],R()*6.28,0,(R()-.5)*.9);}
+     for(let k=0;k<9;k++)Mg.put('s',.5+R()*.5,.22+R()*.25,.5+R()*.4,cx+(R()-.5)*1.5,.14+R()*.4,cz+(R()-.5)*1.9,[0x5f6b3a,0x7a6a3a,0x4f5a34][k%3]);}
+   Mg.put('c',.68,.2,.68,-5.6,.12,-45.5,0x15171b);Mg.put('c',.68,.2,.68,-7.72,.36,-43,0x15171b,0,0,1.35);Bx(.6,.45,.5,-7.5,.02,-42.4,0x6b5536);Mg.put('c',.3,.34,.3,-7.45,.19,-45,0x2a2c30,0,0,.3);Mg.put('b',.7,.1,.5,-5.7,.07,-42.8,0x8a7a5a,.5);
+   for(let k=0;k<8;k++)Mg.put('c',.07,.11,.07,HX+(R()-.5)*3,.06,HZ+(R()-.5)*4.5,[0xb5462f,0xc8ccd4,0x2f6f73][k%3],R()*3,Math.PI/2);
+   for(let k=0;k<16;k++)Mg.put('s',.12+R()*.1,.09,.13,HX+(R()-.5)*2.6,.07,HZ+(R()-.5)*2.4,0x0c0c0e);
+   for(let k=0;k<7;k++)Mg.put('b',.2+R()*.2,.01,.16+R()*.14,HX+(R()-.5)*3,.045,HZ+(R()-.5)*5,[0xd8d2c0,0xc9b98a][k%2],R()*6);
+   mesh(new THREE.PlaneGeometry(1.5,.4),bathSign(['COAL'],1.5,.4,'#3a352e','#b8ae98'),-7.93,1.7,HZ,Math.PI/2).renderOrder=2;}
   /* the spring plaza: paving, the old bathhouse under its dome, the fountain */
   {Bx(34,.06,34,61,.02,31,0xc8bfae);Cy(9,6.5,61,0,37,0xe4dccb);Cy(9.4,.5,61,6.5,37,0x2f6f73);mesh(new THREE.SphereGeometry(8.2,28,12,0,6.2832,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0x4f9a96}),61,7,37);sol(52,70,28,46,8);
    Bx(2.4,3,.14,61,.02,27.94,DK);mesh(new THREE.PlaneGeometry(9,1.25),bathSign(['MIRÓ SPRINGS BATHS · 1909'],9,1.25,'#f2efe2','#2f6f73'),61,4.1,27.88,Math.PI);
