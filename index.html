@@ -2097,7 +2097,8 @@ const BATH_LOTS=[
  {k:'theater',n:'CLOSED',x0:8,x1:23,z0:-48,z1:-6,h:11,c:0x77726a,bg:'#3a352e',fg:'#b8ae98',st:'deco',t:0x8f897c,brk2:.5,brd:.85},
  {k:'camera',n:'CAMERA EXCHANGE',x0:25,x1:35,z0:-28,z1:-6,h:7,c:0x3f6b63,bg:'#f2efe2',fg:'#1d3b36',st:'deco',t:0xf2efe2,aw:0xf2efe2,aw2:0x1d3b36},
  {k:'records',n:'WAX & WIRE RECORDS',x0:35,x1:45,z0:-26,z1:-6,h:8,c:0xc9a13b,bg:'#15171b',fg:'#f2c21b',st:'brick',t:0x23262b,aw:0xb5462f,aw2:0xf2efe2},
- {k:'neon',n:'GLOWORKS NEON',x0:47,x1:78,z0:-36,z1:-6,h:8,c:0x2f3a4a,bg:'#0d1118',fg:'#ff5fa2',st:'deco',t:0xc8ccd4},
+ {k:'neon',n:'GLOWORKS NEON',x0:47,x1:62,z0:-36,z1:-6,h:8,c:0x2f3a4a,bg:'#0d1118',fg:'#ff5fa2',st:'deco',t:0xc8ccd4},
+ {k:'appliance',n:"HONEST AL'S WASHERS & DRYERS",x0:63,x1:78,z0:-30,z1:-6,h:6.5,c:0x6f8f9a,bg:'#f2efe2',fg:'#a8391f',st:'brick',t:0xe9dfc4,brk:.3},
  {k:'flatiron',n:'THE FLATIRON CAFE',x0:-78,x1:-52,z0:14,z1:44,h:13,c:0xb8b2a2,bg:'#23262b',fg:'#f2efe2',s:1,st:'brick',t:0xe8e2d2,aw:0x23262b,brk2:.05},
  {k:'supply',n:'MERIDIAN THEATER SUPPLY',x0:-50,x1:-8,z0:14,z1:46,h:9,c:0x7a3f2e,bg:'#f2efe2',fg:'#7a1f14',s:1,st:'brick',t:0xe2d6bc,brk:.12,brk2:.08},
  {k:'cafeteria',n:'THE TERRACE CAFETERIA',x0:8,x1:40,z0:14,z1:42,h:10,c:0xe6dcc0,bg:'#1f5a3c',fg:'#f6efd6',s:1,st:'deco',t:0x1f5a3c,aw:0x1f5a3c,aw2:0xf6efd6}];
@@ -2217,6 +2218,40 @@ function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(
    Cy(3.2,.6,61,0,20,0xd8d2c0);Cy(2.8,.1,61,.5,20,0x6fc3d6);Cy(.35,1.6,61,.5,20,0xd8d2c0);Cy(1.1,.12,61,2.1,20,0xd8d2c0);sol(57.8,64.2,16.8,23.2,.6);}
   /* one streetcar left on the dead track */
   {Bx(12,2.5,2.5,-30,.55,4,0xb5462f);Bx(12.3,.25,2.8,-30,3.05,4,0xe9dfc4);Bx(12,.9,2.54,-30,1.9,4,0xe9dfc4);for(let i=0;i<7;i++)Bx(1.1,.75,2.58,-34.8+i*1.6,1.95,4,WIN);for(const x of [-33.5,-26.5])Bx(2,.5,2,x,.08,4,DK);sol(-36,-24,2.75,5.25,3.3);}
+  /* Honest Al's stock, out on the sidewalk the way it has been for thirty years: washers and dryers in two ragged rows against the front,
+     white, almond, avocado and harvest gold, a dryer stacked on a washer, one on its side, one with its door hanging open,
+     every one with a price card. A clear way past is left on the street side of the walk. */
+  {let s=977;const R=()=>(s=(s*16807)%2147483647)/2147483647,COL=[0xf1efe8,0xf1efe8,0xe6dcc0,0x8a9a52,0xd9a630,0xf1efe8,0xcfd6da,0xe6dcc0];
+   const unit=(x,y,z,ry,col,dryer,open)=>{Mg.put('b',.68,.9,.64,x,y+.45,z,col,ry);const c=Math.cos(ry),sn=Math.sin(ry),fx=sn,fz=c;/* its front faces the street */
+     Mg.put('b',.68,.16,.08,x-fx*.28,y+.98,z-fz*.28,dim(col),ry);for(const k of [-.2,0,.2])Mg.put('c',.07,.05,.07,x-fx*.24+c*k,y+.98,z-fz*.24-sn*k,0x23262b,ry,Math.PI/2);
+     if(dryer){Mg.put('c',.44,.03,.44,x+fx*.33,y+.5,z+fz*.33,open?0x0b0d10:0x2c4250,ry,Math.PI/2);Mg.put('c',.5,.02,.5,x+fx*.325,y+.5,z+fz*.325,0xc8ccd4,ry,Math.PI/2);if(open)Mg.put('c',.46,.03,.46,x+fx*.5+c*.42,y+.5,z+fz*.5-sn*.42,0xc8ccd4,ry+1.2,Math.PI/2);}
+     else Mg.put('b',.5,.03,.46,x,y+.915,z,dim(col),ry);
+     Mg.put('b',.2,.14,.01,x+fx*.33+c*.18,y+.78,z+fz*.33-sn*.18,0xf2d23a,ry);};
+   let i=0;for(let x=64;x<77.4;x+=.86+R()*.3,i++){const col=COL[(R()*COL.length)|0],ry=(R()-.5)*.5,z=-5.45+(R()-.5)*.18;unit(x,.12,z,ry,col,i%3===1,i===4);
+     if(i===2||i===9)unit(x+.03,1.02,z,ry+(R()-.5)*.25,COL[(R()*COL.length)|0],true,false);
+     if(i%2===0&&x<76){const c2=COL[(R()*COL.length)|0];unit(x+.4,.12,-4.45+(R()-.5)*.2,(R()-.5)*.7,c2,i%4===0,false);}}
+   Mg.put('b',.68,.9,.64,70.6,.44,-3.55,0xe6dcc0,.6,0,Math.PI/2);/* one on its side */
+   mesh(new THREE.PlaneGeometry(2.6,.8),bathSign(['ALL GUARANTEED','30 DAYS OR 30 FEET'],2.6,.8,'#f2d23a','#15171b'),70.5,2.05,-5.9+.34).renderOrder=2;Bx(.06,1.5,.06,69.4,.12,-5.6,DK);Bx(.06,1.5,.06,71.6,.12,-5.6,DK);
+   sol(63.4,77.9,-5.95,-4.05,1.05);}
+  /* the state the street is in before anyone brings it back: paper and cans, bottles, drifts of leaves in the gutters, weeds along the walls
+     and curbs, cracked and patched paving, tyres, boxes, a couple of bins on their sides, a sofa nobody came back for. BATH.clean (0 now,
+     up to 1 as the neighbourhood recovers) thins it out; none of it is solid. */
+  {let s=4242;const R=()=>(s=(s*16807)%2147483647)/2147483647,keep=1-(BATH.clean||0),PAP=[0xe8e4d8,0xd8d2c0,0xcfc7b0,0xb8b4a8,0xe9d9a0],CAN=[0xc23a2a,0x2a5ad8,0xc8ccd4,0x2f8a4a,0xe0a020];
+   const spot=()=>{if(R()<.72){const x=-82+R()*164,z=-5.8+R()*19.6;return [x,z,(Math.abs(x)>3&&(z<-2||z>10))?.125:.055];}const x=-4.9+R()*9.8,z=-54+R()*108;return [x,z,(Math.abs(x)>3&&(z<-6||z>14))?.125:.055];};
+   const N=n=>Math.round(n*keep);
+   for(let i=0;i<N(190);i++){const [x,z,y]=spot();Mg.put('b',.18+R()*.3,.012,.14+R()*.2,x,y,z,PAP[(R()*PAP.length)|0],R()*6.28);}
+   for(let i=0;i<N(70);i++){const [x,z,y]=spot();Mg.put('c',.066,.12,.066,x,y+.033,z,CAN[(R()*CAN.length)|0],R()*6.28,Math.PI/2);}
+   for(let i=0;i<N(36);i++){const [x,z,y]=spot();Mg.put('c',.07,.25,.07,x,y+.035,z,R()<.5?0x2f6a3a:0x6a3f1e,R()*6.28,Math.PI/2);}
+   for(let i=0;i<N(44);i++){const [x,z]=spot();Mg.put('b',.8+R()*2.4,.008,.05+R()*.2,x,.052,z,0x3a2a26,R()*3.14);}
+   for(let i=0;i<N(14);i++){const [x,z]=spot();Mg.put('b',1+R()*1.6,.008,.8+R()*1.4,x,.051,z,0x55403a,R()*3.14);}
+   /* gutters and wall bases */
+   for(const z of [-1.8,9.8])for(let x=-82;x<82;x+=1.6+R()*3)if(Math.abs(x)>4&&R()<keep)Mg.put('s',.5+R()*.7,.07+R()*.07,.3+R()*.2,x,.07,z+(R()-.5)*.2,[0x8a6a2a,0x6f4e22,0xa07a2e,0x5a4a2a][(R()*4)|0],R()*.5);
+   for(const z of [-5.9,13.9,-2.15,10.15])for(let x=-82;x<82;x+=.9+R()*2.6)if(Math.abs(x)>3.2&&R()<keep*.8){const n=1+(R()*3|0);for(let k=0;k<n;k++)Mg.put('k',.1+R()*.12,.2+R()*.3,.1+R()*.12,x+(R()-.5)*.3,(z<-2.5||z>10.5?.12:.05)+.1,z+(R()-.5)*.12,[0x4f7a2e,0x6a8a34,0x3f6a2a][(R()*3)|0]);}
+   /* the big pieces */
+   if(keep>.5){for(const [x,z,ry,rx] of [[-58,8.6,0,Math.PI/2],[-57.3,8.9,.4,Math.PI/2],[33,-.8,0,1.25],[-14,10.9,0,Math.PI/2]])Mg.put('c',.62,.2,.62,x,rx>1.5?.15:.42,z,0x1b1c1e,ry,rx-Math.PI/2);
+    for(const [x,z,ry] of [[-44,-2.9,.3],[-43.4,-3.3,1.1],[21.5,11.2,.2],[52,10.8,.9],[-70,11.4,.5],[40.6,-3.1,.2]])Mg.put('b',.5,.38,.4,x,.31,z,0xa8834e,ry);
+    for(const [x,z,ry] of [[-22,10.6,.3],[57,-2.7,1.9]]){Mg.put('c',.5,.8,.5,x,.38,z,0x8a9098,ry,Math.PI/2);for(let k=0;k<7;k++)Mg.put('b',.2+R()*.2,.012,.16,x+Math.sin(ry)*(.6+R()*.9)+(R()-.5)*.5,.13,z+Math.cos(ry)*(.6+R()*.9)+(R()-.5)*.5,PAP[k%5],R()*6);}
+    /* the sofa outside the theater */Bx(1.9,.42,.8,10.4,.12,-3.1,0x6a3f4a);Bx(1.9,.5,.22,10.4,.54,-3.42,0x5a3340);Bx(.22,.32,.8,9.56,.54,-3.1,0x5a3340);Bx(.22,.32,.8,11.24,.54,-3.1,0x5a3340);Mg.put('b',.62,.14,.6,10.9,.6,-3.05,0x7a4a56,.3,0,.12);}}
   const m=Mg.mesh();if(m){m.frustumCulled=false;G.add(m);}
   return BATH.B={F,G,grp:group,ck};}
 function buildChunk(cx,cz){
