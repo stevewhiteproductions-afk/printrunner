@@ -2234,11 +2234,12 @@ function antqBuild(K){const put=K.put,box=K.box,cyl=K.cyl,L=ANTQ.L=[];ANTQ.near=
      stage level   backstage, the stage and its torn screen, steps down into the house
      the house     a raked floor of seventeen rows in three blocks, two aisles, a hole in the ceiling with daylight and a puddle under it
      the front     standee rail, lobby with the concession stand and the seized popper, the vestibule and its boarded doors
-     upstairs      a stair with a tread gone up to the mezzanine, the balcony, and a second stair to the projection booth
+     upstairs      a stair each side of the lobby (one with a tread gone) up to the mezzanine lounge, the balcony, and a stair across the booth's front wall
+     cellar        a door under the west lobby stair, steps down under the back of the house and out into the crawlspace
      below         a spiral stair backstage down to the trap room under the stage, on into the crawlspace under the whole floor
                    (brick piers, three of them failing), and down again to the boiler room deep under the screen
    Nine things are wrong with the place. Walk up to each and it is noted; the tally is kept (wf_bijou). Nothing can be bought or mended yet.
-   Local frame: x across (-7.5..7.5), z from the back wall (-21) to the street doors (+21); y = 0 is the lobby floor. */
+   Local frame: x across (-7.5..7.5), z from the back wall (-21) to the street doors (+27); y = 0 is the lobby floor. */
 const BIJ={st:null,near:null,L:[],P:[]};
 function bijSt(){if(!BIJ.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_bijou')||'null');}catch(e){}BIJ.st={found:(d&&d.found)||[]};}return BIJ.st;}
 function bijSave(){if(window.__wiped)return;try{localStorage.setItem('wf_bijou',JSON.stringify(BIJ.st));}catch(e){}}
@@ -2257,12 +2258,14 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   const FL=(x0,x1,z0,z1,y,col,r=.3,t=.5)=>{fl(x0,x1,z0,z1,y,col,r,t);cl(x0,x1,z0,z1,y-.22,0x3a3028,.3);SO(x0,x1,z0,z1,y,y-.22);};
   const OCH=0xc9a86a,CRM=0xd8c9a0,WAIN=0x4a3020,WOOD=0x5a3d28,DKW=0x2e2018,CARP=0x4a1c1c,CONC=0x6a6862,BRK=0x7a4634,PLY=0x6b5536,SEAT=0xb07a3a,SEAT2=0x9a5f2a,STG=0x3a2c20,IRON=0x2a2c30,RUST=0x7a4a2a,DUST=0xcfc6b0;
   const lab=(x,y,z,t,r=1.9)=>L.push([x,y,z,t,r]),prob=(id,x,y,z,t,r=2.6)=>PR.push([id,x,y,z,t,r]);
+  const SB=23.4,ST=SB-18*.38;/* the lobby stairs: foot and head */
+  const sg=(lines,w,h,x,y,z,ry,bg,fg)=>{const m0=bathSign(lines,w,h,bg,fg),m=K.mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:m0.map||null,transparent:true}),x,y,z);m.rotation.y=ry;return m;};
   const rake=z=>z>=9?0:z<=-9?-1.8:-1.8*(9-z)/18,rowY=i=>-(i+1)*.1;/* the house floor: level at the back, falling to the stage */
   /* ================= the outer walls, all the way down to the boiler room and up to the roof ================= */
-  for(const sx of [-1,1]){const x=sx*7.5;wx(x,-12,11,-1.9,9,-sx,OCH,.42,.7);wx(x,11,21,0,9,-sx,CRM,.4,.6);wx(x,-21,-12,-.8,12,-sx,0x5a544a,.35);wx(x,-21,-12,-7.8,-.8,-sx,CONC,.35,.6);wx(x,-12,9,-4.3,-1.9,-sx,BRK,.4,.5);
-    SO(sx>0?7.5:-7.9,sx>0?7.9:-7.5,-21.4,21.4,13,-9);}
+  for(const sx of [-1,1]){const x=sx*7.5;wx(x,-12,11,-1.9,9,-sx,OCH,.42,.7);wx(x,11,27,0,9,-sx,CRM,.4,.6);wx(x,-21,-12,-.8,12,-sx,0x5a544a,.35);wx(x,-21,-12,-7.8,-.8,-sx,CONC,.35,.6);wx(x,-12,9,-4.3,-1.9,-sx,BRK,.4,.5);
+    SO(sx>0?7.5:-7.9,sx>0?7.9:-7.5,-21.4,27.4,13,-9);}
   wz(-7.5,7.5,-21,-7.8,12,1,0x5a544a,.38,.5);SO(-7.9,4.4,-21.4,-21,13,-9);SO(6.4,7.9,-21.4,-21,13,-9);SO(4.4,6.4,-21.4,-21,13,1.5);SO(4.4,6.4,-21.4,-21,-.85,-9);
-  wz(-7.5,7.5,21,0,9,-1,CRM,.4,.6);SO(-7.9,7.9,21,21.4,13,-9);
+  wz(-7.5,7.5,27,0,9,-1,CRM,.4,.6);SO(-7.9,7.9,27,27.4,13,-9);
   /* ================= stage level ================= */
   /* the stage floor, with the stair well cut out of its north-west corner */
   FL(-4.9,7.5,-21,-12,-.8,STG,.35,.4);FL(-7.5,-4.9,-18.62,-12,-.8,STG,.35,.4);FL(-7.5,-7.2,-21,-18.4,-.8,STG,.3);
@@ -2316,35 +2319,73 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   /* the wall between house and lobby, with two doorways; the balcony's underside overhead */
   for(const [x0,x1] of [[-7.5,-4.6],[-3,3],[4.6,7.5]]){wz(x0,x1,11,0,3.4,-1,OCH,.42,.7);wz(x0,x1,11.3,0,3.4,1,CRM,.4,.6);SO(x0,x1,11,11.3,3.4,-.3);}
   for(const sx of [-1,1]){wz(sx>0?3:-4.6,sx>0?4.6:-3,11,2.5,3.4,-1,OCH,.4);wz(sx>0?3:-4.6,sx>0?4.6:-3,11.3,2.5,3.4,1,CRM,.4);box(1.7,.14,.4,sx*3.8,2.5,11.15,WOOD);for(const dx of [-.8,.8])box(.14,2.5,.4,sx*3.8+dx,0,11.15,WOOD);put('b',.06,2.2,.8,sx*3.2,1.1,11.5,0x4a2a22,sx*.5);}
-  FL(-7.5,7.5,11.3,21,0,0x6a5a4a,.4,.6);for(let x=-7;x<7.5;x+=1)for(let z=12;z<21;z+=1)if(((x+7)+(z-12))%2<1)box(.98,.012,.98,x+.5,0,z+.5,0x3a342e);
-  cl(-5.3,7.5,11.3,21,3.38,0xa89a80,.5,.9);cl(-7.5,-5.3,11.3,12.2,3.38,0xa89a80,.5);
-  /* the concession stand along the east wall, and the popper that seized years ago */
-  box(1,1.05,5,6.4,0,15.5,WOOD);box(1.1,.06,5.1,6.4,1.05,15.5,DKW);box(.04,.7,4.6,5.88,.2,15.5,0x7a8a8a);SO(5.9,6.9,13,18,1.1,-.3);
-  {const x=6.4,z=14;box(.7,.7,.6,x,1.11,z,0x7a2a22);for(const dx of [-.33,.33])for(const dz of [-.28,.28])box(.04,.7,.04,x+dx,1.11,z+dz,0x6a5a2a);box(.74,.1,.64,x,1.81,z,0x7a2a22);put('c',.26,.18,.26,x,1.5,z,0x1a1a1a,0,0,.5);put('b',.3,.02,.3,x,1.13,z,0x2a2018);
-   box(1.1,1.6,.05,6.4,1.6,18.3,0x2a2a2a);box(.9,.5,.06,7.3,2.2,15.5,0x8a7a5a);for(let k=0;k<4;k++)cyl(.07,.22,6.2+((k*3)%2)*.3,1.11,16+k*.5,[0x7a2a22,0x2a5a6a][k%2]);}
+  FL(-5.8,7.5,11.3,27,0,0x6a5a4a,.4,.6);FL(-7.5,-5.8,17,27,0,0x6a5a4a,.4,.6);for(let x=-7;x<7.5;x+=1)for(let z=12;z<27;z+=1)if(((x+7)+(z-12))%2<1&&!(x<-5.5&&z<17)&&!(z>=24&&z<25))box(.98,.012,.98,x+.5,0,z+.5,0x3a342e);
+  cl(-5.3,5.3,11.3,27,3.38,0xa89a80,.5,.9);for(const sx of [-1,1]){const x0=sx>0?5.3:-7.5,x1=sx>0?7.5:-5.3;cl(x0,x1,11.3,ST,3.38,0xa89a80,.5);cl(x0,x1,SB,27,3.38,0xa89a80,.5);}
+  /* the concession stand: a horseshoe counter on the house wall between the two aisle doors, the back bar and its mirror behind it,
+     the menu board over that. Staff went in round the east end. The popper seized years ago. */
+  {const CT=1.05,T=CT+.06;
+   box(5.6,CT,.7,0,0,13.6,WOOD);box(5.8,.06,.8,0,CT,13.6,DKW);SO(-2.8,2.8,13.25,13.95,T,-.3);
+   box(.7,CT,1.95,-2.45,0,12.28,WOOD);box(.8,.06,1.95,-2.45,CT,12.28,DKW);SO(-2.8,-2.1,11.3,13.25,T,-.3);
+   box(.7,CT,.75,2.45,0,12.88,WOOD);box(.8,.06,.75,2.45,CT,12.88,DKW);SO(2.1,2.8,12.5,13.25,T,-.3);put('b',.74,.05,1,2.45,1.5,12.2,DKW,0,1.1);
+   box(5.7,.12,.06,0,0,13.98,DKW);for(let k=0;k<10;k++)box(.05,CT-.16,.03,.45+k*.24,.12,13.97,DKW);
+   /* the candy case: glass front, a few boxes left in it */
+   box(2.7,.62,.04,-1.25,.3,13.97,0x7a8a8a);box(2.8,.06,.07,-1.25,.25,13.97,IRON);box(2.8,.06,.07,-1.25,.92,13.97,IRON);for(let k=0;k<7;k++)put('b',.22,.09,.14,-2.3+k*.33+((k*7)%3)*.04,.36,13.86,[0x8a2a22,0xc9a348,0x2a5a6a,0xd8d2c0][k%4],k*.4);
+   /* the back bar, the mirror, two shelves of cups, the menu board with half its letters gone */
+   box(4.2,.95,.45,0,0,11.55,WOOD);box(4.3,.05,.5,0,.95,11.55,DKW);SO(-2.1,2.1,11.3,11.8,1,-.3);box(3.8,1.25,.04,0,1.2,11.33,0x56646a);box(4,.08,.08,0,1.14,11.35,DKW);box(4,.08,.08,0,2.45,11.35,DKW);
+   for(const y of [1.6,2.02]){box(3.8,.04,.2,0,y,11.45,DKW);for(let k=0;k<9;k++)if((k*5+(y>1.8?2:0))%4)cyl(.05,.14,-1.7+k*.42,y+.04,11.45,[0xd8d2c0,0x7a2a22,0x2a5a6a][k%3]);}
+   box(4.6,.5,.05,0,2.55,11.36,0x1a1a1a);for(let r=0;r<3;r++)for(const cx of [-1.15,1.15])if((r*3+(cx>0?1:0))%5)box(1.3+((r*7)%3)*.2,.045,.02,cx,2.62+r*.14,11.4,0xd8d2c0);
+   sg(['REFRESHMENTS'],3.4,.3,0,3.2,11.36,0,'#3a2a20','#d8c9a0');
+   /* the popper, on the west end of the counter */
+   {const x=-2.05,z=13.6;box(.7,.7,.6,x,T,z,0x7a2a22);for(const dx of [-.33,.33])for(const dz of [-.28,.28])box(.04,.7,.04,x+dx,T,z+dz,0x6a5a2a);box(.74,.1,.64,x,T+.7,z,0x7a2a22);put('c',.26,.18,.26,x,T+.39,z,0x1a1a1a,0,0,.5);put('b',.3,.02,.3,x,T+.02,z,0x2a2018);}
+   /* the soda fountain and the hot dog roller on the back bar, the till and the cups on the counter */
+   box(.9,.55,.36,1.25,1,11.55,0x8f9a9a);for(let k=0;k<4;k++){box(.05,.2,.05,.95+k*.2,1.2,11.76,IRON);put('b',.07,.05,.07,.95+k*.2,1.42,11.76,[0x7a2a22,0xc9a348,0x2a5a6a,0x3a3a3a][k]);}
+   box(.74,.26,.42,-1.2,1,11.55,0x8f9a9a);for(let k=0;k<5;k++)put('c',.05,.62,.05,-1.2,1.3,11.4+k*.075,0x5a5a5a,0,0,Math.PI/2);put('c',.05,.2,.05,-1.3,1.36,11.47,0x7a4a2a,0,0,Math.PI/2);
+   box(.42,.3,.42,1.6,T,13.6,0x2a2a2a);put('b',.38,.22,.1,1.6,T+.4,13.72,0x8a7a4a,0,-.45);put('b',.4,.05,.3,1.6,T+.03,14,0x2a2a2a);
+   for(let k=0;k<5;k++)cyl(.07,.22,.3+k*.2,T,13.45+((k*3)%2)*.2,[0x7a2a22,0x2a5a6a][k%2]);put('b',.3,.14,.2,-.6,T+.07,13.6,0xd8d2c0,.3);
+   /* what else is left in the lobby: poster cases on the side walls, a bench, two rope posts down, the ceiling light on the floor */
+   for(const z of [13.2,15.2]){box(.06,1.6,1.1,7.44,1,z,0x1a1a1a);box(.04,1.4,.9,7.4,1.1,z,[0x6a3a34,0x4a5a6a][(z>14)|0]);}
+   box(.5,.45,2.2,6.9,0,20.2,WOOD);box(.1,.5,2.2,7.3,.45,20.2,WOOD);SO(6.6,7.2,19.1,21.3,.5,-.3);
+   put('c',.08,1,.08,1.2,.06,17.4,0x8a7a4a,0,0,Math.PI/2);put('c',.3,.04,.3,.7,.15,17.4,0x8a7a4a,0,0,Math.PI/2);cyl(.04,.95,-1.6,0,17.8,0x8a7a4a);cyl(.16,.04,-1.6,0,17.8,0x8a7a4a);put('b',1.6,.05,.07,-.4,.05,17.7,0x6a1a22,.2);
+   put('s',.7,.34,.7,.4,.17,20.6,0xb8b4a0);for(let k=0;k<7;k++)put('b',.16,.02,.12,.4+Math.cos(k*.9)*.7,.02,20.6+Math.sin(k*.9)*.7,0xcfd6d8,k);box(.04,.5,.04,.4,2.88,20.6,IRON);}
   /* the ticket booth in the vestibule, the boarded street doors, the burnt transformer for the sign */
-  wz(-7.5,-1.6,18.6,0,3.4,-1,CRM,.4,.6);wz(1.6,7.5,18.6,0,3.4,-1,CRM,.4,.6);wz(-7.5,-1.6,18.8,0,3.4,1,CRM,.4,.6);wz(1.6,7.5,18.8,0,3.4,1,CRM,.4,.6);SO(-7.5,-1.6,18.6,18.8,3.4,-.3);SO(1.6,7.5,18.6,18.8,3.4,-.3);
-  box(1.4,1.1,1.4,0,0,19.9,WOOD);box(1.5,.08,1.5,0,2.4,19.9,DKW);for(const [dx,dz] of [[-.66,-.66],[.66,-.66],[-.66,.66],[.66,.66]])box(.07,1.3,.07,dx,1.1,19.9+dz,DKW);SO(-.7,.7,19.2,20.6,2.5,-.3);
-  for(const x of [-4.6,-2.7,2.7,4.6]){box(1.7,2.6,.08,x,0,20.94,PLY);for(let k=0;k<3;k++)box(1.8,.14,.04,x,.5+k*.8,20.88,0x4e3d26);}
-  box(.5,.6,.24,-7.3,1.6,20,0x1a1a1a);box(.1,1.4,.04,-7.4,2.2,20,0x1a1a1a);put('b',.5,.5,.02,-7.36,1.65,20.13,0x0a0a0a,0,0,.2);
-  /* the stair to the mezzanine, up the west wall toward the street: one tread gone, no rail */
-  for(let k=0;k<18;k++){const z=12.2+k*.38,y=(k+1)*.2;if(k===7){/* the broken one: snapped in the middle, both halves hanging, but it still takes your weight at the wall */put('b',1,.06,.36,-6.95,y-.14,z+.19,WOOD,0,0,-.35);put('b',.9,.06,.36,-5.85,y-.2,z+.19,WOOD,0,0,.5);}else box(2.1,.06,.38,-6.4,y-.06,z+.19,WOOD);box(2.1,.2,.03,-6.4,y-.2,z,DKW);SO(-7.5,-5.35,z,z+.38,y,y-.2);}
-  box(.06,3.8,7,-5.33,0,15.6,0x8a7a5a);
+  wz(-7.5,-1.6,24.6,0,3.4,-1,CRM,.4,.6);wz(1.6,7.5,24.6,0,3.4,-1,CRM,.4,.6);wz(-7.5,-1.6,24.8,0,3.4,1,CRM,.4,.6);wz(1.6,7.5,24.8,0,3.4,1,CRM,.4,.6);SO(-7.5,-1.6,24.6,24.8,3.4,-.3);SO(1.6,7.5,24.6,24.8,3.4,-.3);wz(-1.6,1.6,24.6,2.6,3.4,-1,CRM,.4);wz(-1.6,1.6,24.8,2.6,3.4,1,CRM,.4);box(3.4,.14,.3,0,2.5,24.7,WOOD);
+  box(1.4,1.1,1.4,0,0,25.9,WOOD);box(1.5,.08,1.5,0,2.4,25.9,DKW);for(const [dx,dz] of [[-.66,-.66],[.66,-.66],[-.66,.66],[.66,.66]])box(.07,1.3,.07,dx,1.1,25.9+dz,DKW);SO(-.7,.7,25.2,26.6,2.5,-.3);
+  for(const x of [-4.6,-2.7,2.7,4.6]){box(1.7,2.6,.08,x,0,26.94,PLY);for(let k=0;k<3;k++)box(1.8,.14,.04,x,.5+k*.8,26.88,0x4e3d26);}
+  box(.5,.6,.24,-7.3,1.6,26,0x1a1a1a);box(.1,1.4,.04,-7.4,2.2,26,0x1a1a1a);put('b',.5,.5,.02,-7.36,1.65,26.13,0x0a0a0a,0,0,.2);
+  /* the stairs to the mezzanine: a pair, one each side of the lobby, starting just inside the street doors and climbing toward the house.
+     No rails left on either. The west one has a tread snapped through. Each is boxed in underneath. */
+  for(const sx of [-1,1])for(let k=0;k<18;k++){const z1=SB-k*.38,z0=z1-.38,y=(k+1)*.2,xc=sx*6.42;
+    if(sx<0&&k===7){/* the broken one: snapped in the middle, both halves hanging, but it still takes your weight at the wall */put('b',1,.06,.36,-6.95,y-.14,z0+.19,WOOD,0,0,-.35);put('b',.9,.06,.36,-5.85,y-.2,z0+.19,WOOD,0,0,.5);}else box(2.15,.06,.38,xc,y-.06,z0+.19,WOOD);
+    box(2.15,.2,.03,xc,y-.2,z1,DKW);SO(sx>0?5.35:-7.5,sx>0?7.5:-5.35,z0,z1,y,y-.2);
+    if(z0>=18.9&&y>.25){box(.06,y-.2,.38,sx*5.33,0,z0+.19,0x8a7a5a);SO(sx>0?5.28:-5.38,sx>0?5.38:-5.28,z0,z1,y-.2,-.3);}}
+  for(const sx of [-1,1]){box(2.15,2.15,.08,sx*6.42,0,18.9,0x8a7a5a);SO(sx>0?5.35:-7.5,sx>0?7.5:-5.35,18.86,18.94,2.15,-.3);}
+  /* ---- the way down: a door under the west stair, CELLAR on the lintel, and a steep wooden stair down the west wall,
+     under the back of the house, out through the foundation into the crawlspace ---- */
+  for(const z of [17.02,18.84])box(.12,2.2,.12,-5.33,0,z,WOOD);box(.12,.14,1.94,-5.33,2.2,17.93,WOOD);put('b',.06,2,.9,-4.95,1,17.25,0x4a2a22,.7);sg(['CELLAR'],.9,.24,-5.26,2.48,17.93,Math.PI/2,'#3a2a20','#d8c9a0');
+  for(let k=0;k<19;k++){const z1=17-k*.3,z0=z1-.3,y=-(k+1)*4.3/19;box(1.6,.05,.3,-6.7,y-.05,z0+.15,WOOD);box(1.6,.2,.03,-6.7,y-.22,z1,DKW);SO(-7.5,-5.9,z0,z1,y,y-.25);}
+  wx(-7.5,9,17,-4.3,0,1,BRK,.4,.5);wx(-5.9,9,17,-4.3,0,-1,BRK,.4,.5);wz(-7.5,-5.9,17,-4.3,0,-1,CONC,.35,.5);wz(-7.5,-5.9,11.3,-2.2,0,1,BRK,.4,.5);cl(-7.5,-5.9,9,11.3,-2.2,0x3a3028,.3);
+  FL(-7.5,-5.9,9,11.3,-4.3,0x5a4a3a,.5,.6);SO(-5.9,-5.8,9.4,11.3,-.25,-4.4);SO(-5.9,-5.8,11.3,17,1,-4.4);
+  box(.1,1,5.7,-5.85,0,14.15,WAIN);box(.2,.07,5.8,-5.85,1,14.15,DKW);box(.05,.9,.05,-7.42,-1.2,14,IRON);
   /* ================= upstairs ================= */
   /* the mezzanine over the lobby (the stair comes up through its west side), its broken street windows, the balcony stepping down from it */
-  FL(-5.3,7.5,11.3,21,3.6,0x5a4a3a,.4,.6);FL(-7.5,-5.3,19.04,21,3.6,0x5a4a3a,.4);FL(-7.5,-5.3,11.3,12.2,3.6,0x5a4a3a,.4);
-  cl(-7.5,7.5,11.3,13,9,0xa89a80,.5,.9);cl(-7.5,7.5,13,21,6.2,0xa89a80,.5,.9);cl(-7.5,7.5,13,21,9,0x3a3a38,.3);/* the booth's own ceiling */box(.08,1,6.8,-5.3,3.6,15.6,WAIN);SO(-5.36,-5.24,12.2,19.04,4.6,3.4);
-  for(const x of [-5,-2.5,0,2.5,5]){box(1.5,1.9,.06,x,4.2,20.95,x===0||x===5?PLY:0x0c1218);box(1.7,.1,.1,x,4.1,20.9,WOOD);box(1.7,.1,.1,x,6.1,20.9,WOOD);if(x!==0&&x!==5){const m=K.mesh(new THREE.PlaneGeometry(1.5,1.9),bathBroken((x+9)|0),x,5.15,20.9);m.rotation.y=Math.PI;}}
+  FL(-5.3,5.3,11.3,27,3.6,0x5a4a3a,.4,.6);for(const sx of [-1,1]){const x0=sx>0?5.3:-7.5,x1=sx>0?7.5:-5.3;FL(x0,x1,11.3,ST,3.6,0x5a4a3a,.4);FL(x0,x1,SB,27,3.6,0x5a4a3a,.4);box(.08,1,SB-ST,sx*5.3,3.6,(SB+ST)/2,WAIN);SO(sx*5.3-.06,sx*5.3+.06,ST,SB,4.6,3.4);box(2.2,1,.08,sx*6.4,3.6,SB+.04,WAIN);SO(x0,x1,SB,SB+.1,4.6,3.4);}
+  cl(-7.5,7.5,11.3,13,9,0xa89a80,.5,.9);cl(-7.5,7.5,13,19,9,0x3a3a38,.3);/* the booth's own ceiling */cl(-7.5,7.5,19,27,9,0xa89a80,.5,.9);/* the lounge at the street end is open to the roof */
+  for(const x of [-5,-2.5,0,2.5,5]){box(1.5,1.9,.06,x,4.2,26.95,x===0||x===5?PLY:0x0c1218);box(1.7,.1,.1,x,4.1,26.9,WOOD);box(1.7,.1,.1,x,6.1,26.9,WOOD);if(x!==0&&x!==5){const m=K.mesh(new THREE.PlaneGeometry(1.5,1.9),bathBroken((x+9)|0),x,5.15,26.9);m.rotation.y=Math.PI;}}
   for(let i=0;i<6;i++){const z1=11.3-i*1.55,z0=z1-1.55,y=4.1-i*.3;FL(-7.5,7.5,z0,z1,y,0x4a3a2c,.35,.5);wz(-7.5,7.5,z1,y,y+.3,-1,DKW,.2);if(i<5){let s2=i*31+5;for(let k=0;k<20;k++){s2=(s2*16807)%2147483647;const b=s2/2147483647,x=-6.9+k*.72;if(Math.abs(Math.abs(x)-3.8)<.6||b>.9)continue;put('b',.5,.6,.09,x,y+.76,z0+.95,SEAT,0,-.12);put('b',.5,.09,.44,x,y+.42,z0+.72,SEAT2);}}}
   box(15,1.05,.16,0,2.6,2.06,WAIN);box(15,.08,.3,0,3.65,2.06,DKW);SO(-7.5,7.5,2,2.14,3.75,2.2);wz(-7.5,7.5,2,2.1,2.75,-1,OCH,.4,.6);
   /* the wall the booth looks through, with its ports; the booth stair up the east wall */
-  wz(-7.5,5.4,13,6.4,9,-1,OCH,.42,.7);wz(-7.5,5.4,13.2,6.4,9,1,0x4a4a46,.3);SO(-7.5,5.4,13,13.2,9,6.2);for(const x of [-2,0,2]){box(.5,.36,.24,x,7.4,13.1,0x0a0a0a);box(.7,.06,.3,x,7.36,13.1,IRON);}
-  for(let k=0;k<14;k++){const z=13.4+k*.5,y=3.6+(k+1)*.2;box(1.9,.06,.5,6.5,y-.06,z+.25,WOOD);SO(5.5,7.5,z,z+.5,y,y-.2);}box(.06,3,7,5.47,3.6,16.9,0x4a4a46);SO(5.4,5.5,13.4,19.6,9,3.6);
-  FL(-7.5,5.5,13.2,21,6.4,0x3a3a38,.3,.4);FL(5.5,7.5,20.4,21,6.4,0x3a3a38,.3);
+  wz(-7.5,7.5,13,6.4,9,-1,OCH,.42,.7);wz(-7.5,7.5,13.2,6.4,9,1,0x4a4a46,.3);SO(-7.5,7.5,13,13.2,9,6.2);for(const x of [-2,0,2]){box(.5,.36,.24,x,7.4,13.1,0x0a0a0a);box(.7,.06,.3,x,7.36,13.1,IRON);}
+  /* the booth sits over the back of the mezzanine; its stair climbs across its front wall to a door */
+  FL(-7.5,7.5,13.2,19,6.4,0x3a3a38,.3,.4);
+  for(const [x0,x1] of [[-7.5,-3.4],[-2.2,7.5]]){wz(x0,x1,19,6.4,9,-1,0x4a4a46,.3);wz(x0,x1,19.2,6.18,9,1,OCH,.42,.7);SO(x0,x1,19,19.2,9,6.18);}
+  wz(-3.4,-2.2,19,8.5,9,-1,0x4a4a46,.3);wz(-3.4,-2.2,19.2,8.5,9,1,OCH,.42);SO(-3.4,-2.2,19,19.2,9,8.5);box(.1,2.1,.14,-3.4,6.4,19.1,WOOD);box(.1,2.1,.14,-2.2,6.4,19.1,WOOD);box(1.3,.12,.14,-2.8,8.5,19.1,WOOD);
+  for(let k=0;k<14;k++){const x1=4.8-k*.5,y=3.6+(k+1)*.2;box(.5,.06,1.2,x1-.25,y-.06,19.8,WOOD);box(.03,.2,1.2,x1,y-.2,19.8,DKW);SO(x1-.5,x1,19.2,20.4,y,y-.2);SO(x1-.5,x1,20.4,20.46,y+.9,y-.2);if(k%2)box(.04,.95,.04,x1-.25,y,20.43,IRON);}
+  put('b',7.3,.05,.05,1.2,5.92,20.43,IRON,0,0,-.38);SO(-3.7,-3.6,19.2,20.5,7.4,6.2);SO(-3.7,-2.2,20.4,20.5,7.4,6.2);box(.05,1,1.3,-3.64,6.4,19.82,IRON);box(1.5,1,.05,-2.9,6.4,20.43,IRON);
+  FL(-3.6,-2.2,19.2,20.4,6.4,0x5a4a3a,.35);box(.12,2.6,.12,-3.5,3.6,20.3,WOOD);box(.12,2.6,.12,-2.3,3.6,20.3,WOOD);put('b',7.3,.22,.05,1.2,4.9,20.42,DKW,0,0,-.38);
   /* the booth: two machines on their pedestals, both stripped; the rewind bench; cans; a fire shutter half down */
   for(const x of [-2,2]){box(.6,1,.7,x,6.4,14.6,IRON);put('b',.5,.6,1,x,7.7,14.5,0x2a2d33);put('b',.46,.56,.6,x,7.75,15.3,0x3a3d42);put('c',.2,.3,.2,x,7.7,13.9,0x5a5a5a,0,Math.PI/2);for(const dz of [-.3,.5])put('c',.8,.05,.8,x+.3,8.35,14.5+dz,0x4a4a4a,0,0,Math.PI/2);put('b',.3,.3,.02,x-.26,7.75,15.3,0x0a0a0a);SO(x-.4,x+.4,14,15.6,8.4,6.3);}
-  box(3,.9,.7,-5.6,6.4,17,WOOD);for(const dx of [-.9,.9]){cyl(.03,.5,-5.6+dx,7.3,17,IRON);put('c',.6,.03,.6,-5.6+dx,7.7,17,0x8a8a8a,0,Math.PI/2);}SO(-7.1,-4.1,16.6,17.4,7.4,6.3);for(let k=0;k<7;k++)put('c',.36,.055,.36,-6.6+(k%2)*.5,6.43+((k/2)|0)*.06,19.5,0x8fa4b8,k);
-  box(.9,1.9,.1,-6.9,6.4,20.9,0x3a3a3a);box(.5,.7,.1,4.6,7.2,13.26,0x5a2a22);
+  box(3,.9,.7,-5.6,6.4,17,WOOD);for(const dx of [-.9,.9]){cyl(.03,.5,-5.6+dx,7.3,17,IRON);put('c',.6,.03,.6,-5.6+dx,7.7,17,0x8a8a8a,0,Math.PI/2);}SO(-7.1,-4.1,16.6,17.4,7.4,6.3);for(let k=0;k<7;k++)put('c',.36,.055,.36,-6.6+(k%2)*.5,6.43+((k/2)|0)*.06,18.3,0x8fa4b8,k);
+  box(.9,1.9,.1,-6.9,6.4,18.92,0x3a3a3a);box(.5,.7,.1,4.6,7.2,13.26,0x5a2a22);
   /* ================= below ================= */
   /* the spiral stair backstage: twenty-eight iron treads round a column, down past the trap room to the boiler room */
   {const cx=-6.05,cz=-19.6;cyl(.11,7.4,cx,-7.8,cz,IRON);for(let k=0;k<=28;k++){const a=k*Math.PI/6,x=cx+Math.cos(a)*.74,z=cz+Math.sin(a)*.74,y=-.8-k*.25;put('b',.86,.05,.5,x,y-.025,z,k%7===3?RUST:IRON,-a+Math.PI/2);put('b',.03,.9,.03,cx+Math.cos(a)*1.14,y+.45,cz+Math.sin(a)*1.14,IRON);SO(x-.42,x+.42,z-.42,z+.42,y,y-.12);}
@@ -2354,7 +2395,7 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   for(const x of [-3,2,6])for(const z of [-18,-14]){box(.3,3.25,.3,x,-4.3,z,WOOD);SO(x-.15,x+.15,z-.15,z+.15,-1.05,-4.4);}box(1.4,1,.8,3,-4.3,-19.5,0x4a3a2a);put('b',1.8,.5,.5,0,-4.05,-16.5,0x6a1a22,.3);for(let k=0;k<4;k++)put('b',.4,1.6,.04,5+k*.3,-3.5,-20.6+k*.05,[0x2a5a6a,0x6a5a2a,0x5a2a4a,0x3a5a3a][k],0,-.2);
   for(const [x0,x1] of [[-7.5,-3],[-1.5,1.5],[3,7.5]]){wz(x0,x1,-12,-4.3,-1.9,-1,BRK,.4,.5);wz(x0,x1,-11.7,-4.3,-1.9,1,BRK,.4,.5);SO(x0,x1,-12,-11.7,-1.05,-4.4);}
   /* the crawlspace: earth floor under the whole house, the joists overhead, a grid of brick piers. Three have failed. */
-  FL(-7.5,7.5,-11.7,9,-4.3,0x5a4a3a,.5,.6);wz(-7.5,7.5,9,-4.3,0,-1,BRK,.4,.5);SO(-7.5,7.5,9,9.4,-.2,-4.4);
+  FL(-7.5,7.5,-11.7,9,-4.3,0x5a4a3a,.5,.6);wz(-5.9,7.5,9,-4.3,0,-1,BRK,.4,.5);wz(-7.5,-5.9,9,-2.2,0,-1,BRK,.4,.5);SO(-5.9,7.5,9,9.4,-.2,-4.4);SO(-7.5,-5.9,9,9.4,-.2,-2.2);box(1.7,.16,.5,-6.7,-2.3,9.2,CONC);
   for(let z=-10;z<9;z+=1.2)box(15,.2,.1,0,rake(z)-.42,z,0x4a3a2a);
   {const BAD={'-3,0':1,'3,-6':2,'0,6':3};for(const x of [-6,-3,0,3,6])for(const z of [-9,-6,-3,0,3,6]){const top=rake(z)-.45,h=top+4.3,bad=BAD[x+','+z];
      if(!bad){box(.62,h,.62,x,-4.3,z,BRK);box(.8,.14,.8,x,-4.3,z,CONC);box(.74,.1,.74,x,top-.1,z,CONC);SO(x-.31,x+.31,z-.31,z+.31,top,-4.4);}
@@ -2372,15 +2413,15 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   /* ================= the nine things wrong, and a few things worth a look ================= */
   prob('roof',2.1,rake(-2),-2,'THE ROOF. Daylight through the ceiling, a puddle under it, and plaster down across three rows. It has been raining in here for years.',3);
   prob('piers',-3,-4.3,0,'THE PIERS. This one has cracked through and slid. Somebody propped the joists with a screw jack and left. Two more are the same.',2.4);
-  prob('stairs',-6.4,0,13,'THE STAIRS. A tread gone and no handrail. They hold. For now.',2.2);
+  prob('stairs',-4.9,0,20.7,'THE STAIRS. A tread gone and no handrail. They hold. For now.',2.2);
   prob('plumbing',-.5,-7.8,-14.4,'THE PLUMBING. The feed pipe has split and the boiler stands in its own water. Spring water, by the smell.',3);
-  prob('sign',-6.6,0,19.9,'THE SIGN. The neon transformer, burnt black on the vestibule wall. The blade outside has not lit since 1964.',2.2);
-  prob('windows',0,3.6,19.6,'THE WINDOWS. Every pane on the street side is broken or boarded.',3);
-  prob('popper',5.4,0,14,'THE POPPER. Seized solid, the kettle burnt through. It wants a new one.',2);
+  prob('sign',-6.6,0,25.9,'THE SIGN. The neon transformer, burnt black on the vestibule wall. The blade outside has not lit since 1964.',2.2);
+  prob('windows',0,3.6,25.4,'THE WINDOWS. Every pane on the street side is broken or boarded.',3);
+  prob('popper',-2.1,0,14.7,'THE POPPER. Seized solid, the kettle burnt through. It wants a new one.',2);
   prob('projector',0,6.4,15.6,'THE PROJECTORS. Two of them, both stripped: no lamps, a cracked lens, the belts perished. The ports still look straight down at the screen.',3.2);
   prob('screen',0,-.8,-13.4,'THE SCREEN. Torn corner to corner, one half hanging.',3);
   lab(5.4,-.8,-19.4,'Backstage. The boards you came through are behind you. The stage is ahead, past what is left of the screen.',1.6);lab(0,0,10,'The back of the house. Seventeen rows down to the stage, tan velvet under an inch of plaster dust.',2);
-  lab(0,0,15.5,'The lobby. Checkerboard tile, a concession stand, and the street doors boarded from outside.',2.2);lab(0,3.3,5,'The balcony. From up here the hole in the ceiling is almost close enough to touch.',2.5);lab(3,-4.3,-16,'The trap room, under the stage. Props nobody came back for.',2.4);lab(2,-7.8,-19,'The boiler room. The boiler is the size of a locomotive and about as likely to move.',2.4);lab(4,-4.3,3,'The crawlspace. Earth underfoot, the floor of the house overhead on its brick piers.',2.6);
+  lab(0,0,21.5,'The lobby. Checkerboard tile, a stair up each side, and the street doors boarded from outside.',2.4);lab(1,0,15,'The concession stand. Candy case, soda fountain, a hot dog roller, the menu board with half its letters gone.',1.8);lab(-4.6,0,17.9,'A door under the stairs, CELLAR on the lintel. Steps go down under the house to the crawlspace.',1.3);lab(-6.7,-4.3,10.2,'The foot of the cellar stair. Through the foundation wall is the crawlspace, under the whole house.',1.2);lab(3,3.6,23,'The mezzanine lounge. Tall windows on the street, the booth stair across the back wall.',2.4);lab(0,3.3,5,'The balcony. From up here the hole in the ceiling is almost close enough to touch.',2.5);lab(3,-4.3,-16,'The trap room, under the stage. Props nobody came back for.',2.4);lab(2,-7.8,-19,'The boiler room. The boiler is the size of a locomotive and about as likely to move.',2.4);lab(4,-4.3,3,'The crawlspace. Earth underfoot, the floor of the house overhead on its brick piers.',2.6);
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));
   const shell=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,shininess:3,specular:0x0a0a0a,side:THREE.DoubleSide}));shell.frustumCulled=false;K.G.add(shell);
   /* the way back out */
