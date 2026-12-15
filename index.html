@@ -26758,10 +26758,10 @@ function catrDrop(B){if(!B)return;scene.remove(B.G);B.G.traverse(o=>{if(o.geomet
 /* the stuck cat, way up on a branch, and the crowd underneath */
 function catrStage(){const B=CATR.B;if(!B||B.cat)return;const T=B.T;
   const cat=ctvCat({s:1.7,fur:[0xe08a3a,0x8a8a8a,0x2a2a2a,0xf0e8d8][(Math.random()*4)|0],cos:0xd8352a});cat.position.set(3.4,23.6,0);cat.rotation.y=-Math.PI/2;B.G.add(cat);B.cat=cat;B.catHome=cat.position.clone();
-  /* the crowd stands together near the tree, round a clear patch of ground: that is where the cat gets set down */
+  /* the crowd stands together well clear of the tree and its branches (twenty metres or so out), round a clear patch of ground: that is where the cat gets carried and set down */
   const okAt=(x,z)=>{try{return !camBlocked(T.x+x,T.g+1,T.z+z)&&Math.abs(groundAt(T.x+x,T.z+z,T.g+3)-T.g)<1.4;}catch(e){return true;}};
-  let D=null;const a0=Math.random()*6.283;for(const r of [10,8,12.5])for(let k=0;k<12&&!D;k++){const a=a0+k/12*6.283,x=Math.cos(a)*r,z=Math.sin(a)*r;let ok=okAt(x,z);for(let j=0;j<8&&ok;j++){const b=j/8*6.283;ok=okAt(x+Math.cos(b)*4.6,z+Math.sin(b)*4.6);}if(ok)D={x,z};}
-  if(!D)D={x:Math.cos(a0)*10,z:Math.sin(a0)*10};B.D=D;B.Dw={x:T.x+D.x,z:T.z+D.z};
+  let D=null;const a0=Math.random()*6.283;for(const r of [22,26,18,30,14])for(let k=0;k<16&&!D;k++){const a=a0+k/16*6.283,x=Math.cos(a)*r,z=Math.sin(a)*r;let ok=okAt(x,z);for(let j=0;j<8&&ok;j++){const b=j/8*6.283;ok=okAt(x+Math.cos(b)*4.6,z+Math.sin(b)*4.6);}if(ok)D={x,z};}
+  if(!D)D={x:Math.cos(a0)*16,z:Math.sin(a0)*16};B.D=D;B.Dw={x:T.x+D.x,z:T.z+D.z};
   B.crowd=[];for(let i=0;i<15;i++){const a=i/15*6.283+Math.random()*.25,r=2.9+Math.random()*1.8;const c=ctvCat({s:1.1+Math.random()*.4,fur:[0xe08a3a,0x8a8a8a,0x3a3a3a,0xf0e8d8,0xc8a070,0x5a4a3a][i%6],cos:[0x2a7ad0,0xc8102e,0x2f8a4a,0xf2c21b,0x8a3a8a][i%5]});
     const x=D.x+Math.cos(a)*r,z=D.z+Math.sin(a)*r;c.position.set(x,groundAt(T.x+x,T.z+z,T.g+3)-T.g,z);c.userData.ph=Math.random()*6;c.userData.y0=c.position.y;B.G.add(c);B.crowd.push(c);}}
 /* the crowd's pose: worried, looking up at the cat in the tree; then, once it's down, looking up at the car and cheering, bouncing */
