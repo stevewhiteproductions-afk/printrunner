@@ -19303,8 +19303,9 @@ PKT_DEF.swp={off:[0,0],spawn:[0,72,0,-1],tint:['#1a1208',.12],hello:'A tunnel. S
     let a=null;const dC=Math.hypot(lx-0,lz-(DZ+.95));if(C&&C.st==='type'&&t>C.w&&dC<2.9)a={t:'TAP THE CREATOR',f:()=>{C.st='turn';try{sfxTick&&sfxTick();}catch(e){}}};
     else if(Math.hypot(lx-SWP.tube[0],lz-SWP.tube[1])<1.05)a={t:'RIDE THE EARTH EXPRESS',f:swpExpress};
     else if(lz>73.6&&Math.abs(lx)<2)a={t:'CLIMB BACK UP',f:()=>pktBack('Back up top. Nobody saw you.')};
-    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}try{jetHangar(K);}catch(e){console.warn('hangar',e);}try{bunkerLife(K,OCC);}catch(e){console.warn('bunker life',e);}try{ofuBuild(K);}catch(e){console.warn('ofu sraw',e);}}};
-/* ---- OFU SRAW (Dec 15): in the makers' bunker, against the back wall, stands the first prototype of UFO WARS. Same idea: you launch, you pass
+    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}try{jetHangar(K);}catch(e){console.warn('hangar',e);}try{ofuBuild(K,OCC);}catch(e){console.warn('ofu sraw',e);}try{bunkerLife(K,OCC);}catch(e){console.warn('bunker life',e);}}};
+/* ---- OFU SRAW (Dec 15): in the middle of the makers' bunker, on a scaffold deck with a ramp up to it, stands the first prototype of UFO WARS:
+   a full-size saucer in plywood, cardboard and foil, six odd chairs inside and a bed sheet for a screen. Same idea: you launch, you pass
    planets, an alien asks you something, there is a battle, you escape. None of it works. The planets are cubes and words, the asteroids fall
    like snow and apologise, the alien is upside down and wants your Tuesdays, both answers are wrong, the things you shoot multiply and say
    thank you, and the score is sometimes a word. It is put together differently every time. E to play, Space or click to fire, Y or N when
@@ -19334,7 +19335,7 @@ function ofuStep(dt,playing){const g=OFU.g,W=256,H=192;if(!OFU.S)OFU.S=ofuNew();
   if(S.sc!=='crash'){const dx=Math.cos(S.dir),dy=Math.sin(S.dir);for(const s of S.stars){s.x+=dx*s.v*dt*(S.sc==='worm'?4:1);s.y+=dy*s.v*dt+(S.sc==='rocks'?20*dt:0);if(s.x<0)s.x+=W;if(s.x>W)s.x-=W;if(s.y<0)s.y+=H;if(s.y>H)s.y-=H;if(s.k)ufoTxt(g,s.k,s.x|0,s.y|0,1,C(2));else{g.fillStyle=s.v>40?'#ffffff':'#7070c0';g.fillRect(s.x|0,s.y|0,1,1);}}}
   const cap=(s,y,c,sc=1)=>ufoTxt(g,s,W/2,y,sc,c||C(0),true);
   if(!playing){/* attract: the title cannot keep its letters in order */
-    if(Math.random()<dt*1.2){const a=(Math.random()*8)|0,b=(Math.random()*8)|0,q=S.title[a];S.title[a]=S.title[b];S.title[b]=q;}cap(S.title.join(''),40,(Math.floor(T*2)%2)?C(0):C(1),4);cap(ofuFill('INSERT #'),86,C(2),2);cap('PRESS E AND STAND VERY STILL',108,'#ffffff');ufoTxt(g,'HI -00064E',170,6,1,C(4));ufoTxt(g,'(C) 1891',8,6,1,'#888');cap('PROTOTYPE 0.1 - DO NOT SHIP',176,'#555');if(S.st>6){S.st=0;S.stars.forEach(s=>s.v=10+Math.random()*50);S.dir=Math.random()*6.283;}}
+    if(Math.random()<dt*1.2){const a=(Math.random()*8)|0,b=(Math.random()*8)|0,q=S.title[a];S.title[a]=S.title[b];S.title[b]=q;}cap(S.title.join(''),40,(Math.floor(T*2)%2)?C(0):C(1),4);cap(ofuFill('INSERT #'),86,C(2),2);cap('TAKE A SEAT. ANY SEAT. NOT THAT ONE',108,'#ffffff');ufoTxt(g,'HI -00064E',170,6,1,C(4));ufoTxt(g,'(C) 1891',8,6,1,'#888');cap('PROTOTYPE 0.1 - DO NOT SHIP',176,'#555');if(S.st>6){S.st=0;S.stars.forEach(s=>s.v=10+Math.random()*50);S.dir=Math.random()*6.283;}}
   else{
     if(S.sc==='intro'){cap('OFU SRAW',34,(Math.floor(T*3)%2)?C(0):C(1),4);const cd=['3','2','7','2','CHAIR','GO?'][Math.min(5,Math.floor(S.st/1.1))];cap(cd,84,C(2),3);cap(ofuFill(ofuR(OFU_CAP.launch)).slice(0,0)+(S.cap||(S.cap=ofuFill(ofuR(OFU_CAP.launch)))),130,'#ffffff');
       if(!S.said)S.said={};const n=Math.floor(S.st/1.1);if(S.said.n!==n){S.said.n=n;try{ufoBeep(200+Math.random()*900,.2,'square',.06);}catch(e){}if(n===0)try{ufoSpeak('Welcome aboard O F U sraw. Please lower your safety soup.');}catch(e){}}if(S.st>6.8)ofuNext(S);}
@@ -19353,11 +19354,11 @@ function ofuStep(dt,playing){const g=OFU.g,W=256,H=192;if(!OFU.S)OFU.S=ofuNew();
       const drawFace=(fx,fy,col,up,sc2)=>{for(let r=0;r<12;r++)for(let c=0;c<16;c++){const rr=up?11-r:r;let on=face[rr][c]==='1',cl=col;if(rr>=4&&rr<=6&&!on){on=true;cl=(T*1.7)%3<.2?col:(Math.floor(T*2)%5===0?C(1):'#000');}if((rr===9||rr===10)&&face[rr][c]==='0'&&c>3&&c<12&&Math.sin(T*28)>0&&A.k<(A.line||'').length){on=true;cl='#000';}if(on){g.fillStyle=cl;if(A.side)g.fillRect(fx+r*sc2,fy+c*sc2*.7,sc2,sc2);else g.fillRect(fx+c*sc2,fy+r*sc2,sc2,sc2);}}};
       const col=C(Math.floor(T*1.5));if(A.two){drawFace(20,24,col,A.up,4);drawFace(150,40,C(Math.floor(T*1.5)+2),!A.up,5);}else drawFace(W/2-8*sz,22,col,A.up,sz);
       const lines=S.sc==='choice'?['I HAVE YOUR FAMILY. ALSO A PLANET.','YOU MAY KEEP ONE. I FORGET WHICH.']:null;
-      if(!S.ask&&S.ans==null&&S.st>1.2+A.n*3.1&&A.n<2){const s=lines?lines[A.n]:ofuFill(ofuR(OFU_SAY));A.line=s;A.k=0;A.n++;try{ufoSpeak(s);}catch(e){}}
-      if(!S.ask&&S.ans==null&&A.n>=2&&S.st>7.6){S.ask=true;A.line=S.sc==='choice'?'Y: SAVE A PLANET  N: BLOW UP YOUR FAMILY':ofuFill(ofuR(OFU_ASK));A.k=0;S.askT=S.st;try{ufoBeep(880,.1,'square',.05);ufoBeep(660,.1,'square',.05,0,.12);}catch(e){}}
+      if(!S.ask&&S.ans==null&&S.st>1.2+A.n*3.1&&A.n<2&&!ufoTalking()){const s=lines?lines[A.n]:ofuFill(ofuR(OFU_SAY));A.line=s;A.k=0;A.n++;try{ufoSpeak(s);}catch(e){}}
+      if(!S.ask&&S.ans==null&&A.n>=2&&S.st>7.6&&!ufoTalking()){S.ask=true;A.line=S.sc==='choice'?'Y: SAVE A PLANET  N: BLOW UP YOUR FAMILY':ofuFill(ofuR(OFU_ASK));A.k=0;S.askT=S.st;try{ufoBeep(880,.1,'square',.05);ufoBeep(660,.1,'square',.05,0,.12);}catch(e){}}
       if(S.ask&&S.st-S.askT>9){ofuKey(Math.random()<.5?'KeyY':'KeyN');}
       if(A.line){A.k=Math.min(A.line.length,A.k+dt*22);const sh=A.line.slice(0,A.k|0);if((A.k|0)!==A.lk){A.lk=A.k|0;if(Math.random()<.5)try{ufoBeep(300+Math.random()*900,.03,'square',.02);}catch(e){}}g.fillStyle='#000';g.fillRect(0,150,W,14);ufoTxt(g,sh,Math.max(2,W/2-sh.length*2),153,1,S.ask&&Math.floor(T*3)%2?C(0):'#ffffff');}
-      if(S.ans&&S.st>S.hold)ofuNext(S);}
+      if(S.ans&&S.st>S.hold&&!ufoTalking())ofuNext(S);}
     else if(S.sc==='battle'){if(!S.ents.length)for(let k=0;k<5;k++)S.ents.push({x:40+k*45,y:70,k:ofuR(['chair','Q','eye','chair','ufo']),p:Math.random()*6,w:.5+Math.random()});
       for(const e of S.ents){e.x+=Math.sin(T*e.w+e.p)*40*dt;e.y+=Math.cos(T*e.w*1.3+e.p)*26*dt;e.x=(e.x+W)%W;e.y=Math.max(22,Math.min(140,e.y));g.strokeStyle=g.fillStyle=C((e.p*2)|0);g.lineWidth=1;
         if(e.k==='chair'){g.strokeRect(e.x-6,e.y,12,3);g.fillRect(e.x-6,e.y-10,2,10);g.fillRect(e.x-6,e.y+3,2,7);g.fillRect(e.x+4,e.y+3,2,7);}else if(e.k==='Q')ufoTxt(g,'Q',e.x-6,e.y-8,4,C((e.p*2)|0));
@@ -19378,19 +19379,50 @@ function ofuStep(dt,playing){const g=OFU.g,W=256,H=192;if(!OFU.S)OFU.S=ofuNew();
   if(Math.random()<.03){try{const im=g.getImageData((Math.random()*200)|0,(Math.random()*150)|0,40,24);g.putImageData(im,(Math.random()*216)|0,(Math.random()*168)|0);}catch(e){}}
   if(S.roll>0){S.roll-=dt;try{const o=((S.roll*260)|0)%H,im=g.getImageData(0,0,W,H);g.putImageData(im,0,o);g.putImageData(im,0,o-H);}catch(e){}}else if(Math.random()<dt*.05)S.roll=.5;
   OFU.tex.needsUpdate=true;}
-function ofuStart(){if(OFU.play||!OFU.at)return;OFU.play=true;OFU.S=ofuNew();OFU.S.sc='intro';OFU.S.said={};SWP.bact=null;try{sfxThunk();}catch(e){}rideSay('OFU SRAW · prototype 0.1 · Space or click to fire, Y or N when it asks, X to walk away. None of it will help.');}
-function ofuStop(){if(!OFU.play)return;OFU.play=false;OFU.S=null;rideSay(ofuR(['You step back. The machine goes on without you. It may have been going on without you all along.','You let go of the stick. On the screen your score is still changing.']));}
-function ofuBuild(K){const X=17.2,Z=-100.1,DKC=0x14161a;if(!OFU.cv){OFU.cv=document.createElement('canvas');OFU.cv.width=256;OFU.cv.height=192;OFU.g=OFU.cv.getContext('2d');}OFU.tex=new THREE.CanvasTexture(OFU.cv);OFU.tex.magFilter=THREE.NearestFilter;OFU.tex.minFilter=THREE.NearestFilter;OFU.S=null;OFU.play=false;
-  /* the cabinet: plywood, never painted on one side, the marquee hand-lettered, a note taped to the glass */
-  K.box(.86,1.9,.8,X,0,Z,DKC);K.box(.9,.34,.86,X,1.9,Z+.03,DKC);K.box(.9,.06,.5,X,1,Z+.5,0x2a2c30);K.box(.02,1.9,.8,X-.44,0,Z,0xb08a52);K.box(.02,1.9,.8,X+.44,0,Z,0xff5ad1);for(let k=0;k<5;k++)K.box(.022,.1,.7,X+.44,.3+k*.3,Z,k%2?0x7aff6a:0xffe81f);
-  K.solid(X-.5,X+.5,Z-.45,Z+.75,2.2,0);K.cyl(.03,.14,X-.18,1.06,Z+.5,0x8a8f98);K.put('s',.09,.09,.09,X-.18,1.24,Z+.5,0xd8261e);K.cyl(.045,.03,X+.12,1.06,Z+.52,0xf2c21b);K.cyl(.045,.03,X+.26,1.06,Z+.46,0x7aff6a);K.box(.2,.02,.14,X+.2,1.07,Z+.66,0xe8e2d2);
-  if(!OFU.at)OFU.at=1;const scr=K.mesh(new THREE.PlaneGeometry(.68,.51),new THREE.MeshBasicMaterial({map:OFU.tex,fog:false}),X,1.5,Z+.405);scr.rotation.x=-.12;K.box(.78,.62,.02,X,1.19,Z+.39,0x050505);
-  {const c=document.createElement('canvas');c.width=256;c.height=64;const q=c.getContext('2d');if(q&&q.fillRect){q.fillStyle='#0a0a12';q.fillRect(0,0,256,64);q.font='900 40px "Barlow Condensed",Impact,sans-serif';q.textBaseline='middle';const L='OFU SRAW';let x=14;for(let i=0;i<L.length;i++){q.save();q.translate(x+12,34);if(i===2||i===5)q.scale(-1,1);if(i===6)q.rotate(3.1416);q.fillStyle=['#ffe81f','#ff3a2a','#5fe6ff','#7aff6a'][i%4];q.textAlign='center';q.fillText(L[i],0,0);q.restore();x+=L[i]===' '?18:30;}q.fillStyle='#fff';q.font='700 9px monospace';q.fillText('(C) 1891  ALL WRONGS RESERVED',60,58);}
-   K.mesh(new THREE.PlaneGeometry(.84,.21),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),fog:false}),X,2.07,Z+.47);}
-  K.sign(['PROTOTYPE 0.1','DO NOT SHIP. IT KNOWS.'],.5,.2,X+.75,1.5,Z+.42,0,'#e8e2d2','#c8221a');K.sign(['OUT OF','ORDER?'],.3,.2,X-.72,1.2,Z+.42,0,'#f2c21b','#15171b');
-  const w=ffW(PKT.PK,X,Z+1.25);OFU.at=[w[0],w[1]];let acc=0;
-  K.anim((t,dt,lx,lz)=>{const d=Math.hypot(lx-X,lz-(Z+1.2));OFU.near=d<1.7;if(OFU.play){P.x=OFU.at[0];P.z=OFU.at[1];P.yaw=0;P.pitch=.02;ofuStep(dt,true);if(!OFU.play)rideSay('GAME OVER? The screen goes back to asking for soup.');return;}
-    if(OFU.near&&!SWP.ride)SWP.bact={t:'PLAY OFU SRAW',f:ofuStart};if(d<14&&(acc+=dt)>.09){ofuStep(acc,false);acc=0;}});}
+/* in the seat: through your own eyes, the whole rig shuddering a little */
+function ofuCam(){if(!OFU.at||PKT.on!=='swp')return;const S=OFU.S,a=S?({intro:.4,rocks:1,battle:.8,worm:1.6,crash:0,end:.1}[S.sc]||.4):0,n=performance.now()/1000;camera.position.set(OFU.at[0]+(Math.random()-.5)*.02*a,OFU.at[2]+1.12+Math.sin(n*9)*.008*a,OFU.at[1]+(Math.random()-.5)*.02*a);camera.rotation.set(P.pitch+(Math.random()-.5)*.01*a,P.yaw+(Math.random()-.5)*.008*a,Math.sin(n*7)*.008*a);MAN.visible=false;}
+function ofuStart(){if(OFU.play||!OFU.at)return;OFU.play=true;OFU.S=ofuNew();OFU.S.sc='intro';OFU.S.said={};SWP.bact=null;P.yaw=0;P.pitch=.12;try{sfxThunk();}catch(e){}rideSay('OFU SRAW · prototype 0.1 · you sit, the broom handle comes down · Space or click to fire, Y or N when it asks, X to get off. None of it will help.');}
+function ofuStop(){if(!OFU.play)return;OFU.play=false;OFU.S=null;MAN.visible=true;rideSay(ofuR(['You climb out over the broom handle. The show goes on without you. It may have been going on without you all along.','You get off. On the sheet your score is still changing.']));}
+function ofuBuild(K,OCC){const DY=1.2,PLY=0xb08a52,PLY2=0x9a7642,TWO=0xc9a86a,SCAF=0x8a8f98,FOIL=0xc8ccd4,CARD=0x9a7a4a,TARP=0x2a5ad0;
+  if(!OFU.cv){OFU.cv=document.createElement('canvas');OFU.cv.width=256;OFU.cv.height=192;OFU.g=OFU.cv.getContext('2d');}OFU.tex=new THREE.CanvasTexture(OFU.cv);OFU.tex.magFilter=THREE.NearestFilter;OFU.tex.minFilter=THREE.NearestFilter;OFU.S=null;OFU.play=false;
+  /* where: the hall is full, so the deck goes up over the low stuff (desks and tables, a metre high) wherever nothing taller is in the way
+     and the ramp has a clear run south. Nearest the middle wins. */
+  const big=(OCC||[]).filter(o=>o[4]>=.25&&!(o[5]!=null&&o[5]>2.4)&&o[1]-o[0]<40&&o[3]-o[2]<40),top=(x0,x1,z0,z1)=>{let m=0;for(const o of big)if(o[1]>x0&&o[0]<x1&&o[3]>z0&&o[2]<z1)m=Math.max(m,o[4]);return m;};
+  let CX=1,CZ=-78,bs=1e9;for(let cz=-82;cz<=-64;cz++)for(const cx of [0,1,-1,2,-2,3,-3,4,-4]){const under=top(cx-5.5,cx+5.5,cz-5.5,cz+5.5),lane=top(cx-1.5,cx+1.5,cz+5.5,cz+13.5),sc=(under>1.05?under*100:0)+lane*200+Math.abs(cx)+Math.abs(cz+73)*.5;if(sc<bs){bs=sc;CX=cx;CZ=cz;}}OFU.spot=[CX,CZ,bs];
+  /* the deck: plywood sheets on scaffold tube, 1.2 m up, and a ramp down the south side with cleats nailed across it */
+  K.box(11,.12,11,CX,DY-.12,CZ,PLY);for(let q=-2;q<=2;q++){K.box(.03,.125,11,CX+q*2.2,DY-.12,CZ,PLY2);K.box(11,.125,.03,CX,DY-.12,CZ+q*2.2,PLY2);}K.solid(CX-5.5,CX+5.5,CZ-5.5,CZ+5.5,DY,0);
+  for(let gx=-5.2;gx<=5.3;gx+=2.6)for(let gz=-5.2;gz<=5.3;gz+=2.6){K.cyl(.05,DY-.12,CX+gx,0,CZ+gz,SCAF);K.box(.2,.03,.2,CX+gx,0,CZ+gz,0x3a3a3e);}for(const gz of [-5.2,5.2])K.box(10.5,.05,.05,CX,.5,CZ+gz,SCAF);for(const gx of [-5.2,5.2])K.box(.05,.05,10.5,CX+gx,.5,CZ,SCAF);
+  {const L=6.6,th=Math.atan2(DY,L),z0=CZ+5.5;K.put('b',2.6,.1,Math.hypot(L,DY)+.1,CX,DY/2-.06,z0+L/2,PLY2,0,th);for(let i=0;i<8;i++){const za=z0+i*L/8;K.solid(CX-1.3,CX+1.3,za,za+L/8,DY-(i+.5)*DY/8,0);K.box(2.6,.04,.07,CX,DY-(i+.5)*DY/8+.02,za+L/16,TWO);}
+    for(const sx of [-1,1]){K.put('c',.05,Math.hypot(L,DY),.05,CX+sx*1.3,DY/2+.95,z0+L/2,SCAF,0,Math.PI/2+th);K.cyl(.025,.95,CX+sx*1.3,DY,z0+.05,SCAF);K.cyl(.025,.95,CX+sx*1.3,0,z0+L-.05,SCAF);K.cyl(.025,1.05,CX+sx*1.3,.5,z0+L/2,SCAF);}
+    K.sign(['RIDE PROTOTYPE 0.1','DO NOT SHIP. IT KNOWS.'],1.5,.5,CX+2.2,1.2,z0+L+.2,0,'#e8e2d2','#c8221a');K.box(.07,1.5,.07,CX+2.2,0,z0+L+.17,TWO);K.sign(['OUT OF','ORDER?'],.6,.4,CX-1.36,DY+.2,z0+2.2,-Math.PI/2,'#f2c21b','#15171b');}
+  /* a scaffold rail round the deck, open at the head of the ramp; the sheet and its frame are solid too */
+  for(const [x0,x1,z0,z1] of [[-5.5,5.5,-5.5,-5.4],[-5.5,-5.4,-5.5,5.5],[5.4,5.5,-5.5,5.5],[-5.5,-1.35,5.4,5.5],[1.35,5.5,5.4,5.5]]){K.solid(CX+x0,CX+x1,CZ+z0,CZ+z1,DY+1.05,DY-.2);const w=x1-x0,d=z1-z0;for(const y of [.55,1.02])K.box(Math.max(w,.05),.05,Math.max(d,.05),CX+(x0+x1)/2,DY+y,CZ+(z0+z1)/2,SCAF);
+    const n=Math.max(1,Math.round(Math.max(w,d)/2.2));for(let q=0;q<=n;q++)K.cyl(.025,1.05,CX+x0+(w>d?w*q/n:.05),DY,CZ+z0+(d>w?d*q/n:.05),SCAF);}
+  K.solid(CX-2.5,CX+2.5,CZ-3.9,CZ-3.6,DY+4.1,DY-.1);
+  /* the saucer: full size, plywood and cardboard and foil over a frame of two-by-fours; a third of the skin never went on */
+  const HULL=new THREE.Group();HULL.position.set(CX,DY,CZ);K.G.add(HULL);const Hm=prqMerger(),R=4.8,N=26,skin=[PLY,CARD,FOIL,PLY2,TARP,CARD,PLY];
+  for(let k=0;k<N;k++){const a=k/N*6.283,x=Math.cos(a)*R,z=Math.sin(a)*R,door=Math.abs(a-Math.PI/2)<.43;if(door&&Math.abs(a-Math.PI/2)<.3)continue;Hm.box(.09,1.15,.09,x,0,z,TWO);if(door)continue;
+    if(![3,4,11,17,18,22].includes(k))Hm.put('b',1.2,1.1,.04,x*1.01,.6,z*1.01,skin[k%7],Math.PI/2-a);if(k%5!==2)Hm.put('b',1.25,.04,1.2,x*1.13,1.17,z*1.13,skin[(k+3)%7],Math.PI/2-a);if(k%3===0)Hm.put('b',.5,.05,.02,x*1.02,.3+(k%4)*.2,z*1.02,0x9aa0a8,Math.PI/2-a,0,.5);}
+  const hm=Hm.mesh();hm.frustumCulled=false;HULL.add(hm);
+  {const dome=new THREE.SphereGeometry(R,13,5,0,6.2832,0,Math.PI/2),wf=new THREE.Mesh(dome,new THREE.MeshBasicMaterial({color:TWO,wireframe:true,fog:false}));wf.scale.y=.62;wf.position.y=1.15;wf.frustumCulled=false;HULL.add(wf);
+    [[.2,FOIL],[1.3,CARD],[2.35,TARP],[3.4,PLY],[5.35,FOIL],[5.95,CARD]].forEach(([p0,c],i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(R-.02,3,5,p0,.5+(i%2)*.22,i%3?0:.5,Math.PI/2-(i%3?0:.5)),new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,emissive:c===FOIL?0x30343a:0}));m.scale.y=.62;m.position.y=1.15;m.frustumCulled=false;HULL.add(m);});}
+  const beacon=K.mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:0xff3a2a,fog:false}),0,4.36,0,HULL);K.mesh(new THREE.CylinderGeometry(.03,.03,.5,6),0x8a8f98,0,4.1,0,HULL);
+  /* the entrance: two posts and the marquee, lettered by hand, not all the letters the right way round */
+  {const c=document.createElement('canvas');c.width=256;c.height=64;const q=c.getContext('2d');if(q&&q.fillRect){q.fillStyle='#0a0a12';q.fillRect(0,0,256,64);q.font='900 40px "Barlow Condensed",Impact,sans-serif';q.textBaseline='middle';const L='OFU SRAW';let x=14;for(let i=0;i<L.length;i++){q.save();q.translate(x+12,30);if(i===2||i===5)q.scale(-1,1);if(i===6)q.rotate(3.1416);q.fillStyle=['#ffe81f','#ff3a2a','#5fe6ff','#7aff6a'][i%4];q.textAlign='center';q.fillText(L[i],0,0);q.restore();x+=L[i]===' '?18:30;}q.fillStyle='#fff';q.font='700 9px monospace';q.fillText('(C) 1891  ALL WRONGS RESERVED',60,57);}
+   for(const sx of [-1,1])K.box(.1,3.2,.1,CX+sx*1.75,DY,CZ+4.95,TWO);K.box(3.7,.95,.06,CX,DY+2.3,CZ+4.95,PLY);K.mesh(new THREE.PlaneGeometry(3.4,.85),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),fog:false}),CX,DY+2.78,CZ+4.99);}
+  /* inside: the screen is a bed sheet on a frame; six seats, no two alike; a broom handle on a rope for a safety bar; the projector on a stool */
+  K.box(4.8,3.7,.06,CX,DY+.35,CZ-3.78,0xe8e6de);for(const sx of [-1,1])K.box(.09,3.9,.09,CX+sx*2.4,DY,CZ-3.76,TWO);K.box(4.9,.09,.09,CX,DY+4.0,CZ-3.76,TWO);const scr=K.mesh(new THREE.PlaneGeometry(4.4,3.3),new THREE.MeshBasicMaterial({map:OFU.tex,fog:false}),CX,DY+2.2,CZ-3.72);
+  {const st=[[0x8a8f98,.46,.9],[0xd8352a,.42,.8],[0x2a2c30,.5,1.1],[0x2f6f3a,.4,.7],[0xb08a52,.5,.5],[0xf2c21b,.44,.85]];let n=0;for(const z of [.5,1.9])for(const x of [-1.3,0,1.3]){const [c,h,bk]=st[n++];K.box(.5,.08,.5,CX+x,DY+h,CZ+z,c);K.box(.5,bk-h+.3,.07,CX+x,DY+h,CZ+z+.24,c);for(const [dx,dz] of [[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])K.box(.04,h,.04,CX+x+dx,DY,CZ+z+dz,0x3a3a3e);}}
+  K.put('c',.04,3.4,.04,CX,DY+.78,CZ+.08,0xd8b23a,0,0,Math.PI/2);for(const sx of [-1,1])K.put('c',.015,3.2,.015,CX+sx*1.72,DY+2.4,CZ+.08,0xe8e2d2);
+  K.cyl(.18,.6,CX,DY,CZ+3.4,0x6a4a2a);K.box(.42,.24,.5,CX,DY+.6,CZ+3.4,0x4a4e56);K.put('c',.12,.14,.12,CX,DY+.72,CZ+3.1,0x2a2c30,0,Math.PI/2);const lens=K.mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:0xfff2c0,fog:false}),CX,DY+.72,CZ+3.02);
+  /* round the foot of it: sawhorses, paint, a work lamp, the offcuts */
+  for(const [x,z,ry] of [[-7,2,.3],[7.2,-1,-.2]]){K.put('b',1.6,.08,.1,CX+x,.8,CZ+z,TWO,ry);for(const d of [-.6,.6])for(const e of [-.25,.25])K.put('b',.06,.85,.06,CX+x+d*Math.cos(ry),.4,CZ+z+e-d*Math.sin(ry),TWO,ry,e*1.2);}
+  for(let k=0;k<5;k++)K.cyl(.13,.26,CX-6.6+k*.34,0,CZ+6.4+(k%2)*.3,[0xe8e8e4,0xff5ad1,0x5fe6ff,0xffe81f,0x7aff6a][k]);K.put('b',2.4,.04,1.2,CX+7.2,.05,CZ+4,PLY,.4);K.put('b',1.3,.04,.9,CX+7,.1,CZ+4.3,CARD,-.3);
+  K.cyl(.03,1.7,CX-6.4,0,CZ-3,SCAF);K.box(.4,.3,.12,CX-6.4,1.7,CZ-3,0xf2c21b);K.lamp(CX-6.4,1.85,CZ-2.92,0xfff2c0);
+  const w=ffW(PKT.PK,CX,CZ+.5);OFU.at=[w[0],w[1],PKT.PK.Y+DY+.05];let acc=0;
+  K.anim((t,dt,lx,lz)=>{const on=Math.abs(lx-CX)<4.6&&Math.abs(lz-CZ)<4.9&&P.y>PKT.PK.Y+.7,d=Math.hypot(lx-CX,lz-CZ);OFU.near=on;beacon.visible=Math.sin(t*5)>0;lens.visible=OFU.play||Math.sin(t*23)>-.6;
+    if(OFU.play){const S=OFU.S,sh=S?({intro:.3,rocks:1,battle:.8,worm:1.4,crash:0,end:.1}[S.sc]||.4):0;P.x=OFU.at[0];P.z=OFU.at[1];P.y=OFU.at[2];P.vy=0;P.yaw=clamp(P.yaw,-1.1,1.1);HULL.rotation.z=Math.sin(t*31)*.006*sh;HULL.rotation.x=Math.sin(t*27)*.005*sh;ofuStep(dt,true);if(!OFU.play){HULL.rotation.set(0,0,0);MAN.visible=true;rideSay('GAME OVER? The screen goes back to asking for soup. The bar does not lift. You climb over it.');}return;}
+    HULL.rotation.z*=.9;HULL.rotation.x*=.9;if(on&&!SWP.ride)SWP.bact={t:'TAKE A SEAT · OFU SRAW',f:ofuStart};if(d<34&&(acc+=dt)>.09){ofuStep(acc,false);acc=0;}});}
 document.addEventListener('keydown',e=>{if(!OFU.play||e.repeat)return;if(PKT.on!=='swp'){OFU.play=false;return;}
   if(e.code==='KeyX'||e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();ofuStop();return;}
   if(e.code==='KeyY'||e.code==='KeyN'){e.preventDefault();e.stopImmediatePropagation();ofuKey(e.code);return;}
@@ -27168,7 +27200,13 @@ function ufoHum(on){const A=ufoAu();if(!A)return;const a=A.a;if(on&&!UFO.hum){co
   if(!on&&UFO.hum){const H=UFO.hum;UFO.hum=null;try{H.g.gain.linearRampToValueAtTime(0,a.currentTime+.6);setTimeout(()=>{try{H.o.stop();H.o2.stop();H.l.stop();}catch(e){}},800);}catch(e){}}}
 function ufoSpeak(tx){/* the speech chip: a robot voice through the house PA, with a chatter of blips under it */
   for(let i=0;i<Math.min(14,tx.length/3);i++)ufoBeep(300+Math.random()*700,.05,'square',.025,0,i*.07);
-  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(tx.toLowerCase());u.rate=.82;u.pitch=.05;u.volume=1;const V=speechSynthesis.getVoices().filter(v=>/^en(-|_)(US|GB)/i.test(v.lang));if(V.length)u.voice=V[0];speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
+  /* how long the line should take, so the show can wait for it: the voice says about eleven letters a second at this rate */
+  const now=UFO.clk?UFO.clk():performance.now(),est=(tx.length/11+.7)*1000,me={done:false,doneAt:0,max:now+est*1.6+1500};UFO.spk=me;let spoke=false;
+  try{if(window.speechSynthesis&&!UFO.noSynth){const u=new SpeechSynthesisUtterance(tx.toLowerCase());u.rate=.82;u.pitch=.05;u.volume=1;const V=speechSynthesis.getVoices().filter(v=>/^en(-|_)(US|GB)/i.test(v.lang));if(V.length)u.voice=V[0];
+      u.onend=u.onerror=()=>{if(!me.done){me.done=true;me.doneAt=UFO.clk?UFO.clk():performance.now();}};speechSynthesis.cancel();speechSynthesis.speak(u);spoke=true;}}catch(e){}
+  if(!spoke){me.done=true;me.doneAt=now+est;}}
+/* is the voice still going? Nothing in the show moves on while it is. */
+function ufoTalking(){const k=UFO.spk;if(!k)return false;const now=UFO.clk?UFO.clk():performance.now();if(now>k.max)return false;return k.done?now<k.doneAt+400:true;}
 
 /* ---- the site, in the Moonbase frame (behind the base, past the fence) ---- */
 function ufoBuild(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.rotation.y=F.ry;scene.add(G);const src='ufo',anim=[],mats=[];
@@ -27363,23 +27401,23 @@ function ufoScript(R,dt){const t=R.t,at=(k,f)=>{if(t>=k&&!R.said[k]){R.said[k]=1
   at(19,()=>{R.pl=null;ufoBeep(200,.3,'square',.06,100);});
   if(t<27)return;
   if(!R.act)ufoAct(R,'beacon');
-  const A=R.act;A.t+=dt;const a=A.t,once=(k,f)=>{if(a>=k&&!A.s[k]){A.s[k]=1;f();}},go=id=>{ufoAct(R,id);},
+  const A=R.act;A.t+=dt;const a=A.t,busy=ufoTalking(),once=(k,f)=>{if(a>=k&&!A.s[k]){if(busy&&k>.5){A.t=Math.min(A.t,k);return;}/* the last line is still being spoken: hold the clock here */A.s[k]=1;f();}},go=id=>{ufoAct(R,id);},
     face=(c,kind)=>{R.al={s:0,c,kind};},say=(k,s)=>once(k,()=>{if(R.al){R.al.line=s;R.al.k=0;R.al.talk=s.length/22;}ufoSpeak(s);}),
     ask=(k,line,def,wait=9)=>{once(k,()=>{R.ask=true;R.ans=null;R.askT=0;R.q=line;if(R.al){R.al.line=line;R.al.k=0;R.al.talk=0;}ufoBeep(880,.1,'square',.05);ufoBeep(1320,.1,'square',.05,0,.12);});
-      if(!A.s[k]||A.got)return null;R.askT+=dt;if(R.ans==null&&R.askT>wait)R.ans=def;if(R.ans==null){A.t=Math.min(A.t,k+.5);return null;}A.got=R.ans;R.ask=false;R.q=null;A.t=k+.6;A.s.ansT=1;return R.ans;};
+      if(!A.s[k]||A.got)return null;if(!ufoTalking())R.askT+=dt;if(R.ans==null&&R.askT>wait)R.ans=def;if(R.ans==null){A.t=Math.min(A.t,k+.5);return null;}A.got=R.ans;R.ask=false;R.q=null;A.t=k+.6;A.s.ansT=1;return R.ans;};
   R.sub=null;
   if(A.id==='beacon'){R.sc='beacon';R.spd+=(3-R.spd)*Math.min(1,dt*2);R.shk=.2;R.yaw*=.95;R.ast=[];R.cap=a<3?'DISTRESS BEACON - STARBOARD':null;R.capC='#ff8a2a';R.capY=66;
     once(.1,()=>{R.fr={t:0};ufoJingle([880,0,880,0,880],.2,.04);});once(3,()=>face('#5fe6ff','cap'));
     say(3.3,'MAYDAY. ICE CREAM FREIGHTER MISTER WOBBLE.');say(6.4,'ENGINE DEAD. CARGO MELTING. PLEASE HELP.');
     const ans=ask(9.2,'Y: STOP AND HELP   N: FLY ON','n',8);
     if(ans){R.help=ans==='y';const s=R.help?'BLESS YOU, PILOT. I OWE YOU ONE.':'WE WILL REMEMBER THIS. PROBABLY.';R.al.line=s;R.al.k=0;R.al.talk=2;ufoSpeak(s);if(R.help){R.score+=800;R.fr.tow=1;ufoBeep(180,1.6,'sawtooth',.05,420);}}
-    if(A.got&&a>(R.help?14.4:12.4)){R.fr=null;R.al=null;go('alien');}}
+    if(A.got&&a>(R.help?14.4:12.4)&&!busy){R.fr=null;R.al=null;go('alien');}}
   else if(A.id==='alien'){R.sc='alien';R.spd+=(2-R.spd)*Math.min(1,dt);R.shk=.25;R.yaw*=.95;R.cap=null;
     once(.1,()=>{face('#7aff6a','zyx');ufoJingle([220,0,233,0,220,0,208],.16,.05);});
     say(1.5,'GREETINGS, EARTHLINGS.');say(4,'I AM ZYX OF THE GLORB EMPIRE.');say(6.5,'SURRENDER YOUR SNACKS!');
     const ans=ask(8.2,'Y: SURRENDER SNACKS   N: REFUSE','n',7);
     if(ans){R.snack=ans==='y';const s=R.snack?'MMM. NACHOS. NOW HELP ME: THE ZORGONS!':'THEN IT IS... UFO WARS!';R.al.line=s;R.al.k=0;R.al.talk=2;ufoSpeak(s);if(R.snack)R.score+=500;}
-    if(A.got&&a>11.2){R.al=null;go('battle');}}
+    if(A.got&&a>11.2&&!busy){R.al=null;go('battle');}}
   else if(A.id==='battle'){R.sc='battle';R.al=null;R.spd=10;R.shk=.7;R.yaw=Math.sin(t*.7)*.2;R.cap=a<2.5?'FIRE: CLICK OR SPACE':null;R.capC='#5fe6ff';R.capY=68;
     if(!R.en.length){for(let k=0;k<5;k++)R.en.push({t:Math.random()*4,w:.6+Math.random()*.8,p:Math.random()*6,ax:90+Math.random()*120,ay:14,dx:(Math.random()-.5)*200,s:.3+k*.5,ally:false});if(R.snack)R.en.push({t:0,w:.5,p:1,ax:160,ay:10,dx:0,s:1.6,ally:true});}
     once(.1,()=>ufoJingle([330,392,494,659,0,494,659,784],.1,.05));if(a>12.5){R.en=[];R.las=[];go('fork');}}
@@ -27396,13 +27434,13 @@ function ufoScript(R,dt){const t=R.t,at=(k,f)=>{if(t>=k&&!R.said[k]){R.said[k]=1
     say(8.8,'YOUR MOTHER. YOUR FATHER. YOUR SISTER. THE DOG.');
     once(12.6,()=>{face('#5fe6ff','cmd');ufoJingle([523,523,0,523],.12,.05);});say(12.8,'PILOT. EARTH COMMAND. THE PLANET BUSTER IS ARMED.');say(16.2,'ONE SHOT ENDS THE WAR. THEIR SHIP WILL NOT SURVIVE.');say(19.8,'OR FETCH YOUR FAMILY. THE ZORGONS KEEP THE PLANET.');
     const ans=ask(23.4,'Y: DESTROY THE PLANET   N: SAVE YOUR FAMILY','n',14);
-    if(ans){R.al=null;go(ans==='y'?'bust':'rescue');}}
+    if(ans){R.al=null;go(ans==='y'?'bust':'rescue');}/* the answer itself cuts the briefing short, as it should */}
   else if(A.id==='bust'){R.sc='bust';R.shk=a>2.4&&a<5?2.4:.2;R.capC='#ff3a2a';R.capY=60;
     once(.1,()=>{R.mis={t:0};ufoBeep(200,2.3,'sawtooth',.06,1800);});R.cap=a<2.4?'PLANET BUSTER AWAY':null;
     once(2.4,()=>{R.mis=null;R.px={t:0};R.flash=.9;R.flashC='255,255,255';R.kick=1;ufoNoise(3.2,.24,1200,5);ufoBeep(90,3,'sawtooth',.09,30);const p=[],c=R.ppos||[150,40];for(let k=0;k<150;k++){const an=Math.random()*6.283,v=10+Math.random()*120;p.push({x:c[0],y:c[1],vx:Math.cos(an)*v,vy:Math.sin(an)*v*.6,c:k%3});}R.boom.push({t:-1.4,p});R.pl=null;R.flag=null;R.pod=null;R.score+=10000;});
     if(a>3.4&&a<8){R.cap='ZORGON PRIME DESTROYED';R.sub='THE WAR IS OVER   SCORE PLUS 10000';}
     if(a>=8&&a<11.6){R.cap='FAMILY STATUS:';R.capC='#ffffff';R.sub=a>9.4?'. . .':null;}
-    if(R.help){if(a>=11.6)R.cap=null;once(11.6,()=>{face('#5fe6ff','cap');ufoJingle([659,784,1047],.12,.05);});say(11.8,'PILOT. MISTER WOBBLE HERE. I OWED YOU ONE.');say(15,'FOUR AND A DOG ABOARD. THEY ASK WHAT IS FOR DINNER.');if(a>19){R.al=null;R.endk='both';go('outro');}}
+    if(R.help){if(a>=11.6)R.cap=null;once(11.6,()=>{face('#5fe6ff','cap');ufoJingle([659,784,1047],.12,.05);});say(11.8,'PILOT. MISTER WOBBLE HERE. I OWED YOU ONE.');say(15,'FOUR AND A DOG ABOARD. THEY ASK WHAT IS FOR DINNER.');if(a>19&&!busy){R.al=null;R.endk='both';go('outro');}}
     else{if(a>=11.6){R.cap='FAMILY STATUS: ABOARD';R.capC='#ffffff';R.sub=a>14?'THE DOG GOT OUT. THE DOG ALWAYS GETS OUT.':null;}if(a>17.5){R.endk='hero';go('outro');}}}
   else if(A.id==='rescue'){R.sc='rescue';R.capC='#5fe6ff';R.capY=62;
     if(a<7.5){R.spd=34;R.shk=1.5;R.yaw=Math.sin(t*1.7)*.3;R.cap=a<3?'TRACTOR BEAM RUN - HOLD ON':null;if(R.pod)R.pod.run=a/7.5;if(R.flag)R.flag.run=a/7.5;if(R.pl)R.pl=null;if(Math.random()<dt*3)R.ast.push({x:(Math.random()-.5)*18,y:(Math.random()-.5)*8,z:40,r:.8+Math.random()*1.2,ro:0,rs:(Math.random()-.5)*5,v:[1,1,1,1]});}
@@ -27411,7 +27449,7 @@ function ufoScript(R,dt){const t=R.t,at=(k,f)=>{if(t>=k&&!R.said[k]){R.said[k]=1
     if(a>=7.5&&a<9.8){R.cap='FAMILY ABOARD';R.sub='SCORE PLUS 3000';R.capY=30;}else if(a>=7.5)R.cap=null;
     say(10,'HI HONEY. SIT UP STRAIGHT.');say(12.6,'YOUR FATHER LEFT HIS HAT ON THE FLAGSHIP.');
     once(15.8,()=>face(R.snack?'#7aff6a':'#ff3a2a',R.snack?'zyx':'zorgon'));say(16,R.snack?'ZYX HERE. WE HOLD THE LINE. NOT TODAY, ZORGONS.':'A WISE CHOICE. THE GALAXY IS OURS. DRIVE SAFE.');
-    if(a>20.4){R.al=null;R.endk=R.snack?'famally':'family';go('outro');}}
+    if(a>20.4&&!busy){R.al=null;R.endk=R.snack?'famally':'family';go('outro');}}
   else if(A.id==='tow'){R.endk='tow';go('outro');}
   else if(A.id==='outro'){const E=UFO_ENDS[R.endk]||UFO_ENDS.family;R.sc='outro';R.al=null;R.worm=null;R.fork=null;R.pl=null;R.flag=null;R.pod=null;R.mis=null;R.spd=3;R.shk=.1;R.yaw=0;R.big=E[0];R.bigS=E[0].length>12?3:4;R.bigC=E[1];R.cap=E[2];R.capC='#ffffff';R.capY=46;
     once(.05,()=>{R.score+=E[3];R.endT=R.t+9;R.endName=E[0];let seen=[];try{seen=JSON.parse(localStorage.getItem('wf_ufo_ends')||'[]');}catch(e){}if(!seen.includes(R.endk)){seen.push(R.endk);try{localStorage.setItem('wf_ufo_ends',JSON.stringify(seen));}catch(e){}}R.seen=seen.length;
@@ -27446,7 +27484,7 @@ function ufoTick(){const now=performance.now(),dt=Math.min(.1,(now-(UFO.lt||now)
   /* you stay strapped in */
   const w=new THREE.Vector3(R.seat.x,B.FY+R.seat.y+.6,R.seat.z);B.I.localToWorld(w);P.x=w.x;P.z=w.z;P.y=w.y;P.vy=0;
   if(keys.Space&&R.sc==='battle')ufoFire();
-  if(R.endT&&R.t>R.endT)ufoEnd(false);}
+  if(R.endT&&R.t>R.endT&&(!ufoTalking()||R.t>R.endT+7))ufoEnd(false);}
 document.addEventListener('keydown',e=>{if(e.repeat)return;
   if(UFO.ride){if(e.code==='KeyX'){e.preventDefault();e.stopImmediatePropagation();ufoEnd(true);return;}
     if(UFO.ride.ask&&(e.code==='KeyY'||e.code==='KeyN')){e.preventDefault();e.stopImmediatePropagation();UFO.ride.ans=e.code==='KeyY'?'y':'n';return;}
@@ -28932,7 +28970,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
        Bg.camK=(Bg.camK??1)+(k-(Bg.camK??1))*(k<(Bg.camK??1)?1:Math.min(1,dt*3));cx=hx+(cx-hx)*Bg.camK;cyy=hy+(cyy-hy)*Bg.camK;cz=hz+(cz-hz)*Bg.camK;}try{const gg=groundAt(cx,cz,cyy+.3);if(cyy<gg+.5)cyy=gg+.5;}catch(e){}
       if(SKD.ride){cyy=Math.min(cyy,P.y+1.05);}camera.position.set(cx,cyy,cz);camera.rotation.set(P.pitch,P.yaw,0);if(Bg.camK<.22)MAN.visible=false;/* pressed right up to you: look over your own shoulder, not through your head */}
     else{camera.position.set(P.x,P.y+(keys.ShiftLeft||keys.ShiftRight?1.25:1.5)+Math.sin(P.bob*2)*.05*(P.ground?1:0),P.z);camera.rotation.set(P.pitch,P.yaw,0);}
-    if(SG.active)galCam();if(BOOTH.on)boothCam();if(POOL.on)poolCam();if(THR.on)thrCam();if(MM.ride)mmCam();try{if(UFO.ride)ufoCam();}catch(e){}}
+    if(SG.active)galCam();if(BOOTH.on)boothCam();if(POOL.on)poolCam();if(THR.on)thrCam();if(MM.ride)mmCam();try{if(UFO.ride)ufoCam();}catch(e){}try{if(OFU.play)ofuCam();}catch(e){}}
   try{if(UND.on)undCam();}catch(e){}gfCamera();try{gufCamera();}catch(e){}try{if(HOME.slotView)slotCam();}catch(e){}
   sky.position.copy(camera.position);stars.position.copy(camera.position);water.position.x=Math.round(P.x/50)*50;water.position.z=Math.round(P.z/50)*50;
   camera.updateMatrixWorld();pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(pm);
