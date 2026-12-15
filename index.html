@@ -19303,7 +19303,100 @@ PKT_DEF.swp={off:[0,0],spawn:[0,72,0,-1],tint:['#1a1208',.12],hello:'A tunnel. S
     let a=null;const dC=Math.hypot(lx-0,lz-(DZ+.95));if(C&&C.st==='type'&&t>C.w&&dC<2.9)a={t:'TAP THE CREATOR',f:()=>{C.st='turn';try{sfxTick&&sfxTick();}catch(e){}}};
     else if(Math.hypot(lx-SWP.tube[0],lz-SWP.tube[1])<1.05)a={t:'RIDE THE EARTH EXPRESS',f:swpExpress};
     else if(lz>73.6&&Math.abs(lx)<2)a={t:'CLIMB BACK UP',f:()=>pktBack('Back up top. Nobody saw you.')};
-    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}try{jetHangar(K);}catch(e){console.warn('hangar',e);}try{bunkerLife(K,OCC);}catch(e){console.warn('bunker life',e);}}};
+    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}try{jetHangar(K);}catch(e){console.warn('hangar',e);}try{bunkerLife(K,OCC);}catch(e){console.warn('bunker life',e);}try{ofuBuild(K);}catch(e){console.warn('ofu sraw',e);}}};
+/* ---- OFU SRAW (Dec 15): in the makers' bunker, against the back wall, stands the first prototype of UFO WARS. Same idea: you launch, you pass
+   planets, an alien asks you something, there is a battle, you escape. None of it works. The planets are cubes and words, the asteroids fall
+   like snow and apologise, the alien is upside down and wants your Tuesdays, both answers are wrong, the things you shoot multiply and say
+   thank you, and the score is sometimes a word. It is put together differently every time. E to play, Space or click to fire, Y or N when
+   asked, X to walk away. ---- */
+const OFU={cv:null,g:null,tex:null,S:null,play:false,near:false,at:null,t:0,dt:0};
+const OFU_N=['TUESDAY','SOUP','CHAIR','FURNITURE','A SMALLER TUESDAY','THE NUMBER 7','YOUR UNCLE','HAT','WOOL','LAMP','MUSTARD','NORTH','THE MOON AGAIN','EGG','A DIFFERENT EGG','DOOR','PILOT','SNACKS','GLORB','WEATHER','KNEES','HOT DOG','1981','THE FLOOR'];
+const OFU_SAY=['GREETINGS, #.','I AM ZYX OF THE # EMPIRE. NO I AM NOT.','SURRENDER YOUR #!','THE # IS BEHIND YOU. IT IS ALSO YOU.','WE COME IN #.','PLEASE DO NOT FEED THE #.','YOUR SCORE IS A KIND OF #.','I HAVE YOUR FAMILY. THEY ARE # NOW.','TAKE ME TO YOUR #. NEVER MIND.','HELP. I AM THE GAME.','EARTHLINGS, GREETINGS. # GREETINGS.','THIS SENTENCE IS A PLANET.','I WAS A # ONCE. IT WAS FINE.','DO YOU HAVE THE TIME? I HAVE THE #.'];
+const OFU_ASK=['Y: N     N: Y','Y: #     N: MORE #','Y: BLOW UP #   N: SAVE #','Y: YES   N: YES   Q: NO','PRESS Y TO PRESS N','Y: SAVE A PLANET  N: BLOW UP YOUR FAMILY','Y: ?     N: !'];
+const OFU_REP=['INCORRECT. BOTH.','YOU HAVE CHOSEN SOUP.','THAT WAS NOT A KEY.','THANK YOU. THE PLANET IS NOW #.','OW.','CORRECT? ','YOUR FAMILY HAS BEEN SAVED AS A FILE.','A PLANET BLEW UP. NOT THAT ONE.'];
+const OFU_CAP={planets:['APPROACHING #','PASSING #','NOW LEAVING #. COME BACK'],rocks:['# FIELD! HOLD #!','ASTEROIDS: PLEASE REMAIN ASTEROID','SORRY SORRY SORRY'],battle:['FIRE: DO NOT','FIRE: CLICK OR SOUP','THEY ARE ON YOUR SIDE. FIRE'],worm:['ESCAPING THROUGH #','ENTERING THE EXIT','WORMHOLE CLOSED TUESDAYS'],launch:['PLEASE LOWER YOUR SAFETY #','MISSION 1891 - UNREADY','3 2 7 2 CHAIR']};
+function ofuR(a){return a[(Math.random()*a.length)|0];}
+function ofuFill(s){return s.replace(/#/g,()=>ofuR(OFU_N));}
+function ofuNew(){const order=['planets','rocks','alien','battle','worm','alien','crash','battle','planets','choice'].sort(()=>Math.random()-.5).slice(0,7);
+  return {t:0,st:0,i:-1,sc:'intro',order,score:0,scT:'000000',sh:40,ents:[],las:[],txt:[],al:null,ask:false,ans:null,cap:null,stars:Array.from({length:70},()=>({x:Math.random()*256,y:Math.random()*192,k:Math.random()<.12?ofuR('QZ7?!X'.split('')):null,v:10+Math.random()*50})),dir:Math.random()*6.283,mir:0,roll:0,pal:0,title:'OFU SRAW'.split('')};}
+function ofuScore(S,d){S.score+=d;const r=Math.random();S.scT=r<.5?String(S.score).padStart(6,'0'):r<.62?'-'+String(Math.abs(S.score)%997):r<.72?'1/2':r<.82?ofuR(['YES','BANANA','SOME','E','SEE BACK']):r<.9?'00000'+ofuR(['A','?','!']):String(S.score*7).split('').reverse().join('');}
+function ofuNext(S){S.i++;S.st=0;S.ents=[];S.las=[];S.al=null;S.ask=false;S.ans=null;S.said={};S.sc=S.i<S.order.length?S.order[S.i]:'end';S.cap=OFU_CAP[S.sc]?ofuFill(ofuR(OFU_CAP[S.sc])):null;S.dir=Math.random()*6.283;if(Math.random()<.3)S.pal=(Math.random()*4)|0;
+  try{ufoJingle(Array.from({length:5},()=>Math.random()<.2?0:110*(1+((Math.random()*12)|0))),.09+Math.random()*.1,.04);}catch(e){}}
+function ofuFire(){const S=OFU.S;if(!S||!OFU.play)return;if(S.sc==='intro'||S.sc==='end'||S.sc==='attract')return;const x=Math.random()*256,y=20+Math.random()*120;S.las.push({x,y,t:0});try{ufoBeep(300+Math.random()*1800,.14,ofuR(['square','sawtooth','triangle']),.05,60+Math.random()*900);}catch(e){}
+  let hit=null,bd=1e9;for(const e of S.ents){const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;hit=e;}}
+  if(hit){S.txt.push({x:hit.x,y:hit.y,s:ofuR(['OW','THANK YOU','SORRY','MORE','HELLO','NO','+ CHAIR','100?','PLEASE']),t:0});if(S.ents.length<26)S.ents.push(Object.assign({},hit,{x:hit.x+(Math.random()-.5)*60,y:hit.y+(Math.random()-.5)*40,p:Math.random()*6}));ofuScore(S,ofuR([-7,100,-300,1,13,0]));}
+  else ofuScore(S,-1);}
+function ofuKey(code){const S=OFU.S;if(!S)return;if(S.ask&&(code==='KeyY'||code==='KeyN')){S.ans=code;S.ask=false;const s=ofuFill(ofuR(OFU_REP));if(S.al){S.al.line=s;S.al.k=0;}else S.cap=s;S.hold=S.st+3.2;ofuScore(S,ofuR([500,-500,7]));try{ufoSpeak(s);}catch(e){}}}
+function ofuStep(dt,playing){const g=OFU.g,W=256,H=192;if(!OFU.S)OFU.S=ofuNew();const S=OFU.S;S.t+=dt;S.st+=dt;const T=S.t,PAL=[['#ffe81f','#ff3a2a','#5fe6ff','#7aff6a','#ff5ad1'],['#7aff6a','#ffffff','#ff8a2a','#5fe6ff','#ffe81f'],['#ff5ad1','#5fe6ff','#ffffff','#ffe81f','#ff3a2a'],['#ffffff','#888888','#ffe81f','#ff3a2a','#7aff6a']][S.pal],C=k=>PAL[k%5];
+  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle=S.sc==='crash'?'#1a1aa8':'#000';g.fillRect(0,0,W,H);
+  if(S.mir>0){S.mir-=dt;g.setTransform(-1,0,0,1,W,0);}else if(Math.random()<dt*.07)S.mir=.4+Math.random()*1.4;
+  /* stars: they go whichever way they like, and a few of them are letters */
+  if(S.sc!=='crash'){const dx=Math.cos(S.dir),dy=Math.sin(S.dir);for(const s of S.stars){s.x+=dx*s.v*dt*(S.sc==='worm'?4:1);s.y+=dy*s.v*dt+(S.sc==='rocks'?20*dt:0);if(s.x<0)s.x+=W;if(s.x>W)s.x-=W;if(s.y<0)s.y+=H;if(s.y>H)s.y-=H;if(s.k)ufoTxt(g,s.k,s.x|0,s.y|0,1,C(2));else{g.fillStyle=s.v>40?'#ffffff':'#7070c0';g.fillRect(s.x|0,s.y|0,1,1);}}}
+  const cap=(s,y,c,sc=1)=>ufoTxt(g,s,W/2,y,sc,c||C(0),true);
+  if(!playing){/* attract: the title cannot keep its letters in order */
+    if(Math.random()<dt*1.2){const a=(Math.random()*8)|0,b=(Math.random()*8)|0,q=S.title[a];S.title[a]=S.title[b];S.title[b]=q;}cap(S.title.join(''),40,(Math.floor(T*2)%2)?C(0):C(1),4);cap(ofuFill('INSERT #'),86,C(2),2);cap('PRESS E AND STAND VERY STILL',108,'#ffffff');ufoTxt(g,'HI -00064E',170,6,1,C(4));ufoTxt(g,'(C) 1891',8,6,1,'#888');cap('PROTOTYPE 0.1 - DO NOT SHIP',176,'#555');if(S.st>6){S.st=0;S.stars.forEach(s=>s.v=10+Math.random()*50);S.dir=Math.random()*6.283;}}
+  else{
+    if(S.sc==='intro'){cap('OFU SRAW',34,(Math.floor(T*3)%2)?C(0):C(1),4);const cd=['3','2','7','2','CHAIR','GO?'][Math.min(5,Math.floor(S.st/1.1))];cap(cd,84,C(2),3);cap(ofuFill(ofuR(OFU_CAP.launch)).slice(0,0)+(S.cap||(S.cap=ofuFill(ofuR(OFU_CAP.launch)))),130,'#ffffff');
+      if(!S.said)S.said={};const n=Math.floor(S.st/1.1);if(S.said.n!==n){S.said.n=n;try{ufoBeep(200+Math.random()*900,.2,'square',.06);}catch(e){}if(n===0)try{ufoSpeak('Welcome aboard O F U sraw. Please lower your safety soup.');}catch(e){}}if(S.st>6.8)ofuNext(S);}
+    else if(S.sc==='planets'){if(!S.ents.length)for(let k=0;k<4;k++)S.ents.push({x:40+k*60,y:60+Math.random()*60,k:ofuR(['cube','word','dog','tri','cube']),p:Math.random()*6,r:6,w:ofuR(OFU_N)});
+      for(const e of S.ents){e.r=14+Math.sin(T*.9+e.p)*12;e.x+=Math.cos(T*.5+e.p)*10*dt;const r=Math.abs(e.r);g.strokeStyle=C(((e.p*3)|0));g.lineWidth=1;g.beginPath();
+        if(e.k==='cube'){g.strokeRect(e.x-r,e.y-r,r*2,r*2);g.strokeRect(e.x-r*.5,e.y-r*1.4,r*2,r*2);for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]){g.moveTo(e.x+a*r,e.y+b*r);g.lineTo(e.x+a*r+r*.5,e.y+b*r-r*.4);}g.stroke();}
+        else if(e.k==='tri'){g.moveTo(e.x,e.y-r);g.lineTo(e.x+r,e.y+r);g.lineTo(e.x-r,e.y+r);g.closePath();g.stroke();g.beginPath();g.arc(e.x,e.y+r*.3,r*.3,0,6.283);g.stroke();}
+        else if(e.k==='dog'){g.ellipse(e.x,e.y,r*1.8,r*.45,Math.sin(T+e.p)*.4,0,6.283);g.stroke();g.beginPath();g.ellipse(e.x,e.y+r*.2,r*1.5,r*.7,Math.sin(T+e.p)*.4,0,3.1416);g.stroke();}
+        else ufoTxt(g,'PLANET',e.x-12*Math.max(1,(r/8)|0),e.y,Math.max(1,(r/8)|0),C(3));}
+      if(S.st>9)ofuNext(S);}
+    else if(S.sc==='rocks'){if(Math.random()<dt*7&&S.ents.length<30)S.ents.push({x:W/2,y:H/2,vx:(Math.random()-.5)*140,vy:(Math.random()-.5)*90,p:Math.random()*6,r:3+Math.random()*7,n:3+((Math.random()*5)|0),stop:.5+Math.random()});
+      for(const e of S.ents){e.stop-=dt;if(e.stop>0){e.x+=e.vx*dt;e.y+=e.vy*dt;}else{e.y+=14*dt;e.x+=Math.sin(T*2+e.p)*8*dt;}g.strokeStyle=C(3);g.beginPath();for(let k=0;k<=e.n;k++){const an=k/e.n*6.283+e.p+(e.stop>0?T*3:0);k?g.lineTo(e.x+Math.cos(an)*e.r,e.y+Math.sin(an)*e.r):g.moveTo(e.x+Math.cos(an)*e.r,e.y+Math.sin(an)*e.r);}g.stroke();if(e.stop<0&&e.stop>-1.2)ufoTxt(g,'SORRY',e.x-10,e.y-e.r-7,1,'#ffffff');}
+      S.ents=S.ents.filter(e=>e.y<H+10);if(S.st>9)ofuNext(S);}
+    else if(S.sc==='alien'||S.sc==='choice'){if(!S.al){S.al={line:'',k:0,up:Math.random()<.6,two:Math.random()<.3,side:Math.random()<.25,n:0};try{ufoJingle([220,0,233,0,220,0,208].map(f=>f*(.5+Math.random())),.16,.05);}catch(e){}}
+      const A=S.al,face=['0000111111110000','0011111111111100','0111111111111110','1111111111111111','1100011111100011','1100001111000011','1110001111000111','1111111111111111','0111111111111110','0011100000011100','0001110000111000','0000111111110000'],sz=5;
+      const drawFace=(fx,fy,col,up,sc2)=>{for(let r=0;r<12;r++)for(let c=0;c<16;c++){const rr=up?11-r:r;let on=face[rr][c]==='1',cl=col;if(rr>=4&&rr<=6&&!on){on=true;cl=(T*1.7)%3<.2?col:(Math.floor(T*2)%5===0?C(1):'#000');}if((rr===9||rr===10)&&face[rr][c]==='0'&&c>3&&c<12&&Math.sin(T*28)>0&&A.k<(A.line||'').length){on=true;cl='#000';}if(on){g.fillStyle=cl;if(A.side)g.fillRect(fx+r*sc2,fy+c*sc2*.7,sc2,sc2);else g.fillRect(fx+c*sc2,fy+r*sc2,sc2,sc2);}}};
+      const col=C(Math.floor(T*1.5));if(A.two){drawFace(20,24,col,A.up,4);drawFace(150,40,C(Math.floor(T*1.5)+2),!A.up,5);}else drawFace(W/2-8*sz,22,col,A.up,sz);
+      const lines=S.sc==='choice'?['I HAVE YOUR FAMILY. ALSO A PLANET.','YOU MAY KEEP ONE. I FORGET WHICH.']:null;
+      if(!S.ask&&S.ans==null&&S.st>1.2+A.n*3.1&&A.n<2){const s=lines?lines[A.n]:ofuFill(ofuR(OFU_SAY));A.line=s;A.k=0;A.n++;try{ufoSpeak(s);}catch(e){}}
+      if(!S.ask&&S.ans==null&&A.n>=2&&S.st>7.6){S.ask=true;A.line=S.sc==='choice'?'Y: SAVE A PLANET  N: BLOW UP YOUR FAMILY':ofuFill(ofuR(OFU_ASK));A.k=0;S.askT=S.st;try{ufoBeep(880,.1,'square',.05);ufoBeep(660,.1,'square',.05,0,.12);}catch(e){}}
+      if(S.ask&&S.st-S.askT>9){ofuKey(Math.random()<.5?'KeyY':'KeyN');}
+      if(A.line){A.k=Math.min(A.line.length,A.k+dt*22);const sh=A.line.slice(0,A.k|0);if((A.k|0)!==A.lk){A.lk=A.k|0;if(Math.random()<.5)try{ufoBeep(300+Math.random()*900,.03,'square',.02);}catch(e){}}g.fillStyle='#000';g.fillRect(0,150,W,14);ufoTxt(g,sh,Math.max(2,W/2-sh.length*2),153,1,S.ask&&Math.floor(T*3)%2?C(0):'#ffffff');}
+      if(S.ans&&S.st>S.hold)ofuNext(S);}
+    else if(S.sc==='battle'){if(!S.ents.length)for(let k=0;k<5;k++)S.ents.push({x:40+k*45,y:70,k:ofuR(['chair','Q','eye','chair','ufo']),p:Math.random()*6,w:.5+Math.random()});
+      for(const e of S.ents){e.x+=Math.sin(T*e.w+e.p)*40*dt;e.y+=Math.cos(T*e.w*1.3+e.p)*26*dt;e.x=(e.x+W)%W;e.y=Math.max(22,Math.min(140,e.y));g.strokeStyle=g.fillStyle=C((e.p*2)|0);g.lineWidth=1;
+        if(e.k==='chair'){g.strokeRect(e.x-6,e.y,12,3);g.fillRect(e.x-6,e.y-10,2,10);g.fillRect(e.x-6,e.y+3,2,7);g.fillRect(e.x+4,e.y+3,2,7);}else if(e.k==='Q')ufoTxt(g,'Q',e.x-6,e.y-8,4,C((e.p*2)|0));
+        else if(e.k==='eye'){g.beginPath();g.ellipse(e.x,e.y,10,5,0,0,6.283);g.stroke();g.fillRect(e.x-2+Math.sin(T*3)*5,e.y-2,4,4);}else{g.beginPath();g.ellipse(e.x,e.y,11,3,3.1416/2+Math.sin(T+e.p),0,6.283);g.stroke();g.beginPath();g.arc(e.x,e.y+2,5,0,3.1416);g.stroke();}}
+      const cx=W/2+Math.cos(T*1.1)*90,cy=H/2+Math.sin(T*1.7)*50;g.strokeStyle='#ffffff';g.strokeRect(cx-6,cy-4,12,8);g.strokeRect(W-cx-3,H-cy-2,6,4);if(S.st>11)ofuNext(S);}
+    else if(S.sc==='worm'){for(let k=0;k<10;k++){const u=((k/10)+T*.5)%1,r=u*u*150;g.strokeStyle=C(k);g.save();g.translate(W/2,H/2);g.rotate(T*(k%2?1:-1.4)+k);g.strokeRect(-r,-r*.7,r*2,r*1.4);g.restore();}g.fillStyle='#000';g.fillRect(W/2-7,H/2-12,14,24);g.strokeStyle='#ffffff';g.strokeRect(W/2-7,H/2-12,14,24);g.fillStyle=C(0);g.fillRect(W/2+3,H/2,2,2);if(S.st>7)ofuNext(S);}
+    else if(S.sc==='crash'){const L=['ERROR 51: SPACE NOT FOUND','','THE GAME HAS ENCOUNTERED A '+ofuR(OFU_N)+'.','YOUR PROGRESS HAS BEEN EATEN.','','PRESS ANY KEY EXCEPT THAT ONE.','',S.st>3?'JUST KIDDING. OR AM I. I AM.':'','',S.st>4.6?'RESUMING AT RANDOM...':''];L.forEach((l,i)=>ufoTxt(g,l,10,26+i*11,1,'#ffffff'));if(S.st>6.4)ofuNext(S);}
+    else if(S.sc==='end'){cap('MISSION COMP',30,C(3),3);cap('SCORE: '+ofuR(['BANANA','YES','SEE OTHER SIDE','ROUGHLY','CHAIR']).slice(0,0)+(S.endS||(S.endS=ofuR(['BANANA','YES','SEE OTHER SIDE','ROUGHLY','A LOT OF TUESDAY',S.scT]))),76,'#ffffff',2);cap('PLEASE EXIT TO YOUR DOWN',108,C(2));if(S.st>4.5)cap('GAME OVER?',132,(Math.floor(T*3)%2)?C(1):C(0),2);
+      if(!S.said.e){S.said.e=1;try{ufoJingle([523,415,659,311,784,208,1047],.12,.05);ufoSpeak('Mission comp. Thank you for riding O F U sraw. Please exit to your down.');}catch(e){}}if(S.st>9){OFU.S=null;OFU.play=false;return;}}
+    /* things that were shot, and what they said about it */
+    for(const l of S.las){l.t+=dt;g.strokeStyle=l.t<.05?'#ffffff':C(2);g.beginPath();g.moveTo(W/2-60,0);g.lineTo(l.x,l.y);g.moveTo(W/2+60,0);g.lineTo(l.x,l.y);g.stroke();}S.las=S.las.filter(l=>l.t<.14);
+    for(const x of S.txt){x.t+=dt;x.y-=10*dt;ufoTxt(g,x.s,x.x-x.s.length*2,x.y|0,1,'#ffffff');}S.txt=S.txt.filter(x=>x.t<1.3);
+    if(S.sc!=='intro'&&S.sc!=='end'&&S.sc!=='crash'){ufoTxt(g,'SCORE '+S.scT,6,4,1,'#ffffff');ufoTxt(g,(Math.floor(T/5)%3===1)?'SHELVES':'SHIELDS',112,4,1,C(2));S.sh+=Math.sin(T*1.3)*30*dt+(Math.random()-.5)*4;g.fillStyle=S.sh>40?C(2):C(1);g.fillRect(144,4,Math.max(-20,S.sh),5);ufoTxt(g,'HI -00064E',196,180,1,C(4));
+      if(S.cap&&S.sc!=='alien'&&S.sc!=='choice')cap(S.cap,166,C(0),S.cap.length>28?1:2);}}
+  /* what the tube does to it: scanlines, a tear, a block of the picture somewhere it should not be, the odd roll */
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(0,0,0,.3)';for(let y=0;y<H;y+=2)g.fillRect(0,y,W,1);
+  if(Math.random()<.1){const y=(Math.random()*H)|0,h=2+((Math.random()*8)|0);try{const im=g.getImageData(0,y,W,h);g.putImageData(im,((Math.random()-.5)*40)|0,y);}catch(e){}}
+  if(Math.random()<.03){try{const im=g.getImageData((Math.random()*200)|0,(Math.random()*150)|0,40,24);g.putImageData(im,(Math.random()*216)|0,(Math.random()*168)|0);}catch(e){}}
+  if(S.roll>0){S.roll-=dt;try{const o=((S.roll*260)|0)%H,im=g.getImageData(0,0,W,H);g.putImageData(im,0,o);g.putImageData(im,0,o-H);}catch(e){}}else if(Math.random()<dt*.05)S.roll=.5;
+  OFU.tex.needsUpdate=true;}
+function ofuStart(){if(OFU.play||!OFU.at)return;OFU.play=true;OFU.S=ofuNew();OFU.S.sc='intro';OFU.S.said={};SWP.bact=null;try{sfxThunk();}catch(e){}rideSay('OFU SRAW · prototype 0.1 · Space or click to fire, Y or N when it asks, X to walk away. None of it will help.');}
+function ofuStop(){if(!OFU.play)return;OFU.play=false;OFU.S=null;rideSay(ofuR(['You step back. The machine goes on without you. It may have been going on without you all along.','You let go of the stick. On the screen your score is still changing.']));}
+function ofuBuild(K){const X=17.2,Z=-100.1,DKC=0x14161a;if(!OFU.cv){OFU.cv=document.createElement('canvas');OFU.cv.width=256;OFU.cv.height=192;OFU.g=OFU.cv.getContext('2d');}OFU.tex=new THREE.CanvasTexture(OFU.cv);OFU.tex.magFilter=THREE.NearestFilter;OFU.tex.minFilter=THREE.NearestFilter;OFU.S=null;OFU.play=false;
+  /* the cabinet: plywood, never painted on one side, the marquee hand-lettered, a note taped to the glass */
+  K.box(.86,1.9,.8,X,0,Z,DKC);K.box(.9,.34,.86,X,1.9,Z+.03,DKC);K.box(.9,.06,.5,X,1,Z+.5,0x2a2c30);K.box(.02,1.9,.8,X-.44,0,Z,0xb08a52);K.box(.02,1.9,.8,X+.44,0,Z,0xff5ad1);for(let k=0;k<5;k++)K.box(.022,.1,.7,X+.44,.3+k*.3,Z,k%2?0x7aff6a:0xffe81f);
+  K.solid(X-.5,X+.5,Z-.45,Z+.75,2.2,0);K.cyl(.03,.14,X-.18,1.06,Z+.5,0x8a8f98);K.put('s',.09,.09,.09,X-.18,1.24,Z+.5,0xd8261e);K.cyl(.045,.03,X+.12,1.06,Z+.52,0xf2c21b);K.cyl(.045,.03,X+.26,1.06,Z+.46,0x7aff6a);K.box(.2,.02,.14,X+.2,1.07,Z+.66,0xe8e2d2);
+  if(!OFU.at)OFU.at=1;const scr=K.mesh(new THREE.PlaneGeometry(.68,.51),new THREE.MeshBasicMaterial({map:OFU.tex,fog:false}),X,1.5,Z+.405);scr.rotation.x=-.12;K.box(.78,.62,.02,X,1.19,Z+.39,0x050505);
+  {const c=document.createElement('canvas');c.width=256;c.height=64;const q=c.getContext('2d');if(q&&q.fillRect){q.fillStyle='#0a0a12';q.fillRect(0,0,256,64);q.font='900 40px "Barlow Condensed",Impact,sans-serif';q.textBaseline='middle';const L='OFU SRAW';let x=14;for(let i=0;i<L.length;i++){q.save();q.translate(x+12,34);if(i===2||i===5)q.scale(-1,1);if(i===6)q.rotate(3.1416);q.fillStyle=['#ffe81f','#ff3a2a','#5fe6ff','#7aff6a'][i%4];q.textAlign='center';q.fillText(L[i],0,0);q.restore();x+=L[i]===' '?18:30;}q.fillStyle='#fff';q.font='700 9px monospace';q.fillText('(C) 1891  ALL WRONGS RESERVED',60,58);}
+   K.mesh(new THREE.PlaneGeometry(.84,.21),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),fog:false}),X,2.07,Z+.47);}
+  K.sign(['PROTOTYPE 0.1','DO NOT SHIP. IT KNOWS.'],.5,.2,X+.75,1.5,Z+.42,0,'#e8e2d2','#c8221a');K.sign(['OUT OF','ORDER?'],.3,.2,X-.72,1.2,Z+.42,0,'#f2c21b','#15171b');
+  const w=ffW(PKT.PK,X,Z+1.25);OFU.at=[w[0],w[1]];let acc=0;
+  K.anim((t,dt,lx,lz)=>{const d=Math.hypot(lx-X,lz-(Z+1.2));OFU.near=d<1.7;if(OFU.play){P.x=OFU.at[0];P.z=OFU.at[1];P.yaw=0;P.pitch=.02;ofuStep(dt,true);if(!OFU.play)rideSay('GAME OVER? The screen goes back to asking for soup.');return;}
+    if(OFU.near&&!SWP.ride)SWP.bact={t:'PLAY OFU SRAW',f:ofuStart};if(d<14&&(acc+=dt)>.09){ofuStep(acc,false);acc=0;}});}
+document.addEventListener('keydown',e=>{if(!OFU.play||e.repeat)return;if(PKT.on!=='swp'){OFU.play=false;return;}
+  if(e.code==='KeyX'||e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();ofuStop();return;}
+  if(e.code==='KeyY'||e.code==='KeyN'){e.preventDefault();e.stopImmediatePropagation();ofuKey(e.code);return;}
+  if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();ofuFire();return;}
+  if(e.code==='KeyE'||e.code==='KeyV'||e.code==='KeyC'||e.code==='KeyG'||e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'){e.preventDefault();e.stopImmediatePropagation();}},true);
+document.addEventListener('mousedown',e=>{if(OFU.play&&e.button===0){ofuFire();}},true);
 /* the creator's menu */
 function swpMenuOpen(){rideSay('"What do you want?"');if(!SWP.mel){const st=document.createElement('style');st.textContent=`#swpMenu{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}#swpMenu.on{display:flex}#swpMenu .c{width:min(520px,92vw);background:#0f1318;border:2px solid #9fe39a;border-radius:10px;padding:16px 18px;font:600 14px/1.4 "IBM Plex Mono",monospace;color:#e8eef4;box-shadow:0 14px 40px rgba(0,0,0,.6)}
 #swpMenu h3{margin:0 0 10px;font:800 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#9fe39a}#swpMenu button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;background:#18202a;color:#e8eef4;border:1px solid #3a4a5a;border-radius:6px;font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;cursor:pointer}#swpMenu button:hover{border-color:#9fe39a}#swpMenu button b{color:#9fe39a;margin-right:10px}
