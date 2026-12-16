@@ -14973,6 +14973,7 @@ function skeOpen(m){if((GAME.money||0)<.25){try{toast('Skee-roll is 25¢');}catc
       SKE.U={sc,A,cam:new THREE.PerspectiveCamera(50,1,.05,30)};}}catch(e){console.warn('skee',e);skeClose();return;}
   SKE.F=SKE.U.A.F;SKE.last=performance.now();const loop=now=>{if(!SKE.open)return;SKE.raf=requestAnimationFrame(loop);try{skeFrame(now);}catch(e){console.warn('skee',e);}};SKE.raf=requestAnimationFrame(loop);}
 function skeFrame(now){const dt=Math.min(.05,(now-SKE.last)/1000)||.016;SKE.last=now;const S=SKE.S,U=SKE.U,A=U.A,P=SKP;S.t+=dt;if(S.flash>0)S.flash-=dt;
+  if(SKE.mx==null||isNaN(SKE.mx))SKE.mx=.5;if(document.pointerLockElement&&S.t<1.5){try{document.exitPointerLock();}catch(e){}}
   S.aim=Math.max(-1,Math.min(1,(SKE.mx-.5)*2.4));
   if(!S.b&&!S.over&&S.balls>0&&S.ret.length===0||(!S.b&&!S.over&&S.balls>0&&S.ret.every(r=>r.t>.4))){if(S.hold){S.pow+=S.pdir*dt*1.05;if(S.pow>1){S.pow=1;S.pdir=-1;}if(S.pow<.03&&S.pdir<0){S.pow=.03;S.pdir=1;}}}
   if(S.b){const n=Math.max(1,Math.round(dt*900));for(let i=0;i<n&&S.b;i++)skeStep(S,dt/n);}
@@ -15008,7 +15009,8 @@ function skeUp(){const S=SKE.S;if(S.hold){S.hold=false;if(!S.b&&S.balls>0&&S.pow
 addEventListener('keydown',e=>{if(!SKE.open)return;e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape'||e.code==='KeyX'){skeClose();return;}if(e.repeat)return;if(e.code==='Space'||e.code==='Enter')skeDown();
   else if(e.code==='ArrowLeft'||e.code==='KeyA')SKE.mx=Math.max(0,SKE.mx-.05);else if(e.code==='ArrowRight'||e.code==='KeyD')SKE.mx=Math.min(1,SKE.mx+.05);},true);
 addEventListener('keyup',e=>{if(!SKE.open)return;e.stopImmediatePropagation();if(e.code==='Space'||e.code==='Enter')skeUp();},true);
-addEventListener('mousemove',e=>{if(!SKE.open)return;SKE.mx=e.clientX/innerWidth;},true);
+addEventListener('mousemove',e=>{if(!SKE.open)return;/* the game may still be holding the mouse (the release is not instant, and can be refused): a held mouse reports no position, only movement, so aim by movement then */
+  if(document.pointerLockElement){SKE.mx=Math.max(0,Math.min(1,(SKE.mx==null?.5:SKE.mx)+(e.movementX||0)/Math.max(400,innerWidth*.6)));}else SKE.mx=e.clientX/innerWidth;},true);
 addEventListener('mousedown',e=>{if(!SKE.open||e.button!==0||(e.target&&e.target.id==='pinLeave'))return;e.stopPropagation();e.preventDefault();skeDown();},true);
 addEventListener('mouseup',e=>{if(!SKE.open||e.button!==0)return;e.stopPropagation();skeUp();},true);
 
