@@ -8203,9 +8203,9 @@ function dreamBuild(K){const {G,box,cyl,put}=K,YL=0xf2c21b,PUR=0x1c1828,DK=0x0c0
    K.sign(['TAKE ONE HOME · $12','BATTERIES NOT INCLUDED'],2,.5,10.2,.5,23.98,Math.PI,'#141026','#ffd23a');const v=K.mesh(rbxBotGeo(),new THREE.MeshLambertMaterial({color:0xc9a2ea,vertexColors:true}),10.9,0,25.55);v.rotation.y=Math.PI/2;}
   /* odds and ends: rope posts to the hall doors, a coat check hatch on the west side */
   for(const sx of [-1,1])for(const dx of [-1.5,1.5]){cyl(.05,.95,sx*5+dx,0,15.4,BRASS);cyl(.18,.04,sx*5+dx,0,15.4,BRASS);}
-  box(.3,1.1,3.4,-11.8,0,19,0x2a1a12);box(.5,.06,3.6,-11.75,1.1,19,0x15100c);box(.1,1.6,3.4,-11.95,1.3,19,0x08080c);K.solid(-12,-11.5,17.2,20.8,1.2,-1);K.sign(['CASE CHECK'],1.6,.36,-11.92,3.2,19,Math.PI/2,'#141026','#35e0ff');
+  box(3.4,1.1,.3,-6,0,25.8,0x2a1a12);box(3.6,.06,.5,-6,1.1,25.75,0x15100c);box(3.4,1.6,.1,-6,1.3,25.95,0x08080c);K.solid(-7.8,-4.2,25.5,26,1.2,-1);K.sign(['CASE CHECK'],1.6,.36,-6,3.2,25.92,Math.PI,'#141026','#35e0ff');try{plzBuild(K,lab);}catch(e){console.warn('plotz',e);}
   lab(7,19,'The bar. Craft oils, bottle and can. The bartender has eight arms, twenty feet from tip to tip, and is using all of them.',2.6);
-  lab(9,24.2,'Small stuffed electric sheep, twelve dollars. Batteries not included.',1.9);lab(-10,19,'Case check. They will hold your toolbox.',1.8);
+  lab(9,24.2,'Small stuffed electric sheep, twelve dollars. Batteries not included.',1.9);lab(-6,24.6,'Case check. They will hold your toolbox.',1.5);
   lab(0,11,'The hall. A few hundred robots on their feet, and on stage the Electric Sheep Revue.',3);lab(0,-7.6,'Front and centre. Seven electric sheep, a Tesla coil each side, the pylons behind.',2.6);
   K.zone(-1.4,1.4,25.55,26.4,()=>pktBack('Back out onto the street. You can still feel the kick drum.'));
   const mx=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),v3=new THREE.Vector3(),s3=new THREE.Vector3();let near=null;
@@ -20127,6 +20127,79 @@ addEventListener('mousedown',e=>{if(PKT.on==='flf'&&FLF.ride&&e.button===2){e.pr
 addEventListener('keydown',e=>{if(PKT.on!=='flf'||e.repeat)return;if(!FLF.ride){if(e.code==='KeyE'&&FLF.in){e.stopImmediatePropagation();flfStart();}return;}
   if(['KeyX','KeyQ','Escape','Backspace','Enter'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();flfStop(true);return;}if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();flfClaw();return;}
   if(['KeyE','KeyV','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
+/* ---- PLOTZ (Dec 16): the freakout generator in Dreamland's lobby. The whole west wall is a display; a pedestal stands off it with eight
+   buttons, two levers and one big red button. Every button adds a pattern to the wall and plays a note; the patterns pile up, six deep,
+   and the notes loop as a tune. SPEED does what it says. LOGIC decides how often Plotz does something you did not ask for. The big red
+   button is the freakout. Robots stand and stare at it. It is only a program. Walk up, click (or E); the mouse moves a pointer over the
+   console, click presses. Keys 1-8 and Space work too. X, Q, Esc or right-click to step away. ---- */
+const PLZ={on:false,near:false,L:[],cx:.5,cy:.7,sp:1,lg:1,cap:'',capT:0,freak:0,beat:0,bi:0,hov:-1,
+  PAT:['RINGS','BARS','CHECKS','SPIRAL','DOTS','ZIGZAG','RAYS','BLOBS'],HUE:[320,190,55,130,275,20,210,95],NOTE:[262,294,330,392,440,523,587,659],
+  ODD:['PLOTZ HAS DECIDED OTHERWISE.','THAT BUTTON IS FEELING BLUE TODAY.','REVERSING. NO REASON GIVEN.','TWO FOR ONE. DO NOT ASK.','PLOTZ FORGOT WHAT IT WAS DOING.','THIS ONE IS ON THE HOUSE.','LOGIC IS A SUGGESTION.']};
+function plzSay(s,d){PLZ.cap=s;PLZ.capT=d||2.2;}
+function plzAdd(p,hue,dir){PLZ.L.push({p,hue,dir:dir||1,t0:performance.now()/1000,k:.7+Math.random()*.8,cx:.15+Math.random()*.7,f:PLZ.NOTE[p]});while(PLZ.L.length>6)PLZ.L.shift();}
+function plzPress(i){const wave=['sine','triangle','sawtooth'][PLZ.sp],chance=[.03,.18,.6][PLZ.lg];let p=i,hue=PLZ.HUE[i],f=PLZ.NOTE[i],msg='BUTTON '+(i+1)+' · '+PLZ.PAT[i];PLZ.life=0;
+  if(Math.random()<chance){const q=(Math.random()*6)|0;msg=PLZ.ODD[q===0?0:q===1?1:q===2?2:q===3?3:q===4?4:5+((Math.random()*2)|0)];
+    if(q===0){p=(i+1+((Math.random()*7)|0))%8;f=PLZ.NOTE[p]*1.5;}else if(q===1){hue=225;f*=.5;}else if(q===2){for(const l of PLZ.L)l.dir=-l.dir;}else if(q===3){plzAdd((i+4)%8,(hue+180)%360,-1);try{ufoBeep(f*1.26,.5,wave,.05,f*1.27,.12);}catch(e){}}else if(q===4){PLZ.L.splice(0,2);f*=1.06;}else{hue=(Math.random()*360)|0;}}
+  plzAdd(p,hue,1);plzSay(msg);if(!PLZ.mute)try{ufoBeep(f,.55,wave,.07,f*1.005);ufoBeep(f*2,.3,'sine',.025,f*2);}catch(e){}if(PLZ.btn&&PLZ.btn[i])PLZ.btn[i].userData.dn=.18;}
+function plzLever(k){if(k===0){PLZ.sp=(PLZ.sp+1)%3;plzSay('SPEED · '+['SLOW','STEADY','FRANTIC'][PLZ.sp]);}else{PLZ.lg=(PLZ.lg+1)%3;plzSay('LOGIC · '+['STRICT','MOSTLY','OPTIONAL'][PLZ.lg]);}try{ufoBeep(140+k*60,.12,'square',.05,90);ufoNoise(.08,.06,2000,600);}catch(e){}}
+function plzBig(){if(PLZ.freak>0)return;PLZ.freak=4.2;PLZ.life=0;plzSay('P L O T Z',4.2);for(let k=0;k<8;k++)plzAdd(k,PLZ.HUE[k],k%2?1:-1);try{ufoJingle([262,330,392,523,659,784,1047,784,659,523,392,330,262,196,131],.09,.06);ufoNoise(1.2,.06,300,5000);}catch(e){}if(PLZ.big)PLZ.big.userData.dn=.3;}
+function plzDraw(t,dt){const g=PLZ.g,W=512,H=176;if(!g||!g.fillRect)return;const sp=[.4,1,2.6][PLZ.sp]*(PLZ.freak>0?2.4:1),L=PLZ.L;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;
+  g.fillStyle=PLZ.freak>0&&Math.floor(t*14)%2?'rgba(255,255,255,.9)':'rgba(6,4,12,'+(L.length?.34:1)+')';g.fillRect(0,0,W,H);
+  L.forEach((l,idx)=>{const a=Math.min(1,(t-l.t0)*2.5),u=(t-l.t0)*sp*l.dir*l.k,col='hsl('+((l.hue+t*25*sp)%360)+',100%,58%)',cx=l.cx*W,cy=H/2;g.globalCompositeOperation=idx%2?'difference':'lighter';g.globalAlpha=a*(idx%2?.9:.62);g.fillStyle=col;g.strokeStyle=col;g.lineCap='round';
+    if(l.p===0){g.lineWidth=9;const o=((u*46)%38+38)%38;for(let r=o;r<W*.8;r+=38){g.beginPath();g.arc(cx,cy,r,0,6.283);g.stroke();}}
+    else if(l.p===1){g.save();g.transform(1,0,Math.sin(u*.5)*.6,1,0,0);const o=((u*60)%46+46)%46;for(let x=-120+o;x<W+120;x+=46)g.fillRect(x,-10,20,H+20);g.restore();}
+    else if(l.p===2){const s=26+Math.sin(u)*9,ox=((u*30)%(s*2)+s*2)%(s*2);for(let j=-1;j<H/s+1;j++)for(let i=-2;i<W/s+2;i++)if((i+j)&1)g.fillRect(i*s+ox-s,j*s+ox*.5-s,s,s);}
+    else if(l.p===3){g.lineWidth=7;for(let arm=0;arm<3;arm++){g.beginPath();for(let q=0;q<70;q++){const th=q*.22+u*1.6+arm*2.094,r=q*4.6;const x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r*.62;q?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}}
+    else if(l.p===4){for(let j=0;j<5;j++)for(let i=0;i<15;i++){const r=9+8*Math.sin(u*3+i*.7+j*1.1);g.beginPath();g.arc(18+i*34,18+j*35,Math.max(1,r),0,6.283);g.fill();}}
+    else if(l.p===5){g.lineWidth=8;g.lineJoin='miter';const o=((u*50)%48+48)%48;for(let j=0;j<5;j++){g.beginPath();for(let i=-2;i<24;i++){const x=i*24+o-24,y=20+j*34+((i&1)?-14:14)*Math.sin(u*.9+j);i>-2?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}}
+    else if(l.p===6){for(let q=0;q<18;q+=2){const a0=q*.349+u*.7,a1=a0+.349;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a0)*W,cy+Math.sin(a0)*W);g.lineTo(cx+Math.cos(a1)*W,cy+Math.sin(a1)*W);g.closePath();g.fill();}}
+    else{for(let q=0;q<6;q++){const x=W/2+Math.sin(u*.7+q*1.3)*W*.42,y=H/2+Math.cos(u*.9+q*2.1)*H*.36,r=34+18*Math.sin(u+q);const gr=g.createRadialGradient(x,y,2,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);}}});
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;if(L.length>=4){g.save();g.translate(W,0);g.scale(-1,1);g.drawImage(PLZ.cv,0,0,W/2,H,0,0,W/2,H);g.restore();}
+  g.textAlign='center';g.textBaseline='middle';const out=(s,x,y,sz,col)=>{g.font='900 '+sz+'px "Barlow Condensed",Impact,sans-serif';g.lineWidth=sz/5;g.strokeStyle='#06040c';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y);};
+  if(!L.length){out('PLOTZ',W/2,70,84,'hsl('+((t*40)%360)+',100%,62%)');out('A FREAKOUT GENERATOR · PRESS ANYTHING',W/2,130,18,'#ffffff');}
+  if(PLZ.capT>0)out(PLZ.cap,W/2,H-18,PLZ.freak>0?30:20,'#ffffff');if(L.length){g.textAlign='left';out(L.length+'/6',8,12,13,'#ffffff');}PLZ.tex.needsUpdate=true;}
+function plzStart(){if(PLZ.on||!PLZ.G)return;PLZ.on=true;PLZ.cx=.5;PLZ.cy=.72;PLZ.locked=!!document.pointerLockElement;if(!PLZ.cur){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000,0 0 14px #ff4fd8;pointer-events:none;z-index:60;display:none';document.body.appendChild(d);PLZ.cur=d;}PLZ.cur.style.display='block';
+  rideSay('PLOTZ · point and click the buttons and levers · keys 1-8, Space for the red one · to step away: X, Q, Esc or right-click');}
+function plzStop(){if(!PLZ.on)return;PLZ.on=false;if(PLZ.cur)PLZ.cur.style.display='none';MAN.visible=true;try{const w=PLZ.G.localToWorld(new THREE.Vector3(-5.6,0,20.4));P.x=w.x;P.z=w.z;P.pitch=0;}catch(e){}PKT.cool=performance.now()+400;}
+function plzCam(){if(!PLZ.on||PKT.on!=='dream'||!PLZ.G){if(PLZ.on)plzStop();return;}const G=PLZ.G,a=G.localToWorld(new THREE.Vector3(-5.9,2.02,20.4)),b=G.localToWorld(new THREE.Vector3(-12,1.25,20.4));const j=PLZ.freak>0?.03:0;camera.position.set(a.x+(Math.random()-.5)*j,a.y+(Math.random()-.5)*j,a.z);camera.lookAt(b);P.x=a.x;P.z=a.z;P.vy=0;MAN.visible=false;
+  /* which control is under the pointer */
+  const px=PLZ.cx*innerWidth,py=PLZ.cy*innerHeight;PLZ.cur.style.transform='translate('+px+'px,'+py+'px)';let best=-1,bd=1e9;const v=new THREE.Vector3();camera.updateMatrixWorld();camera.matrixWorldInverse.copy(camera.matrixWorld).invert();PLZ.scr=[];PLZ.ctl.forEach((m,i)=>{m.getWorldPosition(v);v.project(camera);const sx=(v.x*.5+.5)*innerWidth,sy=(-v.y*.5+.5)*innerHeight;PLZ.scr.push([Math.round(sx),Math.round(sy)]);const d=Math.hypot(sx-px,sy-py),lim=innerHeight*(i===8?.075:i>8?.085:.05);if(d<lim&&d<bd){bd=d;best=i;}});PLZ.hov=best;PLZ.cur.style.borderColor=best>=0?'#fff36a':'#fff';}
+function plzClick(){const i=PLZ.hov;if(i<0)return;if(i<8)plzPress(i);else if(i===8)plzBig();else plzLever(i-9);}
+function plzBuild(K,lab){const {G,box,cyl,put}=K,DK=0x0c0c12,CH=0x9aa3ad;PLZ.G=G;PLZ.on=false;PLZ.L=[];PLZ.freak=0;
+  if(!PLZ.cv){PLZ.cv=document.createElement('canvas');PLZ.cv.width=512;PLZ.cv.height=176;PLZ.g=PLZ.cv.getContext('2d');}PLZ.tex=new THREE.CanvasTexture(PLZ.cv);
+  /* the wall */
+  box(.12,4.1,11.4,-11.93,.3,20.4,0x14121c);const scr=K.mesh(new THREE.PlaneGeometry(11,3.75),new THREE.MeshBasicMaterial({map:PLZ.tex,fog:false}),-11.85,2.37,20.4);scr.rotation.y=Math.PI/2;for(const z of [14.75,26.05])box(.2,4.2,.14,-11.9,.25,z,0xb8923a);box(.2,.12,11.4,-11.9,4.38,20.4,0xb8923a);box(.2,.12,11.4,-11.9,.25,20.4,0xb8923a);
+  /* the pedestal: column, a sloped console, eight buttons, the red one, a lever each end */
+  cyl(.5,.08,-7.7,0,20.4,0x2a2540);box(.5,.92,.9,-7.75,.06,20.4,0x1c1828);put('b',.8,.1,2.9,-7.7,1.02,20.4,0x2a2e36,0,0,-.3);put('b',.84,.04,2.94,-7.7,.99,20.4,0xb8923a,0,0,-.3);K.solid(-8.15,-7.25,18.9,21.9,1.15,-1);
+  const on=(u,up)=>[-7.7+u*Math.cos(.3)+up*Math.sin(.3),1.07-u*Math.sin(.3)+up*Math.cos(.3)];PLZ.btn=[];PLZ.ctl=[];const cc=new THREE.Color();
+  for(let i=0;i<8;i++){const [x,y]=on(.14,.03),m=K.mesh(new THREE.CylinderGeometry(.1,.1,.07,14),new THREE.MeshBasicMaterial({color:cc.setHSL(PLZ.HUE[i]/360,1,.55).getHex(),fog:false}),x,y,20.4-(i-3.5)*.27);m.rotation.z=-.3;m.userData={y0:y,dn:0};PLZ.btn.push(m);PLZ.ctl.push(m);}
+  {const [x,y]=on(-.17,.04),m=K.mesh(new THREE.CylinderGeometry(.16,.16,.1,18),new THREE.MeshBasicMaterial({color:0xff2a2a,fog:false}),x,y,20.4);m.rotation.z=-.3;m.userData={y0:y,dn:0};PLZ.big=m;PLZ.ctl.push(m);const [rx,ry]=on(-.17,.005);const r=K.mesh(new THREE.CylinderGeometry(.21,.21,.03,18),new THREE.MeshLambertMaterial({color:0xb8923a}),rx,ry,20.4);r.rotation.z=-.3;}
+  PLZ.lev=[];for(const [k,z] of [[0,20.4+1.27],[1,20.4-1.27]]){const [x,y]=on(-.05,.02),Lg=new THREE.Group();Lg.position.set(x,y,z);G.add(Lg);const st=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.42,8),new THREE.MeshLambertMaterial({color:CH}));st.position.y=.21;const kn=new THREE.Mesh(new THREE.SphereGeometry(.075,12,8),new THREE.MeshBasicMaterial({color:k?0x35e0ff:0xffd23a,fog:false}));kn.position.y=.44;Lg.add(st,kn);PLZ.lev.push(Lg);PLZ.ctl.push(kn);box(.2,.04,.1,x,y-.03,z,0x14161a);}
+  K.sign(['PLOTZ'],.8,.3,-7.49,.55,20.4,Math.PI/2,'#141026','#ff4fd8');K.sign(['SPEED'],.3,.09,-7.38,.86,20.4+1.27,Math.PI/2,'#141026','#ffd23a');K.sign(['LOGIC'],.3,.09,-7.38,.86,20.4-1.27,Math.PI/2,'#141026','#35e0ff');
+  /* robots who came for the show and have not made it past the lobby */
+  const PALB=[0xd8dde2,0xf2c21b,0x6fb7e9,0xe0705a,0x9bd08a,0xc9a2ea],fans=[];for(const [x,z,s] of [[-5.3,17.6,1],[-4.4,18.5,.92],[-5,23.1,1.05],[-6.3,24.2,.9],[-3.6,22.4,1]]){const m=K.mesh(rbxBotGeo(),new THREE.MeshLambertMaterial({color:PALB[fans.length%6],vertexColors:true}),x,0,z);m.rotation.y=Math.PI/2+(20.4-z)*.12;m.scale.setScalar(s);m.userData.ry=m.rotation.y;fans.push(m);}
+  /* and one who got to the controls first. He plays until you walk over, then steps aside and watches you do it wrong */
+  const bot=K.mesh(rbxBotGeo(),new THREE.MeshLambertMaterial({color:0xff8a2a,vertexColors:true}),-6.75,0,20.4);bot.rotation.y=Math.PI/2;const B={z:20.4,x:-6.75,next:1.5,aside:false};
+  lab(-6.6,20.4,'Plotz. A freakout generator. The robots cannot look away. It is only a program.',2.2);
+  let said=0;K.anim((t,dt,lx,lz)=>{if(PLZ.G!==G)return;const inL=lz>13.6;PLZ.near=inL&&Math.hypot(lx+6.4,lz-20.4)<1.7&&!PLZ.on;if(PLZ.near&&t-said>12){said=t;rideSay('PLOTZ · click or press E to work the controls');}
+    {const d=Math.hypot(lx+7.1,lz-20.4),was=B.aside;if(!B.aside&&inL&&(d<3.6||PLZ.on)){B.aside=true;if(!PLZ.on)rideSay('The robot at the controls looks round, lets go of the lever and steps aside. After you.');}else if(B.aside&&!PLZ.on&&(d>6.5||!inL))B.aside=false;
+      const tz=B.aside?23.2:20.4,tx=B.aside?-7.6:-6.75,k=Math.min(1,dt*3.5);B.z+=(tz-B.z)*k;B.x+=(tx-B.x)*k;const mv=Math.abs(tz-B.z)>.05;bot.position.set(B.x,mv?Math.abs(Math.sin(t*10))*.05:0,B.z);bot.rotation.y=mv?(tz>B.z?0:Math.PI):B.aside?Math.PI/2+.5:Math.PI/2;
+      if(!B.aside&&!mv&&PLZ.freak<=0&&(B.next-=dt)<0){B.next=.7+Math.random()*1.6;PLZ.mute=!inL;const r=Math.random();if(r<.08)plzLever((Math.random()*2)|0);else if(r<.11&&inL)plzBig();else plzPress((Math.random()*8)|0);PLZ.mute=false;bot.rotation.z=.12;}bot.rotation.z*=.85;}
+    PLZ.capT-=dt;if(PLZ.freak>0){PLZ.freak-=dt;if(PLZ.freak<=0){PLZ.L=[];plzSay('PLOTZ.',2.5);}}
+    /* left alone, it winds down */if(!PLZ.on&&PLZ.L.length&&(PLZ.life=(PLZ.life||0)+dt)>30){PLZ.life=22;PLZ.L.shift();}
+    /* the layers' notes, looping */const sp=[.4,1,2.6][PLZ.sp];if(PLZ.L.length&&inL&&(PLZ.beat-=dt*sp)<0){PLZ.beat=.3;const l=PLZ.L[PLZ.bi++%PLZ.L.length];try{ufoBeep(l.f*(PLZ.bi%7===6?2:1),.16,'triangle',PLZ.on?.03:.014,l.f);}catch(e){}}
+    for(const m of PLZ.btn.concat([PLZ.big])){const u=m.userData;if(u.dn>0)u.dn-=dt;m.position.y=u.y0-(u.dn>0?.03:0);}PLZ.ctl.forEach((m,i)=>{const h=PLZ.on&&PLZ.hov===i;if(i<9)m.scale.setScalar(h?1.18:1);else m.scale.setScalar(h?1.4:1);});
+    PLZ.lev[0].rotation.x+=(([-.6,0,.6][PLZ.sp])-PLZ.lev[0].rotation.x)*Math.min(1,dt*12);PLZ.lev[1].rotation.x+=(([-.6,0,.6][PLZ.lg])-PLZ.lev[1].rotation.x)*Math.min(1,dt*12);
+    const n=PLZ.L.length,fk=PLZ.freak>0;fans.forEach((m,i)=>{m.rotation.z=n?Math.sin(t*(3+n)+i*1.7)*(.02*n+(fk?.2:0)):0;m.rotation.y=m.userData.ry+(fk?Math.sin(t*20+i)*.3:0);m.position.y=fk?Math.abs(Math.sin(t*12+i))*.12:0;});
+    if(inL||PLZ.on)plzDraw(t,dt);});}
+addEventListener('mousemove',e=>{if(!PLZ.on)return;e.stopImmediatePropagation();if(document.pointerLockElement){PLZ.cx=Math.max(.02,Math.min(.98,PLZ.cx+(e.movementX||0)/innerWidth*.8));PLZ.cy=Math.max(.3,Math.min(.98,PLZ.cy+(e.movementY||0)/innerHeight*.8));}else{PLZ.cx=e.clientX/innerWidth;PLZ.cy=e.clientY/innerHeight;}},true);
+addEventListener('contextmenu',e=>{if(PLZ.on)e.preventDefault();},true);
+document.addEventListener('pointerlockchange',()=>{if(PLZ.on&&PLZ.locked&&!document.pointerLockElement)plzStop();PLZ.locked=!!document.pointerLockElement;});
+addEventListener('mousedown',e=>{if(PKT.on!=='dream')return;if(PLZ.on){e.preventDefault();e.stopImmediatePropagation();if(e.button===2)plzStop();else if(e.button===0)plzClick();return;}if(PLZ.near&&e.button===0&&document.pointerLockElement){e.stopImmediatePropagation();plzStart();}},true);
+addEventListener('keydown',e=>{if(PKT.on!=='dream'||e.repeat)return;if(!PLZ.on){if(e.code==='KeyE'&&PLZ.near){e.stopImmediatePropagation();plzStart();}return;}
+  if(['KeyX','KeyQ','Escape','Backspace'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();plzStop();return;}const d=/^Digit([1-8])$/.exec(e.code);if(d){e.preventDefault();e.stopImmediatePropagation();plzPress(+d[1]-1);return;}
+  if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();plzBig();return;}if(e.code==='BracketLeft'||e.code==='BracketRight'){e.stopImmediatePropagation();plzLever(e.code==='BracketLeft'?0:1);return;}
+  if(['KeyE','KeyV','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD','KeyF','KeyM'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
 /* ---- THE GHOST-TOWN CHURCH: the old church at the end of every ghost town's street, its roof half fallen in, door hanging open, pews inside,
    and at the far end a whole wall of stained glass glowing: a figure with arms outstretched, a hot dog in one hand and a soda in the other.
    In one church only (the ghost town nearest the middle of the world) a solid gold reel stands on the stone base below the window:
@@ -29433,7 +29506,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
        Bg.camK=(Bg.camK??1)+(k-(Bg.camK??1))*(k<(Bg.camK??1)?1:Math.min(1,dt*3));cx=hx+(cx-hx)*Bg.camK;cyy=hy+(cyy-hy)*Bg.camK;cz=hz+(cz-hz)*Bg.camK;}try{const gg=groundAt(cx,cz,cyy+.3);if(cyy<gg+.5)cyy=gg+.5;}catch(e){}
       if(SKD.ride){cyy=Math.min(cyy,P.y+1.05);}camera.position.set(cx,cyy,cz);camera.rotation.set(P.pitch,P.yaw,0);if(Bg.camK<.22)MAN.visible=false;/* pressed right up to you: look over your own shoulder, not through your head */}
     else{camera.position.set(P.x,P.y+(keys.ShiftLeft||keys.ShiftRight?1.25:1.5)+Math.sin(P.bob*2)*.05*(P.ground?1:0),P.z);camera.rotation.set(P.pitch,P.yaw,0);}
-    if(SG.active)galCam();if(BOOTH.on)boothCam();if(POOL.on)poolCam();if(THR.on)thrCam();if(MM.ride)mmCam();try{if(UFO.ride)ufoCam();}catch(e){}try{if(OFU.play)ofuCam();}catch(e){}try{if(WGN.ride)wgnCam();}catch(e){}try{if(FLF.ride)flfCam();}catch(e){}}
+    if(SG.active)galCam();if(BOOTH.on)boothCam();if(POOL.on)poolCam();if(THR.on)thrCam();if(MM.ride)mmCam();try{if(UFO.ride)ufoCam();}catch(e){}try{if(OFU.play)ofuCam();}catch(e){}try{if(WGN.ride)wgnCam();}catch(e){}try{if(FLF.ride)flfCam();}catch(e){}try{if(PLZ.on)plzCam();}catch(e){}}
   try{if(UND.on)undCam();}catch(e){}gfCamera();try{gufCamera();}catch(e){}try{if(HOME.slotView)slotCam();}catch(e){}
   sky.position.copy(camera.position);stars.position.copy(camera.position);water.position.x=Math.round(P.x/50)*50;water.position.z=Math.round(P.z/50)*50;
   camera.updateMatrixWorld();pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(pm);
