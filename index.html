@@ -1060,7 +1060,7 @@ function sample(x,z){
     if(dv>lot){di=dv;o+=(dh-o)*dv;}else if(lot>0){di=lot;o+=(st.g-o)*lot;}
     if(Math.abs(lx)<9.3&&lz>.7&&lz<16.3){o=st.g-2.3;di=1;}}}// the booth's sunk lobby
   let gtw=0;if(!sample.edge&&aw===0&&town<.2)for(const v of gtNear(x,z)){const r=Math.hypot(x-v.x,z-v.z);if(r<85){const w2=sm(85,58,r);o+=(v.g-o)*w2;gtw=Math.max(gtw,w2);}
-    if(v.kind!=='pyr'&&r<130){const dx=x-v.x,dz=z-v.z,c=Math.cos(v.ry),s=Math.sin(v.ry),lx=dx*c-dz*s,lz=dx*s+dz*c,d=Math.max(-18-lx,lx-58,16-lz,lz-82,0);/* the Mouse Mine's ground, inlined: sample can run before its constants exist */{const d2=Math.max(-37-lx,lx-66,-128-lz,lz+18,0);if(d2<12){const w4=sm(12,0,d2);o+=(v.g-o)*w4;gtw=Math.max(gtw,w4);const hm=26*sm(-106,-128,lz)*sm(-16,-4,lx)*sm(60,48,lx);if(hm>0)o=Math.max(o,v.g+hm*w4);}}/* the ore train, the gallery, the water tower and the mill's mountain */if(d<12){const w3=sm(12,0,d);o+=(v.g-o)*w3;gtw=Math.max(gtw,w3);}if(lx>12&&lx<54&&lz>32&&lz<76){o=v.g-21;gtw=1;}/* Cheese Mountain's hollow, dug out */}
+    if(v.kind!=='pyr'&&r<130){const dx=x-v.x,dz=z-v.z,c=Math.cos(v.ry),s=Math.sin(v.ry),lx=dx*c-dz*s,lz=dx*s+dz*c,d=Math.max(-18-lx,lx-58,16-lz,lz-82,0);/* the Mouse Mine's ground, inlined: sample can run before its constants exist */{const d2=Math.max(-37-lx,lx-66,-128-lz,lz+18,0);if(d2<12){const w4=sm(12,0,d2);o+=(v.g-o)*w4;gtw=Math.max(gtw,w4);const hm=26*sm(-106,-128,lz)*sm(-16,-4,lx)*sm(60,48,lx);if(hm>0)o=Math.max(o,v.g+hm*w4);}}/* the ore train, the gallery, the water tower and the mill's mountain */if(d<12){const w3=sm(12,0,d);o+=(v.g-o)*w3;gtw=Math.max(gtw,w3);}if(lx>12&&lx<54&&lz>32&&lz<76){o=v.g-21;gtw=1;}/* Cheese Mountain's hollow, dug out */if(((lx-55)/13)*((lx-55)/13)+((lz+76)/9.2)*((lz+76)/9.2)<1){o=v.g-8.8;gtw=1;}/* the Ore Train's drowned level, under its rock */}
     if(v.kind==='pyr'&&r<190){const dx=x-v.x,dz=z-v.z,c=Math.cos(v.ry),s=Math.sin(v.ry),lx=dx*c-dz*s,lz=dx*s+dz*c,d=Math.max(-62-lx,lx-58,34-lz,lz-162,0);/* Splash D-Nile's ground, inlined like the Mouse Mine's */if(d<40){const w3=sm(40,0,d);o+=(v.g-o)*w3;gtw=Math.max(gtw,w3);}{const d2=Math.max(16-lx,lx-92,Math.abs(lz)-11,0);if(d2<14){const w4=sm(14,0,d2);o+=(v.g-o)*w4;gtw=Math.max(gtw,w4);}}/* the sand sled's run-out */if(lx>6.2&&lx<17.8&&lz>84.5&&lz<106.8){o=v.g+Math.min(-.7,-.6-(lz-86)*.5);gtw=1;}/* the stone cutting the logs float down into the ground */}}S_gt=gtw;// the Mouse Mine's ground is level too
   let rmw=0;if(!sample.edge&&aw===0&&c<.2)for(const t of rmxNear(x,z)){const dx=x-t.x,dz=z-t.z,lu=dx*t.ux+dz*t.uz,lw=dx*t.nx+dz*t.nz;
     const e2=Math.max(Math.abs(lu)-28,-55-lw,lw-36,0),w2=sm(12,0,e2);if(w2>0){o+=(t.g-o)*w2;rmw=Math.max(rmw,w2>.5&&e2===0?1:w2*.6);}
@@ -11177,15 +11177,21 @@ function sledCam(S){const L=S.sl,R=S.G,v=XR.v,v2=XR.v2;
   camera.position.copy(R.localToWorld(v.set(bx,XR.cy+sh,L.z*.7)));camera.lookAt(R.localToWorld(v2.set(L.x+6,L.y+.3,L.z)));}
 /* ================= RUNAWAY ORE TRAIN ================= */
 /* the course: station → chain lift (under the old shovel's boom) → crest → into the mill's top floor (giant with a pick) → out the east wall, dive →
-   back through the bottom floor (giants shovelling coal) → spoil-heap tunnel → under the headframe → second lift → 2½ turns down round the water tower
-   (over the spout, then through the falling water) → the cave-in shed → home. About 640 m. */
+   back through the bottom floor (giants shovelling coal) → spoil-heap tunnel → under the headframe → second lift → twice round the water tower
+   (over the spout, then through the falling water) → down the air shaft into the drowned level and along its river → third lift, out the far
+   side and round behind the tower → one last drop → the cave-in shed → home. About 660 m. */
 const OT_TW={x:52,z:-50};
 const OT_PTS=(()=>{const A=[[8,.6,-26],[-10,.6,-26],[-20,1.2,-31],[-24,5,-44],[-24,11,-58],[-23,18,-72],[-19,22.5,-84],
   [-14,18,-96],[-8,14.4,-105],[-3,13.6,-109.5],[14,13.6,-110],[30,13.6,-109.5],[41,12.8,-109],[50,9.5,-110],[61,4.5,-105],[65,2.2,-96],[59,1.6,-90],[46,1.3,-92],[24,1.3,-92],[4,1.3,-92],[-8,1.4,-88],
   [-9,1.6,-80],[-6,1.6,-73],[6,1.8,-71],[17,3,-66],[28,8,-66],[40,17,-63]];
-  const n=56;for(let i=0;i<=n;i++){const f=i/n,ph=f*7*Math.PI,R=8+4*f;A.push([OT_TW.x+R*Math.sin(ph),22.5-18.5*f,OT_TW.z-R*Math.cos(ph)]);}
-  A.push([38,3,-41],[26,2.2,-45],[19.3,1.6,-40.5],[19.5,.9,-31],[14,.7,-25.6]);return A;})();
-const OT_LIFT=[[2,6],[24,27]];
+  /* twice round the water tower (over the spout, then through the water), then away: down an old air shaft into the drowned level, along
+     the underground river, a third chain lift up and out the far side, round behind the tower, and one last drop to the cave-in shed */
+  const n=32;for(let i=0;i<=n;i++){const f=i/n,ph=f*4*Math.PI,R=7.4+4.2*f;A.push([OT_TW.x+R*Math.sin(ph),22.5-11.5*f,OT_TW.z-R*Math.cos(ph)]);}
+  A.push([57.5,9.6,-62.6],[60.6,6.6,-66.6],[59.2,2.6,-71],[56,-1.6,-73.2],[52,-4.4,-73.2],[48.2,-6,-73.6],[46.2,-6.4,-76],[48.2,-6.5,-78.8],[52.5,-6.5,-79.4],
+    [56.5,-6.2,-79.2],[60.5,-4.6,-78.6],[64.5,-2,-76.6],[67.6,1.8,-72.6],[69,7.5,-66],[69.2,12.5,-58],[68.4,16,-50],
+    [66,16.6,-43.5],[61,14.5,-38.6],[54,8.5,-36.4],[46,4,-36.6],[38,2.8,-40],[27,2.2,-44.6],[19.3,1.6,-40.5],[19.5,.9,-31],[14,.7,-25.6]);return A;})();
+const OT_LIFT=[[2,6],[24,27],[69,76]],OT_CAV={x:55,z:-76,rx:12,rz:6.5,fl:-8.4};/* no deeper: the lake's level is not far under a ghost town, and the river should be the only water down here */
+function otInCav(x,z){return ((x-OT_CAV.x)/OT_CAV.rx)**2+((z-OT_CAV.z)/OT_CAV.rz)**2<1;}
 function xrGiant(scale,shirt){const G=new THREE.Group(),M=(c)=>xrMat(c),bx=(w,h,d,c,x,y,z,par=G)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);par.add(m);return m;};
   for(const sd of [-1,1]){bx(.32,.9,.34,0x3a3a4a,sd*.2,.45,0);bx(.36,.16,.46,0x2a1a10,sd*.2,.08,.05);}bx(.78,.9,.46,shirt,0,1.35,0);bx(.8,.12,.48,0x5a3a1a,0,.95,0);
   const hd=new THREE.Group();hd.position.set(0,1.95,0);G.add(hd);bx(.42,.44,.4,0xe0b088,0,0,0,hd);bx(.44,.18,.12,0x6a4a2a,0,-.16,.18,hd);bx(.5,.14,.5,0xd8b030,0,.27,0,hd);bx(.3,.12,.3,0xd8b030,0,.38,0,hd);
@@ -11200,9 +11206,10 @@ function xrTrainBuild(S,blds){const R=S.G,Mg=prqMerger(),WD=0x6a4a2a,DK=0x2a2018
   /* rails, ties and trestle posts */
   const N=Math.ceil(L/.8),up=new THREE.Vector3(0,1,0),rails=[[],[]],ties=new THREE.InstancedMesh(new THREE.BoxGeometry(.18,.12,1.7),xrMat(WD),N),m4=new THREE.Matrix4(),q=new THREE.Quaternion();
   const indoor=p=>(p.x>-3&&p.x<41&&((p.z<-104&&p.z>-114)||(p.z<-88&&p.z>-96)))||(p.z<-66&&p.z>-79&&Math.abs(p.x)<7.5)||(p.x>15&&p.z>-41&&p.z<-27);
-  for(let i=0;i<N;i++){const u=i/N,p=cv.getPointAt(u),t=cv.getTangentAt(u),sd=new THREE.Vector3().crossVectors(t,up).normalize();for(const k of [0,1])rails[k].push(p.clone().addScaledVector(sd,k?.55:-.55).add(new THREE.Vector3(0,.12,0)));
+  const PS=[];for(let i=0;i<N;i++)PS.push(cv.getPointAt(i/N));
+  for(let i=0;i<N;i++){const u=i/N,p=PS[i],t=cv.getTangentAt(u),sd=new THREE.Vector3().crossVectors(t,up).normalize();for(const k of [0,1])rails[k].push(p.clone().addScaledVector(sd,k?.55:-.55).add(new THREE.Vector3(0,.12,0)));
     q.setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(),t,up));m4.compose(p,q,new THREE.Vector3(1,1,1));ties.setMatrixAt(i,m4);
-    if(i%5===0&&p.y>.9){const ins=indoor(p);const base=ins&&p.z<-104?13.2:ins&&p.z<-96?5:0;if(p.y-base>.9){Mg.box(.22,p.y-base,.22,p.x+sd.x*.75,base,p.z+sd.z*.75,DK);Mg.box(.22,p.y-base,.22,p.x-sd.x*.75,base,p.z-sd.z*.75,DK);if(p.y-base>3)Mg.put('b',1.7,.12,.12,p.x,base+(p.y-base)*.5,p.z,DK,Math.atan2(sd.x,sd.z)+Math.PI/2);}}}
+    if(i%5===0&&(p.y>.9||otInCav(p.x,p.z))){const ins=indoor(p),cav=otInCav(p.x,p.z);const base=cav?OT_CAV.fl:ins&&p.z<-104?13.2:ins&&p.z<-96?5:0;/* no post where another stretch of track runs underneath it */let clash=false;if(!cav)for(const sd2 of [-1,1]){const qx=p.x+sd.x*.75*sd2,qz=p.z+sd.z*.75*sd2;for(let j=0;j<N;j+=2){const dj=Math.abs(j-i);if(Math.min(dj,N-dj)<10)continue;const q=PS[j];if(q.y<p.y+.3&&q.y>base-.5&&Math.hypot(q.x-qx,q.z-qz)<1.15){clash=true;break;}}if(clash)break;}if(p.y-base>.9&&!clash){Mg.box(.22,p.y-base,.22,p.x+sd.x*.75,base,p.z+sd.z*.75,DK);Mg.box(.22,p.y-base,.22,p.x-sd.x*.75,base,p.z-sd.z*.75,DK);if(p.y-base>3)Mg.put('b',1.7,.12,.12,p.x,base+(p.y-base)*.5,p.z,DK,Math.atan2(sd.x,sd.z)+Math.PI/2);}}}
   R.add(ties);for(const k of [0,1]){const c2=new THREE.CatmullRomCurve3(rails[k],true);mesh(new THREE.TubeGeometry(c2,Math.ceil(L*1.2),.05,5,true),xrMat(0x9a9ea4),0,0,0);}
   /* the station */
   Mg.box(16,.5,2.6,-1,0,-23.4,0x7a5a3a);xrSol(S.v,blds,-9,7,-24.7,-22.1,.5);for(const x of [-8,-1,6]){Mg.box(.25,3.6,.25,x,.5,-22.4,DK);}Mg.box(17,.2,3.4,-1,4.1,-23.6,0x5a3a20);Mg.put('b',17,.12,1.2,-1,4.3,-22.3,0xd8352a,0,.3);
@@ -11216,6 +11223,25 @@ function xrTrainBuild(S,blds){const R=S.G,Mg=prqMerger(),WD=0x6a4a2a,DK=0x2a2018
   {const hx=17,hz=-66;for(const [dx,dz] of [[-4,-2.5],[4,-2.5],[-4,2.5],[4,2.5]])Mg.put('b',.4,15,.4,hx+dx*.7,7.3,hz+dz*.7,WD,0,dz*.04,-dx*.04);for(const y of [6,10.5])Mg.box(6,.3,.3,hx,y,hz-1.75,WD);for(const y of [6,10.5])Mg.box(6,.3,.3,hx,y,hz+1.75,WD);
    const wh=new THREE.Group();wh.position.set(hx,15.2,hz);R.add(wh);const rim=new THREE.Mesh(new THREE.TorusGeometry(1.6,.12,6,24),xrMat(IR));wh.add(rim);for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.08,3.2,.08),xrMat(IR));sp.rotation.z=i*Math.PI/6;wh.add(sp);}S.tr.wheel=wh;
    mesh(new THREE.PlaneGeometry(4.2,.8),prqSign(['NO. 3 SHAFT · DANGER'],1024,196,'#3a1a0a','#f2f0ea',{edge:0}),hx,12.4,hz+1.95);for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]])xrSol(S.v,blds,hx+a*2.8-.4,hx+a*2.8+.4,hz+b*1.75-.4,hz+b*1.75+.4,15);}
+  /* THE DROWNED LEVEL: a rock outcrop south of the water tower, hollow underneath. The ground is dug out below it (see the terrain rule), a
+     dark shell lines the hole, and down at the bottom the old workings have a river in them, lanterns still burning, crystal in the walls */
+  {const C=OT_CAV,cy=-6,RX=15.4,RY=12.5,RZ=11,IX=10.5,IY=13.4,IZ=7;/* the outcrop outside; inside, a taller narrower shell that stands wholly within the dug hole, so none of the hole's own sides show */const out=mesh(mmRockGeo(1,5.3),MM_ROCKM,C.x,-4,C.z);out.scale.set(RX,RY,RZ);const inn=mesh(mmRockGeo(1,9.1,1,[[.2,.17,.15],[.26,.22,.19],[.15,.13,.12],[.3,.26,.22]]),MM_CAVEM,C.x,cy,C.z);inn.scale.set(IX,IY,IZ);
+   xrSol(S.v,blds,C.x-RX+1.5,C.x+RX-1.5,C.z-RZ+1.5,C.z+RZ-1.5,7);const ceil=(x,z)=>cy+IY*.9*Math.sqrt(Math.max(0,1-((x-C.x)/IX)**2-((z-C.z)/IZ)**2));
+   const fl=mesh(new THREE.CircleGeometry(1,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x26221e}),C.x,C.fl-.2,C.z);fl.scale.set(10.3,1,6.9);
+   const wt=moonTex(128,128,g=>{g.fillStyle='#1f6a78';g.fillRect(0,0,128,128);for(let k=0;k<40;k++){g.fillStyle=k%3?'rgba(140,230,220,.35)':'rgba(255,255,255,.3)';g.fillRect(Math.random()*128,Math.random()*128,10+Math.random()*18,2);}});wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(5,3);
+   const rv=mesh(new THREE.CircleGeometry(1,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:wt,transparent:true,opacity:.9}),C.x,C.fl+.75,C.z);rv.scale.set(9.8,1,6.5);S.tr.river=wt;
+   /* stalactites and stalagmites, crystals that give their own light, glow-worms in the roof */
+   const rk=new THREE.MeshBasicMaterial({color:0x3a332c}),CR=[0x6af0ff,0xc88aff,0xffd86a,0x8affb0];
+   for(let k=0;k<26;k++){const a=k*2.399,r=.25+((k*37)%60)/100,x=C.x+Math.cos(a)*r*8.6,z=C.z+Math.sin(a)*r*5.6,h=1.6+((k*13)%5)*1.1,top=Math.min(ceil(x,z),2.5-((k*7)%4));if(top<-4)continue;const m=mesh(new THREE.ConeGeometry(.3+(k%3)*.12,h,6),rk,x,top-h/2+.2,z);m.rotation.x=Math.PI;}
+   for(let k=0;k<12;k++){const a=k*.9+.4,x=C.x+Math.cos(a)*(7.4+k%3*.6),z=C.z+Math.sin(a)*(4.4+(k%2)*.7),h=.8+(k%4)*.5;mesh(new THREE.ConeGeometry(.35,h,6),rk,x,C.fl+1.1+h/2,z);}
+   S.tr.cry=[];for(let k=0;k<14;k++){const a=k*1.13,x=C.x+Math.cos(a)*(8.7+(k%3)*.4),z=C.z+Math.sin(a)*(5.7+(k%2)*.35),y=C.fl+1.8+(k%5)*1.6;for(let q=0;q<3;q++){const m=mesh(new THREE.OctahedronGeometry(.22+q*.08,0),new THREE.MeshBasicMaterial({color:CR[k%4]}),x+(q-1)*.3,y+q*.12,z+(q%2)*.2);m.scale.y=2.2;m.rotation.z=(q-1)*.5;S.tr.cry.push(m);}}
+   for(let k=0;k<40;k++){const x=C.x+(((k*53)%100)/100-.5)*15,z=C.z+(((k*31)%100)/100-.5)*10,top=ceil(x,z);if(top<-2)continue;mesh(new THREE.SphereGeometry(.06,5,4),new THREE.MeshBasicMaterial({color:0x9affd0}),x,Math.min(top-.3,3.5),z);}
+   /* a waterfall out of the west wall, a rowing boat somebody left, lanterns along the line */
+   const wf=moonTex(32,128,g=>{for(let y=0;y<128;y+=6){g.fillStyle=y%18<9?'rgba(200,240,255,.9)':'rgba(120,200,230,.6)';g.fillRect(0,y,32,6);}});wf.wrapS=wf.wrapT=THREE.RepeatWrapping;const fall=mesh(new THREE.PlaneGeometry(2.2,8.5),new THREE.MeshBasicMaterial({map:wf,transparent:true,opacity:.85,side:THREE.DoubleSide}),C.x-9.5,C.fl+5.3,C.z+.6);fall.rotation.y=Math.PI/2;S.tr.fall=wf;
+   mesh(new THREE.SphereGeometry(1.3,10,8),new THREE.MeshBasicMaterial({color:0xe8f8ff,transparent:true,opacity:.35,depthWrite:false}),C.x-9.3,C.fl+1.2,C.z+.6);
+   {const b=new THREE.Group();b.position.set(C.x+2.5,C.fl+1.25,C.z+.3);b.rotation.y=.5;R.add(b);const wm=new THREE.MeshBasicMaterial({color:0x6a4a2a});for(const [w,h,d,x,y,z] of [[2.6,.1,.9,0,0,0],[2.6,.4,.08,0,.2,.45],[2.6,.4,.08,0,.2,-.45],[.08,.4,.9,1.3,.2,0],[.08,.4,.9,-1.3,.2,0],[.2,.06,.9,.3,.3,0]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),wm);m.position.set(x,y,z);m.frustumCulled=false;b.add(m);}S.tr.boat=b;}
+   for(const [x,z] of [[50,-72.2],[46.8,-74.2],[47,-78.2],[51.5,-80.4],[57.5,-80.3],[61.5,-77.2]]){mesh(new THREE.BoxGeometry(.1,2.2,.1),rk,x,C.fl+2,z);mesh(new THREE.SphereGeometry(.16,8,6),new THREE.MeshBasicMaterial({color:0xffc060}),x,C.fl+3.2,z);}
+   mesh(new THREE.PlaneGeometry(3.2,.6),prqSign(['LEVEL 6 · FLOODED · NO PUMPING SINCE 1889'],1024,190,'#3a1a0a','#f2f0ea',{edge:0}),50.5,-3.4,-71.4).rotation.y=.2;}
   /* the cave-in shed */
   {const z0=-41,z1=-27,x0=15.2,x1=23.5;Mg.box(x1-x0+.4,.4,z1-z0+.4,(x0+x1)/2,4.2,(z0+z1)/2,0x4a3a28);for(const xx of [x0,x1])Mg.box(.25,4.2,z1-z0,xx,0,(z0+z1)/2,0x5a4430);for(let z=z0+.6;z<z1;z+=1.3)for(const xx of [x0-.14,x1+.14])Mg.box(.06,4.2,.9,xx,0,z,0x6a5038);
    for(let z=z0+1;z<z1;z+=2.6){Mg.box(.3,4.2,.3,x0+.3,0,z,WD);Mg.box(.3,4.2,.3,x1-.3,0,z,WD);Mg.box(x1-x0,.3,.3,(x0+x1)/2,3.9,z,WD);}
@@ -11284,15 +11310,18 @@ function trainStart(S){const T=S.tr;xrCarSee(S,true);Object.assign(T,{ph:'go',s:
 function trainAmb(S,dt){const T=S.tr,t=performance.now()*.001;if(T.wheel)T.wheel.rotation.z+=dt*(T.ph==='go'?3:.6);
   for(const G of T.giants){const u=G.g.userData,k=G.kind==='pick'?2.2:1.6,a=Math.sin(t*k+G.ph);u.arm.rotation.x=G.kind==='pick'?-1.15+a*.85:-.65+a*.45;u.hd.rotation.y=Math.sin(t*.4+G.ph)*.25;G.g.position.y=G.y+Math.abs(Math.sin(t*k+G.ph))*.08;}
   if(T.coal)for(const c of T.coal){c.position.x+=dt*1.2;if(c.position.x>30)c.position.x=2;c.rotation.y+=dt;}
+  if(T.river){T.river.offset.x+=dt*.05;T.river.offset.y+=dt*.02;}if(T.fall)T.fall.offset.y+=dt*1.6;if(T.boat)T.boat.position.y=OT_CAV.fl+1.25+Math.sin(t*1.3)*.05;if(T.cry){const k=.75+.25*Math.sin(t*2.2);for(let i=0;i<T.cry.length;i+=3)T.cry[i].scale.x=T.cry[i].scale.z=k;}
   if(T.water){T.water.tex.offset.y-=dt*2.4;T.water.mist.scale.setScalar(1+Math.sin(t*9)*.12);}}
 function trainTick(S,dt){const T=S.tr,L=T.L;trainAmb(S,dt);if(T.ph!=='go')return;T.t+=dt;
-  const u=T.s/L,p=T.cv.getPointAt(Math.min(.9999,u));const lift=T.lifts.some(([a,b])=>u>a&&u<b);let tv;if(T.s<4)tv=4;else if(lift)tv=5.5;else tv=Math.max(5,Math.min(17,Math.sqrt(Math.max(0,2*9.8*(23.4-p.y)))));if(L-T.s<14)tv=Math.max(1.2,(L-T.s)*.45);
+  const u=T.s/L,p=T.cv.getPointAt(Math.min(.9999,u));const lift=T.lifts.some(([a,b])=>u>a&&u<b);let tv;if(T.s<4)tv=4;else if(lift)tv=5.5;else tv=Math.max(5,Math.min(17,Math.sqrt(Math.max(0,2*9.8*(23.4-p.y)))));/* along the river it idles, so there is time to look */if(p.y<-5.2&&otInCav(p.x,p.z))tv=5.2;{const dn=p.y<.5&&otInCav(p.x,p.z);if(dn&&!T.wOff){T.wOff=1;try{water.visible=false;}catch(e){}}else if(!dn&&T.wOff){T.wOff=0;try{water.visible=true;}catch(e){}}}if(L-T.s<14)tv=Math.max(1.2,(L-T.s)*.45);
   T.v+=(tv-T.v)*Math.min(1,dt*(lift?3:1.6));T.s+=T.v*dt;if(lift&&((T.t*6)|0)!==T.ck){T.ck=(T.t*6)|0;try{sfxTick();}catch(e){}}
   const say=(k,tx)=>{if(!T.said[k]){T.said[k]=1;rideSay(tx);}};
   if(u>T.lifts[0][0]&&u<T.lifts[0][1])say('lift','CLACK · CLACK · CLACK … up past the old Bucyrus shovel');
   if(p.x>-3&&p.x<41&&p.z<-104)say('mill','INTO THE COMPANY MILL! Duck — that giant is NOT watching where he swings.');
   if(p.x>-3&&p.x<41&&p.z>-96&&p.z<-88)say('mill2','BACK THROUGH THE BOTTOM FLOOR. The giants never stop shovelling.');
   if(p.z<-66&&p.z>-79&&Math.abs(p.x)<7)say('heap','THROUGH THE HEAP!');if(u>T.lifts[1][0]&&u<T.lifts[1][1])say('lift2','UP AGAIN… to the top of the water tower');
+  if(p.x>56&&p.z<-62&&p.z>-70&&p.y<10&&p.y>2&&u<T.lifts[2][0])say('dive','THE OLD AIR SHAFT! Heads down!');if(p.y<-5.6&&otInCav(p.x,p.z))say('river','LEVEL 6. The river got here first. Nobody has pumped since 1889.');
+  if(u>T.lifts[2][0]&&u<T.lifts[2][1]){say('lift3','CLACK · CLACK · CLACK … up and out into the daylight');try{rbxTint('#000',0);}catch(e){}}else if(p.y<0&&otInCav(p.x,p.z)){try{rbxTint('#06080c',(.3*Math.min(1,-p.y/4)).toFixed(3));}catch(e){}}if(u>T.lifts[2][1]&&u<T.lifts[2][1]+.03)say('drop','ONE LAST DROP!');
   if(T.water&&!T.splash&&Math.hypot(p.x-T.water.x,p.z-T.water.z)<1.6&&p.y<15){T.splash=1;T.spT=0;try{sfxWhoosh();}catch(e){}rideSay('SPLOOSH!!! Straight through the water tower spout.');}
   if(T.splash===1){T.spT+=dt;try{rbxTint('#4aa0ff',Math.max(0,.4*(1-T.spT/1.4)).toFixed(3));}catch(e){}if(T.spT>1.4){T.splash=2;try{rbxTint('#000',0);}catch(e){}}}
   const inShed=p.x>15.4&&p.z>-40.5&&p.z<-27.5;if(inShed&&!T.cave){T.cave=1;T.ct=0;try{sfxBoom();setTimeout(()=>{try{sfxBoom();}catch(e){}},350);}catch(e){}rideSay('RUMBLE… CRACK… CAVE-IN!!!');for(const r of T.rocks){r.m.visible=true;r.vy=-Math.random()*2;r.t=Math.random()*.6;}}
@@ -11448,7 +11477,7 @@ function xrStart(S,kind){THR.on=kind;THR.S=S;THR.k={};THR.hold=false;THR.ly=0;TH
 function xrExit(quiet){const S=THR.S,kind=THR.on;THR.on=null;THR.quitT=performance.now();THR.endT=performance.now();thrHud(null);camera.up.set(0,1,0);xrCross(false);try{rbxTint('#000',0);}catch(e){}if(XR.gun&&XR.gun.parent)XR.gun.parent.remove(XR.gun);if(XR.fov0!=null){camera.fov=XR.fov0;XR.fov0=null;camera.updateProjectionMatrix();}
   if(S){const put=(lx,lz,h,fx,fz)=>{const w=ffW(S.v,lx,lz);P.x=w[0];P.z=w[1];P.y=S.v.g+(h||0)+.1;P.vy=0;const c=Math.cos(S.v.ry),sn=Math.sin(S.v.ry);P.yaw=Math.atan2(-(fx*c+fz*sn),-(-fx*sn+fz*c));P.pitch=0;};
     if(kind==='sled'){const L=S.sl;S.sled.visible=false;if(L.ph==='climb'||L.ph==='ready')put(29.5,-5.6,0,-1,0);else put(Math.min(86,Math.max(22,L.x)),clamp(L.z,-3.5,3.5)+(L.ph==='wipe'||L.ph==='done'&&L.x<88?1.5:0),sledGround(Math.min(86,Math.max(22,L.x)))-.08,-1,0);L.ph='idle';}
-    if(kind==='otrain'){const T=S.tr;xrCarSee(S,false);if(T.ph==='go'){T.ph='idle';T.s=0;xrTrainPlace(S,0);for(const r of T.rocks)r.m.visible=false;T.dust.material.opacity=0;}put(-1,-21.2,.5,0,1);}
+    if(kind==='otrain'){const T=S.tr;if(T.wOff){T.wOff=0;try{water.visible=true;}catch(e){}}xrCarSee(S,false);if(T.ph==='go'){T.ph='idle';T.s=0;xrTrainPlace(S,0);for(const r of T.rocks)r.m.visible=false;T.dust.material.opacity=0;}put(-1,-21.2,.5,0,1);}
     if(kind==='dyn'){S.dy.ph='idle';if(S.dy.rf0)S.dy.rf0.visible=true;put(SG2.x,SG2.z+1.5,0,0,1);}}
   if(!quiet)toast('Back on your feet');}
 function xrTick(dt){xrFxTick(dt);for(const [key,S] of XRS){const ch=chunks.get(S.ck);if(!ch||ch.group!==S.grp){if(THR.S===S&&THR.on&&XR_K[THR.on]){THR.on=null;thrHud(null);xrCross(false);}XRS.delete(key);continue;}
