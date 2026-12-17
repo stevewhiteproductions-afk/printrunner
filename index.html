@@ -9801,7 +9801,6 @@ function cineDecor(K){const {box,put}=K,L=CLIB.list||clibList(),FR=0xb8923a;let 
   for(const [z,y] of [[-3,2.3],[-6,2],[-12.4,1],[-16,.1],[-19.4,-.5]])poster(-8.97,y,z,Math.PI/2,1.05);for(const [z,y] of [[-3.4,2.3],[-11,1.1],[-17,-.3]])poster(8.97,y,z,-Math.PI/2,1.05);
   for(const [x,z,y] of [[-8.96,-4.5,3.3],[-8.96,-14.2,2.2],[8.96,-5.6,3.3],[8.96,-15.4,2]])try{wallSconce(K.G,x,y,z,x<0?Math.PI/2:-Math.PI/2);}catch(e){}
   /* the hall and the Lounge */
-  for(let k=0;k<4;k++){const x=28+k*2.3;poster(x,1.65,k%2?9.035:10.965,k%2?0:Math.PI,.62);}
   for(const x of [41.8,43.4,45])poster(x,2.2,15.97,Math.PI,.8);for(const z of [12.6,14.2])poster(36.03,2.1,z,Math.PI/2,.8);for(const z of [5.4,7])poster(49.97,2.05,z,-Math.PI/2,.8);
   try{const m=K.mesh(new THREE.PlaneGeometry(2.4,.6),eweNeon(['STAY TUNED'],'#35e0ff',256,64),49.96,3.0,6.2);m.rotation.y=-Math.PI/2;m.renderOrder=2;}catch(e){}
   const BC=[0xff5a3a,0xffd23a,0x5aff7a,0x35e0ff,0xff6ad8],bm=BC.map(c=>new THREE.MeshBasicMaterial({color:c,fog:false})),bg=new THREE.SphereGeometry(.05,6,5);let q=0;
@@ -9849,8 +9848,10 @@ function cineLounge(K){const {box,cyl,put}=K,BK=0x1a181c,WD=0x4a3420,H=3.4,HX0=2
   K.zone(6.85,7.4,15.95,16.9,()=>go(HX0+1.3,10,1,0,LNG.said?null:(LNG.said=1,'A hall you would swear the building has no room for. Somebody has a television on. Several somebodies')));
   /* a dark shell so nothing shows through, then the hall and the room */
   K.mesh(new THREE.BoxGeometry(30,8,18),new THREE.MeshBasicMaterial({color:0x050506,side:THREE.BackSide}),38,2,10);
-  K.floor(HX0,HX1,9,11,0,FLc);K.ceil(HX0,HX1,9,11,2.7,0x120f14);K.wall(HX0,HX1,8.7,9,0,2.7,WLc);K.wall(HX0,HX1,11,11.3,0,2.7,WLc);K.wall(HX0-.3,HX0,8.7,11.3,0,2.7,WLc);
-  box(HX1-HX0,.012,.9,(HX0+HX1)/2,0,10,0x6a1a22);for(let k=0;k<4;k++){const x=HX0+2+k*2.3;K.lamp(x,2.2,10,0xffb070);box(.5,.7,.03,x,1.3,k%2?9.02:10.98,[0x14213d,0x6a1418,0x163a2a,0x3a1a4a][k]);box(.56,.76,.02,x,1.27,k%2?9.01:10.99,0xb8923a);}
+  K.floor(HX0,HX1,9,11,0,0x4a7a52);K.ceil(HX0,HX1,9,11,2.7,0xcfeed6);K.wall(HX0,HX1,8.7,9,0,2.7,0x46d386);K.wall(HX0,HX1,11,11.3,0,2.7,0x46d386);K.wall(HX0-.3,HX0,8.7,11.3,0,2.7,0xe0352a);
+  {const m=K.mesh(new THREE.PlaneGeometry(HX1-HX0,2),hallTile((HX1-HX0)/.9,2/.9),(HX0+HX1)/2,.014,10);m.rotation.x=-Math.PI/2;const sg=new THREE.PlaneGeometry(2.5,2.5*144/384);for(let k=0;k<4;k++){const x=HX0+1.25+k*2.5;const a=K.mesh(sg,hallStripe(k===1),x,1.12,9.012);a.renderOrder=1;const b=K.mesh(sg,hallStripe(k===2),x,1.12,10.988);b.rotation.y=Math.PI;b.renderOrder=1;}
+   for(let k=0;k<4;k++){const x=HX0+1.4+k*2.4,z=k%2?9.12:10.88;box(1.1,.05,.1,x,2.28,z,0xe8ece8);K.mesh(new THREE.BoxGeometry(1,.05,.05),new THREE.MeshBasicMaterial({color:0xfffbe8,fog:false}),x,2.22,z);}}
+  
   box(.06,2.2,1.1,HX0+.03,0,10,0x0a0a0c);K.sign(['MILK BAR'],.9,.2,HX0+.05,2.4,10,Math.PI/2,'#0b0b0d','#f4efe2');K.zone(HX0,HX0+.55,9.4,10.6,()=>go(6.3,16.42,-1,0));
   K.floor(X0,X1,Z0,Z1,0,FLc);K.ceil(X0,X1,Z0,Z1,H,0x120f14);K.wall(X0,X1,Z0-.3,Z0,0,H,WLc);K.wall(X0,X1,Z1,Z1+.3,0,H,WLc);K.wall(X1,X1+.3,Z0,Z1,0,H,WLc);K.wall(X0-.3,X0,Z0,9,0,H,WLc);K.wall(X0-.3,X0,11,Z1,0,H,WLc);box(.3,H-2.7,2,X0-.15,2.7,10,WLc);
   box(9,.012,5,41.5,0,8.6,0x5a2a34);box(8.6,.014,4.6,41.5,0,8.6,0x6a3a44);K.sign(['THE LOUNGE','NO SHUSHING IN HERE'],2.4,.6,X0+.02,2.5,6.5,Math.PI/2,'#15171b','#f2c21b');
@@ -19153,8 +19154,8 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
   /* down there it's always the same light, day or night */
   if(PKT.on==='bijou'){/* no power in the old theater: next to nothing but what the headlamp throws */hemi.color.setHex(0x98a2b4);hemi.groundColor.setHex(0x3a332a);hemi.intensity=.34;sun.color.setHex(0x98a2b4);sun.intensity=.1;fog.color.setHex(0x040506);renderer.setClearColor(0x040506);}
   if(PKT.on==='wgn'&&WGN.lit){/* the trail brings its own weather */const L=WGN.lit;hemi.color.copy(L.hs);hemi.groundColor.copy(L.hg);hemi.intensity=L.hi;sun.color.setHex(0xfff2dc);sun.intensity=L.sun;fog.color.copy(L.fc);if(L.flash>.05)fog.color.lerp(new THREE.Color(0xffffff),Math.min(1,L.flash));fog.near=L.near;fog.far=L.far;renderer.setClearColor(fog.color);try{skyMat.uniforms.bot.value.copy(fog.color);skyMat.uniforms.top.value.copy(fog.color).multiplyScalar(.72);}catch(e){}}
-  if(PKT.on==='cine'){/* the Dairy is lit like a milk bar and the Lounge like a den; the house itself stays as dark as the hour outside */try{const l=ffL(PKT.PK,P.x,P.z);if(l[0]>24){hemi.color.setHex(0xffe2c0);hemi.groundColor.setHex(0x5a4048);hemi.intensity=.92;sun.intensity=.15;}else if(l[1]>2.6){hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0x9a94a0);hemi.intensity=1.25;sun.color.setHex(0xffffff);sun.intensity=.3;}}catch(e){}}
-  if(PKT.on==='maint'){/* strip-light yellow, flat and a bit sick */hemi.color.setHex(0xfff2b0);hemi.groundColor.setHex(0x8a7a44);hemi.intensity=.78;sun.color.setHex(0xfff2b0);sun.intensity=.12;fog.color.setHex(0x9a8a4a);renderer.setClearColor(0x9a8a4a);}
+  if(PKT.on==='cine'){/* the Dairy is lit like a milk bar and the Lounge like a den; the house itself stays as dark as the hour outside */try{const l=ffL(PKT.PK,P.x,P.z);if(l[0]>24&&l[0]<36){hemi.color.setHex(0xf2fff0);hemi.groundColor.setHex(0x6ac890);hemi.intensity=1.05;sun.intensity=.15;}else if(l[0]>24){hemi.color.setHex(0xffe2c0);hemi.groundColor.setHex(0x5a4048);hemi.intensity=.92;sun.intensity=.15;}else if(l[1]>2.6){hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0x9a94a0);hemi.intensity=1.25;sun.color.setHex(0xffffff);sun.intensity=.3;}}catch(e){}}
+  if(PKT.on==='maint'){/* strip light on green paint: bright, flat, a little unreal */hemi.color.setHex(0xf2fff0);hemi.groundColor.setHex(0x6ac890);hemi.intensity=1.05;sun.color.setHex(0xffffff);sun.intensity=.15;fog.color.setHex(0x3aa86a);renderer.setClearColor(0x3aa86a);}
   if(PKT.on==='flf'){/* inside the box: warm and dim, dimmer once it starts */const d=FLF.ride?.3:.75;hemi.color.setHex(0xffe2b8);hemi.groundColor.setHex(0x6a4a2a);hemi.intensity=d;sun.color.setHex(0xffd8a0);sun.intensity=d*.4;fog.color.setHex(0x1a1208);renderer.setClearColor(0x1a1208);}
   if(PKT.on==='dream'){/* club light: low and violet, the stage does the rest */hemi.color.setHex(0xc4b4ff);hemi.groundColor.setHex(0x4a3868);hemi.intensity=.66;sun.color.setHex(0xb8a0ff);sun.intensity=.3;fog.color.setHex(0x07060c);renderer.setClearColor(0x07060c);}
   if(PKT.on==='antq'){/* the store's own lamps: the same warm light at any hour */hemi.color.setHex(0xfff2dc);hemi.groundColor.setHex(0xa08a6a);hemi.intensity=1.02;sun.color.setHex(0xfff0dc);sun.intensity=.62;fog.color.setHex(0x1a1410);renderer.setClearColor(0x1a1410);}
@@ -20431,19 +20432,31 @@ addEventListener('keydown',e=>{if(PKT.on!=='dream'||e.repeat)return;if(!PLZ.on){
    service corridors nobody maintains: mustard walls, damp carpet, strip lights, pipes, and a dozen doors that are all locked or worse. One
    door has no name on it. That one comes out at the back of the runners' picture house. It does not count as cracking the four-figure door
    at the end of the Underline, and it pays nothing: it is just the way the projectionist goes home. ---- */
+/* ---- the look of the secret hallways (Dec 17): mint-green walls, a red wall where a corridor ends, a band of five racing stripes at
+   waist height that every so often jogs up and back down, small mosaic tile underfoot. One stripe texture runs straight, one has the jog;
+   both leave a panel at the same height, so the band carries on round every corner. ---- */
+const HALLFX={};
+function hallStripe(jog){const k=jog?'j':'s';if(HALLFX[k])return HALLFX[k];const c=document.createElement('canvas');c.width=384;c.height=144;const g=c.getContext('2d');if(g&&g.beginPath){const COL=['#1d2a5a','#2aa7a0','#f2b89a','#f4ead2','#8a1a2a'];g.lineWidth=8;g.lineJoin='round';
+    COL.forEach((col,i)=>{const y=84+i*11,u=y-46;g.strokeStyle=col;g.beginPath();g.moveTo(-4,y);if(jog){g.arcTo(118,y,118,u,13);g.arcTo(118,u,266,u,13);g.arcTo(266,u,266,y,13);g.arcTo(266,y,388,y,13);}g.lineTo(388,y);g.stroke();});}
+  const t=new THREE.CanvasTexture(c);t.anisotropy=4;return HALLFX[k]=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,color:0xe6e6e6});}
+function hallTile(rx,rz){const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');if(g&&g.fillRect){g.fillStyle='#4a7a52';g.fillRect(0,0,64,64);for(let j=0;j<8;j++)for(let i=0;i<8;i++){g.fillStyle=(i+j)%4===0?'#2f5a3a':(i-j+8)%4===2?'#b8d8a8':'#e8e6c8';g.fillRect(i*8+1,j*8+1,6,6);}}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,rz);t.anisotropy=4;return new THREE.MeshLambertMaterial({map:t});}
 const MNT_MAP=['#################','#S..#.....#.....#','#.#.#.###.#.###.#','#.#...#.....#...#','#.#####.ooo.#.###','#.....#.ooo.#...#','#####.#.ooo.###.#','#.....#.....#...#','#.#########.#.#.#','#...........#.#X#','#################'];
-function mntBuild(K){const {box,cyl,put}=K,WL=0xc9b45e,WL2=0xbfa850,CP=0x7d6f3c,CL=0xd8d2b8,H=2.8,U=3,M=MNT_MAP,open=(c,r)=>M[r]&&M[r][c]&&M[r][c]!=='#',cx=c=>(c-8)*U,cz=r=>(r-5)*U;
+function mntBuild(K){const {box,cyl,put}=K,WL=0x46d386,WL2=0xe0352a,CP=0x4a7a52,CL=0xcfeed6,H=2.8,U=3,M=MNT_MAP,open=(c,r)=>M[r]&&M[r][c]&&M[r][c]!=='#',cx=c=>(c-8)*U,cz=r=>(r-5)*U;
   K.floor(-25.5,25.5,-16.5,16.5,0,CP);K.ceil(-25.5,25.5,-16.5,16.5,H,CL);
-  for(let r=0;r<M.length;r++)for(let c=0;c<M[0].length;c++){if(open(c,r)){/* carpet seams and ceiling grid */if((c+r)%2===0)box(U-.04,.012,U-.04,cx(c),0,cz(r),0x756838);continue;}
-    if(!(open(c-1,r)||open(c+1,r)||open(c,r-1)||open(c,r+1)||open(c-1,r-1)||open(c+1,r+1)||open(c-1,r+1)||open(c+1,r-1)))continue;K.wall(cx(c)-U/2,cx(c)+U/2,cz(r)-U/2,cz(r)+U/2,0,H,(c*7+r*3)%5?WL:WL2);
-    /* a skirting board and a dado line wherever the wall meets a corridor */if(open(c,r+1))box(U,.12,.03,cx(c),0,cz(r)+U/2+.015,0x8a7a44);if(open(c,r-1))box(U,.12,.03,cx(c),0,cz(r)-U/2-.015,0x8a7a44);if(open(c+1,r))box(.03,.12,U,cx(c)+U/2+.015,0,cz(r),0x8a7a44);if(open(c-1,r))box(.03,.12,U,cx(c)-U/2-.015,0,cz(r),0x8a7a44);}
+  for(let r=0;r<M.length;r++)for(let c=0;c<M[0].length;c++){if(open(c,r))continue;
+    if(!(open(c-1,r)||open(c+1,r)||open(c,r-1)||open(c,r+1)||open(c-1,r-1)||open(c+1,r+1)||open(c-1,r+1)||open(c+1,r-1)))continue;{const ends=(open(c,r+1)&&!open(c-1,r+1)&&!open(c+1,r+1))||(open(c,r-1)&&!open(c-1,r-1)&&!open(c+1,r-1))||(open(c+1,r)&&!open(c+1,r-1)&&!open(c+1,r+1))||(open(c-1,r)&&!open(c-1,r-1)&&!open(c-1,r+1));K.wall(cx(c)-U/2,cx(c)+U/2,cz(r)-U/2,cz(r)+U/2,0,H,ends?WL2:WL);
+      const sg=new THREE.PlaneGeometry(U,U*144/384),sp=(x,z,ry,k)=>{const m=K.mesh(sg,hallStripe(k%4===1),x,1.18,z);m.rotation.y=ry;m.renderOrder=1;};
+      if(open(c,r+1))sp(cx(c),cz(r)+U/2+.012,0,c*3+r);if(open(c,r-1))sp(cx(c),cz(r)-U/2-.012,Math.PI,c*5+r*2);if(open(c+1,r))sp(cx(c)+U/2+.012,cz(r),Math.PI/2,c+r*3);if(open(c-1,r))sp(cx(c)-U/2-.012,cz(r),-Math.PI/2,c*2+r*5);}
+    /* a skirting board and a dado line wherever the wall meets a corridor */if(open(c,r+1))box(U,.12,.03,cx(c),0,cz(r)+U/2+.015,0x2f9a5a);if(open(c,r-1))box(U,.12,.03,cx(c),0,cz(r)-U/2-.015,0x2f9a5a);if(open(c+1,r))box(.03,.12,U,cx(c)+U/2+.015,0,cz(r),0x2f9a5a);if(open(c-1,r))box(.03,.12,U,cx(c)-U/2-.015,0,cz(r),0x2f9a5a);}
+  {const m=K.mesh(new THREE.PlaneGeometry(51,33),hallTile(51/.9,33/.9),0,.014,0);m.rotation.x=-Math.PI/2;}
   /* strip lights: one in every other square, a few of them dying */
   const tubes=[];for(let r=1;r<M.length-1;r++)for(let c=1;c<M[0].length-1;c++)if(open(c,r)&&(c+r)%2===1){box(1.5,.05,.4,cx(c),H-.05,cz(r),0xe8e4d0);const t=K.mesh(new THREE.BoxGeometry(1.3,.03,.14),new THREE.MeshBasicMaterial({color:0xfffbe0,fog:false}),cx(c),H-.07,cz(r));tubes.push(t);if((c*5+r*3)%4===0)K.lamp(cx(c),H-.3,cz(r),0xfff2b0);}
   /* pipes along the ceiling, because somebody once meant to maintain something */
   for(const [c0,c1,r] of [[1,5,5],[5,9,1],[1,11,9],[7,11,3],[11,15,1]]){for(let c=c0;c<=c1;c++){box(U,.1,.1,cx(c),H-.32,cz(r)-1.1,0x8a2a22);box(U,.07,.07,cx(c),H-.28,cz(r)-.9,0x3a6a4a);}box(.2,.2,.2,cx(c0),H-.38,cz(r)-1.1,0xb8923a);}
   for(const [c,r0,r1] of [[1,1,9],[15,1,9],[7,3,7]]){for(let r=r0;r<=r1;r++)if(open(c,r))box(.1,.1,U,cx(c)+1.1,H-.32,cz(r),0x8a8f98);}
   /* the pillar room */
-  for(const [dx,dz] of [[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5],[1.5,1.5]]){box(.6,H,.6,cx(9)+dx,0,cz(5)+dz,WL2);K.solid(cx(9)+dx-.3,cx(9)+dx+.3,cz(5)+dz-.3,cz(5)+dz+.3,H,-1);}
+  for(const [dx,dz] of [[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5],[1.5,1.5]]){box(.6,H,.6,cx(9)+dx,0,cz(5)+dz,WL2);for(let q=0;q<5;q++)box(.62,.07,.62,cx(9)+dx,.95+q*.09,cz(5)+dz,[0x1d2a5a,0x2aa7a0,0xf2b89a,0xf4ead2,0x8a1a2a][q]);K.solid(cx(9)+dx-.3,cx(9)+dx+.3,cz(5)+dz-.3,cz(5)+dz+.3,H,-1);}
   box(.5,.45,.5,cx(9),0,cz(5),0x2a2e36);box(.5,.5,.06,cx(9),.45,cz(5)+.22,0x2a2e36);K.solid(cx(9)-.3,cx(9)+.3,cz(5)-.3,cz(5)+.3,.5,-1);K.sign(['YOU ARE HERE'],1.2,.24,cx(9),1.7,cz(4)-1.48,0,'#e9dfc4','#3a2a1a');K.sign(['SO IS EVERYONE ELSE'],1.6,.2,cx(9),1.42,cz(4)-1.48,0,'#e9dfc4','#8a1a1a');
   /* odds and ends */
   put('k',.36,.6,.36,cx(5),.3,cz(3)+.6,0xf2c21b);K.sign(['CAUTION','FLOOR'],.3,.3,cx(5),.34,cz(3)+.42,Math.PI,'#f2c21b','#14161a');
@@ -20476,7 +20489,7 @@ function mntBuild(K){const {box,cyl,put}=K,WL=0xc9b45e,WL2=0xbfa850,CP=0x7d6f3c,
   /* and the way back to the cellar */
   door(1,1,'W','CELLAR',G,()=>{pktSwap('backway',PKT.back,[-2.2,0,1,0]);setTimeout(()=>{try{rideSay('Back in the cellar under the bar. The barrels have not moved. Probably');}catch(e){}},2000);});
   let fl=0;K.anim((t,dt)=>{if((fl-=dt)<0){fl=.06;tubes.forEach((m,i)=>{if(i%5===2)m.visible=Math.sin(t*31+i)>-.6&&Math.sin(t*7.3+i*2)>-.85;else if(i%11===7)m.visible=Math.sin(t*2.1+i)>.2;});}});}
-PKT_DEF.maint={off:[0,140],spawn:[-20.3,-12,1,0],tint:['#c9b45e',.1],hello:'Maintenance. Strip lights, mustard walls, carpet that squelches. It goes on further than a cellar has any right to',build:K=>mntBuild(K)};
+PKT_DEF.maint={off:[0,140],spawn:[-20.3,-12,1,0],tint:['#46d386',.06],hello:'Maintenance. Strip lights, green walls, a band of racing stripes that knows where it is going even if you do not. It goes on further than a cellar has any right to',build:K=>mntBuild(K)};
 /* ---- THE GHOST-TOWN CHURCH: the old church at the end of every ghost town's street, its roof half fallen in, door hanging open, pews inside,
    and at the far end a whole wall of stained glass glowing: a figure with arms outstretched, a hot dog in one hand and a soda in the other.
    In one church only (the ghost town nearest the middle of the world) a solid gold reel stands on the stone base below the window:
