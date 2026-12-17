@@ -9175,7 +9175,7 @@ function cineFilm(K,scr){cineFilmStop();const S={on:false,v:null,k:0,list:[],fi:
   const v=document.createElement('video');v.crossOrigin='anonymous';v.playsInline=true;v.loop=false;v.preload='auto';v.volume=.5;S.v=v;
   const save=()=>{try{if(!window.__wiped)localStorage.setItem('wf_cine_n',String(S.fi+1));}catch(e){}};
   const film=()=>{if(CINE_FILM.cur!==S)return;if(S.tried>=FL.length){S.on=false;if(S.pl)S.pl.visible=false;scr.material.color.setHex(0xffffff);scr.material.map=S.cv;scr.material.needsUpdate=true;cinePiano(S);return;}
-    const f=S.override||FL[S.fi];S.override=null;S.list=window.__cineSrc||cineSrcs(f);S.k=0;S.title=f[0];S.silent=null;S.chk=0;S.started=false;next();};
+    const f=S.override||FL[S.fi];S.override=null;S.list=window.__cineSrc||cineSrcs(f);S.k=0;S.title=f[0];S.silent=null;S.chk=0;S.started=false;S.unmT=0;next();};
   const skip=()=>{S.tried++;S.fi=(S.fi+1)%FL.length;film();};
   const next=()=>{if(CINE_FILM.cur!==S)return;if(S.k>=S.list.length){if(S.picked){const pf=S.picked;S.picked=null;try{clibBad(pf);}catch(er){}film();return;}skip();return;}v.src=S.list[S.k++];v.load();v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});};
   v.onerror=()=>{if(S.started){skip();return;}next();};
@@ -9189,7 +9189,8 @@ function cineFilm(K,scr){cineFilmStop();const S={on:false,v:null,k:0,list:[],fi:
   S.play=e=>{v.muted=false;S.override=e;S.picked=e;S.tried=0;S.started=false;S.silent=null;try{v.pause();}catch(er){}try{cinePianoStop();}catch(er){}film();};
   setTimeout(film,0);return S;}
 /* called every frame from the picture house: decides once per film whether it has a soundtrack, and keeps the pianist's volume to where you stand */
-function cineFilmTick(S,dt,vol){if(!S)return;if(S.on&&S.silent===null&&!S.v.muted){const v=S.v;if(v.currentTime>2+(S.unmT||0)){let has=null;
+function cineFilmTick(S,dt,vol){if(!S)return;if(S.on&&S.silent===null&&S.v.muted&&S.v.currentTime>2){S.silent=true;cinePiano(S);}
+  if(S.on&&S.silent===null&&!S.v.muted){const v=S.v;if(v.currentTime>2+(S.unmT||0)){let has=null;
     if(typeof v.webkitAudioDecodedByteCount==='number')has=v.webkitAudioDecodedByteCount>0;else if(typeof v.mozHasAudio==='boolean')has=v.mozHasAudio;else if(v.audioTracks)has=v.audioTracks.length>0;
     S.silent=has!==true;if(S.silent)cinePiano(S);}}
   if(S.silent&&S.on&&S.v&&!S.v.muted&&vidHasAudio(S.v)===true){S.silent=false;if(CINE_PIANO.S===S)cinePianoStop();}
@@ -9235,14 +9236,17 @@ function cpDecode(o){if(o.ev)return o;const s=atob(o.b),n=s.length;let i=0,t=0;c
 const CP_ALL=[...CP_PIECES,...CP_LIB];
 function cpPick(){const PN=CINE_PIANO;if(!PN.bag||!PN.bag.length){PN.bag=CP_ALL.map((_,i)=>i);for(let i=PN.bag.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[PN.bag[i],PN.bag[j]]=[PN.bag[j],PN.bag[i]];}}return PN.bag.pop();}
 const CINE_PIANO={a:null,g:null,S:null,pi:-1,t0:0,k:0,next:0,bag:null};
-function cinePianoStop(){const PN=CINE_PIANO;if(PN.g){try{const t=PN.a.currentTime;PN.g.gain.cancelScheduledValues(t);PN.g.gain.setTargetAtTime(0,t,.25);const g=PN.g;setTimeout(()=>{try{g.disconnect();}catch(e){}},1500);}catch(e){}}PN.g=null;PN.S=null;}
+function cinePianoStop(){const PN=CINE_PIANO;if(PN.lf){const lf=PN.lf;PN.lf=null;setTimeout(()=>{try{lf.stop();}catch(e){}},1600);}if(PN.g){try{const t=PN.a.currentTime;PN.g.gain.cancelScheduledValues(t);PN.g.gain.setTargetAtTime(0,t,.25);const g=PN.g;setTimeout(()=>{try{g.disconnect();}catch(e){}},1500);}catch(e){}}PN.g=null;PN.S=null;}
 function cinePiano(S){const PN=CINE_PIANO;let a=null;try{a=pbA();}catch(e){}if(!a)return;if(PN.S===S&&PN.g)return;cinePianoStop();
   PN.a=a;PN.S=S;const g=a.createGain();g.gain.value=0;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;g.connect(lp);lp.connect(a.destination);PN.g=g;
   const rv=a.createDelay(.5);rv.delayTime.value=.11;const fb=a.createGain();fb.gain.value=.2;const wet=a.createGain();wet.gain.value=.16;g.connect(rv);rv.connect(fb);fb.connect(rv);rv.connect(wet);wet.connect(lp);
+  PN.org=(S===CINE_FILM.cur);/* the tremulant */if(PN.org)try{const lf=a.createOscillator(),ld=a.createGain(),tr=a.createGain();lf.frequency.value=6.2;ld.gain.value=.1;tr.gain.value=1;lf.connect(ld);ld.connect(tr.gain);g.disconnect();g.connect(tr);tr.connect(lp);tr.connect(rv);lf.start();PN.lf=lf;}catch(e){}
   if(PN.pi<0)PN.pi=cpPick();PN.t0=a.currentTime+.6;PN.k=0;}
 function cpNote(midi,t,dur,vel){const PN=CINE_PIANO,a=PN.a,f=440*Math.pow(2,(midi-69)/12),o=a.createGain(),end=t+Math.min(4,dur+.9);
-  o.gain.setValueAtTime(0,t);o.gain.linearRampToValueAtTime(vel,t+.012);o.gain.exponentialRampToValueAtTime(vel*.45,t+.25);o.gain.setTargetAtTime(vel*.0001,t+dur,.18);o.connect(PN.g);
-  for(const [h,amp,ty] of [[1,1,'triangle'],[2,.22,'sine'],[3,.05,'sine']]){const s=a.createOscillator();s.type=ty;s.frequency.value=f*h;const pg=a.createGain();pg.gain.value=amp;s.connect(pg);pg.connect(o);s.start(t);s.stop(end);}}
+  /* the runners' picture house has an organ; every other cinema keeps its piano */
+  if(PN.org){const hold=Math.max(.14,dur*.92);o.gain.setValueAtTime(0,t);o.gain.linearRampToValueAtTime(vel*.62,t+.035);o.gain.setValueAtTime(vel*.62,t+hold);o.gain.setTargetAtTime(vel*.0001,t+hold,.07);}
+  else{o.gain.setValueAtTime(0,t);o.gain.linearRampToValueAtTime(vel,t+.012);o.gain.exponentialRampToValueAtTime(vel*.45,t+.25);o.gain.setTargetAtTime(vel*.0001,t+dur,.18);}o.connect(PN.g);
+  for(const [h,amp,ty] of (PN.org?[[.5,.3,'sine'],[1,.9,'sine'],[2,.5,'sine'],[3,.22,'sine'],[4,.16,'sine'],[6,.05,'sine']]:[[1,1,'triangle'],[2,.22,'sine'],[3,.05,'sine']])){const s=a.createOscillator();s.type=ty;s.frequency.value=f*h;const pg=a.createGain();pg.gain.value=amp;s.connect(pg);pg.connect(o);s.start(t);s.stop(end);}}
 function cinePianoRun(){const PN=CINE_PIANO,a=PN.a;if(!a||!PN.g)return;const pc=cpDecode(CP_ALL[PN.pi]),sp=60/pc.bpm,now=a.currentTime;
   while(PN.k<pc.ev.length){const e=pc.ev[PN.k],t=PN.t0+e[0]*sp;if(t>now+.7)break;if(t>=now-.05)cpNote(e[1],t,e[2]*sp,e[3]);PN.k++;}
   if(PN.k>=pc.ev.length&&now>PN.t0+pc.len*sp+2.5){PN.pi=cpPick();PN.t0=now+2;PN.k=0;}}
@@ -9274,7 +9278,7 @@ function cineMarqueeDraw(g,W,H,now,next,ph){g.fillStyle='#0b0b0d';g.fillRect(0,0
   g.fillStyle='#141414';fit(t1.toUpperCase(),W-110,70,'900 #px "Arial Black",Impact,sans-serif');g.fillText(t1.toUpperCase(),W/2,H*.45);
   g.fillStyle='#3a3a3a';fit(t2,W-140,30,'700 #px Georgia');g.fillText(t2,W/2,H*.62);
   if(next){g.fillStyle='#8a1a14';fit('NEXT · '+next.split(' · ')[0].toUpperCase(),W-140,26,'700 #px "Courier New",monospace');g.fillText('NEXT · '+next.split(' · ')[0].toUpperCase(),W/2,H*.79);}}
-function cineLobby(K){const BK=0x1a181c,FL=0x17161a,CH=0xc9ccd2,WH=0xeeebe4;
+function cineLobby(K){const BK=0x26232b,FL=0x201e25,CH=0xc9ccd2,WH=0xeeebe4;
   const Z0=2.8,Z1=17,X=7.4,HT=11;
   K.floor(-X,X,2.4,Z1,0,FL);K.wall(-X-.4,-X,2.4,Z1+.4,0,HT,BK);K.wall(X,X+.4,2.4,Z1+.4,0,HT,BK);K.wall(-X-.4,X+.4,Z1,Z1+.4,0,HT,BK);K.wall(-X-.4,X+.4,2.4,2.8,6,HT-6,BK);
   K.ceil(-X-.4,X+.4,2.4,Z1+.4,HT,0x050506);K.mesh(new THREE.BoxGeometry(22,16,44),new THREE.MeshBasicMaterial({color:0x050506,side:THREE.BackSide}),0,4,-4.1);// the dark shell round lobby and house together, so none of its faces cut through either room
@@ -9765,6 +9769,47 @@ function clibBad(f){if(!CLIB.bad)CLIB.bad=new Set();CLIB.bad.add(f[0]);const i=(
    of the hall, a low room the runners have furnished from skips: a wall of old television sets, every one on a different channel, with
    two sofas in front of it; and in the far corner three of them round a projector, playing a boxing game on the bare wall. Like the
    janitor's way at the mall, the door just carries you there. ---- */
+/* ---- THE ORGANIST (Dec 17): down at the front, on the right, a small theatre organ and the man who plays it. When the picture is a silent
+   he plays; when it talks he folds his hands and watches like everybody else. His lamp is on when he is working. ---- */
+function cineOrgan(K){const {box,cyl,put}=K,Y=-2.8,X=6.7,Z=-20.6,WD=0x5a3420,IV=0xf2efe6,G=new THREE.Group();G.position.set(X,Y,Z);K.G.add(G);
+  const L=c=>new THREE.MeshLambertMaterial({color:c}),ub=new THREE.BoxGeometry(1,1,1),part=(mat,sx,sy,sz,x,y,z,par)=>{const m=new THREE.Mesh(ub,mat);m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.frustumCulled=false;(par||G).add(m);return m;};
+  /* the console faces the screen; he sits behind it with his back to the house */
+  box(1.7,1.05,.7,X,Y,Z-.75,WD);box(1.8,.06,.8,X,Y+1.05,Z-.75,0x3a2212);box(1.7,.5,.12,X,Y+1.1,Z-1.05,WD);K.solid(X-.9,X+.9,Z-1.15,Z-.35,Y+1.15,Y-1);
+  for(let m=0;m<2;m++){box(1.3,.04,.2,X,Y+.86+m*.11,Z-.42-m*.14,IV);for(let k=0;k<9;k++)box(.05,.03,.11,X-.56+k*.14+(k%7>2?.035:0),Y+.9+m*.11,Z-.46-m*.14,0x15171b);}
+  for(let k=0;k<12;k++)box(.07,.09,.03,X-.72+k*.13,Y+1.3,Z-.98,[0xc8221a,0xf2efe6,0xffd23a,0x2a5ad8][k%4]);box(.5,.34,.03,X,Y+1.42,Z-.9,0xe8e2d0);
+  box(1.1,.08,.36,X,Y+.5,Z,0x3a2212);for(const sx of [-.45,.45])box(.08,.5,.3,X+sx,Y,Z,0x3a2212);K.solid(X-.6,X+.6,Z-.2,Z+.2,Y+.6,Y-1);for(let k=0;k<6;k++)box(.09,.03,.5,X-.5+k*.2,Y+.02,Z-.55,k%2?0x15171b:0x6a4a2e);
+  /* a rank of pipes against the wall, tallest in the middle */
+  for(let k=0;k<9;k++){const h=1.5+Math.sin(k/8*Math.PI)*1.5;cyl(.09,h,8.72,Y,Z-2.2+k*.3,0xc9a24a);put('k',.2,.16,.2,8.72,Y+h+.08,Z-2.2+k*.3,0xb8923a);}box(.5,.3,2.9,8.7,Y,Z-1,0x3a2212);
+  K.sign(['AT THE ORGAN','MR. WHISTLEDOWN'],1.3,.34,8.96,Y+1.2,Z+1.2,-Math.PI/2,'#15171b','#f2c21b');
+  /* the man */
+  const M=new THREE.Group();M.position.set(0,.58,0);G.add(M);const COAT=L(0x14161a),SK=L(0xe0b898);part(COAT,.44,.62,.26,0,.36,0,M);part(L(0xf2efe6),.14,.3,.02,0,.46,-.135,M);part(L(0x23262a),.4,.16,.5,0,.02,-.2,M);for(const sx of [-.12,.12])part(L(0x23262a),.14,.5,.14,sx,-.3,-.42,M);
+  const head=new THREE.Group();head.position.set(0,.72,0);M.add(head);part(SK,.22,.24,.22,0,.1,0,head);part(L(0xc8c8c8),.24,.08,.24,0,.24,.02,head);
+  const arm=sx=>{const A=new THREE.Group();A.position.set(sx*.28,.62,0);M.add(A);part(COAT,.11,.34,.11,0,-.17,0,A);const F=new THREE.Group();F.position.set(0,-.34,0);A.add(F);part(COAT,.1,.3,.1,0,-.15,0,F);part(SK,.09,.09,.12,0,-.33,0,F);return {A,F};};const aL=arm(-1),aR=arm(1);
+  const lampM=new THREE.MeshBasicMaterial({color:0x3a2e1a,fog:false}),shade=new THREE.Mesh(new THREE.BoxGeometry(.36,.06,.14),lampM);shade.position.set(0,1.66,-.86);G.add(shade);const pl=new THREE.PointLight(0xffd9a0,0,5);pl.position.set(0,1.5,-.6);G.add(pl);
+  let on=0;K.anim((t,dt)=>{const PN=CINE_PIANO,play=!!(PN.g&&PN.S&&PN.S===CINE_FILM.cur&&PN.S.on);on+=((play?1:0)-on)*Math.min(1,dt*3);
+    const w=Math.sin(t*7.3)*.5+Math.sin(t*11.9)*.5,w2=Math.sin(t*6.1+1)*.5+Math.sin(t*13.3)*.5;
+    aL.A.rotation.x=.25+on*(.85+w*.08);aL.A.rotation.z=on*(-.12+Math.sin(t*.9)*.2);aL.F.rotation.x=on*(.75+Math.abs(w)*.25)+(1-on)*1.2;aR.A.rotation.x=.25+on*(.85+w2*.08);aR.A.rotation.z=on*(.12+Math.sin(t*.7+2)*.2);aR.F.rotation.x=on*(.75+Math.abs(w2)*.25)+(1-on)*1.2;
+    M.rotation.z=on*Math.sin(t*1.1)*.05;M.rotation.x=on*(.08+Math.sin(t*2.2)*.03);head.rotation.x=-.25+on*(.2+Math.sin(t*2.2)*.06);head.rotation.y=(1-on)*0;pl.intensity=on*.9;lampM.color.setHex(on>.5?0xffe2a8:0x3a2e1a);});}
+/* ---- wall decor for the whole place (Dec 17): framed one-sheets for the pictures in the Library along the Dairy, the house, the hall and
+   the Lounge; a lit-up way in to the Lounge that nobody can miss; coloured bulbs strung round the Lounge ceiling. ---- */
+function cineDecor(K){const {box,put}=K,L=CLIB.list||clibList(),FR=0xb8923a;let n=0;
+  const poster=(x,y,z,ry,w)=>{const i=(n++*7+3)%L.length,c=document.createElement('canvas');c.width=192;c.height=264;const g=c.getContext('2d');try{clibPoster(g,0,0,192,264,L[i],i);}catch(e){}const h=w*1.375,t=new THREE.CanvasTexture(c),m=K.mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,color:0xd8d8d8}),x,y,z);m.rotation.y=ry;
+    const dx=Math.sin(ry)*-.012,dz=Math.cos(ry)*-.012,ns=Math.abs(Math.cos(ry))>.5;box(ns?w+.1:.02,h+.1,ns?.02:w+.1,x+dx,y-h/2-.05,z+dz,FR);};
+  /* the Dairy: six a side above the benches */
+  for(let k=0;k<6;k++){const z=4.6+k*2;if(Math.abs(z-8.6)>.9)poster(-7.37,2.35,z,Math.PI/2,.95);poster(7.37,2.35,z,-Math.PI/2,.95);}
+  /* the house: down both walls, stepping down with the rows */
+  for(const [z,y] of [[-3,2.3],[-6,2],[-12.4,1],[-16,.1],[-19.4,-.5]])poster(-8.97,y,z,Math.PI/2,1.05);for(const [z,y] of [[-3.4,2.3],[-11,1.1],[-17,-.3]])poster(8.97,y,z,-Math.PI/2,1.05);
+  for(const [x,z,y] of [[-8.96,-4.5,3.3],[-8.96,-14.2,2.2],[8.96,-5.6,3.3],[8.96,-15.4,2]])try{wallSconce(K.G,x,y,z,x<0?Math.PI/2:-Math.PI/2);}catch(e){}
+  /* the hall and the Lounge */
+  for(let k=0;k<4;k++){const x=28+k*2.3;poster(x,1.65,k%2?9.035:10.965,k%2?0:Math.PI,.62);}
+  for(const x of [41.8,43.4,45])poster(x,2.2,15.97,Math.PI,.8);for(const z of [12.6,14.2])poster(36.03,2.1,z,Math.PI/2,.8);for(const z of [5.4,7])poster(49.97,2.05,z,-Math.PI/2,.8);
+  try{const m=K.mesh(new THREE.PlaneGeometry(2.4,.6),eweNeon(['STAY TUNED'],'#35e0ff',256,64),49.96,3.0,6.2);m.rotation.y=-Math.PI/2;m.renderOrder=2;}catch(e){}
+  const BC=[0xff5a3a,0xffd23a,0x5aff7a,0x35e0ff,0xff6ad8],bm=BC.map(c=>new THREE.MeshBasicMaterial({color:c,fog:false})),bg=new THREE.SphereGeometry(.05,6,5);let q=0;
+  const run=(x0,z0,x1,z1,N)=>{for(let k=0;k<=N;k++){const u=k/N;K.mesh(bg,bm[q++%5],x0+(x1-x0)*u,3.22-Math.sin(u*Math.PI*Math.max(1,Math.round(N/7)))**2*.14,z0+(z1-z0)*u);}};run(36.2,4.2,49.8,4.2,28);run(49.8,4.2,49.8,15.8,24);run(49.8,15.8,36.2,15.8,28);run(36.2,15.8,36.2,4.2,24);
+  /* the way in to the Lounge: a red door in a frame of light, a sign you can read from the front doors, and a strip of carpet pointing at it */
+  box(.07,2.25,1.14,7.36,0,16.42,0x8a1a22);const gl=new THREE.MeshBasicMaterial({color:0xffd23a,fog:false});K.mesh(new THREE.BoxGeometry(.06,2.4,.07),gl,7.33,1.2,15.8);K.mesh(new THREE.BoxGeometry(.06,2.4,.07),gl,7.33,1.2,17.0-.02);K.mesh(new THREE.BoxGeometry(.06,.07,1.25),gl,7.33,2.4,16.4);put('s',.07,.07,.07,7.3,1.05,16.05,0xffd23a);
+  try{const m=K.mesh(new THREE.PlaneGeometry(2.6,1.1),eweNeon(['LOUNGE','TV · GAMES'],'#ff9a3a',256,108),7.35,3.35,15.9);m.rotation.y=-Math.PI/2;m.renderOrder=2;const m2=K.mesh(new THREE.PlaneGeometry(2.6,.7),eweNeon(['LOUNGE →'],'#ff9a3a',256,70),4.9,3.3,16.97);m2.rotation.y=Math.PI;m2.renderOrder=2;}catch(e){}
+  box(3.4,.014,.9,5.4,0,16.42,0x8a1a22);box(.9,.014,3.2,4.15,0,14.4-.0,0x8a1a22);}
 const LNG={cv:null,g:null,tex:null,bcv:null,bg:null,btex:null,B:null};
 function lngTv(g,k,t,x,y,w,h){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x,y);const R=n=>{const s=Math.sin(n*127.1+k*311.7)*43758.5453;return s-Math.floor(s);};
   if(k===0){for(let i=0;i<220;i++){const v=(Math.random()*255)|0;g.fillStyle='rgb('+v+','+v+','+v+')';g.fillRect(Math.random()*w,Math.random()*h,4,2);}}
@@ -10603,7 +10648,7 @@ PKT_DEF.cine={off:[0,140],spawn:[0,0,0,-1],tint:['#4a4458',.36],hello:'A picture
    let ft=0,seen=0,said=false;const VS=cineFilm(K,scr);K.anim((t,dt)=>{try{const P2=PKT.PK,l=ffL(P2,P.x,P.z),d=Math.hypot(l[0],l[1]+12);cineFilmTick(VS,dt,Math.max(0,Math.min(.6,1.1-d/22)));}catch(e){}if((ft-=dt)<=0&&!VS.on){ft=.08;if(cg&&cg.fillRect){cineDraw(cg,t);tx.needsUpdate=true;}}beam.material.opacity=.03+Math.random()*.025;seen+=dt;if(seen>42&&!said){said=true;rideSay('The reel runs out. Nobody claps. That is how you know it was good');}});
    /* the bar in the corner, the usher, things pinned to the rock */
    K.box(3.4,1.05,.7,-6.6,0,-1.2,0x4a3420);K.solid(-8.3,-4.9,-1.55,-.85,1.1,-1.2);K.box(3.4,.06,.5,-6.6,1.6,1.9,0x4a3420);for(let q=0;q<11;q++)K.cyl(.06,.3+((q*7)%3)*.05,-8.1+q*.3,1.66,1.9,[0x7a4a1a,0x2f6a3a,0x8a1a1a][q%3]);K.sign(['HOT DOGS AND SOMETHING BROWN'],3.2,.36,-6.6,2.5,2.38,Math.PI,'#2a1a10','#ffd23a');K.fig(-6.6,0,.2,Math.PI,{jack:0x15171b,shirt:0xe9e2cf,jean:0x15171b,cap:0x8a1a1a});
-   try{cineLibrary(K);}catch(e){console.warn('cine library',e);}try{prjBuild(K);}catch(e){console.warn('booth',e);}try{cineLounge(K);}catch(e){console.warn('lounge',e);}for(const sx of [-8.4,-3.4])wallSconce(K.G,sx,3.6,2.38,Math.PI);K.sign(['NO TALKING','NO TELLING'],1.8,.8,-8.96,2,-9,Math.PI/2,'#15171b','#f2c21b');K.sign(['MEMBERS','EVERY RUNNER WHO EVER GOT LOST ON PURPOSE'],3.6,.7,8.96,2,-8,-Math.PI/2,'#e9dfc4','#3a2a1a');K.sign(['MUSTARD IS REAL'],2.6,.8,8.96,1.6,-14,-Math.PI/2,'#10161c','#ffffff');
+   try{cineLibrary(K);}catch(e){console.warn('cine library',e);}try{prjBuild(K);}catch(e){console.warn('booth',e);}try{cineLounge(K);}catch(e){console.warn('lounge',e);}try{cineOrgan(K);}catch(e){console.warn('organ',e);}try{cineDecor(K);}catch(e){console.warn('decor',e);}for(const sx of [-8.4,-3.4])wallSconce(K.G,sx,3.6,2.38,Math.PI);K.sign(['NO TALKING','NO TELLING'],1.8,.8,-8.96,2,-9,Math.PI/2,'#15171b','#f2c21b');K.sign(['MEMBERS','EVERY RUNNER WHO EVER GOT LOST ON PURPOSE'],3.6,.7,8.96,2,-8,-Math.PI/2,'#e9dfc4','#3a2a1a');K.sign(['MUSTARD IS REAL'],2.6,.8,8.96,1.6,-14,-Math.PI/2,'#10161c','#ffffff');
    K.fig(-2.4,0,.6,Math.PI,{jack:0x7a1a14,shirt:0xe9e2cf,jean:0x23262a,cap:0x7a1a14});K.lamp(-6.6,2.3,.6,0xffc890);K.lamp(6,2.6,1.6,0xffc890);
    PKT.talk={x:-2.4,z:0,r:3.6,i:0,next:1.5,lines:["The usher, in a whisper: 'You worked out the door. Good. Sit anywhere. Not there. That one is Lou's.'","'We show what the palaces will not. Mostly because the palaces have taste.'","'If anybody up top asks, this is a root cellar. If they ask again, it has moved.'","'One time the authorities found it. Next day: gone. Just a note. We are quite proud of the note.'"]};}};
 /* ---- GRAND UNDERLINE: the hall under HQ where the lines meet. A dome painted with the runners' constellations, a clock that tells the right time,
@@ -19108,6 +19153,7 @@ function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now)
   /* down there it's always the same light, day or night */
   if(PKT.on==='bijou'){/* no power in the old theater: next to nothing but what the headlamp throws */hemi.color.setHex(0x98a2b4);hemi.groundColor.setHex(0x3a332a);hemi.intensity=.34;sun.color.setHex(0x98a2b4);sun.intensity=.1;fog.color.setHex(0x040506);renderer.setClearColor(0x040506);}
   if(PKT.on==='wgn'&&WGN.lit){/* the trail brings its own weather */const L=WGN.lit;hemi.color.copy(L.hs);hemi.groundColor.copy(L.hg);hemi.intensity=L.hi;sun.color.setHex(0xfff2dc);sun.intensity=L.sun;fog.color.copy(L.fc);if(L.flash>.05)fog.color.lerp(new THREE.Color(0xffffff),Math.min(1,L.flash));fog.near=L.near;fog.far=L.far;renderer.setClearColor(fog.color);try{skyMat.uniforms.bot.value.copy(fog.color);skyMat.uniforms.top.value.copy(fog.color).multiplyScalar(.72);}catch(e){}}
+  if(PKT.on==='cine'){/* the Dairy is lit like a milk bar and the Lounge like a den; the house itself stays as dark as the hour outside */try{const l=ffL(PKT.PK,P.x,P.z);if(l[0]>24){hemi.color.setHex(0xffe2c0);hemi.groundColor.setHex(0x5a4048);hemi.intensity=.92;sun.intensity=.15;}else if(l[1]>2.6){hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0x9a94a0);hemi.intensity=1.25;sun.color.setHex(0xffffff);sun.intensity=.3;}}catch(e){}}
   if(PKT.on==='maint'){/* strip-light yellow, flat and a bit sick */hemi.color.setHex(0xfff2b0);hemi.groundColor.setHex(0x8a7a44);hemi.intensity=.78;sun.color.setHex(0xfff2b0);sun.intensity=.12;fog.color.setHex(0x9a8a4a);renderer.setClearColor(0x9a8a4a);}
   if(PKT.on==='flf'){/* inside the box: warm and dim, dimmer once it starts */const d=FLF.ride?.3:.75;hemi.color.setHex(0xffe2b8);hemi.groundColor.setHex(0x6a4a2a);hemi.intensity=d;sun.color.setHex(0xffd8a0);sun.intensity=d*.4;fog.color.setHex(0x1a1208);renderer.setClearColor(0x1a1208);}
   if(PKT.on==='dream'){/* club light: low and violet, the stage does the rest */hemi.color.setHex(0xc4b4ff);hemi.groundColor.setHex(0x4a3868);hemi.intensity=.66;sun.color.setHex(0xb8a0ff);sun.intensity=.3;fog.color.setHex(0x07060c);renderer.setClearColor(0x07060c);}
