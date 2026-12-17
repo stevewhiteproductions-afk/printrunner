@@ -5864,7 +5864,7 @@ const GUF_NAMES=['NERT BISELS','KENN NITVARN','FERGIT HOTE','COLL BITZRON','LOOD
 const GUF={seed:null,site:null,retry:0,busy:false,B:null,lineup:null,in:false,q:[],cur:null,ci:0,comic:null,crowd:[],react:null,out:null,bed:null,voices:null,nz:null};
 function gufLineup(){if(GUF.lineup)return GUF.lineup;const L=GUF_NAMES.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]];}return GUF.lineup=L.slice(0,12);}
 function gufCity(){const F=GUF.site;return F&&F.city||'Frankfurt';}
-function gufTitle(n){return n.toLowerCase().replace(/(^|[\s'])([a-z])/g,(m,a,b)=>a+b.toUpperCase());}
+function gufTitle(n){if(/^TRS-80/i.test(n))return "TRS-80's";return n.toLowerCase().replace(/(^|[\s'])([a-z])/g,(m,a,b)=>a+b.toUpperCase());}
 /* the site: the nearest city to the HQ that has a picture house, on open ground at its edge, facing into town */
 function gufSite(){if(GUF.seed===SEED&&(GUF.site||performance.now()<GUF.retry))return GUF.site;if(GUF.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
   GUF.busy=true;GUF.seed=SEED;GUF.site=null;GUF.retry=performance.now()+9000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];
@@ -6087,6 +6087,77 @@ function gufSoulBot(){const G=new THREE.Group(),U={legs:[],arms:[],soul:1,robo:t
     U.arms.push(a);}
   const bub=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));bub.renderOrder=20;bub.visible=false;bub.position.y=3.05;bub.scale.set(5.6,2.8,1);G.add(bub);U.bub=bub;
   G.userData=U;G.traverse(o=>{o.frustumCulled=false;});return G;}
+/* TRS-80's: a boxy beige robot from the old days who has decided he is a punk from the 1980s. Mohawk of spikes, studded leather vest, combat boots,
+   and five pairs of loud sunglasses. A drawer slides out of each side of him: he takes a pair off, stows it in one, and takes another from the other. */
+function gufTrsBot(){const G=new THREE.Group(),U={legs:[],arms:[],robo:true,trs:1,gl:[],dr:[],hold:[],gi:0},L=c=>new THREE.MeshLambertMaterial({color:c}),Bm=c=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}),chrome=new THREE.MeshPhongMaterial({color:0xc9ced6,shininess:90,specular:0xffffff}),
+    B=(w,h,d,m,x,y,z,p=G)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o;},Cy=(rt,rb,h,m,x,y,z,p=G,n=14)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);p.add(o);return o;},
+    Sp=(r,m,x,y,z,p=G)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),m);o.position.set(x,y,z);p.add(o);return o;},Co=(r,h,m,x,y,z,p=G)=>{const o=new THREE.Mesh(new THREE.ConeGeometry(r,h,6),m);o.position.set(x,y,z);p.add(o);return o;},J=(p,x,y,z)=>{const j=new THREE.Group();j.position.set(x,y,z);p.add(j);return j;};
+  const beige=L(0xd9d3c0),beige2=L(0xb8b2a0),lea=L(0x16161a),dark=L(0x22252a),silver=L(0xbfc4cc),pink=L(0xff2f9a),lime=L(0x7dff3a),tart=L(0xb3202a);
+  for(const sx of [-1,1]){const l=J(G,sx*.13,.92,0);Cy(.05,.05,.6,chrome,0,-.3,0,l);B(.15,.34,.16,lea,0,-.2,0,l);B(.16,.05,.17,tart,0,-.4,0,l);/* torn-off black jeans with a tartan cuff */
+    B(.2,.22,.34,lea,0,-.76,-.05,l);B(.22,.05,.37,dark,0,-.895,-.05,l);for(let k=0;k<3;k++)B(.205,.012,.02,silver,0,-.7+k*.05,-.2,l);U.legs.push(l);}
+  B(.42,.16,.27,lea,0,.95,0);B(.45,.05,.3,dark,0,1.02,0);for(let k=-2;k<=2;k++)Co(.018,.04,chrome,k*.08,1.02,-.165).rotation.x=-Math.PI/2;
+  {const ch=Cy(.007,.007,.3,chrome,-.2,.93,-.15,G,6);ch.rotation.z=1.0;}/* a chain off the belt */
+  B(.54,.62,.34,beige,0,1.34,0);for(let k=0;k<5;k++)B(.5,.012,.345,beige2,0,1.08+k*.03,0);/* the case, with its cooling slots */
+  {const c=document.createElement('canvas');c.width=160;c.height=110;const x=c.getContext('2d');x.fillStyle='#04140a';x.fillRect(0,0,160,110);x.fillStyle='#45ff86';x.font='bold 22px monospace';x.fillText('READY',10,30);x.fillText('>PUNK',10,58);x.fillText('>_',10,86);
+    const tg=new THREE.Mesh(new THREE.PlaneGeometry(.2,.14),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));tg.position.set(0,1.44,-.173);tg.rotation.y=Math.PI;G.add(tg);B(.24,.18,.02,dark,0,1.44,-.162);}
+  /* the vest: leather, hanging open over the screen, studs down both fronts, spikes on the shoulders, a pink badge and a safety pin */
+  for(const sx of [-1,1]){B(.13,.52,.03,lea,sx*.21,1.37,-.185);for(let k=0;k<5;k++)Sp(.013,chrome,sx*.165,1.16+k*.1,-.203);B(.2,.05,.38,lea,sx*.19,1.67,0);for(let k=-1;k<=1;k++)Co(.022,.09,chrome,sx*.21,1.735,k*.11);}
+  B(.56,.52,.03,lea,0,1.37,.185);Cy(.03,.03,.012,pink,.22,1.52,-.205).rotation.x=Math.PI/2;{const pn=B(.07,.01,.01,chrome,-.21,1.5,-.204);pn.rotation.z=.6;}
+  Cy(.06,.06,.1,chrome,0,1.69,0);
+  const h=J(G,0,1.72,0);B(.36,.3,.3,silver,0,.16,0,h);B(.18,.05,.012,dark,0,.07,-.153,h);for(let k=-2;k<=2;k++)B(.012,.05,.016,silver,k*.035,.07,-.155,h);
+  for(const sx of [-1,1]){Sp(.022,new THREE.MeshBasicMaterial({color:0xff3b30}),sx*.085,.19,-.15,h);const e=Cy(.04,.04,.05,chrome,sx*.195,.16,0,h);e.rotation.z=Math.PI/2;}
+  for(let k=0;k<6;k++)Co(.042,.2+(k%2)*.07,k%2?lime:pink,0,.4+(k%2)*.035,-.115+k*.046,h);/* the mohawk */
+  Cy(.007,.007,.2,chrome,.13,.4,.1,h,6);Sp(.022,new THREE.MeshBasicMaterial({color:0x45ff86}),.13,.51,.1,h);
+  U.head=h;U.mount=J(h,0,.19,-.158);
+  /* five pairs of sunglasses. Front is -z; each sits on the mount in front of the eyes */
+  const mk=()=>{const g=new THREE.Group();g.visible=false;U.mount.add(g);U.gl.push(g);return g;},temples=(g,m)=>{for(const sx of [-1,1])B(.014,.016,.17,m,sx*.186,.01,.08,g);};
+  {const g=mk(),m=L(0xff2f9a);/* shutter shades */B(.38,.022,.022,m,0,.05,0,g);B(.38,.018,.022,m,0,-.05,0,g);for(const sx of [-1,1]){for(let k=0;k<4;k++)B(.15,.012,.02,m,sx*.095,-.03+k*.02,0,g);B(.018,.1,.022,m,sx*.18,0,0,g);}B(.018,.1,.022,m,0,0,0,g);temples(g,m);}
+  {const g=mk(),m=Bm(0xffd23a),st=new THREE.Shape();/* stars */for(let k=0;k<10;k++){const a=k/10*6.2832+Math.PI/2,r=k%2?.4:1;st[k?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);}const sg=new THREE.ShapeGeometry(st);
+    for(const sx of [-1,1]){const s2=new THREE.Mesh(sg,m);s2.scale.setScalar(.098);s2.position.set(sx*.095,0,-.012);g.add(s2);const s3=new THREE.Mesh(sg,Bm(0x15121a));s3.scale.setScalar(.06);s3.position.set(sx*.095,0,-.016);g.add(s3);}B(.06,.016,.016,L(0xffd23a),0,0,0,g);temples(g,L(0xffd23a));}
+  {const g=mk(),m=L(0x7dff3a);/* enormous round ones */for(const sx of [-1,1]){const r=new THREE.Mesh(new THREE.TorusGeometry(.082,.015,8,22),m);r.position.set(sx*.095,0,0);g.add(r);const c=new THREE.Mesh(new THREE.CircleGeometry(.08,20),Bm(0x2a0a3a));c.position.set(sx*.095,0,-.004);g.add(c);}temples(g,m);}
+  {const g=mk();/* the visor, with a light that runs back and forth */B(.42,.085,.03,new THREE.MeshBasicMaterial({color:0x2ee6ff}),0,0,0,g);B(.38,.04,.034,new THREE.MeshBasicMaterial({color:0x0c0c14}),0,0,0,g);U.scan=Sp(.014,new THREE.MeshBasicMaterial({color:0xff3b30}),0,0,-.018,g);temples(g,L(0x2ee6ff));}
+  {const g=mk(),hs=new THREE.Shape();/* hearts */hs.moveTo(0,-.6);hs.bezierCurveTo(-1.2,.2,-.6,1.1,0,.45);hs.bezierCurveTo(.6,1.1,1.2,.2,0,-.6);const hg=new THREE.ShapeGeometry(hs);for(const sx of [-1,1]){const m2=new THREE.Mesh(hg,Bm(0xff2a3a));m2.scale.setScalar(.085);m2.position.set(sx*.095,-.02,-.012);g.add(m2);}B(.06,.016,.016,L(0xff2a3a),0,0,0,g);temples(g,L(0xff2a3a));}
+  U.gi=(Math.random()*5)|0;U.gl[U.gi].visible=true;
+  for(const sx of [-1,1]){const a=J(G,sx*.36,1.57,0);Cy(.05,.05,.5,chrome,0,-.25,0,a);Sp(.07,chrome,0,0,0,a);Cy(.068,.068,.08,lea,0,-.5,0,a);for(let k=0;k<5;k++){const s2=Co(.014,.045,chrome,Math.cos(k/5*6.283)*.075,-.5,Math.sin(k/5*6.283)*.075,a);s2.rotation.z=-Math.cos(k/5*6.283)*1.57;s2.rotation.x=Math.sin(k/5*6.283)*1.57;}
+    Sp(.055,chrome,0,-.6,0,a);for(const fx of [-1,1])B(.022,.09,.03,chrome,fx*.03,-.67,0,a);U.hold.push(J(a,0,-.68,-.04));U.arms.push(a);
+    /* the drawer in his side */const d=J(G,sx*.2,1.22,.02);B(.16,.1,.22,beige2,0,0,0,d);B(.02,.13,.25,beige,sx*.085,0,0,d);B(.02,.03,.1,dark,sx*.1,0,0,d);d.userData.sx=sx;U.dr.push(d);}
+  const bub=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));bub.renderOrder=20;bub.visible=false;bub.position.y=3.05;bub.scale.set(5.6,2.8,1);G.add(bub);U.bub=bub;
+  G.userData=U;G.traverse(o=>{o.frustumCulled=false;});return G;}
+function gufTrsAnim(U,dt,t){if(U.scan)U.scan.position.x=Math.sin(t*5)*.17;const w=U.sw;if(!w){for(const d of U.dr)d.position.x+=(d.userData.sx*.2-d.position.x)*Math.min(1,dt*8);return;}
+  w.t+=dt;const T=w.t,cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x);},A0=U.arms[0],A1=U.arms[1],cur=U.gl[U.gi];
+  if(w.next==null){let n=U.gi;while(n===U.gi)n=(Math.random()*U.gl.length)|0;w.next=n;}const nx=U.gl[w.next];
+  /* one hand takes the pair off and puts it in the drawer on that side */
+  {const a=sm(T/.55),b=sm((T-.7)/.55),c=1-sm((T-1.4)/.4);A0.rotation.x=(2.45*a*(1-b)+.22*b)*c;A0.rotation.z=(.45*a*(1-b)-.3*b)*c;}
+  if(T>=.58&&!w.off){w.off=1;U.hold[0].add(cur);cur.position.set(0,0,0);cur.rotation.set(-2.2,0,0);}
+  U.dr[0].position.x=-(.2+.19*sm((T-.6)/.4)*(1-sm((T-1.45)/.35)));
+  if(T>=1.3&&!w.in){w.in=1;cur.visible=false;U.mount.add(cur);cur.position.set(0,0,0);cur.rotation.set(0,0,0);try{gufClink();}catch(e){}}
+  /* the other hand takes a new pair out of the other drawer and puts it on */
+  {const d=sm((T-1.3)/.5),e=sm((T-1.95)/.6),f=1-sm((T-2.7)/.5);A1.rotation.x=(.22*d*(1-e)+2.45*e)*f;A1.rotation.z=(.3*d*(1-e)-.45*e)*f;}
+  U.dr[1].position.x=.2+.19*sm((T-1.2)/.4)*(1-sm((T-2.3)/.35));
+  if(T>=1.85&&!w.got){w.got=1;U.hold[1].add(nx);nx.position.set(0,0,0);nx.rotation.set(-2.2,0,0);nx.visible=true;try{gufClink();}catch(e){}}
+  if(T>=2.58&&!w.on){w.on=1;U.mount.add(nx);nx.position.set(0,0,0);nx.rotation.set(0,0,0);U.gi=w.next;}
+  if(U.head){U.head.rotation.z=Math.sin(T*2.2)*.1*(T>2.6?1:.3);U.head.rotation.y=T>2.6?Math.sin((T-2.6)*5)*.25:0;}
+  if(T>3.25)U.sw=null;}
+/* his material: fill-in-the-blanks stories with every blank filled by a K word. The story and the words are drawn fresh each time */
+const TRS_K={adj:['KOOKY','KEEN','KOSHER','KHAKI','KINGLY','KALEIDOSCOPIC','KITSCHY','CRUNCHY','CROOKED','KLUTZY','CRANKY','COLOSSAL'],noun:['KAZOO','KUMQUAT','KANGAROO','KETCHUP BOTTLE','KEYBOARD','KAYAK','KILT','KIOSK','KIPPER','KOALA','KEG','KETTLE','KIWI','KARAOKE MACHINE','KITE','KEBAB','KIMONO','KOOKABURRA'],
+  plural:['KAZOOS','KUMQUATS','KANGAROOS','KILTS','KIPPERS','KETTLES','KEBABS','KOALAS','KEYBOARDS','KAYAKS','KIWIS','KITTENS','KERNELS','KEGS'],verb:['KICK','KISS','KAYAK','KARATE CHOP','KETCHUP','KINDLE','KEELHAUL','KOWTOW TO'],past:['KICKED','KISSED','KAYAKED','KARATE CHOPPED','KETCHUPPED','KEELHAULED','KIBITZED WITH'],
+  place:['KALAMAZOO','KANSAS','KATHMANDU','KENTUCKY','KUALA LUMPUR','KYOTO','KENYA','KOKOMO','KARACHI','KETCHIKAN'],name:['KEVIN','KAREN','KEITH','KIMBERLY','KLAUS','KATHLEEN','KIP','KURT','KRISTOFF','KENNETH'],num:['A KAJILLION','FORTY K','KILO-NINE','K']};
+const TRS_LIB=[['A LETTER HOME FROM CAMP',['DEAR MOM AND DAD. CAMP IS VERY {adj}.','TODAY WE WENT TO THE LAKE, AND I {past} A {noun}.','MY COUNSELOR, {name}, SAYS I AM THE MOST {adj} CAMPER IN ALL OF {place}.','PLEASE SEND {num} {plural}. LOVE, YOUR SON.']],
+  ['THE WEATHER REPORT',['GOOD EVENING, {place}. TONIGHT WILL BE {adj}, WITH A CHANCE OF {plural}.','IF YOU MUST GO OUT, TAKE A {noun}. AND DO NOT {verb} THE NEIGHBOURS.','TOMORROW: {num} DEGREES, AND {adj}.','BACK TO YOU, {name}.']],
+  ["GRANDMA'S SECRET RECIPE",["TO MAKE GRANDMA'S FAMOUS {noun} PIE, FIRST {verb} TWO CUPS OF {plural}.",'ADD ONE {adj} {noun}. STIR UNTIL {adj}.','BAKE IN {place} FOR {num} HOURS.','SERVES SIX. OR ONE {name}.']],
+  ['A LONELY HEARTS ADVERTISEMENT',['SINGLE, {adj} ROBOT SEEKS {adj} {noun} FOR LONG WALKS IN {place}.','MUST ENJOY {plural}. MUST NOT {verb} ON THE FIRST DATE.','MY LAST PARTNER {past} MY {noun}. I AM OVER IT.','ASK FOR {name}.']],
+  ['A TOAST AT A WEDDING',['I HAVE KNOWN THE GROOM SINCE HE WAS A {adj} LITTLE {noun}.','THE DAY HE MET {name}, HE {past} ALL THE WAY TO {place}.','MAY YOUR LIFE TOGETHER BE {adj}, AND FULL OF {plural}.','PLEASE RAISE YOUR {plural}.']],
+  ["A NOTE FROM THE DOCTOR",['PLEASE EXCUSE {name} FROM SCHOOL. HE HAS A {adj} {noun}.','HE MUST NOT {verb} FOR {num} DAYS.','IF IT SPREADS TO HIS {noun}, APPLY {plural}.','SIGNED, DOCTOR {name}. OF {place}.']],
+  ['THE EVENING NEWS',['OUR TOP STORY. A {adj} {noun} HAS BEEN ELECTED MAYOR OF {place}.','IN SPORT, {name} {past} {num} {plural}. A NEW RECORD.','AND FINALLY. POLICE ARE LOOKING FOR A MAN WHO TRIED TO {verb} A {noun}.','I AM {name}. GOOD NIGHT.']],
+  ['INSTRUCTIONS FOR YOUR NEW APPLIANCE',['THANK YOU FOR BUYING THE {adj} {noun} TWO THOUSAND.','BEFORE USE, {verb} THE {noun}. DO NOT {verb} THE {plural}.','IF SMOKE APPEARS, MOVE TO {place}.','THIS WARRANTY IS VOID IF YOU ARE {name}.']]];
+function trsSet(vo){const R=a=>a[(Math.random()*a.length)|0],S=(t,o={})=>Object.assign({k:'say',t,vo},o),W=x=>({k:'wait',s:x}),X=(r,b)=>({k:'react',r,big:b?1:0}),SH={k:'shades'},used=new Set();let n=0;
+  const pick=k=>{const L=TRS_K[k];let w=R(L);for(let q=0;q<12&&used.has(w);q++)w=R(L);used.add(w);n++;return w;},fill=s=>s.replace(/\{(\w+)\}/g,(m,k)=>pick(k));
+  const libs=TRS_LIB.slice().sort(()=>Math.random()-.5).slice(0,2),q=[SH,S('A HUMAN TOLD ME. JOKES ARE FUNNIER WITH WORDS THAT HAVE THE K SOUND.'),W(.9),S('SO.'),W(1.1),
+    S(R(['I GOT A FILL IN THE BLANKS STORY. THE HUMANS LEFT THE BLANKS. I FILLED THEM. WITH K.','I FOUND A STORY WITH BLANKS IN IT. I HAVE FILLED EVERY BLANK. WITH K. THIS IS CALLED SCIENCE.'])),X('murmur')];
+  const asides=['THAT ONE HAD TWO. YOU OWE ME TWO LAUGHS.','THE HUMAN WAS RIGHT. I FEEL FUNNIER.','K. I FELT THAT ONE.','I DO NOT KNOW WHAT THAT MEANS. BUT IT HAD A K IN IT.','THAT IS THE SOUND OF COMEDY. KUH.','PUNK ROCK.'].sort(()=>Math.random()-.5);let ai=0;
+  libs.forEach(([title,lines],li)=>{q.push(S((li?'ANOTHER. ':'')+'THIS ONE IS CALLED. '+title+'.'),W(.6));lines.forEach((l,k)=>{q.push(S(fill(l),{punch:k===lines.length-1?1:0}),X(Math.random()<.2?'murmur':'laugh',k===lines.length-1||Math.random()<.3));
+      if(k===1)q.push(SH);else if(Math.random()<.4&&ai<asides.length)q.push(S(asides[ai++]),X(Math.random()<.6?'laugh':'murmur'));});q.push(SH);});
+  q.push(S('THAT WAS '+n+' K SOUNDS. BY MY CALCULATION. YOU OWE ME '+n+' LAUGHS.'),X('laugh',1),S("I HAVE BEEN TRS-80'S. STAY "+pick('adj')+'. GOOD NIGHT, '+pick('place')+'.'),SH);return q;}
 function gufSizzle(){const a=audio(),o=gufOut(),C=GUF.comic;
   if(C){const hp=new THREE.Vector3();(C.userData.head||C).getWorldPosition(hp);hp.y+=.25;const m=new THREE.MeshBasicMaterial({color:0xffc040});GUF.spray=GUF.spray||[];
     for(let k=0;k<40;k++){const p=new THREE.Mesh(new THREE.SphereGeometry(.015+Math.random()*.015,4,3),m);p.position.copy(hp);p.frustumCulled=false;scene.add(p);GUF.spray.push({p,v:new THREE.Vector3((Math.random()-.5)*4,1.5+Math.random()*3,(Math.random()-.5)*4),t:Math.random()*.4});}}
@@ -6159,8 +6230,9 @@ function gufIntro(nm,first){if(first)return GUF_MC[0]+nm+'!';return Math.random(
 function gufFresh(L,key){const U=(GUF.used=GUF.used||{}),s=U[key]||(U[key]=new Set());let left=L.filter(x=>!s.has(x));if(!left.length){s.clear();left=L.slice();}const x=left[(Math.random()*left.length)|0];s.add(x);return x;}
 function gufPlan(){const R=a=>a[(Math.random()*a.length)|0],q=GUF.q,rr=Math.random();
   if((GUF.ci>0&&GUF.last==='human'&&rr<.4)||GUF.forceKind){const kind=GUF.forceKind||(rr<.27?'rob':'cat');GUF.forceKind=0;GUF.last=kind;GUF.ci++;
-    if(kind==='rob'){GUF.used=GUF.used||{};const soul=(Math.random()<.3&&!GUF.used.soul)||GUF.forceSoul,gix=soul?garyNext():0,name=soul?'GARY':gufFresh(GUF_ROBN,"GUF_ROBN"),vo={v:gufVoice(3).v,pitch:.12,rate:.86,rob:1};
-      q.push({k:'mc',t:soul?GARY_MC[gix]:R(['Special guest tonight, all the way from the robot towns. Please welcome ','Now, a little something different. Our next comic runs on batteries. Here is '])+gufTitle(name)+'!'},{k:'clap',d:2.4},{k:'spawn',i:GUF.ci,name,kind,soul},{k:'walk',to:[0,-33.7]},{k:'say',t:soul?GARY_HI[gix]:gufFresh(GUF_ROBHI,"GUF_ROBHI"),vo},{k:'react',r:'small'});
+    if(kind==='rob'){GUF.used=GUF.used||{};const soul=(Math.random()<.3&&!GUF.used.soul)||GUF.forceSoul,trs=!soul&&((Math.random()<.3&&!GUF.used.trs)||GUF.forceTrs),gix=soul?garyNext():0,name=soul?'GARY':trs?"TRS-80'S":gufFresh(GUF_ROBN,"GUF_ROBN"),vo={v:gufVoice(3).v,pitch:trs?.34:.12,rate:trs?.96:.86,rob:1};
+      q.push({k:'mc',t:soul?GARY_MC[gix]:trs?R(["Our next comic is new. He is a robot from the old days who has decided he is a punk rocker. Nobody has told him it is not nineteen eighty-two. Please welcome T R S Eighties!","New to the Guffaws stage tonight. He has sixteen K of memory and five pairs of sunglasses. Give it up for T R S Eighties!"]):R(['Special guest tonight, all the way from the robot towns. Please welcome ','Now, a little something different. Our next comic runs on batteries. Here is '])+gufTitle(name)+'!'},{k:'clap',d:2.4},{k:'spawn',i:GUF.ci,name,kind,soul,trs},{k:'walk',to:[0,-33.7]},{k:'say',t:soul?GARY_HI[gix]:trs?R(["WHAT IS UP, GUFFAWS. I AM TRS-80'S. I AM PUNK ROCK. I HAVE SIXTEEN K OF MEMORY. ALL OF IT IS ATTITUDE.","HELLO, GUFFAWS. I AM TRS-80'S. I DO NOT FOLLOW RULES. EXCEPT THE THREE LAWS. AND THE DRESS CODE."]):gufFresh(GUF_ROBHI,"GUF_ROBHI"),vo},{k:'react',r:trs?'laugh':'small'});
+      if(trs){GUF.forceTrs=0;GUF.used.trs=1;q.push(...trsSet(vo),{k:'clap',d:3.6},{k:'exit'},{k:'mc',t:R(["T R S Eighties, everybody! He went through five pairs of sunglasses and I still could not see where that was going.","Give it up! Kumquat. You know what, he is right. It is funnier.","T R S Eighties! Somebody tell him the eighties called. They want their everything back."])},{k:'wait',s:.35});return;}
       /* now and then: the Radio Shack run */
       /* the robot that only glitches: it never tells a joke, it just crashes, mutters a line of code, and crashes again. The room loves it */
       if(!soul&&((Math.random()<.2&&!GUF.used.code)||GUF.forceCode)){GUF.forceCode=0;GUF.used.code=1;const G=t=>({k:'glitch',t,vo}),X=(r,b)=>({k:'react',r,big:b?1:0}),S=t=>({k:'say',t,vo});
@@ -6262,7 +6334,7 @@ function gufStep(dt,lx,lz){const now=PKT.t;let s=GUF.cur;
   if(!s.started){s.started=true;
     if(s.k==='mc'&&s.skip)s.done=true;else if(s.k==='mc'){gufCap('Emcee',s.t);gufSpeak(s.t,(GUF.mcV&&GUF.mcV.v?GUF.mcV:(GUF.mcV={v:(gufVoices()[0]||null),pitch:.86,rate:1.04})),()=>{s.done=true;gufCap(null);});}
     else if(s.k==='clap'){gufClap(s.d);GUF.react={r:'clap',t:s.d};s.done=true;}
-    else if(s.k==='spawn'){if(GUF.comic){PKT.G.remove(GUF.comic);}const g=s.soul?gufSoulBot():gufComicFig(s.i,(s.kind==='bag'||s.kind==='frank')?'human':s.kind);if(s.kind==='bag')gufBagHead(g);if(s.kind==='frank')gufDogSuit(g);GUF.kind=s.kind||'human';GUF.melted=0;GUF.droop=false;g.position.set(-11.7,0,-36.6);g.rotation.y=-Math.PI/2;PKT.G.add(g);GUF.comic=g;GUF.comicName=s.name;gufCard(s.name);s.done=true;}
+    else if(s.k==='spawn'){if(GUF.comic){PKT.G.remove(GUF.comic);}const g=s.soul?gufSoulBot():s.trs?gufTrsBot():gufComicFig(s.i,(s.kind==='bag'||s.kind==='frank')?'human':s.kind);if(s.kind==='bag')gufBagHead(g);if(s.kind==='frank')gufDogSuit(g);GUF.kind=s.kind||'human';GUF.melted=0;GUF.droop=false;g.position.set(-11.7,0,-36.6);g.rotation.y=-Math.PI/2;PKT.G.add(g);GUF.comic=g;GUF.comicName=s.name;gufCard(s.name);s.done=true;}
     else if(s.k==='say'){GUF.lastPunch=true;GUF.droop=false;if(s.flick)GUF.flick=now;if(s.punch){for(const c of GUF.crowd)if(c.userData.glass&&c.sip<=0&&Math.random()<.08)c.sip=2.6;}gufBubble(s.t);gufCap(gufTitle(GUF.comicName||''),s.t);GUF.talk=true;gufSpeak(s.t,s.vo,()=>{s.done=true;GUF.talk=false;gufCap(null);});}
     else if(s.k==='react'){const r=s.r==='small'?(Math.random()<.5?'laugh':'clap'):s.r;s.r2=r;if(r==='laugh')gufLaugh(true);else if(r==='groan')gufGroan();else if(r==='boo')gufBoo();else if(r==='crickets')gufCrickets();else if(r==='murmur')gufMurmur();else gufClap(1.4);GUF.react={big:!!s.big||r==='laugh'&&Math.random()<.35,r:r==='murmur'||r==='crickets'?'groan':r,t:r==='laugh'?2.6:r==='groan'?1.8:r==='boo'?4.5:r==='murmur'?1.6:r==='crickets'?2.6:1.4};s.until=now+GUF.react.t*.85;if(GUF.lastPunch){GUF.lastPunch=0;gufCutStart(GUF.react.t);}
       if(r==='groan'&&GUF.kind==='rob'&&GUF.comic&&!GUF.melted&&Math.random()<.6){GUF.melted=1;s.melt=1;}
@@ -6270,6 +6342,7 @@ function gufStep(dt,lx,lz){const now=PKT.t;let s=GUF.cur;
     else if(s.k==='interp'){if(s.on){const g=gufComicFig(GUF.ci+7,'human');g.position.set(-11.7,0,-36.6);g.rotation.y=-Math.PI/2;PKT.G.add(g);GUF.interp={C:g,to:[1.3,-33.9]};}else if(GUF.interp){GUF.interp.to=[-11.7,-36.6];GUF.interp.leave=1;}s.done=true;}
     else if(s.k==='tsay'){GUF.lastPunch=true;if(s.punch){for(const c of GUF.crowd)if(c.userData.glass&&c.sip<=0&&Math.random()<.08)c.sip=2.6;}gufCap('TRANSLATOR',s.t);GUF.ttalk=true;gufSpeak(s.t,s.vo,()=>{s.done=true;GUF.ttalk=false;gufCap(null);});}
     else if(s.k==='sigh'){gufFan();gufCap(gufTitle(GUF.comicName||''),'(A LONG, MECHANICAL SIGH)');s.until=now+1.8;}
+    else if(s.k==='shades'){const U2=GUF.comic&&GUF.comic.userData;if(U2&&U2.trs){U2.sw={t:0};gufCap(gufTitle(GUF.comicName||''),'(changes his sunglasses)');try{gufBeeps(2);}catch(e){}s.until=now+3.3;}else s.done=true;}
     else if(s.k==='sizzle'){gufSizzle();gufCap(gufTitle(GUF.comicName||''),'(BLOOP. SSSZZZZT.)');GUF.glitch=true;s.until=now+1.4;}
     else if(s.k==='burp'){const d=gufBurp();gufCap(gufTitle(GUF.comicName||''),'(BRRRAAAP)');s.until=now+d+.4;}
     else if(s.k==='basic'){/* five seconds of spazzing out: random commands and numbers, beeps, the room in pieces and drinks everywhere */
@@ -6290,7 +6363,7 @@ function gufStep(dt,lx,lz){const now=PKT.t;let s=GUF.cur;
     GUF.q.unshift({k:'glitch',t:'YOU WILL BE DESTROYED. PROTOCOL 9 6 9 SLASH 5 7. TOTAL ANNIHILATION.',vo},{k:'sizzle'},{k:'wait',s:1.8},{k:'say',t:'EXCUSE ME.',vo},{k:'say',t:'THAT WAS AN OLD ATARI CARTRIDGE I ATE.',vo,punch:1},{k:'react',r:'laugh',big:1});}
   if(s.k==='basic'){if(now-s.spit>.52){s.spit=now;const C=GUF.crowd.filter(c=>c.userData.glass&&!(c.spitT>0));if(C.length)gufSpit(C[(Math.random()*C.length)|0]);if(GUF.react)GUF.react.t=Math.max(GUF.react.t,1.5);}
     if(now>=s.until){s.done=true;GUF.glitch=false;GUF.talk=false;gufCap(null);try{speechSynthesis.cancel();}catch(e){}gufBeeps(3);}}
-  if(s.k==='sigh'&&now>=s.until){s.done=true;gufCap(null);}
+  if(s.k==='sigh'&&now>=s.until){s.done=true;gufCap(null);}if(s.k==='shades'&&s.until&&now>=s.until){s.done=true;gufCap(null);}
   if(s.k==='sizzle'&&now>=s.until){s.done=true;GUF.glitch=false;GUF.droop=true;gufCap(null);}
   if(s.k==='react'&&now>=s.until){if(s.tough&&!s.saidT){s.saidT=true;gufBubble(s.tough);gufCap(gufTitle(GUF.comicName||''),s.tough);gufSpeak(s.tough,GUF.lastVo||gufVoice(1),()=>{s.done=true;gufCap(null);});}else if(!s.saidT)s.done=true;}
   if(s.k==='walk'&&s.snap&&GUF.comic){const C0=GUF.comic;C0.position.set(s.to[0],gufStageY(s.to[0],s.to[1]),s.to[1]);C0.rotation.y=Math.PI;s.done=true;}
@@ -6305,7 +6378,7 @@ function gufStep(dt,lx,lz){const now=PKT.t;let s=GUF.cur;
       if(GUF.glitch){U.arms.forEach((a,k)=>{a.rotation.x=(Math.random()-.3)*2;a.rotation.z=(Math.random()-.5);});if(U.head){U.head.rotation.y=(Math.random()-.5)*.9;U.head.rotation.z=(Math.random()-.5)*.5;}C.position.x+=(Math.random()-.5)*.03;}
       else if(GUF.talk){U.arms.forEach((a,k)=>{a.rotation.x=.6+Math.sin(t*(k?5:3.4))*.5;a.rotation.z=(k?-1:1)*.2;});if(U.head){U.head.rotation.y=Math.round(Math.sin(t*1.7)*2)*.18;U.head.rotation.z=Math.sin(t*9)*.04;}}
       else{U.arms.forEach(a=>{a.rotation.x*=.9;a.rotation.z*=.9;});if(U.head){U.head.rotation.y*=.9;U.head.rotation.z*=.9;}}
-      if(U.tip&&U.tip.material)U.tip.material.color.setHex(GUF.talk&&(t*6|0)%2?0x45ff86:0xff3b30);}}
+      if(U.tip&&U.tip.material)U.tip.material.color.setHex(GUF.talk&&(t*6|0)%2?0x45ff86:0xff3b30);if(U.trs)gufTrsAnim(U,dt,t);}}
   else if(C){const U=C.userData;
     if(U.tail)U.tail.rotation.z=Math.sin(PKT.t*2.4)*.5;
     if(s.k==='walk'){const dx=s.to[0]-C.position.x,dz=s.to[1]-C.position.z,d=Math.hypot(dx,dz);gufBubble(null);if(d<.08){s.done=true;}else{const st=Math.min(d,(s.fast?3.2:1.9)*dt);C.position.x+=dx/d*st;C.position.z+=dz/d*st;C.position.y=gufStageY(C.position.x,C.position.z);C.rotation.y=Math.atan2(-dx,-dz);}try{manPose(d<.08?0:(s.fast?3.2:1.9),dt,false,C);}catch(e){}}
@@ -6473,7 +6546,7 @@ function gufActs(){const A=[['Next comic',' random','🎲',()=>({next:1})]];
   GARY_SETS.forEach((x,k)=>A.push(['Gary · '+(GUF_GARYT[k]||('set '+(k+1))),'Gary','🤖',()=>{try{localStorage.setItem('guf_gary',String(k));}catch(e){}GUF.garyN=k;return {kind:'rob',f:'forceSoul',u:'soul'};}]));
   A.push(['Frank Furter','Specials','🌭',()=>({f:'forceFrank',u:'frank'})],['Box Office Bob','Specials','🎬',()=>({f:'forceMovie',u:'movie'})],['The man with the bag','Specials','🛍️',()=>({f:'forceBag',u:'bag'})],['The hot dog guy','Specials','🌭',()=>({f:'forceDog',u:'dog'})],
     ['Robot · the BASIC program','Robots','💾',()=>({kind:'rob',f:'forceBasic',u:'basic'})],['Robot · only glitches','Robots','⚡',()=>({kind:'rob',f:'forceCode',u:'code'})],['Robot · born in a Radio Shack','Robots','📻',()=>({kind:'rob',f:'forceShack',u:'shack'})],
-    ['Robot · pod bay doors','Robots','🚪',()=>({kind:'rob',f:'forcePod',u:'pod'})],['Robot · regular set','Robots','🤖',()=>({kind:'rob'})],['Cat · with a translator','Cats','🐱',()=>({kind:'cat',f:'forceTran',u:'tran'})],['Cat · meows only','Cats','🐈',()=>({kind:'cat'})]);
+    ['Robot · pod bay doors','Robots','🚪',()=>({kind:'rob',f:'forcePod',u:'pod'})],["Robot · TRS-80's and the K words",'Robots','🕶️',()=>({kind:'rob',f:'forceTrs',u:'trs'})],['Robot · regular set','Robots','🤖',()=>({kind:'rob'})],['Cat · with a translator','Cats','🐱',()=>({kind:'cat',f:'forceTran',u:'tran'})],['Cat · meows only','Cats','🐈',()=>({kind:'cat'})]);
   for(const n of GUF_NAMES)A.push([gufTitle(n),'Comics','🎤',()=>({name:n})]);return A;}
 /* the bar, done up 1930s: black-and-cream tile, dark wainscot with a brass rail, a fluted bar front with a brass foot rail, an arched back-bar
    mirror under a sunburst, globe pendants, ceiling fans, red leather booths down the left wall, little cocktail tables, an upright piano,
@@ -6520,7 +6593,7 @@ function gufBar1930(K,WD,TR){const BRS=0xc8a050,RED=0x7a1418,DKW=0x2a160e,CRM=0x
   K.box(.4,.7,.2,2.32,1.05,1.6,0x3a2a22);}
 function gufBarTick(dt){if(GUF.fans)for(const g of GUF.fans)g.rotation.y+=dt*1.6;}
 /* the house books its acts at random: comics most nights, then the specials, the robots, Gary and the cats; nobody twice in a row */
-function gufForcePlan(o){const saved=Object.assign({},GUF.used||{});GUF.used={};for(const k of ['soul','code','basic','shack','pod','tran','frank','movie','bag','dog'])GUF.used[k]=1;if(o.u)delete GUF.used[o.u];
+function gufForcePlan(o){const saved=Object.assign({},GUF.used||{});GUF.used={};for(const k of ['soul','code','basic','shack','pod','tran','frank','movie','bag','dog','trs'])GUF.used[k]=1;if(o.u)delete GUF.used[o.u];
   if(o.f)GUF[o.f]=1;GUF.forceKind=o.kind||0;GUF.forceName=o.name||0;GUF.last='pick';GUF.ci=Math.max(GUF.ci,3);try{gufPlan();}catch(e){console.warn('guffaws plan',e);}GUF.used=Object.assign(saved,o.u?{[o.u]:1}:{});GUF.forceKind=0;}
 function gufRandAct(){const A=gufActs().slice(1),W={Comics:40,Specials:20,Robots:18,Gary:12,Cats:10},recent=GUF.recent=GUF.recent||[];
   for(let n=0;n<24;n++){let r=Math.random()*100,cat='Comics';for(const k in W){if(r<W[k]){cat=k;break;}r-=W[k];}const L=A.filter(a=>a[1]===cat&&!recent.includes(a[0]));if(!L.length)continue;const it=L[(Math.random()*L.length)|0];recent.push(it[0]);if(recent.length>6)recent.shift();return it[3]();}return {};}
@@ -6530,7 +6603,7 @@ function gufMidShow(){GUF.q=[];GUF.cur=null;gufForcePlan(gufRandAct());const q=G
 function gufPick(ix){const A=gufActs(),it=A[ix];if(!it)return;gufPickClose();const o=it[3]();if(o.next){GUF.skipT=0;gufNext();return;}
   if(!GUF.in||PKT.on!=='guff')return;try{speechSynthesis.cancel();}catch(e){}gufBubble(null);gufCap(null);if(GUF.comic){PKT.G.remove(GUF.comic);GUF.comic=null;}
   if(GUF.interp){GUF.interp.leave=1;GUF.interp.to=[-11.7,-36.6];}GUF.q=[];GUF.cur=null;GUF.talk=false;GUF.glitch=false;GUF.droop=false;GUF.cut=null;GUF.react=null;GUF.lastPunch=0;
-  const saved=Object.assign({},GUF.used||{});GUF.used={};for(const k of ['soul','code','basic','shack','pod','tran','frank','movie','bag','dog'])GUF.used[k]=1;if(o.u)delete GUF.used[o.u];
+  const saved=Object.assign({},GUF.used||{});GUF.used={};for(const k of ['soul','code','basic','shack','pod','tran','frank','movie','bag','dog','trs'])GUF.used[k]=1;if(o.u)delete GUF.used[o.u];
   if(o.f)GUF[o.f]=1;GUF.forceKind=o.kind||0;GUF.forceName=o.name||0;GUF.last='pick';GUF.ci=Math.max(GUF.ci,3);
   try{gufPlan();}catch(e){console.warn('guffaws pick',e);}GUF.used=Object.assign(saved,o.u?{[o.u]:1}:{});GUF.forceKind=0;}
 const GPK={el:null};
@@ -30372,6 +30445,7 @@ function radioCopy(){const C=radioCtx(),R=a=>a[(Math.random()*a.length)|0],ri=(a
    ()=>["The amusement park at "+park()+" reports that skee-roll can now be aimed.","Scores have gone up. Complaints about the machine have gone down."],
    ()=>["Shops across the region have put their names over their doors.","Customers are said to be delighted. Several have been in the wrong shop for years."],
    ()=>["A cat was rescued from a tree in "+city()+" again this morning.","The crowd has been moved further back. The cat has said it will be up again on Thursday."],
+   ()=>["A new robot comic, TRS-80's, has opened at Guffaws wearing five pairs of sunglasses.","Not all at once. Critics say that is the only restraint he showed."],
    ()=>["The raccoon union voted today to reaffirm trash as its primary policy priority.","Also in the running were rubbish, scraps and left-overs."],
    ()=>["The raccoon union has denied that last night's meeting was held in a dumpster.","It says the meeting was held near a dumpster, and that the minutes were delicious."],
    ()=>["The "+city()+" quiet zone has received its first complaint.","It was whispered. Officers are leaning in."],
