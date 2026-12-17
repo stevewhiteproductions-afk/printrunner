@@ -11229,7 +11229,33 @@ function xrTrainBuild(S,blds){const R=S.G,Mg=prqMerger(),WD=0x6a4a2a,DK=0x2a2018
    mesh(new THREE.PlaneGeometry(4.2,.8),prqSign(['NO. 3 SHAFT · DANGER'],1024,196,'#3a1a0a','#f2f0ea',{edge:0}),hx,12.4,hz+1.95);for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]])xrSol(S.v,blds,hx+a*2.8-.4,hx+a*2.8+.4,hz+b*1.75-.4,hz+b*1.75+.4,15);}
   /* THE DROWNED LEVEL: a rock outcrop south of the water tower, hollow underneath. The ground is dug out below it (see the terrain rule), a
      dark shell lines the hole, and down at the bottom the old workings have a river in them, lanterns still burning, crystal in the walls */
-  {const C=OT_CAV,cy=-6,RX=15.4,RY=12.5,RZ=11,IX=10.5,IY=13.4,IZ=7;/* the outcrop outside; inside, a taller narrower shell that stands wholly within the dug hole, so none of the hole's own sides show */const out=mesh(mmRockGeo(1,5.3),MM_ROCKM,C.x,-4,C.z);out.scale.set(RX,RY,RZ);const inn=mesh(mmRockGeo(1,9.1,1,[[.2,.17,.15],[.26,.22,.19],[.15,.13,.12],[.3,.26,.22]]),MM_CAVEM,C.x,cy,C.z);inn.scale.set(IX,IY,IZ);
+  {const C=OT_CAV,cy=-6,RX=15.4,RY=12.5,RZ=11,IX=10.5,IY=13.4,IZ=7;/* the outcrop outside; inside, a taller narrower shell that stands wholly within the dug hole, so none of the hole's own sides show */
+   /* the way in and the way out. The track used to pass straight through the rock face. Now each shell is a finer mesh with a hole cut where
+      the line crosses it, a timbered gallery carries the line through the thickness of the rock, a heavy portal frame stands at the open-air
+      end, and loose rock is piled round each mouth to hide the cut edge. */
+   const DK2=[[.2,.17,.15],[.26,.22,.19],[.15,.13,.12],[.3,.26,.22]],nzr=(sd,x,y,z)=>1+.18*Math.sin(x*5.1+sd)+.12*Math.sin(y*6.9+sd*2)+.1*Math.sin(z*9.3+sd*3)+.06*Math.sin((x+z)*7);
+   const SH=[{c:[C.x,-4,C.z],s:[RX,RY,RZ],sd:5.3},{c:[C.x,cy,C.z],s:[IX,IY,IZ],sd:9.1}],inS=(h,p)=>{const x=(p.x-h.c[0])/h.s[0],y=(p.y-h.c[1])/h.s[1],z=(p.z-h.c[2])/h.s[2],l=Math.hypot(x,y,z);return l<1e-5||l<nzr(h.sd,x/l,y/l,z/l);};
+   const uA=Ls[58]/L,uB=Ls[Math.min(nP-1,78)]/L,nS=Math.ceil((uB-uA)*L/.5),SP=[];for(let i=0;i<=nS;i++){const u=uA+(uB-uA)*i/nS,p=cv.getPointAt(u),o=inS(SH[0],p),n=inS(SH[1],p);SP.push({u,p,air:!o&&!n,rock:o&&!n});}
+   const RUNS=[];for(let i=0;i<SP.length;i++){if(!SP[i].rock)continue;let j=i;while(j+1<SP.length&&SP[j+1].rock)j++;const a0=i>0&&SP[i-1].air,a1=j+1<SP.length&&SP[j+1].air;if(a0||a1)RUNS.push({i,j,a:Math.max(0,i-6),b:Math.min(SP.length-1,j+6),open:a0?'a':'b'});i=j;}
+   S.tr.portals=RUNS.map(r=>[+SP[r.i].u.toFixed(4),+SP[r.j].u.toFixed(4),r.open]);
+   const AX=[];for(const r of RUNS)for(let k=r.a;k<=r.b;k++)AX.push([SP[k].p.x,SP[k].p.y+1.3,SP[k].p.z]);
+   const holed=(h,tones)=>{let g=mmRockGeo(1,h.sd,1,tones,8);if(g.index)g=g.toNonIndexed();const P=g.attributes.position.array,Cc=g.attributes.color.array,np=[],nc=[],W=k=>[h.c[0]+P[k]*h.s[0],h.c[1]+P[k+1]*h.s[1],h.c[2]+P[k+2]*h.s[2]],near=q=>{for(const a of AX)if((q[0]-a[0])**2+(q[1]-a[1])**2+(q[2]-a[2])**2<6.8)return true;return false;},mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
+     for(let k=0;k<P.length;k+=9){const a=W(k),b=W(k+3),c=W(k+6);if([a,b,c,mid(a,b),mid(b,c),mid(a,c),[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3]].some(near))continue;for(let q=0;q<9;q++){np.push(P[k+q]);nc.push(Cc[k+q]);}}
+     const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(np,3));o.setAttribute('color',new THREE.Float32BufferAttribute(nc,3));o.computeVertexNormals();return o;};
+   const out=mesh(holed(SH[0]),MM_ROCKM,C.x,-4,C.z);out.scale.set(RX,RY,RZ);out.frustumCulled=false;const inn=mesh(holed(SH[1],DK2),MM_CAVEM,C.x,cy,C.z);inn.scale.set(IX,IY,IZ);inn.frustumCulled=false;
+   {const gp=[],gc=[],UP=new THREE.Vector3(0,1,0),frame=k=>{const p=SP[k].p,t=cv.getTangentAt(SP[k].u).normalize(),r=new THREE.Vector3().crossVectors(UP,t).normalize(),u2=new THREE.Vector3().crossVectors(t,r).normalize();return {p,t,r,u2,M:new THREE.Matrix4().makeBasis(r,u2,t).setPosition(p)};};
+    const sb=(M,w,h,d,ox,oy,oz,col)=>{const g=new THREE.BoxGeometry(w,h,d).toNonIndexed();g.translate(ox,oy,oz);g.applyMatrix4(M);const a=g.attributes.position.array;for(let i=0;i<a.length;i++)gp.push(a[i]);for(let i=0;i<a.length/3;i++)gc.push(((col>>16)&255)/255,((col>>8)&255)/255,(col&255)/255);g.dispose();};
+    const bG=mmRockGeo(1,3.7),bD=mmRockGeo(1,6.2,1,DK2);let sd=1;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+    const collar=(k,dark)=>{const F=frame(k);for(let q=0;q<10;q++){const a=q/10*6.2832+rnd()*.3,rr=3.6+rnd()*.5,pos=F.p.clone().addScaledVector(F.u2,1.3+Math.sin(a)*rr).addScaledVector(F.r,Math.cos(a)*rr).addScaledVector(F.t,(rnd()-.5)*.8);const m=mesh(dark?bD:bG,dark?MM_CAVEM:MM_ROCKM,pos.x,pos.y,pos.z);m.scale.set(1.15+rnd()*.3,1.05+rnd()*.35,1.15+rnd()*.3);m.rotation.set(rnd()*6,rnd()*6,rnd()*6);m.frustumCulled=false;}};
+    for(const R2 of RUNS){for(let k=R2.a;k<=R2.b;k+=2){const F=frame(k),set=((k-R2.a)/2)%2===0;sb(F.M,3.3,.12,1.2,0,-.42,0,0x33271b);for(const sx of [-1,1])sb(F.M,.14,3.5,1.2,sx*1.62,1.3,0,0x2a2018);sb(F.M,3.4,.14,1.2,0,3.05,0,0x241b13);
+        if(set){for(const sx of [-1,1])sb(F.M,.26,3.3,.26,sx*1.42,1.25,0,0x6a4a2a);sb(F.M,3.1,.28,.28,0,2.78,0,0x6a4a2a);}}
+      const ko=R2.open==='a'?R2.a:R2.b,F=frame(ko),dir=R2.open==='a'?-1:1;/* the portal: heavy posts, a cap, two braces, a lantern; a board over the way in */
+      for(const sx of [-1,1]){sb(F.M,.42,4,.42,sx*1.95,1.55,dir*.5,0x7a5630);sb(F.M,.3,.3,1.6,sx*1.95,.2,dir*1.2,0x5a4028);}sb(F.M,4.7,.44,.46,0,3.6,dir*.5,0x7a5630);sb(F.M,4.1,.2,.3,0,3.25,dir*.5,0x4a3420);
+      {const lp=F.p.clone().addScaledVector(F.u2,3.05).addScaledVector(F.r,1.2).addScaledVector(F.t,dir*.75);mesh(new THREE.SphereGeometry(.16,8,6),new THREE.MeshBasicMaterial({color:0xffc060}),lp.x,lp.y,lp.z);}
+      if(R2.open==='a'){const bp=F.p.clone().addScaledVector(F.u2,4.25).addScaledVector(F.t,-.78),m=mesh(new THREE.PlaneGeometry(3.6,.72),prqSign(['No. 3 AIR SHAFT · LEVEL 6'],1024,204,'#3a1a0a','#f2f0ea',{edge:0}),bp.x,bp.y,bp.z);m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(F.r.clone().negate(),F.u2,F.t.clone().negate()));sb(F.M,3.8,.9,.1,0,4.25,-.7,0x4a3420);}
+      collar(R2.open==='a'?R2.i:R2.j,false);collar(R2.open==='a'?R2.j:R2.i,true);}
+    if(gp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));g.setAttribute('color',new THREE.Float32BufferAttribute(gc,3));g.computeVertexNormals();mesh(g,MM_ROCKM,0,0,0).frustumCulled=false;}}
+
    xrSol(S.v,blds,C.x-RX+1.5,C.x+RX-1.5,C.z-RZ+1.5,C.z+RZ-1.5,7);const ceil=(x,z)=>cy+IY*.9*Math.sqrt(Math.max(0,1-((x-C.x)/IX)**2-((z-C.z)/IZ)**2));
    const fl=mesh(new THREE.CircleGeometry(1,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x26221e}),C.x,C.fl-.2,C.z);fl.scale.set(10.3,1,6.9);
    const wt=moonTex(128,128,g=>{g.fillStyle='#1f6a78';g.fillRect(0,0,128,128);for(let k=0;k<40;k++){g.fillStyle=k%3?'rgba(140,230,220,.35)':'rgba(255,255,255,.3)';g.fillRect(Math.random()*128,Math.random()*128,10+Math.random()*18,2);}});wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(5,3);
@@ -16806,7 +16832,7 @@ function mmCanvas(w,h,draw){const c=document.createElement('canvas');c.width=w;c
 function mmNeon(txt,col,w=512,h=96){return mmCanvas(w,h,(q)=>{q.fillStyle='#120820';q.fillRect(0,0,w,h);q.strokeStyle=col;q.lineWidth=4;q.strokeRect(5,5,w-10,h-10);q.fillStyle=col;q.shadowColor=col;q.shadowBlur=14;q.font='900 '+Math.round(h*.46)+'px Arial';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,w/2,h/2+2);});}
 // ---- the build, in the ghost town's own frame (R is placed at the town's centre with its rotation)
 // organic rock: an icosphere pushed in and out by a few sines, flat-shaded, baked colours (it reads the same lit or dark)
-function mmRockGeo(r,seed,sy=1,tones){const g=new THREE.IcosahedronGeometry(r,2),p=g.attributes.position,col=[],T=tones||[[.42,.36,.3],[.36,.3,.25],[.5,.43,.35],[.3,.26,.22]];
+function mmRockGeo(r,seed,sy=1,tones,det){const g=new THREE.IcosahedronGeometry(r,det||2),p=g.attributes.position,col=[],T=tones||[[.42,.36,.3],[.36,.3,.25],[.5,.43,.35],[.3,.26,.22]];
   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=1+.18*Math.sin(x*1.7/r*3+seed)+.12*Math.sin(y*2.3/r*3+seed*2)+.1*Math.sin(z*3.1/r*3+seed*3)+.06*Math.sin((x+z)*7/r);p.setXYZ(i,x*n,y*n*sy,z*n);
     const t=T[((Math.abs(Math.sin(y*3.7/r+seed+x*.4))*T.length)|0)%T.length],b=.8+.25*Math.sin(y*6/r+seed);col.push(t[0]*b,t[1]*b,t[2]*b);}
   g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();return g;}
@@ -30315,6 +30341,39 @@ function radioCopy(){const C=radioCtx(),R=a=>a[(Math.random()*a.length)|0],ri=(a
    ()=>["The regional census is complete.","There is one more person than last time. Officials would like to know who."],
    ()=>["A new road sign near "+city()+" reads: sign ahead.","There is no sign ahead. Drivers describe the experience as honest."],
    ()=>["Surveyors have ruled that Cheese Mountain is, technically, a hill.","The mice have appealed. The cheese is not in dispute."],
+   /* the attractions, old and new */
+   ()=>["UFO WARS has installed an update that brings it up to 1985 graphics standards.","Players report that the alien now has an elbow. Management says a second elbow is planned for 1986."],
+   ()=>["UFO WARS has added several new endings.","In one you must choose between your family and a planet. Most players ask how big the planet is."],
+   ()=>["In an accident in "+gh()+", ten patrons contracted dysentery from the Wagons West ride.","The park blamed a realism software upgrade. It says the upgrade is working exactly as designed, and regrets that."],
+   ()=>["Wagons West in "+gh()+" reports that nobody has yet reached Oregon.","The park says this is historically accurate, and that the gift shop is on the way out regardless."],
+   ()=>["A rider at Wagons West has asked for a refund after his wagon fell into the Grand Canyon.","The park has offered him a second wagon. It has not said where that one goes."],
+   ()=>["The Runaway Ore Train in "+gh()+" now runs through a flooded level of the old mine.","The park says the water was there first, and that nobody has pumped since 1889. Riders are asked to keep their feet up."],
+   ()=>["The shooting gallery in "+gh()+" has reopened at a new address, out of the path of the roller coaster.","The owner says business is up, and that he no longer has to duck."],
+   ()=>["A vulture at the "+gh()+" shooting gallery has been hit "+ri(300,900)+" times this week.","It has asked to be moved to the back row. The bottles have asked the same."],
+   ()=>["Two prospectors have been seen in "+gh()+" waving treasure maps at visitors.","Both say theirs is the real one. The maps are the same map. The men are not speaking."],
+   ()=>["The treasure map store in "+gh()+" is open for the first time since the gold ran out.","Asked whether the maps lead to treasure, the owner said they lead somewhere, and that somewhere is included in the price."],
+   ()=>["New boardwalks now join the attractions at the old park in "+gh()+".","Several boards are missing. The park calls them rest stops."],
+   ()=>["Feline Fine, the new four-dimensional ride in "+cat()+", opened this week in a very large cardboard box.","Cats queued for an hour to get in. Most then sat in the entrance and would not go in or out."],
+   ()=>["A dog has complained about how dogs are shown in Feline Fine.","The management of "+cat()+" has listened carefully and clawed the complaint."],
+   ()=>["Riders of Feline Fine are sprayed with water during the river scene.","The cats of "+cat()+" call this the worst four seconds of their lives, and have gone back eleven times."],
+   ()=>["Dreamland in "+rob()+" has sold out its electric sheep revue for the ninth week.","Critics counted the sheep and fell asleep. The review reads, in full: one, two, three."],
+   ()=>["The eight-armed bartender at Dreamland has been named Employee of the Month.","He shook hands with the whole board at once. Craft oil was served. He poured all of it himself."],
+   ()=>["A robot has been playing Plotz in the Dreamland lobby since Tuesday.","Asked what the machine does, he said it does not do anything, and asked not to be interrupted."],
+   ()=>["The makers of Plotz say the machine is mostly logical.","Asked about the rest, they pulled a lever. The interview ended in colours."],
+   ()=>["OFU SRAW, the lost prototype of UFO WARS, has been played to the end by one man.","He cannot say what happened. He says the alien thanked him for the soup."],
+   ()=>["The old Bijou on Bath Row has nine things wrong with it, according to a survey.","The surveyor fell through the tenth. He is comfortable in the boiler room and has asked for a lamp."],
+   ()=>["A washer and dryer left on the pavement in Bath Row have been listed as a landmark.","The council says they have been there longer than the street."],
+   ()=>["The antique store in Bath Row is selling a gravy boat in the shape of a hot dog.","The dealer says it is one of a kind. There are forty in the window."],
+   ()=>["The Bath Row trolley is to run again, the restoration committee says.","It gave no date. It gave the same no date in 1951."],
+   ()=>["Maintenance staff at Print Runners Headquarters deny that there are corridors behind the cellar.","A spokesman said so from a doorway nobody had noticed before, and then closed it."],
+   ()=>["Rumours persist of a cinema under the city with no sign, no listings and a milk bar.","An organist is said to play there for the silent pictures. Asked to comment, he played something."],
+   ()=>["A wall of old televisions is said to be showing twelve channels at once somewhere under the city.","Viewers say there is still nothing on."],
+   ()=>["Two men have been playing a boxing game projected on a wall for "+ri(3,11)+" days.","Neither has won. The wall is ahead on points."],
+   ()=>["The amusement park at "+park()+" reports that skee-roll can now be aimed.","Scores have gone up. Complaints about the machine have gone down."],
+   ()=>["Shops across the region have put their names over their doors.","Customers are said to be delighted. Several have been in the wrong shop for years."],
+   ()=>["A cat was rescued from a tree in "+city()+" again this morning.","The crowd has been moved further back. The cat has said it will be up again on Thursday."],
+   ()=>["The raccoon union voted today to reaffirm trash as its primary policy priority.","Also in the running were rubbish, scraps and left-overs."],
+   ()=>["The raccoon union has denied that last night's meeting was held in a dumpster.","It says the meeting was held near a dumpster, and that the minutes were delicious."],
    ()=>["The "+city()+" quiet zone has received its first complaint.","It was whispered. Officers are leaning in."],
    ()=>["A hedge near "+city()+" has been trimmed into the shape of a slightly smaller hedge.","The gardener calls it his best work."],
    ()=>["The moon was up again last night.","Authorities say there is no cause for alarm, and that it has done this before."],
