@@ -3694,6 +3694,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     // the church at the end of the street with a leaning steeple, and a busted water tower
     try{chuBuild(v,B,solid,T,group,X0,Z0,GW,DK,H);}catch(e){console.warn('church',e);}
     try{wgnExt(v,B,solid,T,group,X0,Z0,GW,DK);}catch(e){console.warn('wagons west',e);}
+    try{gtPark(v,B,solid,T,group,X0,Z0,cols,H,IC);}catch(e){console.warn('park walks',e);}
     for(const [a,b2] of [[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]])B(22+a,g,-20+b2,.3,7*(a>0&&b2>0?.55:1),.3,DK,IB,0,a>0&&b2>0?.3:0);B(22,g+6.6,-20,4.2,2.6,4.2,GW[4],IC,0,.22);B(22,g+6.4,-20,4.2,.3,4.2,DK,IB,0,.22);
     // fences half down, a wagon wheel, a broken wagon
     for(let q=0;q<10;q++){const fx=-30+q*3.2;if(H(q,77)<.3)continue;{const [cx2,cz2]=T(fx,16);cols.t.push(cx2,cz2,.12,g,0);}B(fx,g,16,.15,1.2,.15,DK,IB,0,(H(q,7)-.5)*.6);if(H(q,8)>.4)B(fx+1.6,g+.9,16,3.2,.12,.08,DK,IB,(H(q,9)-.5)*.3);}
@@ -19903,6 +19904,49 @@ function hyperDraw(k,dt){const K0=HYP.k;HYP.k+=(k-HYP.k)*Math.min(1,dt*(k>HYP.k?
     g.strokeStyle=s.w<.15?'rgba(170,210,255,'+al+')':'rgba(240,246,255,'+al+')';g.lineWidth=.8+s.r*2.6;g.beginPath();g.moveTo(cx+ca*r0,cy+sa*r0);g.lineTo(cx+ca*r1,cy+sa*r1);g.stroke();}
   if(K0<.5&&K>=.5)try{sfxWhoosh();}catch(e){}}
 
+/* ---- THE OLD PARK'S WALKS (Dec 17): the ghost town was an amusement park once, and a park has a way round. Plank boardwalks now make two
+   loops off the main street (the midway): one behind the north row, past Wagons West and the Mouse Mine station; one behind the south row,
+   past the water tower and down to the hoist house. Boards are missing, lamp standards lean, finger-posts still point at the rides.
+   Along the walks stand the game booths, shut for sixty years: awnings in rags, counters down, signs hanging by one nail. ---- */
+function gtPark(v,B,solid,T,group,X0,Z0,cols,H,IC){const g=v.g,ry=v.ry,WD=[[.5,.42,.32],[.44,.37,.28],[.56,.48,.36],[.4,.34,.27]],DK=[.2,.16,.13],RED=[.55,.2,.16],CRM=[.8,.76,.64];
+  const sign=(txt,lx,y,lz,turn,w,h,tilt)=>{const [wx,wz]=T(lx,lz),m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),gtSignMat(txt));m.position.set(wx-X0,y,wz-Z0);m.rotation.y=ry+turn;m.rotation.z=tilt||0;m.frustumCulled=false;m.material.side=THREE.DoubleSide;group.add(m);};
+  /* a run of boardwalk between two points (axis-aligned in the town's frame): planks across, a stringer each edge, the odd board gone or sprung */
+  let n=0;const walk=(x0,z0,x1,z1,w=2.2)=>{const alongX=Math.abs(x1-x0)>Math.abs(z1-z0),L=alongX?Math.abs(x1-x0):Math.abs(z1-z0),N=Math.round(L/.55),mx=(x0+x1)/2,mz=(z0+z1)/2;
+    for(let k=0;k<N;k++){n++;const u=(k+.5)/N,x=x0+(x1-x0)*u,z=z0+(z1-z0)*u,h1=H(n,31),col=WD[(n*7)%4];if(h1<.06)continue;const sprung=h1>.95;
+      if(alongX)B(x,g+(sprung?.06:0),z,.47,.1,w+(H(n,5)-.5)*.2,col,undefined,(H(n,9)-.5)*.05+(sprung?.25:0),sprung?.12:0);else B(x,g+(sprung?.06:0),z,w+(H(n,5)-.5)*.2,.1,.47,col,undefined,(H(n,9)-.5)*.05+(sprung?.25:0),0);}
+    for(const s of [-1,1]){if(alongX)B(mx,g-.06,mz+s*(w/2-.15),L,.1,.16,DK);else B(mx+s*(w/2-.15),g-.06,mz,.16,.1,L,DK);}
+    if(alongX)solid(mx,mz,L,w,.1);else solid(mx,mz,w,L,.1);};
+  /* a lamp standard: turned post, a crossarm, a cracked globe; every third one has gone over */
+  const lamp=(lx,lz,k)=>{const down=H(k,61)<.28;if(down){B(lx+1.4,g+.1,lz,.16,3.4,.16,DK,undefined,H(k,3)*3,1.45);return;}const lean=(H(k,62)-.5)*.2;B(lx,g,lz,.16,3.5,.16,DK,undefined,0,lean);B(lx,g+3.3,lz,.9,.08,.08,DK,undefined,H(k,4));B(lx,g+3.5,lz,.34,.34,.34,H(k,63)>.5?[.82,.8,.7]:[.3,.3,.3],IC);const [wx,wz]=T(lx,lz);cols.t.push(wx,wz,.12,g,0);};
+  /* a finger-post */
+  const finger=(lx,lz,arms)=>{B(lx,g,lz,.16,3.1,.16,DK,undefined,0,.04);const [wx,wz]=T(lx,lz);cols.t.push(wx,wz,.12,g,0);arms.forEach(([t,turn],i)=>sign(t,lx,g+2.75-i*.42,lz,turn,2.2,.36,(i%2?-.04:.05)));};
+  /* a game booth, shut: counter, back wall, corner posts, what is left of a striped awning, its board. lx,lz is the counter; face is the side it serves */
+  const booth=(lx,lz,face,name,k)=>{const fz=face,bz=lz-fz*1.7,gone=H(k,71)<.3,col=WD[k%4];
+    B(lx,g,lz,3.2,.95,.5,col,undefined,0,gone?.12:0);B(lx,g+.95,lz,3.4,.07,.7,DK,undefined,0,gone?.12:0);solid(lx,lz,3.2,.6,1);
+    B(lx,g,bz,3.2,gone?1.6:2.7,.14,col,undefined,0,(H(k,72)-.5)*.1);solid(lx,bz,3.2,.25,gone?1.6:2.7);for(const sx of [-1.6,1.6]){B(lx+sx,g,lz-fz*.85,.14,2.2,1.8,col,undefined,0,0);solid(lx+sx,lz-fz*.85,.2,1.8,2.2);B(lx+sx,g,lz+fz*.1,.16,gone&&sx>0?1.4:2.9,.16,DK,undefined,0,(H(k,sx+73)-.5)*.18);}
+    /* the awning: six stripes, some gone, the rest sagging; on a wrecked booth it lies across the counter */
+    for(let q=0;q<6;q++){if(H(k*3+q,74)<.28)continue;const sx=lx-1.33+q*.53,c2=q%2?RED:CRM;if(gone)B(sx+(H(q,k)-.5)*.6,g+.9+H(q,k+1)*.2,lz+fz*(.2+H(k,q)*.8),.5,.05,1.5,c2,undefined,H(q,k+2)*2,(H(q,k+3)-.5)*.6);else B(sx,g+2.55-(q===2||q===3?.14:0),lz+fz*.55,.5,.05,1.9,c2,undefined,0,fz*-(.2+(H(q,k+4)-.5)*.14));}
+    if(!gone){B(lx,g+2.75,lz-fz*.8,3.5,.08,2,DK,undefined,0,fz*-.06);sign(name,lx,g+3.15,lz+fz*.12,fz>0?0:Math.PI,3,.62,(H(k,75)-.5)*.16);}else sign(name,lx+(H(k,76)-.5),g+.5,lz+fz*.75,fz>0?0:Math.PI,3,.62,.5+H(k,77)*.3);
+    /* what the game was */
+    const t=k%4;if(t===0)for(let q=0;q<7;q++)B(lx-1.1+q*.36,g+.4,bz+fz*.5,.1,.34,.1,q%3?[.5,.62,.5]:[.6,.4,.2],IC);else if(t===1)for(let q=0;q<5;q++){if(H(q,k+80)<.3)continue;B(lx-1.1+q*.55,g+1.5,bz+fz*.14,.3,.22,.05,[.85,.72,.2],undefined,0,0);}
+    else if(t===2){for(let q=0;q<3;q++)B(lx-.9+q*.9,g+1.0,lz-fz*.05,.2,.3,.2,[.75,.8,.82],IC);B(lx+1.1,g,lz-fz*.9,.6,.8,.6,[.42,.3,.18],IC);}else{for(let q=0;q<6;q++)B(lx-.8+(q%3)*.8,g+1.0+(q>2?.3:0),bz+fz*.4,.22,.3,.22,[.8,.78,.7],IC);}};
+  /* ---- the two loops. North: behind the north row, past Wagons West's porch and the Mouse Mine station ---- */
+  const NZ=18.3,SZ=-16,WX=-32,EX=31;
+  walk(WX,NZ,EX,NZ);walk(WX,5,WX,NZ-1.1);walk(EX,5,EX,NZ-1.1);walk(-20,NZ+1.1,-20,21.3,2.6);
+  /* south: behind the south row to the water tower, and on down the west side to the hoist house doors */
+  walk(WX,SZ,EX,SZ);walk(WX,-5,WX,SZ+1.1);walk(EX,-5,EX,SZ+1.1);walk(WX,SZ-1.1,WX,-33);walk(WX-1.1,-33,-35.6,-33,2.4);walk(22,SZ-1.1,22,-17.2,2.4);
+  for(let k=0;k<9;k++){lamp(-28+k*7,NZ-1.5,k);lamp(-25+k*7,SZ+1.5,k+20);}for(const z of [-22,-28])lamp(WX+1.5,z,z+60);
+  finger(WX-1.6,6.4,[['MOUSE MINE →',Math.PI/2],['WAGONS WEST →',Math.PI/2],['← GOLD MINE',-Math.PI/2+Math.PI]]);finger(EX+1.6,6.4,[['← MOUSE MINE',-Math.PI/2],['← WAGONS WEST',-Math.PI/2]]);
+  finger(WX-1.6,-6.4,[['NO. 2 SHAFT ↓',Math.PI/2],['GAMES →',Math.PI/2]]);finger(EX+1.6,-6.4,[['WATER TOWER',-Math.PI/2],['← GAMES',-Math.PI/2]]);finger(-6,NZ+1.6,[['MOUSE MINE · THIS WAY UP',Math.PI]]);
+  /* the old gate at the east end of the street, and the ticket window beside it */
+  for(const s of [-1,1])B(34.2,g,s*4.4,.3,4.6,.3,DK,undefined,0,s*.05);B(34.2,g+4.3,0,.25,.9,9.2,WD[1],undefined,0,0);sign(v.name.toUpperCase()+' FUN PARK',34.05,g+4.75,0,-Math.PI/2,8.4,.8,.02);sign('ADMIT ONE · 10¢',34.05,g+3.9,0,-Math.PI/2,4,.5,-.03);
+  for(const s of [-1,1]){const [wx,wz]=T(34.2,s*4.4);cols.t.push(wx,wz,.2,g,0);}
+  B(33,g,7,1.6,2.3,1.6,WD[2]);B(33,g+2.3,7,2,.14,2,DK,undefined,.1,.12);B(32.15,g+1,7,.06,.8,.9,[.06,.06,.07]);solid(33,7,1.6,1.6,2.4);sign('TICKETS',32.1,g+2.05,7,-Math.PI/2,1.3,.3,.06);
+  /* the games: four along the north walk, four along the south */
+  [['RING TOSS',4],['SHOOT THE DUCK',10.5],['LEMONADE 5¢',17],['FORTUNES TOLD',23.5]].forEach(([t,x],i)=>booth(x,NZ+1.75,-1,t,i));
+  [['KNOCK EM DOWN',-17],['GUESS YOUR WEIGHT',-10.5],['SALT WATER TAFFY',7],['PENNY ARCADE',13.5]].forEach(([t,x],i)=>booth(x,SZ-1.75,1,t,i+4));
+  /* litter of the trade: a weighing chair, a barrel, a wheel off the taffy cart */
+  B(-8.4,g,SZ-3.3,.7,.5,.7,WD[0]);B(-8.4,g+.5,SZ-3.55,.7,.9,.1,WD[0]);B(9.2,g,SZ-3.6,.8,1,.8,WD[3],IC);B(20.5,g,NZ+3,.16,1.2,1.2,DK,IC,.6,Math.PI/2+.5);}
 /* ---- WAGONS WEST! (Dec 16): every ghost town has one building still standing straight: the old wagon-train ride. Inside is a wagon and a
    team of four; climb up (E) and the whole room turns into the trail. It is three-dimensional and you are on the seat: the horses
    are right there in front of you, five other wagons race alongside, and the country goes by: prairie, the grand landscape, a river,
