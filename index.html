@@ -29556,7 +29556,22 @@ function racGive(r){const R=a=>a[(Math.random()*a.length)|0];if(TOK.n<1){racSay(
   tokAdd(-1);tokClink(1);racSay(r,R(RAC_TIP.thanks));r.next=performance.now()+30000;r.tipped=performance.now()+120000;const kind=Math.random()<.5?'bulb':'bat';
   setTimeout(()=>{try{errOffer({kind,mult:2.5});}catch(e){}const C=ERRND.cand;if(C){racSay(r,RAC_TIP[kind](String(C.th.name).split(' · ')[0]));}else{tokAdd(1);r.tipped=0;racSay(r,R(RAC_TIP.none));}},3800);}
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat)return;const r=racTalking();if(!r)return;e.preventDefault();e.stopImmediatePropagation();racGive(r);},true);
-function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now))/1000);RAC.lt=now;if(!started)return;
+/* clicking the raccoon (Dec 18): with a token in your pocket and a raccoon within five metres, a small hand-ring cursor appears. Put it on the raccoon
+   (the middle of the view while you are looking around; the pointer itself if the mouse is free) and it lights up; click to hand the token over. */
+function racAim(cx,cy){if(!started||mode!=='walk'||PKT.on||TOK.n<1)return null;const W=innerWidth,H=innerHeight;let best=null;
+  for(const r of RAC.list){const d=Math.hypot(r.x-P.x,r.z-P.z);if(d>5)continue;const v=new THREE.Vector3(r.x,r.y+.4+r.up*.25,r.z),dc=v.distanceTo(camera.position);v.project(camera);if(v.z>1||v.z<-1)continue;
+    const sx=(v.x*.5+.5)*W,sy=(-v.y*.5+.5)*H,rad=Math.max(26,.62/(dc*Math.tan(camera.fov*Math.PI/360))*H/2),on=Math.hypot(sx-cx,sy-cy)<rad;if(!best||on&&!best.on||(on===best.on&&d<best.d))best={r,d,on,sx,sy};}
+  return best;}
+function racCursor(){let el=RAC.cur;const locked=document.pointerLockElement===canvas,cx=locked?innerWidth/2:(RAC.mx==null?innerWidth/2:RAC.mx),cy=locked?innerHeight/2:(RAC.my==null?innerHeight/2:RAC.my),a=racAim(cx,cy);
+  if(!a){if(el&&el.style.display!=='none')el.style.display='none';RAC.aim=null;return;}
+  if(!el){el=RAC.cur=document.createElement('div');el.style.cssText='position:fixed;z-index:58;pointer-events:none;transform:translate(-50%,-50%);text-align:center;font:800 13px Arial,Helvetica,sans-serif;color:#ffd23a;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap';
+    el.innerHTML='<div id="racRing" style="width:30px;height:30px;margin:0 auto;border-radius:50%;border:3px solid #f2efe6;box-shadow:0 0 0 2px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.4);box-sizing:border-box;transition:all .12s"></div><div id="racLab" style="margin-top:6px"></div>';document.body.appendChild(el);}
+  el.style.display='block';el.style.left=cx+'px';el.style.top=cy+'px';const ring=el.querySelector('#racRing'),lab=el.querySelector('#racLab');
+  if(a.on!==RAC.aimOn||RAC.aimN!==TOK.n){RAC.aimOn=a.on;RAC.aimN=TOK.n;ring.style.borderColor=a.on?'#ffd23a':'#f2efe6';ring.style.width=ring.style.height=a.on?'40px':'30px';ring.style.background=a.on?'rgba(255,210,58,.22)':'transparent';lab.textContent=a.on?'click · give a hot dog token ('+TOK.n+')':'';}
+  RAC.aim=a.on?a.r:null;}
+addEventListener('mousemove',e=>{RAC.mx=e.clientX;RAC.my=e.clientY;},true);
+addEventListener('mousedown',e=>{if(e.button!==0||!RAC.aim)return;const r=RAC.aim;e.preventDefault();e.stopImmediatePropagation();if(r.st!=='talk'){r.st='talk';r.lines=0;}racGive(r);},true);
+function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now))/1000);RAC.lt=now;try{racCursor();}catch(e){}if(!started)return;
   /* keep two or three in the woods round you (four at night) */
   if(now>RAC.t){RAC.t=now+2000;for(let i=RAC.list.length-1;i>=0;i--){const r=RAC.list[i];if(Math.hypot(r.x-P.x,r.z-P.z)>170){scene.remove(r.G);RAC.list.splice(i,1);}}
     const want=(night>.5?4:2)+(fdens(P.x,P.z)>.5?1:0);
@@ -29569,7 +29584,7 @@ function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now)
     if(r.st==='wander'||r.st==='pause'){if(foot&&dp<13&&now>r.cd){r.st='approach';}
       else if(r.st==='pause'){if(r.t<=0){const a=Math.random()*6.283,d=4+Math.random()*9;r.tx=r.x+Math.cos(a)*d;r.tz=r.z+Math.sin(a)*d;if(fdens(r.tx,r.tz)<.45){r.tx=r.x-Math.cos(a)*d;r.tz=r.z-Math.sin(a)*d;}r.st='wander';r.t=8;}stand=Math.sin(now/1000*.7+r.ph)>.85?1:0;}
       else{const ex=r.tx-r.x,ez=r.tz-r.z,d=Math.hypot(ex,ez);if(d<.4||r.t<=0){r.st='pause';r.t=2+Math.random()*5;}else{sp=1.1;face=Math.atan2(-ex,-ez);}}}
-    if(r.st==='approach'){if(!foot||dp>22){r.st='wander';r.t=4;r.tx=r.x;r.tz=r.z;}else if(dp>1.9){sp=2.4;face=Math.atan2(-dx,-dz);}else{r.st='talk';r.t=0;r.lines=0;racSay(r,racPick('hi',r)+' '+racPick('lead',r));r.next=now+7000+Math.random()*2000;r.asked=0;if(TOK.n>0)setTimeout(()=>{try{if(r.st==='talk')toast('E · give the raccoon a hot dog token · you have '+TOK.n);}catch(e){}},1800);}}
+    if(r.st==='approach'){if(!foot||dp>22){r.st='wander';r.t=4;r.tx=r.x;r.tz=r.z;}else if(dp>1.9){sp=2.4;face=Math.atan2(-dx,-dz);}else{r.st='talk';r.t=0;r.lines=0;racSay(r,racPick('hi',r)+' '+racPick('lead',r));r.next=now+7000+Math.random()*2000;r.asked=0;}}
     if(r.st==='talk'){face=Math.atan2(-dx,-dz);stand=1;if(!foot||dp>6.5){r.st='leave';r.t=3.5;racSay(r,racPick('bye',r));}
       else if(now>r.next){if(r.lines<2){r.lines++;racSay(r,racPick(r.lines===1?'ask':'more',r));r.next=now+10000+Math.random()*4000;}else{r.st='wander';r.cd=now+90000;racSay(r,racPick('off',r));const a=Math.atan2(-dx,-dz)+Math.PI;r.tx=r.x-Math.sin(a)*14;r.tz=r.z-Math.cos(a)*14;r.t=10;}}}
     if(r.st==='leave'){if(r.t>1.5&&dp>2.5){sp=2.2;face=Math.atan2(-dx,-dz);}else{face=Math.atan2(-dx,-dz);stand=1;}if(r.t<=0){r.st='pause';r.t=3;r.cd=now+60000;}}
