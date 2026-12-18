@@ -257,7 +257,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 <div id="golfHud" hidden><div class="s"></div><div class="p"><i></i></div><div class="m"></div><div class="k">MOUSE or A / D aim · MOUSE UP / DOWN tilts the view · HOLD SPACE for power, release to putt · ESC quit</div></div><div id="golfPrompt" hidden></div><div id="golfCard" hidden></div><div id="golfExit" hidden><div>LEAVE THE ROUND?</div><div class="b"><button data-a="1">YES (Y)</button><button data-a="0">NO, KEEP PLAYING (N)</button></div></div><div id="tipAsk" hidden><div class="t"></div><div class="b"><button data-a="1">YES (Y)</button><button data-a="0">NO (N)</button></div></div><div id="galHud" hidden></div><div id="advTxt" hidden></div><div id="loadBar" hidden><span></span><b><i></i></b></div><div id="placeMenu" hidden><div class="pm"><div class="hd">WHERE TO? <span>click a place · O or Esc to close</span></div><div class="grid"></div></div></div><div id="pyHud" hidden></div><div id="pyInv" hidden></div><div id="pyPrompt" hidden></div><div id="pyMenu" hidden><div class="card"><div class="hd"></div><div class="inv"></div><div class="acts"></div><div class="msg"></div><div class="sc"></div><button class="done">CLOSE · E</button></div></div>
 <div id="arcade" hidden><div class="arcbox"><div class="arctop"><b id="arcName"></b><span id="arcInfo"></span><button id="arcLeave">LEAVE · X</button></div><canvas id="arcCv" width="640" height="480"></canvas><div id="arcHelp"></div></div></div>
 <div id="hdMenu" hidden><div class="card"><h3>Bun Voyage</h3><div class="tag">FRANKS FOR THE ROAD</div>
-  <div class="items"><button id="hdDog"><span>Hot dog</span><span>$3</span></button><button id="hdSoda" class="soda"><span>Soda</span><span>$1</span></button><button id="hdDone" class="done">Done</button></div>
+  <div class="items"><button id="hdDog"><span>Hot dog</span><span>$3</span></button><button id="hdSoda" class="soda"><span>Soda</span><span>$1</span></button><button id="hdTok"><span>Hot dog</span><span id="hdTokN">1 token</span></button><button id="hdDone" class="done">Done</button></div>
   <div class="st" id="hdStat"></div></div></div>
 <div id="bigmap" hidden>
   <div id="mapcol">
@@ -10728,13 +10728,13 @@ PKT_DEF.rmart={off:[0,0],spawn:[0,-2.6,0,-1],tint:['#0e1a22',.08],hello:'BEARING
     if((RS.sayT-=dt)<=0)for(const U of RS.bots){const p=U.g.position;if(Math.hypot(lx-p.x,lz-p.z)<3.2){RS.sayT=6;const l=RM_SAY[(Math.random()*RM_SAY.length)|0];rideSay(l);break;}}});}};
 /* ---- RADIO HUT ---- */
 const RH_ADV=["FRIENDLY ADVICE: Have you tried turning yourself off and on again.","FRIENDLY ADVICE: Never solder angry.","FRIENDLY ADVICE: The red wire. Always the red wire. Unless it is the other one.","FRIENDLY ADVICE: If it smells like toast, it is not toast.","FRIENDLY ADVICE: A battery is just a promise you can hold.","FRIENDLY ADVICE: You do not need a bigger antenna. You need to listen better."];
-PKT_DEF.rhut={off:[0,0],spawn:[0,-2.4,0,-1],tint:['#1a0e0a',.1],hello:()=>ERRND.st==='buy'?'RADIO HUT. The X1914 is behind the counter at the back':'RADIO HUT · PARTS · TUBES · SOLDER · FRIENDLY ADVICE',build(K){
+PKT_DEF.rhut={off:[0,0],spawn:[0,-2.4,0,-1],tint:['#1a0e0a',.1],hello:()=>ERRND.st==='buy'?'RADIO HUT. The '+(ERRND.short||'X1914')+' is behind the counter at the back':'RADIO HUT · PARTS · TUBES · SOLDER · FRIENDLY ADVICE',build(K){
   const W=9,D=21,H=6.5,FL=0x6a5a4a,WL=0xe8e0d0;PKT.flags.rh={bots:[],sayT:0,sc:null};const RS=PKT.flags.rh;
   K.floor(-W,W,-D,0,0,FL);for(let i=-W;i<W;i+=1)for(let j=0;j>-D;j-=1)if(((i+j)&1)===0)K.box(1,.012,1,i+.5,.005,j-.5,0x4a3e34);
   K.wall(-W-.3,-W,-D,0,0,H,WL);K.wall(W,W+.3,-D,0,0,H,WL);K.wall(-W,W,-D-.3,-D,0,H,WL);K.wall(-W,-1.4,0,.3,0,H,WL);K.wall(1.4,W,0,.3,0,H,WL);K.box(2.8,H-3,.3,0,3,.15,WL);K.ceil(-W,W,-D,.3,H,0xd8d0c0);
   for(let x=-6;x<=6;x+=4)for(let z=-4;z>-D;z-=5)K.mesh(new THREE.BoxGeometry(.3,.05,2.4),new THREE.MeshBasicMaterial({color:0xfff6e0}),x,H-.08,z);
   K.box(2*W,1,.1,0,H-1.6,-.05,0xb3202a);K.sign(['RADIO HUT'],8,.9,0,H-1.6,-.12,Math.PI,'#b3202a','#ffffff');
-  K.zone(-1.3,1.3,-.5,1.2,()=>pktBack(ERRND.st==='bring'?'Out with the X1914 under your arm. It hums slightly':'Back out to the strip mall. The door plays a little chime in C major'));
+  K.zone(-1.3,1.3,-.5,1.2,()=>pktBack(ERRND.st==='bring'?'Out with the '+(ERRND.short||'X1914')+' under your arm. It hums slightly':'Back out to the strip mall. The door plays a little chime in C major'));
   /* the parts wall: a thousand little drawers */
   {const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#4a5058';g.fillRect(0,0,512,256);for(let i=0;i<32;i++)for(let j=0;j<16;j++){g.fillStyle=['#c8ccd2','#b8bcc2','#d8dce2'][(i*7+j)%3];g.fillRect(i*16+1,j*16+1,14,14);g.fillStyle='#2a2c30';g.fillRect(i*16+6,j*16+9,4,2);g.fillStyle='#fff';g.fillRect(i*16+3,j*16+3,10,3);}
     const m=K.mesh(new THREE.PlaneGeometry(16,4.2),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}),-W+.43,2.5,-10.5);m.rotation.y=Math.PI/2;K.box(.4,4.4,16.2,-W+.2,.3,-10.5,0x3a3f46);K.solid(-W,-W+.45,-18.6,-2.4,4.8,-1);}
@@ -10775,7 +10775,7 @@ PKT_DEF.rhut={off:[0,0],spawn:[0,-2.4,0,-1],tint:['#1a0e0a',.1],hello:()=>ERRND.
     rmShove(RS.bots,lx,lz);
     /* the counter */
     if(Math.abs(lx)<3.8&&lz<-13.8&&lz>-15.6){if(ERRND.st==='buy'){if(GAME.money<19){if(PKT.t>(RS.nm||0)){RS.nm=PKT.t+6;rideSay('CLERK: That is nineteen dollars and fourteen cents. You appear to be nineteen dollars short. Friendly advice: get nineteen dollars');}}
-        else{GAME.money-=19;try{sfxTill();}catch(e){}ERRND.st='bring';if(RS.bat)RS.bat.visible=false;try{setDestination(ERRND.th.x,ERRND.th.z,ERRND.th.name);}catch(e){}rideSay('CLERK: One X1914. Do not drop it, do not lick it, do not let it near a magnet. $19 · now take it to '+ERRND.th.name);rmSpeak('One X 1914. Do not drop it. Do not lick it.');}}
+        else{GAME.money-=19;try{sfxTill();}catch(e){}ERRND.st='bring';if(RS.bat)RS.bat.visible=false;try{setDestination(ERRND.th.x,ERRND.th.z,ERRND.th.name);}catch(e){}rideSay('CLERK: One '+(ERRND.short||'X1914')+'. Do not drop it, do not lick it, do not let it near a magnet. $19 · now take it to '+ERRND.th.name);rmSpeak('One '+(ERRND.short==='XB-55'?'X B 55':'X 1914')+'. Do not drop it. Do not lick it.');}}
       else if(PKT.t>(RS.adv||0)){RS.adv=PKT.t+7;const l=RH_ADV[(Math.random()*RH_ADV.length)|0];rideSay('CLERK: '+l.replace('FRIENDLY ADVICE: ',''));rmSpeak(l);}}
     else if((RS.sayT-=dt)<=0)for(const U of RS.bots){const p=U.g.position;if(!U.clerk&&Math.hypot(lx-p.x,lz-p.z)<2.8){RS.sayT=7;rideSay(U.vain?'DOES THIS ANTENNA MAKE MY HEAD LOOK BIG. BE HONEST. NO. LIE.':U.dance?'THIS STATION IS PLAYING MY SONG. IT IS A DIAL TONE.':U.tune?'A LITTLE TO THE LEFT. NO. MY OTHER LEFT. I HAVE FOUR.':R0(RM_SAY));break;}}});}};
 /* the way in: the two shop doors on every robot strip mall */
@@ -10783,21 +10783,21 @@ function rmDoors(){if(PKT.on||!started||mode!=='walk'||performance.now()<PKT.coo
     for(const [cx,id] of [[-7,'rhut'],[7,'rmart']])if(Math.abs(lx-cx)<1.15&&lz>-3.1&&lz<-1.7){pktEnter(id,{x:M.x+cx,z:M.z-3,ry:0,g:M.g},[M.x+cx,M.z-.8,M.g+.15]);return true;}}return false;}
 /* ---------- the X1914 errand: a projectionist's battery has died; buy one at the nearest Radio Hut and bring it ---------- */
 const ERRND={st:null,el:null,offT:-1,n:0};
-function errOffer(){if(ERRND.st||ERRND.el)return;let T=null;try{T=robotTownList(P.x,P.z,8000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];}catch(e){}if(!T)return;
+function errOffer(lead){if(ERRND.st||ERRND.el)return;let T=null;try{T=robotTownList(P.x,P.z,8000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];}catch(e){}if(!T)return;
   let mb=null;try{mb=robMallBlocks(T);}catch(e){}if(!mb||mb[0]>1e8)return;const X=mb[0]*32+16,Z=mb[1]*32+16;
   let th=null;try{th=theaterList(P.x,P.z,9000).sort((a,b)=>Math.hypot(a.fx-P.x,a.fz-P.z)-Math.hypot(b.fx-P.x,b.fz-P.z))[(Math.random()*2)|0]||theaterList(P.x,P.z,9000)[0];}catch(e){}if(!th)return;
-  const d1=Math.hypot(X-P.x,Z-P.z),d2=Math.hypot(th.fx-X,th.fz-Z),pay=Math.round((90+(d1+d2)*.02)/5)*5;
-  ERRND.cand={hut:{x:X-7,z:Z-1.2,name:'Radio Hut · '+(T.name||'robot town')},th:{x:th.fx+th.nx*10,z:th.fz+th.nz*10,name:th.name+(th.city?' · '+th.city:'')},pay};
+  const d1=Math.hypot(X-P.x,Z-P.z),d2=Math.hypot(th.fx-X,th.fz-Z),pay=Math.round((90+(d1+d2)*.02)*(lead?lead.mult:1)/5)*5,bulb=!!(lead&&lead.kind==='bulb');
+  ERRND.cand={short:bulb?'XB-55':'X1914',nm:bulb?'XB-55 projector bulb':'X1914 battery',lead:!!lead,hut:{x:X-7,z:Z-1.2,name:'Radio Hut · '+(T.name||'robot town')},th:{x:th.fx+th.nx*10,z:th.fz+th.nz*10,name:th.name+(th.city?' · '+th.city:'')},pay};
   const d=document.createElement('div');d.style.cssText='position:fixed;top:18%;right:-440px;width:372px;z-index:70;background:linear-gradient(#2a0e10,#160608);border:2px solid #ff5a3a;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);color:#f3e6c8;font:15px/1.45 Georgia,serif;transition:right .6s cubic-bezier(.2,.9,.2,1.1);overflow:hidden';
-  const C=ERRND.cand;d.innerHTML='<div style="background:#ff5a3a;color:#1a0606;font:900 13px/1 ui-monospace,monospace;letter-spacing:.16em;padding:8px 14px">URGENT · A PROJECTOR HAS GONE DARK</div><div style="padding:12px 16px 4px"><div style="font:900 21px/1.15 Georgia,serif;color:#ffd77a">Fetch an X1914 battery · '+money(C.pay)+'</div>'
-   +'<div style="margin-top:6px">The projectionist at <b>'+rmEsc(C.th.name)+'</b> needs an <b>X1914</b>. Nobody stocks them but the robots. Buy one at <b>'+rmEsc(C.hut.name)+'</b> ($19) and bring it over.</div><div style="margin-top:6px;color:#c9b88f;font-size:13px">'+(Math.hypot(C.hut.x-P.x,C.hut.z-P.z)/1000).toFixed(1)+' km to the Radio Hut · walk in through the shop door</div></div>'
+  const C=ERRND.cand;d.innerHTML='<div style="background:#ff5a3a;color:#1a0606;font:900 13px/1 ui-monospace,monospace;letter-spacing:.16em;padding:8px 14px">'+(C.lead?'A RACCOON\'S TIP · PAYS WELL':'URGENT · A PROJECTOR HAS GONE DARK')+'</div><div style="padding:12px 16px 4px"><div style="font:900 21px/1.15 Georgia,serif;color:#ffd77a">Fetch an '+C.nm+' · '+money(C.pay)+'</div>'
+   +'<div style="margin-top:6px">The projectionist at <b>'+rmEsc(C.th.name)+'</b> needs an <b>'+C.short+'</b>. Nobody stocks them but the robots. Buy one at <b>'+rmEsc(C.hut.name)+'</b> ($19) and bring it over.</div><div style="margin-top:6px;color:#c9b88f;font-size:13px">'+(Math.hypot(C.hut.x-P.x,C.hut.z-P.z)/1000).toFixed(1)+' km to the Radio Hut · walk in through the shop door</div></div>'
    +'<div style="display:flex;gap:10px;padding:12px 16px 16px"><button id="erY" style="flex:1;padding:10px;border:0;border-radius:8px;background:#ff5a3a;color:#1a0606;font:800 15px Georgia,serif;cursor:pointer">On my way · Y</button><button id="erN" style="flex:1;padding:10px;border:1px solid #7a3a3a;border-radius:8px;background:transparent;color:#c9b88f;font:700 15px Georgia,serif;cursor:pointer">Can’t · N</button></div>';
   document.body.appendChild(d);ERRND.el=d;d.querySelector('#erY').onclick=()=>errClose(true);d.querySelector('#erN').onclick=()=>errClose(false);requestAnimationFrame(()=>{d.style.right='24px';});try{clawBeep([[392,0,.1],[330,.12,.1],[392,.24,.18]],'square',.05);}catch(e){}ERRND.auto=setTimeout(()=>errClose(false),30000);}
 function errClose(go){clearTimeout(ERRND.auto);const d=ERRND.el;ERRND.el=null;if(d){d.style.right='-440px';setTimeout(()=>d.remove(),700);}const C=ERRND.cand;ERRND.cand=null;if(!go||!C)return;
-  Object.assign(ERRND,{st:'buy',hut:C.hut,th:C.th,pay:C.pay});try{setDestination(C.hut.x,C.hut.z,C.hut.name);}catch(e){}toast('X1914 errand · route set to '+C.hut.name+' · walk in through the Radio Hut door');try{localStorage.setItem('wf_x1914','1');}catch(e){}}
+  Object.assign(ERRND,{st:'buy',hut:C.hut,th:C.th,pay:C.pay,short:C.short});try{setDestination(C.hut.x,C.hut.z,C.hut.name);}catch(e){}toast(C.short+' errand · route set to '+C.hut.name+' · walk in through the Radio Hut door');try{localStorage.setItem('wf_x1914','1');}catch(e){}}
 addEventListener('keydown',e=>{if(!ERRND.el||e.repeat)return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName))return;if(e.code==='KeyY'||e.code==='KeyN'){e.preventDefault();e.stopImmediatePropagation();errClose(e.code==='KeyY');}},true);
 setInterval(()=>{try{if(ERRND.offT>0&&(ERRND.offT-=.5)<=0){ERRND.offT=-1;if(!(typeof LCARD!=='undefined'&&LCARD.el))errOffer();else ERRND.offT=8;}
-  if(ERRND.st==='bring'&&!PKT.on&&ERRND.th&&Math.hypot(P.x-ERRND.th.x,P.z-ERRND.th.z)<30){const pay=ERRND.pay;ERRND.st=null;GAME.money+=pay;try{payFx&&payFx(pay);}catch(e){}try{sfxTill();gameSave();}catch(e){}rideSay('The projectionist snaps in the X1914. The lamp roars back to life. '+money(pay)+', and a free box of popcorn you are not allowed to eat in the rig');try{if(GAME.job&&GAME.job.to)setDestination(GAME.job.to.x,GAME.job.to.z,GAME.job.to.name);}catch(e){}}}catch(e){}},500);
+  if(ERRND.st==='bring'&&!PKT.on&&ERRND.th&&Math.hypot(P.x-ERRND.th.x,P.z-ERRND.th.z)<30){const pay=ERRND.pay;ERRND.st=null;GAME.money+=pay;try{payFx&&payFx(pay);}catch(e){}try{sfxTill();gameSave();}catch(e){}rideSay('The projectionist snaps in the '+(ERRND.short||'X1914')+'. The lamp roars back to life. '+money(pay)+', and a free box of popcorn you are not allowed to eat in the rig');try{if(GAME.job&&GAME.job.to)setDestination(GAME.job.to.x,GAME.job.to.z,GAME.job.to.name);}catch(e){}}}catch(e){}},500);
 
 PKT_DEF.cine={off:[0,140],spawn:[0,0,0,-1],tint:['#4a4458',.36],hello:'A picture house cut out of the rock. Every seat faces a screen nobody is supposed to know about',build(K){const RK=0x3a3540,ST=0x5a5560;
    K.floor(-9,9,-4,2.4,0,ST);for(let r=0;r<6;r++)K.floor(-9,9,-6-2*r,-4-2*r,-.4*(r+1),r%2?0x4a4650:ST);K.floor(-9,9,-25,-16,-2.8,0x2a2830);
@@ -21912,7 +21912,7 @@ function slotEnter(){const S=HOME.slot;if(!S&&!HOME.slotUI&&HOME.mach){/* just m
     ui.innerHTML='<span id="slotMsg" style="background:rgba(20,16,12,.85);color:#f2c21b;padding:9px 16px;border-radius:6px">Click the lever to play · $1 a pull</span><button id="slotLeave" style="pointer-events:auto;background:#c8302a;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer">LEAVE · Esc</button>';document.body.appendChild(ui);ui.querySelector('#slotLeave').onclick=e=>{e.stopPropagation();slotExit();};}
   ui.style.display='flex';if(S){slotMsg();HOME.slotView=true;HOME.slotP=[P.x,P.z,P.y];}slotHint(false);slotCursor(true);}
 function slotCursor(on){for(const el of [canvas,document.body,document.documentElement]){try{if(on)el.style.setProperty('cursor','pointer','important');else el.style.removeProperty('cursor');}catch(e){}}}
-function slotMsg(){const el=document.getElementById('slotMsg');if(el)el.textContent='Click the lever to play · $1 a pull · you have '+(typeof money==='function'?money(GAME.money||0):'$'+(GAME.money|0));}
+function slotMsg(){const el=document.getElementById('slotMsg');if(el)el.textContent='Click the lever to play · $1 a pull · pays in hot dog tokens (3 hot dogs 20 · any 3 alike 5 · 2 hot dogs 2) · you have '+(typeof money==='function'?money(GAME.money||0):'$'+(GAME.money|0))+' and '+tokTxt(TOK.n);}
 function slotExit(){if(HOME.vm){const v=HOME.vm;HOME.vm=null;if(v.drop&&v.drop.clank&&!v.drop.taken)vendTake(v);}HOME.mach=null;if(!HOME.slotView)return;HOME.slotView=false;HOME.slotQuitT=performance.now();slotCursor(false);if(HOME.slotUI)HOME.slotUI.style.display='none';
   /* take the mouse back once the key is up (grabbing it during Esc gets it released again by the browser) */setTimeout(()=>{HOME.slotQuitT=performance.now();try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}},260);}
 function slotCam(){if(HOME.mach&&HOME.mach.cam){HOME.mach.cam();return;}const S=HOME.slot;if(!S||PKT.on!=='shop'){HOME.slotView=false;slotCursor(false);if(HOME.slotUI)HOME.slotUI.style.display='none';return;}if(HOME.slotP){P.x=HOME.slotP[0];P.z=HOME.slotP[1];P.vy=0;}
@@ -21925,13 +21925,20 @@ addEventListener('click',e=>{if(HOME.slotView&&!(e.target&&e.target.id==='slotLe
 function slotHint(on){let el=HOME.slotEl;if(!el){if(!on)return;el=HOME.slotEl=document.createElement('div');el.style.cssText='position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(20,16,12,.82);color:#f2c21b;font:600 15px system-ui,sans-serif;padding:8px 14px;border-radius:6px;pointer-events:none;z-index:50;letter-spacing:.04em';el.textContent='Click the slot machine (or press E) to play · three hot dogs pays $100';document.body.appendChild(el);}
   el.style.display=on&&PKT.on==='shop'?'block':'none';}
 function slotClick(g){try{const a=audio();if(!a)return;const t=a.currentTime,o=a.createOscillator(),v=a.createGain();o.type='square';o.frequency.value=180+Math.random()*60;v.gain.setValueAtTime(.06*g,t);v.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+.07);}catch(e){}}
+/* HOT DOG TOKENS (Dec 18): what the slot machines pay out. A token buys a hot dog at any Bun Voyage, or goes to a raccoon, who pays you back
+   with a job lead that pays well (a projector battery or a projector bulb to fetch). Kept in wf_tok. */
+const TOK={n:0};try{TOK.n=Math.max(0,parseInt(localStorage.getItem('wf_tok')||'0',10)||0);}catch(e){}
+function tokAdd(d){TOK.n=Math.max(0,TOK.n+d);try{localStorage.setItem('wf_tok',String(TOK.n));}catch(e){}return TOK.n;}
+const tokTxt=n=>n+' hot dog token'+(n===1?'':'s');
+function tokClink(n){try{for(let k=0;k<Math.min(8,n);k++)ufoBeep(1900+Math.random()*900,.07,'triangle',.05,1400,k*.09);}catch(e){}}
 function slotPull(){const S=HOME.slot;if(!S||S.spin||PKT.on!=='shop')return;if((GAME.money||0)<1){rideSay('The machine wants a dollar. You don\'t have one.');return;}
   GAME.money-=1;try{gameSave();}catch(e){}try{slotMsg();}catch(e){}S.pull=1;S.spin=true;S.tt=0;S.fin=[];S.from=null;S.st0=null;S.stop=[.9,1.35,1.85];
-  if(Math.random()<1/50)S.res=[0,0,0];else{const N=SLOT_SYM.length;S.res=[(Math.random()*N)|0,(Math.random()*N)|0,(Math.random()*N)|0];if(S.res[0]===S.res[1]&&S.res[1]===S.res[2])S.res[2]=(S.res[2]+1+((Math.random()*(N-1))|0))%N;}
+  if(Math.random()<1/50)S.res=[0,0,0];else{const N=SLOT_SYM.length;S.res=[(Math.random()*N)|0,(Math.random()*N)|0,(Math.random()*N)|0];if(S.res.every(i=>i===0))S.res[2]=1+((Math.random()*(N-1))|0);/* three hot dogs only by the 1-in-50 */}
   S.tick=setInterval(()=>{if(!S.spin){clearInterval(S.tick);return;}slotClick(.25);},90);}
 function slotDone(S){clearInterval(S.tick);const r=S.res.map(i=>SLOT_SYM[i]);
-  if(S.res.every(i=>i===0)){GAME.money+=100;try{gameSave();}catch(e){}try{slotMsg();}catch(e){}S.win=4;try{sfxTill();setTimeout(()=>{try{sfxTill();}catch(e){}},300);sfxBell();}catch(e){}rideSay('HOT DOG · HOT DOG · HOT DOG · JACKPOT! +$100');}
-  else{const two=S.res.filter(i=>i===0).length;rideSay(r.join(' · ')+(two===2?' · so close':S.res.includes(3)?' · the mongoose stares at you':''));}}
+  const dogs=S.res.filter(i=>i===0).length,three=S.res[0]===S.res[1]&&S.res[1]===S.res[2],win=dogs===3?20:three?5:dogs===2?2:0;
+  if(win){tokAdd(win);try{slotMsg();}catch(e){}S.win=dogs===3?4:2;try{tokClink(win);if(dogs===3)sfxBell();}catch(e){}rideSay(r.join(' · ')+(dogs===3?' · JACKPOT! ':' · ')+'+'+tokTxt(win)+' · you have '+TOK.n);}
+  else rideSay(r.join(' · ')+(S.res.includes(3)?' · the mongoose stares at you':dogs===1?' · one hot dog pays nothing':''));}
 addEventListener('keydown',e=>{if(PKT.on!=='shop'||!HOME.slot)return;if(HOME.slotView){if(e.code==='Escape'||e.code==='KeyE'){e.preventDefault();e.stopImmediatePropagation();slotExit();}else if(e.code==='Space'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();slotPull();}else if(/^(Key[WASDQ]|Arrow)/.test(e.code)){e.stopImmediatePropagation();}return;}
   if(e.code==='KeyE'&&!e.repeat&&HOME.slot.near){e.preventDefault();e.stopImmediatePropagation();slotEnter();}},true);
 PKT_DEF.shop={off:[0,0],spawn:[0,-1.5,0,-1],tint:['#000',0],hello:()=>{const S=HOME.shop;return S?S.T.n.toLowerCase().replace(/(^|[\s&])(\S)/g,(a,b,c)=>b+c.toUpperCase()).replace('Tv','TV').replace('St ','St. ')+' · open · walk back out the door to leave':'';},build(K){
@@ -26439,17 +26446,18 @@ function galCam(){if(!SG.W)return;const now=performance.now()/1000,sx=Math.sin(n
     const U=g.userData;if(U.fl.visible&&SG.kick<.7)U.fl.visible=false;if(U.smT!=null){U.smT+=1/60;U.sm.material.opacity=Math.max(0,.5-U.smT*.9);U.sm.scale.setScalar(1+U.smT*5);}}}
 const hdEl={menu:document.getElementById('hdMenu'),prompt:document.getElementById('hdPrompt'),hud:document.getElementById('hunger'),pct:document.getElementById('hungerPct'),stat:document.getElementById('hdStat')};
 function hdMenuOpen(){return !hdEl.menu.hidden;}
-function hdRefresh(){hdEl.stat.textContent='Hunger '+Math.round(GAME.food)+'%  ·  Wallet '+money(GAME.money);
+function hdRefresh(){hdEl.stat.textContent='Hunger '+Math.round(GAME.food)+'%  ·  Wallet '+money(GAME.money)+(TOK.n?'  ·  '+tokTxt(TOK.n):'');{const b=document.getElementById('hdTok');if(b){b.style.display=TOK.n>0?'':'none';b.disabled=GAME.food>=100;document.getElementById('hdTokN').textContent='1 token · you have '+TOK.n;}}
   for(const [id,k] of [['hdDog','dog'],['hdSoda','soda']]){const it=HD_MENU[k];document.getElementById(id).disabled=GAME.money-it.p<-1000||GAME.food>=100;}}
 function hdOpen(){hdEl.menu.hidden=false;hdEl.prompt.hidden=true;mouseHeld=false;try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}hdRefresh();}
 function hdClose(){hdEl.menu.hidden=true;canvas.focus();if(!('ontouchstart' in window)){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
 function hdBuy(k){const it=HD_MENU[k];if(GAME.money-it.p<-1000){toast('No credit left');return;}if(GAME.food>=100){toast('You are full');return;}
   GAME.money-=it.p;GAME.food=Math.min(100,GAME.food+it.f);GAME.foodWarn=0;GAME.starveT=0;sfxBell();toast(it.n+' · hunger '+Math.round(GAME.food)+'%');gameSave();hdRefresh();}
-document.getElementById('hdDog').onclick=()=>hdBuy('dog');document.getElementById('hdSoda').onclick=()=>hdBuy('soda');document.getElementById('hdDone').onclick=hdClose;
+function hdBuyTok(){if(TOK.n<1){toast('No hot dog tokens · the slot machines pay them out');return;}if(GAME.food>=100){toast('You are full');return;}const it=HD_MENU.dog;tokAdd(-1);GAME.food=Math.min(100,GAME.food+it.f);GAME.foodWarn=0;GAME.starveT=0;sfxBell();toast('Hot dog for a token · hunger '+Math.round(GAME.food)+'% · '+tokTxt(TOK.n)+' left');gameSave();hdRefresh();}
+document.getElementById('hdTok').onclick=hdBuyTok;document.getElementById('hdDog').onclick=()=>hdBuy('dog');document.getElementById('hdSoda').onclick=()=>hdBuy('soda');document.getElementById('hdDone').onclick=hdClose;
 hdEl.menu.addEventListener('mousedown',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(!started)return;if(PYT.open){e.preventDefault();if(e.code==='Escape'||e.code==='KeyE')pyClose();else{const m=/^Digit([1-9])$/.exec(e.code);if(m){const a=pyActs(),x=a&&a.A[+m[1]-1];if(x){x.f();pyRender();}}}return;}
   {const a=pyActs(),m=/^Digit([1-9])$/.exec(e.code);if(a&&m){const c=pyCarry(a.st),id=c[+m[1]-1];if(id){e.preventDefault();pyUse(a.v,id);}return;}if(a&&e.code==='KeyI'){e.preventDefault();try{document.exitPointerLock&&document.exitPointerLock();}catch(err){}PYT.free=true;toast('Click an item to use it · click the view to carry on');return;}}
-  if(e.code==='KeyE'&&pyActs()){pyOpenMenu();return;}if(hdMenuOpen()){if(e.code==='Escape'||e.code==='KeyE'){e.preventDefault();hdClose();}else if(e.code==='Digit1')hdBuy('dog');else if(e.code==='Digit2')hdBuy('soda');return;}
+  if(e.code==='KeyE'&&pyActs()){pyOpenMenu();return;}if(hdMenuOpen()){if(e.code==='Escape'||e.code==='KeyE'){e.preventDefault();hdClose();}else if(e.code==='Digit1')hdBuy('dog');else if(e.code==='Digit2')hdBuy('soda');else if(e.code==='Digit3')hdBuyTok();return;}
   if(SG.active){if(e.code==='Escape'||e.code==='KeyE'){e.preventDefault();galExit();}return;}
   if(e.code==='KeyE'&&!ARC.open){const m=arcTarget();if(m){arcOpen(m);return;}}
   if(e.code==='KeyE'&&hdWindow())hdOpen();});
@@ -29497,6 +29505,16 @@ function racVoice(){if(RAC.voice!==null)return RAC.voice;try{const V=speechSynth
 function racSay(r,tx){try{rideSay('RACCOON · '+tx);}catch(e){}RAC.quiet=performance.now()+Math.max(3500,tx.length*80);
   try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(tx.replace(/\.\.\./g,', ')),v=racVoice();if(v)u.voice=v;u.lang='en-US';u.rate=1.08;u.pitch=r.pitch;const d=Math.hypot(r.x-P.x,r.z-P.z);u.volume=Math.max(.12,Math.min(1,1-(d-2.5)/14));RAC.spk=r;u.onend=()=>{if(RAC.spk===r)RAC.spk=null;};speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
 const racPick=(k,r)=>{const L=RAC_L[k];let i=(Math.random()*L.length)|0;if(r&&r.last===L[i])i=(i+1)%L.length;if(r)r.last=L[i];return L[i];};
+/* give a raccoon a hot dog token (E while it is talking to you): it pays you back with a lead on a job that pays well */
+const RAC_TIP={thanks:["A token. For a hot dog. Buddy.","Hot dog token. Okay. Okay, buddy.","That's not trash. That's better than trash."],
+  bat:n=>"Okay. Listen. Projector went dark at the "+n+". Battery. Nobody's told the Guild. Pays big.",bulb:n=>"Okay. Word in the bins. The "+n+" blew a bulb. They'll pay anything. You didn't hear it from me.",
+  none:["Nothing going today, buddy. Keep your token.","Bins are quiet. Keep it. Come back."],busy:["You got a job already, buddy. Finish it. Keep your token."]};
+function racTalking(){if(mode!=='walk'||PKT.on||!started)return null;for(const r of RAC.list)if(r.st==='talk'&&Math.hypot(r.x-P.x,r.z-P.z)<6.5)return r;return null;}
+function racGive(r){const R=a=>a[(Math.random()*a.length)|0];if(TOK.n<1){racSay(r,"No token? ...Trash, then?");return;}if(r.tipped&&performance.now()<r.tipped){racSay(r,"I told you the thing, buddy.");return;}
+  if(ERRND.st||ERRND.el){racSay(r,R(RAC_TIP.busy));return;}
+  tokAdd(-1);tokClink(1);racSay(r,R(RAC_TIP.thanks));r.next=performance.now()+30000;r.tipped=performance.now()+120000;const kind=Math.random()<.5?'bulb':'bat';
+  setTimeout(()=>{try{errOffer({kind,mult:2.5});}catch(e){}const C=ERRND.cand;if(C){racSay(r,RAC_TIP[kind](String(C.th.name).split(' · ')[0]));}else{tokAdd(1);r.tipped=0;racSay(r,R(RAC_TIP.none));}},3800);}
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat)return;const r=racTalking();if(!r)return;e.preventDefault();e.stopImmediatePropagation();racGive(r);},true);
 function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now))/1000);RAC.lt=now;if(!started)return;
   /* keep two or three in the woods round you (four at night) */
   if(now>RAC.t){RAC.t=now+2000;for(let i=RAC.list.length-1;i>=0;i--){const r=RAC.list[i];if(Math.hypot(r.x-P.x,r.z-P.z)>170){scene.remove(r.G);RAC.list.splice(i,1);}}
@@ -29510,7 +29528,7 @@ function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now)
     if(r.st==='wander'||r.st==='pause'){if(foot&&dp<13&&now>r.cd){r.st='approach';}
       else if(r.st==='pause'){if(r.t<=0){const a=Math.random()*6.283,d=4+Math.random()*9;r.tx=r.x+Math.cos(a)*d;r.tz=r.z+Math.sin(a)*d;if(fdens(r.tx,r.tz)<.45){r.tx=r.x-Math.cos(a)*d;r.tz=r.z-Math.sin(a)*d;}r.st='wander';r.t=8;}stand=Math.sin(now/1000*.7+r.ph)>.85?1:0;}
       else{const ex=r.tx-r.x,ez=r.tz-r.z,d=Math.hypot(ex,ez);if(d<.4||r.t<=0){r.st='pause';r.t=2+Math.random()*5;}else{sp=1.1;face=Math.atan2(-ex,-ez);}}}
-    if(r.st==='approach'){if(!foot||dp>22){r.st='wander';r.t=4;r.tx=r.x;r.tz=r.z;}else if(dp>1.9){sp=2.4;face=Math.atan2(-dx,-dz);}else{r.st='talk';r.t=0;r.lines=0;racSay(r,racPick('hi',r)+' '+racPick('lead',r));r.next=now+7000+Math.random()*2000;r.asked=0;}}
+    if(r.st==='approach'){if(!foot||dp>22){r.st='wander';r.t=4;r.tx=r.x;r.tz=r.z;}else if(dp>1.9){sp=2.4;face=Math.atan2(-dx,-dz);}else{r.st='talk';r.t=0;r.lines=0;racSay(r,racPick('hi',r)+' '+racPick('lead',r));r.next=now+7000+Math.random()*2000;r.asked=0;if(TOK.n>0)setTimeout(()=>{try{if(r.st==='talk')toast('E · give the raccoon a hot dog token · you have '+TOK.n);}catch(e){}},1800);}}
     if(r.st==='talk'){face=Math.atan2(-dx,-dz);stand=1;if(!foot||dp>6.5){r.st='leave';r.t=3.5;racSay(r,racPick('bye',r));}
       else if(now>r.next){if(r.lines<2){r.lines++;racSay(r,racPick(r.lines===1?'ask':'more',r));r.next=now+10000+Math.random()*4000;}else{r.st='wander';r.cd=now+90000;racSay(r,racPick('off',r));const a=Math.atan2(-dx,-dz)+Math.PI;r.tx=r.x-Math.sin(a)*14;r.tz=r.z-Math.cos(a)*14;r.t=10;}}}
     if(r.st==='leave'){if(r.t>1.5&&dp>2.5){sp=2.2;face=Math.atan2(-dx,-dz);}else{face=Math.atan2(-dx,-dz);stand=1;}if(r.t<=0){r.st='pause';r.t=3;r.cd=now+60000;}}
