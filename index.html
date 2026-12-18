@@ -25821,6 +25821,16 @@ function carCanCount(){const j=GAME.job;return Math.min(6,(GAME.carryHand?0:GAME
 function carCanSlot(i){return [(i%2?.62:-.62),.925,1.12+Math.floor(i/2)*.23];}// left, right, then back along the deck
 function carCansTick(dt){if(!CARCANS.g){CARCANS.g=new THREE.Group();bBody.add(CARCANS.g);for(let i=0;i<6;i++){const c=filmCase(false);c.scale.setScalar(.9);c.position.set(...carCanSlot(i));CARCANS.g.add(c);CARCANS.m.push(c);}}
   const n=carCanCount();CARCANS.m.forEach((c,i)=>c.visible=i<n-(CARCANS.hold||0)&&!CARCANS.hide);
+  /* the errand item rides on the box at the back of the deck, between the can rows, from the moment you buy it until it is handed over or parachuted (Dec 18):
+     the XB-55 bulb sits in an open crate of straw, the X1914 battery is a grey block with two brass posts */
+  {const want=typeof ERRND!=='undefined'&&ERRND.st==='bring'?(ERRND.short||'X1914'):null;if(want&&!CARCANS.er){const L=c=>new THREE.MeshLambertMaterial({color:c}),E=new THREE.Group(),bx=(w,h,d,x,y,z,c,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),L(c));m.position.set(x,y,z);(p||E).add(m);return m;};
+      const B=new THREE.Group(),T=new THREE.Group();E.add(B);E.add(T);
+      /* bulb */bx(.5,.05,.5,0,.025,0,0xb08850,B);for(const [x,z,w,d] of [[-.235,0,.03,.5],[.235,0,.03,.5],[0,-.235,.5,.03],[0,.235,.5,.03]])bx(w,.26,d,x,.15,z,0xb08850,B);bx(.44,.1,.44,0,.1,0,0xe8d28a,B);
+      {const gl=new THREE.Mesh(new THREE.SphereGeometry(.15,14,10),new THREE.MeshPhongMaterial({color:0xfff6d8,emissive:0x6a5a20,shininess:90,transparent:true,opacity:.82}));gl.position.y=.36;gl.scale.set(1,1.25,1);B.add(gl);const nk=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,.12,10),L(0x9aa0a8));nk.position.y=.17;B.add(nk);bx(.52,.08,.035,0,.2,.255,0xffd23a,B);}
+      /* battery */bx(.46,.3,.3,0,.15,0,0x4a4e54,T);bx(.48,.06,.32,0,.31,0,0x2a2c30,T);bx(.47,.1,.31,0,.14,0,0xffd23a,T);for(const sx of [-.13,.13]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.1,8),L(0xd8a84a));p.position.set(sx,.39,0);T.add(p);}
+      E.position.set(0,1.17,1.35);/* on top of the box at the back of the deck */E.scale.setScalar(.92);E.traverse(o=>{o.frustumCulled=false;});CARCANS.g.add(E);CARCANS.er={E,B,T};}
+    if(CARCANS.er){CARCANS.er.E.visible=!!want&&!CARCANS.hide;if(want){CARCANS.er.B.visible=want==='XB-55';CARCANS.er.T.visible=want!=='XB-55';}}}
+
   const now=performance.now()/1000;for(const d of CARCANS.drops){const u=clamp((now-d.t0)/.9,0,1),e=u*u;if(u<1){d.m.position.set(d.s.x+(d.d.x-d.s.x)*u,d.s.y+(d.d.y-d.s.y)*e+Math.sin(Math.PI*u)*.35,d.s.z+(d.d.z-d.s.z)*u);d.m.rotation.set(-u*1.5708,d.ry,0);}
     else if(!d.landed){d.landed=true;sfxThunk();d.m.position.copy(d.d);d.m.rotation.set(-1.5708,d.ry,0);}if(now-d.t0>6){scene.remove(d.m);d.gone=true;}}
   CARCANS.drops=CARCANS.drops.filter(d=>!d.gone);if(CARCANS.hold&&!CARCANS.drops.some(d=>!d.landed))CARCANS.hold=0;}
