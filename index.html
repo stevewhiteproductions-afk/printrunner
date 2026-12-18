@@ -1157,6 +1157,27 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
 {let name='';try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');name=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);}catch(e){}
  const sw=/swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(name);window.__softGL=sw;const el=document.getElementById('gpu');
  if(el)el.textContent=sw?'⚠ Drawing without your graphics card ('+name.replace(/ANGLE \(|\)$/g,'')+'). In Chrome turn on Settings › System › "Use graphics acceleration when available", then relaunch.':'Graphics: '+name.replace(/ANGLE \(|\)$/g,'').slice(0,80);}
+/* launch check (Dec 18): if the browser is drawing in software, say so before the game starts and show how to turn the graphics card on.
+   Shown once per launch; "Don't show this again" is remembered. Skipped for automated browsers, which are always software. */
+function hwPopup(force){if(document.getElementById('hwPop'))return;let skip=false;try{skip=localStorage.getItem('wf_hwskip')==='1';}catch(e){}if(!force&&(!window.__softGL||skip||navigator.webdriver))return;
+  const ua=navigator.userAgent,br=/Edg\//.test(ua)?'edge':/Firefox\//.test(ua)?'firefox':/Chrome\//.test(ua)?'chrome':'other';
+  const steps={chrome:['Open the ⋮ menu (top right) and choose <b>Settings</b>.','Choose <b>System</b> in the list on the left.','Turn on <b>Use graphics acceleration when available</b> (older versions say "hardware acceleration").','Press <b>Relaunch</b>, then open PRINTRUNNER again.'],
+    edge:['Open the ⋯ menu (top right) and choose <b>Settings</b>.','Choose <b>System and performance</b> in the list on the left.','Turn on <b>Use graphics acceleration when available</b> (older versions say "hardware acceleration").','Press <b>Restart</b>, then open PRINTRUNNER again.'],
+    firefox:['Open the ☰ menu (top right) and choose <b>Settings</b>.','On <b>General</b>, scroll down to <b>Performance</b>.','Untick <b>Use recommended performance settings</b>, then tick <b>Use hardware acceleration when available</b>.','Close Firefox completely, open it again, and open PRINTRUNNER.'],
+    other:['Open your browser\'s <b>Settings</b>.','Look under <b>System</b> or <b>Performance</b>.','Turn on <b>graphics (hardware) acceleration</b>.','Restart the browser, then open PRINTRUNNER again.']}[br];
+  const nm={chrome:'Chrome',edge:'Edge',firefox:'Firefox',other:'your browser'}[br],d=document.createElement('div');d.id='hwPop';
+  d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(8,9,11,.82);display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif';
+  d.innerHTML='<div style="max-width:560px;width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;background:#16181c;border:3px solid #e8742c;border-radius:14px;padding:22px 24px;color:#f2efe6;box-shadow:0 12px 50px rgba(0,0,0,.6)">'
+    +'<div style="font-weight:900;font-size:21px;color:#ffb020;letter-spacing:.04em">YOUR GRAPHICS CARD IS SWITCHED OFF</div>'
+    +'<p style="font-size:15px;line-height:1.45;margin:10px 0 6px">'+nm+' is drawing this game without your graphics card, so it will run very slowly. It takes a minute to fix:</p>'
+    +'<ol style="font-size:15px;line-height:1.5;margin:6px 0 10px;padding-left:22px">'+steps.map(t=>'<li style="margin:4px 0">'+t+'</li>').join('')+'</ol>'
+    +'<p style="font-size:13px;line-height:1.4;color:#a8adb5;margin:6px 0 14px">If the switch is already on, the browser may have turned the card off by itself: update your graphics driver, or try another browser.'+(br==='chrome'||br==='edge'?' You can see what it is using at <b>'+br+'://gpu</b>.':'')+'</p>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button id="hwGo" style="pointer-events:auto;position:relative;z-index:2;font:900 15px Arial;padding:10px 18px;border-radius:9px;border:0;background:#e8742c;color:#16181c;cursor:pointer">PLAY ANYWAY</button>'
+    +'<button id="hwNo" style="pointer-events:auto;position:relative;z-index:2;font:700 13px Arial;padding:10px 14px;border-radius:9px;border:1px solid #5a6068;background:transparent;color:#c9ced6;cursor:pointer">Don\'t show this again</button></div></div>';
+  document.body.appendChild(d);}
+/* while the notice is up, nothing typed or clicked reaches the game (it would grab the mouse and the buttons would never get the click) */
+for(const ev of ['keydown','keyup','mousedown','mouseup','pointerdown','pointerup','click','wheel','contextmenu'])window.addEventListener(ev,e=>{const d=document.getElementById('hwPop');if(!d)return;e.stopImmediatePropagation();if(ev==='click'&&e.target&&e.target.closest){if(e.target.closest('#hwNo')){try{localStorage.setItem('wf_hwskip','1');}catch(er){}d.remove();}else if(e.target.closest('#hwGo'))d.remove();}if(ev==='keydown'&&(e.code==='Enter'||e.code==='Escape'||e.code==='Space')){e.preventDefault();d.remove();}},true);
+try{if(document.body)hwPopup();else addEventListener('DOMContentLoaded',()=>hwPopup());}catch(e){}
 // frame-rate governor: on a slow machine or browser, render fewer pixels (then a shorter view) until it runs smoothly again
 const QL={max:Math.min(window.devicePixelRatio||1,1.25),pr:Math.min(window.devicePixelRatio||1,1.25),low:0,high:0,calls:0,cut:0,need:10,back:-1e9};
 /* two levers. A busy frame (a city: well over a thousand things to draw) is slow in the drawing itself, where fewer pixels
