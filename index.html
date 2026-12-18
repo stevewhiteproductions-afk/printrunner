@@ -12095,7 +12095,7 @@ function fulBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
     {const ig=new THREE.IcosahedronGeometry(RG,4),pp=ig.attributes.position,col=[],nrm=new THREE.Vector3(),land=[];for(let i=0;i<pp.count;i+=3){const cx=(pp.getX(i)+pp.getX(i+1)+pp.getX(i+2))/3,cy=(pp.getY(i)+pp.getY(i+1)+pp.getY(i+2))/3,cz=(pp.getZ(i)+pp.getZ(i+1)+pp.getZ(i+2))/3;
         nrm.set(cx,cy,cz).normalize();const lat=Math.asin(nrm.y),lon=Math.atan2(nrm.x,nrm.z);const L=Math.sin(lon*2.1+1.3)*.55+Math.sin(lat*3.3-lon*1.2)*.45+Math.sin(lon*5.2+lat*4.1)*.25+(lat>.25?.35:-.15);const isL=L>.42;if(isL)land.push(nrm.clone());
         const c=isL?[.93,.9,.82]:[.62,.7,.74];for(let k=0;k<3;k++)col.push(...c);}
-      ig.setAttribute('color',new THREE.Float32BufferAttribute(col,3));W.add(new THREE.Mesh(ig,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true})));
+      ig.setAttribute('color',new THREE.Float32BufferAttribute(col,3));W.add(new THREE.Mesh(ig,new THREE.MeshLambertMaterial({vertexColors:true})));
       const ink=fulMat(0x1a1a1a);for(let k=-5;k<=5;k++){const lat=k*Math.PI/12,r=RG*Math.cos(lat)+.02;const t=new THREE.Mesh(new THREE.TorusGeometry(r,.035,4,64),ink);t.rotation.x=Math.PI/2;t.position.y=RG*Math.sin(lat);W.add(t);}
       for(let k=0;k<12;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(RG+.02,.035,4,64),ink);t.rotation.y=k*Math.PI/12;W.add(t);}
       /* the tower houses, standing out of the land like pins */
@@ -12182,7 +12182,7 @@ function fulBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
   const frameT=(()=>{const {panels,edges}=fulGeo(5,2,.06),g=new THREE.CylinderGeometry(.06,.06,1,4),im=new THREE.InstancedMesh(g,fulMat(0xd8dce0),edges.length),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),v=new THREE.Vector3();
     edges.forEach(([a,b],i)=>{const A=new THREE.Vector3(a[0],a[1]+.3,a[2]),B2=new THREE.Vector3(b[0],b[1]+.3,b[2]);v.subVectors(B2,A);const L=v.length();q.setFromUnitVectors(up,v.normalize());m4.compose(A.clone().add(B2).multiplyScalar(.5),q,new THREE.Vector3(1,L,1));im.setMatrixAt(i,m4);});im.instanceMatrix.needsUpdate=true;
     const pg=panels.clone();pg.translate(0,.3,0);return {im,pg};})();
-  const mkFrame=()=>{const g=new THREE.Group();const im=frameT.im.clone();im.frustumCulled=false;g.add(im);const sk=new THREE.Mesh(frameT.pg,new THREE.MeshLambertMaterial({color:0xf0eee6,transparent:true,opacity:0,side:THREE.DoubleSide,flatShading:true}));sk.visible=false;g.add(sk);g.userData.sk=sk;G.add(g);return g;};
+  const mkFrame=()=>{const g=new THREE.Group();const im=frameT.im.clone();im.frustumCulled=false;g.add(im);const sk=new THREE.Mesh(frameT.pg,new THREE.MeshLambertMaterial({color:0xf0eee6,transparent:true,opacity:0,side:THREE.DoubleSide}));sk.visible=false;g.add(sk);g.userData.sk=sk;G.add(g);return g;};
   /* frames waiting at the depot */
   const stack=[];for(let k=0;k<3;k++){const f=mkFrame();f.position.set(DEP[0]+(k-1)*11,0,DEP[1]+10);stack.push(f);}
   /* the helicopter: a fat-nosed workhorse, rotor and tail rotor turning, a sling under it */
@@ -19763,7 +19763,7 @@ PKT_DEF.swp={off:[0,0],spawn:[0,72,0,-1],tint:['#1a1208',.12],hello:'A tunnel. S
       /* a Dymaxion car, printed at double size and parked badly */
       (x,z,ry)=>{try{const c=fulCar(0x9ac0c8);c.scale.setScalar(1.9);c.position.set(x,0,z);c.rotation.set(0,ry,.12);K.G.add(c);}catch(e){}sol(x,z,2.4,2.4,3.4);},
       /* a pom-pom cat toy the size of a beanbag, and its string */
-      (x,z)=>{K.mesh(new THREE.IcosahedronGeometry(1.2,2),new THREE.MeshLambertMaterial({color:0xe83a7a,flatShading:true}),x,1.15,z);K.put('c',.05,6,.05,x,5.3,z,0xf2efe6);sol(x,z,1.1,1.1,2.3);},
+      (x,z)=>{K.mesh(new THREE.IcosahedronGeometry(1.2,2),new THREE.MeshLambertMaterial({color:0xe83a7a}),x,1.15,z);K.put('c',.05,6,.05,x,5.3,z,0xf2efe6);sol(x,z,1.1,1.1,2.3);},
       /* an ADMIT ONE ticket leaning on the rock, four metres long */
       (x,z,ry)=>{const m=K.mesh(new THREE.PlaneGeometry(3.6,1.6),new THREE.MeshLambertMaterial({side:THREE.DoubleSide,map:prqCanvas(512,228,(g,w,h)=>{g.fillStyle='#e8a040';g.fillRect(0,0,w,h);g.fillStyle='#fff3d8';g.fillRect(14,14,w-28,h-28);g.fillStyle='#7a1a14';g.font='900 64px "Arial Black",sans-serif';g.textAlign='center';g.fillText('ADMIT ONE',w/2,120);g.font='700 22px monospace';g.fillText('Nº 000001 · ANY SHOW · ANY YEAR',w/2,170);for(let y=20;y<h;y+=22){g.beginPath();g.arc(0,y,7,0,7);g.arc(w,y,7,0,7);g.fill();}})}),x,.85,z);m.rotation.order='YXZ';m.rotation.y=ry;m.rotation.x=-.35;sol(x,z,1.4,1.4,1.6);}];
     let placed=0;BIG.forEach((f,i)=>{const r=[3.4,1.3,1.4,1.5,1.6,2.2,1.1,2.4,2,1.2,2.6,1.4,1.8][i];const p=spot(r,i*37+5);if(!p)return;const ry=hash2(i,19)*6.28;f(p[0],p[1],ry);OCC.push([p[0]-r,p[0]+r,p[1]-r,p[1]+r,2,0]);placed++;});SWP.bigN=placed;
@@ -22893,7 +22893,7 @@ function sweBuild(F,G,sol){SWE.F=F;SWE.anim=[];SWE.scenes=[];const C=sweCentre(F
   const M=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c},o)),B=c=>new THREE.MeshBasicMaterial({color:c}),add=(geo,mat,x,y,z,par=S)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);par.add(m);return m;};
   const box=(w,h,d,c,x,y,z,par=S)=>add(new THREE.BoxGeometry(w,h,d),typeof c==='number'?M(c):c,x,y+h/2,z,par);
   /* ---- the sphere: triangular silver panels, each a slightly different shade, on three splayed legs ---- */
-  {const geo=new THREE.IcosahedronGeometry(SWE_RO,4).toNonIndexed(),n=geo.attributes.position.count,col=new Float32Array(n*3);for(let f=0;f<n/3;f++){const k=.82+((Math.sin(f*12.9898)*43758.5453)%1+1)%1*.18;for(let j=0;j<3;j++){col[(f*3+j)*3]=k;col[(f*3+j)*3+1]=k*1.01;col[(f*3+j)*3+2]=k*1.04;}}geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  {const geo=new THREE.IcosahedronGeometry(SWE_RO,4),n=geo.attributes.position.count,col=new Float32Array(n*3);for(let f=0;f<n/3;f++){const k=.82+((Math.sin(f*12.9898)*43758.5453)%1+1)%1*.18;for(let j=0;j<3;j++){col[(f*3+j)*3]=k;col[(f*3+j)*3+1]=k*1.01;col[(f*3+j)*3+2]=k*1.04;}}geo.setAttribute('color',new THREE.BufferAttribute(col,3));
     const outer=add(geo,new THREE.MeshPhongMaterial({vertexColors:true,color:0xd8dde4,shininess:90,specular:0x8a9098,flatShading:true}),0,SWE_CY,0);
     const wire=add(new THREE.IcosahedronGeometry(SWE_RO+.03,4),new THREE.MeshBasicMaterial({color:0x6a7078,wireframe:true}),0,SWE_CY,0);
     /* inside: black, so the scenes float in the dark */add(new THREE.SphereGeometry(SWE_RO-.25,40,30),new THREE.MeshBasicMaterial({color:0x05060a,side:THREE.BackSide}),0,SWE_CY,0);
@@ -26304,19 +26304,19 @@ function arcPromptTick(){try{pinCabTick();}catch(e){}const pe=arcEl.prompt;if(SG
 const DASH={pov:0,lvl:0,hid:[],G:null,cv:null,g:null,tex:null,t:0,W:null,hd:null,st:0,gn:-1};
 try{const q=localStorage.getItem('wf_pov');DASH.pov=q!=null?Math.max(0,Math.min(2,+q||0)):(localStorage.getItem('wf_dash')==='1'?1:0);}catch(e){}
 function dashBuild(){if(DASH.G)return DASH.G;const D=new THREE.Group();bBody.add(D);DASH.G=D;const L=c=>new THREE.MeshLambertMaterial({color:c}),Bm=c=>new THREE.MeshBasicMaterial({color:c}),bx=(w,h,d,m,x,y,z,p)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);(p||D).add(o);return o;};
-  bx(1.62,.1,.5,L(0xe8742c),0,1.3,-.78);const dash=bx(1.6,.34,.1,L(0x2f8f92),0,1.18,-.5);dash.rotation.x=-.28;bx(1.6,.05,.16,L(0xf1e6cc),0,1.345,-.5);{const cs=bx(1.6,.014,.012,L(0xe4e9ee),0,1.318,-.412);cs.rotation.x=-.28;}
+  bx(1.62,.1,.5,L(0xe8742c),0,1.3,-.78);const dash=bx(1.6,.34,.1,L(0x2f8f92),0,1.18,-.5);dash.rotation.x=-.28;/* the lid: orange, and short enough that it does not hang over the dials */bx(1.6,.04,.1,L(0xe8742c),0,1.368,-.56);{const cs=bx(1.6,.014,.012,L(0xe4e9ee),0,1.342,-.487);cs.rotation.x=-.28;}
   /* the windscreen: no frame at all, just one trapezoid pane of tinted glass, wider at the top, that shows whatever has been done to it */
   {DASH.gc=document.createElement('canvas');DASH.gc.width=512;DASH.gc.height=256;DASH.gt=new THREE.CanvasTexture(DASH.gc);const bw=.8,tw=1.02,hh=.42,/* the width of the car at the bottom */geo=new THREE.BufferGeometry(),k=(1-bw/tw)/2;/* wider at the top, the way a screen leaning toward you looks */
    geo.setAttribute('position',new THREE.Float32BufferAttribute([-bw,-hh,0, bw,-hh,0, tw,hh,0, -tw,hh,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([k,0, 1-k,0, 1,1, 0,1],2));geo.setIndex([0,1,2,0,2,3]);
    const gl=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:DASH.gt,transparent:true,depthWrite:false,side:THREE.DoubleSide}));gl.position.set(0,1.76,-.95);gl.rotation.x=-.28;gl.renderOrder=3;D.add(gl);}
   /* the instruments sit to the right of the wheel so the rim does not hide them; a maker's plate goes behind the wheel */
-  DASH.cv=document.createElement('canvas');DASH.cv.width=744;DASH.cv.height=208;DASH.g=DASH.cv.getContext('2d');DASH.tex=new THREE.CanvasTexture(DASH.cv);{const PG=new THREE.Group();PG.position.set(.3,1.2,-.443);PG.rotation.x=-.28;D.add(PG);const pan=new THREE.Mesh(new THREE.PlaneGeometry(.93,.26),new THREE.MeshBasicMaterial({map:DASH.tex,transparent:true}));PG.add(pan);
+  DASH.cv=document.createElement('canvas');DASH.cv.width=744;DASH.cv.height=208;DASH.g=DASH.cv.getContext('2d');DASH.tex=new THREE.CanvasTexture(DASH.cv);{const PG=new THREE.Group();PG.position.set(.3,1.174,-.4355);PG.rotation.x=-.28;D.add(PG);const pan=new THREE.Mesh(new THREE.PlaneGeometry(.93,.26),new THREE.MeshBasicMaterial({map:DASH.tex,transparent:true}));PG.add(pan);
    /* a little flair: each dial sits in its own hooded pod with a chrome ring, the way dashboards were once styled; knobs under the radio */
    const chrome=L(0xe9eef3),hoodM=new THREE.MeshLambertMaterial({color:0x2a7f83,side:THREE.DoubleSide}),px=.00125;
    for(const [cx,cy,r] of [[118,106,92],[276,74,50],[388,74,50]]){const x=(cx-372)*px,y=(104-cy)*px,rr=r*px;const ring=new THREE.Mesh(new THREE.TorusGeometry(rr,.007,6,30),chrome);ring.position.set(x,y,.004);PG.add(ring);
      const hood=new THREE.Mesh(new THREE.CylinderGeometry(rr*1.1,rr*1.02,.06,22,1,true,Math.PI/2-.35,Math.PI+.7),hoodM);hood.rotation.x=Math.PI/2;hood.position.set(x,y,.03);PG.add(hood);}
    for(let k=0;k<4;k++){const kn=new THREE.Mesh(new THREE.CylinderGeometry(.011,.013,.022,10),chrome);kn.rotation.x=Math.PI/2;kn.position.set(.14+k*.085,-.15,.012);PG.add(kn);}}
-  {const pl=new THREE.Mesh(new THREE.PlaneGeometry(.3,.07),prqSign(['PRINT RUNNER'],256,60,'#f1e6cc','#b3402a',{edge:0}));pl.position.set(-.6,1.27,-.452);pl.rotation.x=-.28;D.add(pl);}
+  {const pl=new THREE.Mesh(new THREE.PlaneGeometry(.3,.07),prqSign(['PRINT RUNNER'],256,60,'#f1e6cc','#b3402a',{edge:0}));pl.position.set(-.6,1.245,-.445);pl.rotation.x=-.28;D.add(pl);}
   const W=new THREE.Group();W.position.set(-.38,1.33,-.2);/* the wheel is on the left where a wheel goes; the eye stays on the centre line so the car sits square in the frame */W.rotation.x=-.42;D.add(W);const R=new THREE.Group();W.add(R);DASH.W=R;{/* a stripe wound round the rim like a barber's pole, so you can see the wheel turn */const sc=document.createElement('canvas');sc.width=sc.height=64;const q=sc.getContext('2d');if(q&&q.fillRect){q.fillStyle='#15171b';q.fillRect(0,0,64,64);q.strokeStyle='#3a3e44';q.lineWidth=12;for(const o of [-64,0,64]){q.beginPath();q.moveTo(o-8,72);q.lineTo(o+72,-8);q.stroke();}}const st=new THREE.CanvasTexture(sc);st.wrapS=st.wrapT=THREE.RepeatWrapping;st.repeat.set(9,1);R.add(new THREE.Mesh(new THREE.TorusGeometry(.175,.021,10,40),new THREE.MeshLambertMaterial({map:st})));}for(const a of [0,2.094,4.188]){const sp=bx(.03,.175,.02,L(0x9aa1a8),Math.sin(a)*.088,Math.cos(a)*.088,0,R);sp.rotation.z=-a;}
   {const hub=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.03,14),L(0xe8742c));hub.rotation.x=Math.PI/2;R.add(hub);}bx(.05,.05,.34,L(0x23262a),0,0,-.17,W);
   /* the job card, clipped up where you can read it; a hot dog that nods; a reel on a string; the mirror */
@@ -27861,7 +27861,7 @@ function bkyBuild(F){const G=new THREE.Group(),Mg=prqMerger(),[wx,wz]=bkyW(F,BKY
     if(!door){const gp=add(new THREE.PlaneGeometry(2*R*Math.sin(FA/22)-.1,BH-.4),glass,x,BH/2,z);gp.rotation.y=a;sol(x-.9,x+.9,z-.5,z+.5,BH);}else{P('b',2*R*Math.sin(FA/22)-.1,.25,.2,x,BH-.15,z,0xc8a040,a);}}
   P('b',2*R*Math.sin(FA)+.5,.4,.9,0,BH-.2,R*Math.cos(FA)+.5,0xb8b0a0);
   /* the dome: the honeycomb of panels, the joints behind them */
-  const Rs=22.735,yc=-.735;{const og=bkyHoney(Rs,yc,BH,.9,0xe8e4da,false);const m=new THREE.Mesh(og,bkyMat('honey',()=>new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true})));G.add(m);
+  const Rs=22.735,yc=-.735;{const og=bkyHoney(Rs,yc,BH,.9,0xe8e4da,false);const m=new THREE.Mesh(og,bkyMat('honey',()=>new THREE.MeshLambertMaterial({vertexColors:true})));G.add(m);
     const th=Math.acos((BH-yc)/Rs),j=add(new THREE.SphereGeometry(Rs-.12,48,24,0,Math.PI*2,0,th),L(0x7a766c),0,yc,0);
     const ig=bkyHoney(Rs-.7,yc,BH+.2,.9,0x1a2236,true);G.add(new THREE.Mesh(ig,bkyMat('honeyIn',()=>new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))));
     const jg=add(new THREE.SphereGeometry(Rs-.55,48,24,0,Math.PI*2,0,th),bkyMat('gold',()=>new THREE.MeshBasicMaterial({color:0x8a6a2a,side:THREE.BackSide})),0,yc,0);}
@@ -28821,14 +28821,14 @@ function ufoBuild(F){const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.rot
   const Y0=Math.max(ground(0,-66),ground(0,-60),ground(0,-74),ground(-6,-70),ground(6,-70));/* the floor everything stands on */
   const SC=[0,Y0+5.5,-77],RC=[0,-77],FY=Y0+3.2,RR=6.5,CY0=Y0+7.6;
   /* ---- the mountain: a lumpy grey-brown butte the saucer has nosed into ---- */
-  {let geo=new THREE.IcosahedronGeometry(1,4);geo=geo.toNonIndexed();const p=geo.attributes.position,v=new THREE.Vector3();
+  {let geo=new THREE.IcosahedronGeometry(1,4);if(geo.index)geo=geo.toNonIndexed();const p=geo.attributes.position,v=new THREE.Vector3();
     const nz=(x,y,z)=>Math.sin(x*3.1+y*1.7)*.5+Math.sin(y*4.3-z*2.9)*.35+Math.sin(z*5.7+x*3.3)*.25+Math.sin(x*9.1+z*7.7)*.12;
     for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+nz(v.x,v.y,v.z)*.09;p.setXYZ(i,v.x*k*36,v.y*k*24,v.z*k*30);}geo.computeVertexNormals();
     const col=new Float32Array(p.count*3);for(let i=0;i<p.count;i+=3){const s=.82+Math.random()*.25,y=p.getY(i);const c=y>14?[.62,.6,.57]:[.55,.5,.44];for(let j=0;j<3;j++){col[(i+j)*3]=c[0]*s;col[(i+j)*3+1]=c[1]*s;col[(i+j)*3+2]=c[2]*s;}}
-    geo.setAttribute('color',new THREE.BufferAttribute(col,3));const m=mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),0,Y0-6,-122);
+    geo.setAttribute('color',new THREE.BufferAttribute(col,3));const m=mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}),0,Y0-6,-122);
     /* boulders and rubble where the saucer went in */
     for(let i=0;i<26;i++){const a=(i/26)*Math.PI*1.1+Math.PI*.95,r=10+Math.random()*7,x=Math.cos(a)*r,z=-80+Math.sin(a)*r*.5-3,s=.8+Math.random()*2.4;
-      const b=mesh(new THREE.DodecahedronGeometry(s,0),new THREE.MeshLambertMaterial({color:0x7a7064,flatShading:true}),x,ground(x,z)+s*.5,z);b.rotation.set(Math.random()*3,Math.random()*3,0);}
+      const b=mesh(new THREE.DodecahedronGeometry(s,0),new THREE.MeshLambertMaterial({color:0x7a7064}),x,ground(x,z)+s*.5,z);b.rotation.set(Math.random()*3,Math.random()*3,0);}
     for(const [x0,x1,z0,z1,top] of [[-30,30,-148,-92,Y0+16],[-38,38,-140,-96,Y0+9],[-24,24,-104,-88,Y0+8],[-34,-13,-96,-84,Y0+5],[13,34,-96,-84,Y0+5]])sol(x0,x1,z0,z1,top);}
   /* ---- the scar it ploughed, the debris ---- */
   {const sc=new THREE.Shape();sc.moveTo(-7,0);sc.lineTo(7,0);sc.lineTo(3,30);sc.lineTo(-3,30);sc.closePath();const m=mesh(new THREE.ShapeGeometry(sc),L(0x3a3430,{side:THREE.DoubleSide}),0,ground(0,-55)+.08,-64);m.rotation.x=Math.PI/2;
