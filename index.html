@@ -6768,7 +6768,7 @@ function jestTick(dt){const on=started&&mode==='walk'&&!MINE_NOW&&!Bg.fly;if(on)
     else{const dx=p.tx-p.x,dz=p.tz-p.z,d=Math.hypot(dx,dz);if(d<.6)p.wait=1+Math.random()*4;else{const want=Math.atan2(-dx,-dz);let e=want-p.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));p.yaw+=clamp(e,-3*dt,3*dt);p.v+=(1.2-p.v)*Math.min(1,dt*3);
         const nx=p.x-Math.sin(p.yaw)*p.v*dt,nz=p.z-Math.cos(p.yaw)*p.v*dt;let ny=p.y;try{ny=groundAt(nx,nz,p.y+1.5);}catch(e){}if(Math.abs(ny-p.y)>1||ny<WATER+.2){p.wait=.5;p.tx=p.x;p.tz=p.z;}else{p.x=nx;p.z=nz;}}}
     if((p.gt-=dt)<=0){p.gt=.25;try{p.y=groundAt(p.x,p.z,p.y+1.5);}catch(e){}}
-    p.g.visible=true;manPose(p.v,dt,false,p.g);if(p.talk>0){const U=p.g.userData,A=U.arms&&U.arms[1],J=A&&(A.sh||A.isObject3D&&A);if(J&&J.rotation)J.rotation.x=-1.6+Math.sin(GAME.clock*6)*.35;}p.g.position.set(p.x,p.y,p.z);p.g.rotation.set(0,p.yaw,0);}}
+    p.g.visible=true;manPose(p.v,dt,false,p.g);if(p.talk>0){const U=p.g.userData,A=U.arms&&U.arms[1],J=A&&(A.sh||A.isObject3D&&A);if(J&&J.rotation)J.rotation.x=2.0+Math.sin(GAME.clock*6)*.35;/* forward and up; the old -1.6 swung it up behind his back */}p.g.position.set(p.x,p.y,p.z);p.g.rotation.set(0,p.yaw,0);}}
 // ---------- city crowds: ordinary people out on the sidewalks of every city, strolling, stopping, crossing to the next block ----------
 const CITYW={list:[],on:false};
 function cwBuild(){if(CITYW.list.length)return;const PAL=[{jack:0x2f6fa8,jean:0x3a3a40,hair:0x3a2618},{jack:0xe9c46a,jean:0x2d4f7c,cap:0xb3202a},{jack:0x6a994e,jean:0x5a4632,hair:0xd9b26f,skin:0xc68e64},
