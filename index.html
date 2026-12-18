@@ -21877,7 +21877,7 @@ function shopTrivia(town,T,used){const R=a=>a[(Math.random()*a.length)|0],Y=()=>
 /* ---- the slot machine: in a corner of some shops. A dollar a pull; three hot dogs pays a hundred (about one pull in fifty). ---- */
 const SLOT_SYM=['HOT DOG','ROBOT','SODA','MONGOOSE','FILM','CAT','SAUCER'];
 function slotTex(){if(HOME.slotTex)return HOME.slotTex;const N=SLOT_SYM.length,S=96,c=document.createElement('canvas');c.width=S*N;c.height=S;const g=c.getContext('2d');g.fillStyle='#f8f4ea';g.fillRect(0,0,S*N,S);
-  for(let i=0;i<N;i++){g.save();g.translate(i*S+S/2,S/2);g.rotate(-Math.PI/2);g.scale(1.22,1.22);g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=2;
+  for(let i=0;i<N;i++){g.save();g.translate(i*S+S/2,S/2);g.rotate(Math.PI/2);/* was -90°, which put every symbol upside down on the drum */g.scale(1.22,1.22);g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=2;
     if(i===0){g.fillStyle='#e8b060';g.beginPath();g.ellipse(0,6,36,13,0,0,7);g.fill();g.fillStyle='#b8402a';g.beginPath();g.ellipse(0,0,40,8,0,0,7);g.fill();g.strokeStyle='#f2c21b';g.lineWidth=3;g.beginPath();for(let x=-30;x<=30;x+=6)g.lineTo(x,(x/6)%2?-3:3);g.stroke();g.fillStyle='#d89a50';g.beginPath();g.ellipse(0,-6,34,9,0,Math.PI,0);g.fill();}
     else if(i===1){g.fillStyle='#9aa0a8';g.fillRect(-22,-18,44,38);g.fillStyle='#2ad4e8';g.fillRect(-14,-8,9,9);g.fillRect(5,-8,9,9);g.fillStyle='#3a3a3a';g.fillRect(-12,8,24,5);g.fillRect(-2,-32,4,14);g.fillStyle='#e8302a';g.beginPath();g.arc(0,-33,5,0,7);g.fill();}
     else if(i===2){g.fillStyle='#c8302a';g.fillRect(-16,-30,32,60);g.fillStyle='#d8d8d8';g.fillRect(-16,-30,32,6);g.fillRect(-16,24,32,6);g.fillStyle='#f8f4ea';g.fillRect(-16,-6,32,12);g.fillStyle='#c8302a';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText('POP',0,4);}
@@ -21910,9 +21910,9 @@ function slotBuild(K,x,z,ry){const G=new THREE.Group();G.position.set(x,0,z);G.r
   add(new THREE.BoxGeometry(.48,.02,.012),CHR,0,Y+.36,F+.006);
   /* upper front: pay table, reel windows in a chrome bezel, the jackpot window, the name plate, the legend */
   const pay=cv(320,96,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#f2f4f6');gr.addColorStop(1,'#b8bcc4');g.fillStyle=gr;g.fillRect(0,0,w,h);g.strokeStyle='#6a6e74';g.lineWidth=3;g.strokeRect(3,3,w-6,h-6);
-    const T=slotTex().image,S=96;const ic=(i,x,y,sz)=>{g.save();g.translate(x+sz/2,y+sz/2);g.rotate(Math.PI/2);g.drawImage(T,i*S,0,S,S,-sz/2,-sz/2,sz,sz);g.restore();};
-    for(let k=0;k<3;k++)ic(0,14+k*34,10,32);g.fillStyle='#1e1e1e';g.font='bold 26px sans-serif';g.fillText('$100',122,36);ic(3,200,8,30);g.font='bold 15px sans-serif';g.fillText('STARES',236,30);
-    g.font='bold 13px sans-serif';g.fillStyle='#3a3a3a';g.fillText('ANY OTHER · THANK YOU FOR PLAYING',14,70);g.fillText('ONE PULL IN FIFTY · PROBABLY',14,86);});
+    const T=slotTex().image,S=96;const ic=(i,x,y,sz)=>{g.save();g.translate(x+sz/2,y+sz/2);g.rotate(-Math.PI/2);g.drawImage(T,i*S,0,S,S,-sz/2,-sz/2,sz,sz);g.restore();};
+    /* the pay table, in hot dog tokens */for(let k=0;k<3;k++)ic(0,12+k*33,6,32);g.fillStyle='#1e1e1e';g.font='bold 24px sans-serif';g.fillText('20 TOKENS',118,31);ic(3,262,4,26);g.font='bold 9px sans-serif';g.fillText('STARES',267,40);
+    g.font='bold 13px sans-serif';g.fillStyle='#1e1e1e';g.fillText('ANY 3 ALIKE 5 · 2 HOT DOGS 3 · 1 HOT DOG 1',12,60,296);g.fillStyle='#8a1a1a';g.fillText('PAYS IN HOT DOG TOKENS · NOT CASH',12,82);});
   add(new THREE.PlaneGeometry(.34,.1),new THREE.MeshPhongMaterial({map:pay,shininess:15,specular:0x1a1a1a}),0,Y+.47,FU+.006);
   /* the window recess and the reels: big, one symbol showing each */
   add(new THREE.BoxGeometry(.4,.15,.014),CHR,-.0,Y+.6,FU+.004);add(new THREE.PlaneGeometry(.37,.13),BLK,0,Y+.6,FU+.012);
