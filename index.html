@@ -249,7 +249,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 <div id="sefHud" hidden></div>
 <canvas id="sefRadar" width="300" height="300" hidden></canvas>
 <div id="hunger" hidden><span>HUNGER</span><div class="hb"><i></i></div><span id="hungerPct">100%</span></div>
-<div id="carPrompt" hidden>Press V to drive</div>
+<div id="carPrompt" hidden>Press L to drive</div>
 <div id="hdPrompt" hidden><b>Bun Voyage</b>click or press E to order</div>
 <div id="arcPrompt" hidden></div>
 <div id="intro" hidden><div class="term"><div class="bar"><span>PRINTRUNNER PRINT EXCHANGE</span><span id="introClock">DISPATCH TERMINAL 35</span></div><div class="tick"><span>+++ BULLETIN +++ NEW RELEASES SHIP AT DAWN +++ SPEEDEFILM CORP. DRONE SIGHTINGS UP 40% +++ PRINT RUNNERS PROTECTION ACT NOW IN FORCE +++ KEEP YOUR REELS DRY +++ BUN VOYAGE: THE ONLY FOOD YOU WILL EVER NEED +++ MAINTENANCE DRONES STANDING BY +++ NO PRINT, NO SHOW +++</span></div><div class="ibody"><pre id="introTxt"></pre><div class="mon"><div class="mtop"><span>DISPATCH VIDEO · CH <b id="monCh">00</b></span><span class="rec">● LIVE</span></div><div class="scr" id="monScr"><canvas id="monNoise" width="128" height="80"></canvas></div><div class="mcap" id="monCap"></div></div></div></div><div class="hint"><span>CLICK OR SPACE: FASTER · ESC: SKIP</span><b id="introGo"></b></div></div>
@@ -303,7 +303,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <span class="k"><kbd>Hold left mouse</kbd></span><span>Go</span>
       <span class="k"><kbd>Hold right mouse</kbd></span><span>Brake / reverse</span>
       <span class="k"><kbd>Shift</kbd></span><span>Boost · with SpeedEFilm drones about: machine guns (mouse aims, the car holds its line)</span>
-      <span class="k"><kbd>V</kbd></span><span>Get out / back in</span>
+      <span class="k"><kbd>L</kbd></span><span>Get out / back in</span><span class="k"><kbd>V</kbd></span><span>View: wide / medium / close</span>
       <span class="k"><kbd>R</kbd></span><span>Stuck? Back to the road</span>
       <span class="k"><kbd>C</kbd></span><span>The job card: your assignment, or the best offer going</span>
       <span class="k"><kbd>J</kbd></span><span>The punch card: a hole for every attraction, awards for filling it</span>
@@ -323,7 +323,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <span class="k"><kbd>Hold right mouse</kbd></span><span>Brake / reverse</span>
       <span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Also drive · mouse to look around</span>
       <span class="k"><kbd>Shift</kbd></span><span>Boost</span>
-      <span class="k"><kbd>V</kbd></span><span>Get out / back in</span>
+      <span class="k"><kbd>L</kbd></span><span>Get out / back in</span><span class="k"><kbd>V</kbd></span><span>View: wide / medium / close</span>
       <span class="k"><kbd>R</kbd></span><span>Stuck? Back to the road</span>
       <span class="k"><kbd>C</kbd></span><span>The job card: your assignment, or the best offer going</span>
       <span class="k"><kbd>J</kbd></span><span>The punch card: a hole for every attraction, awards for filling it</span>
@@ -347,7 +347,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <span class="k"><kbd>M</kbd></span><span>Map zoom</span>
       <span class="k"><kbd>Space</kbd></span><span>Jump</span>
       <span class="k"><kbd>N</kbd></span><span>Day / night</span>
-      <span class="k"><kbd>V</kbd></span><span>Hop in the buggy</span>
+      <span class="k"><kbd>L</kbd></span><span>Hop in the buggy</span><span class="k"><kbd>V</kbd></span><span>View: wide / medium / close</span>
       <span class="k"><kbd>T</kbd></span><span>On foot, rig far away: a drone brings it to you ($50)</span>
       <span class="k"><kbd>Esc</kbd></span><span>Pause</span>
     </div>
@@ -2064,7 +2064,7 @@ function lfTick(){if(SEED!==HOME_SEED||!started)return;const st=lfSt(),t=perform
     if(!G){G=LOSTF.G[i]=lfMake();scene.add(G);LOSTF.y[i]=null;}
     if(LOSTF.y[i]===null||G.userData.soft){const has=chunks.has(key(Math.floor(f[0]/CS),Math.floor(f[1]/CS)));sample(f[0],f[1]);let y=S_h;if(has){try{const q=groundAt(f[0],f[1],S_h+1.5);if(isFinite(q)&&Math.abs(q-S_h)<2)y=q;}catch(e){}}LOSTF.y[i]=y;G.userData.soft=!has;G.position.set(f[0],y,f[1]);}
     G.userData.reel.rotation.y=t*.8;G.userData.col.material.opacity=.12+.06*Math.sin(t*2.4+i);
-    if(d<50&&t-LOSTF.said>45&&mode!=='walk'){LOSTF.said=t;rideSay('Something silver glints '+f[4]+'. A film can on a crate. Get out and walk over (V).');}
+    if(d<50&&t-LOSTF.said>45&&mode!=='walk'){LOSTF.said=t;rideSay('Something silver glints '+f[4]+'. A film can on a crate. Get out and walk over (L).');}
     if(mode==='walk'&&d<1.7&&Math.abs(P.y-LOSTF.y[i])<2.5){st.have.push(i);lfSave();scene.remove(G);LOSTF.G[i]=null;try{sfxBell();}catch(e){}
       rideSay(f[2]+' ('+f[3]+') · lost for decades, and here it is. The Wanderfield Pictures vault pays $'+LOSTF.PAY.toLocaleString()+' for it. Take it to the studio’s front office.');}}
   const S=studioSite();if(!S)return;const T2=studioT(S),[ox,oz]=T2(48,113),dO=Math.hypot(P.x-ox,P.z-oz);
@@ -4849,7 +4849,7 @@ document.getElementById('loadmovie').onclick=()=>document.getElementById('movieI
 document.getElementById('movieIn').onchange=e=>{loadMovie(e.target.files[0]);e.target.value='';};
 
 addEventListener('keydown',e=>{if(e.code==='KeyR'&&started&&mode==='drive')unstick();if(e.code==='Space'&&started&&mode==='drive'&&!e.repeat){e.preventDefault();toggleFly();}});
-addEventListener('keydown',e=>{if(e.code==='KeyV'&&started)setMode(mode==='drive'?'walk':'drive',true);});
+addEventListener('keydown',e=>{if(e.code==='KeyL'&&started&&!e.repeat){const tg=document.activeElement&&document.activeElement.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;setMode(mode==='drive'?'walk':'drive',true);}});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&mapOpen){toggleMap();return;}if(e.code==='KeyM'&&(started||mapOpen)&&document.activeElement!==document.getElementById('mapq')){e.preventDefault();toggleMap();}});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouseHeld=false;mouseR=false;mouseSteer=0;mouseClimb=0;if(started&&mode==='drive')toast('Click the view to take the controls back');});
 let mouseClimb=0,lastMouseClimb=0;
@@ -5009,7 +5009,7 @@ function hintTick(dt){if(!started)return;if(HINT.t===null){let t=0;try{t=+(local
    const d=document.createElement('div');d.id='hintCard';d.innerHTML='<b>TIP</b><span></span>';document.body.appendChild(d);HINT.el=d;}
   HINT.el.querySelector('span').textContent=nx[1];HINT.el.classList.add('on');HINT.show=8;HINT.gap=14;}
 const TUT_STEPS=[
- {tx:'Get in your rig: press V.',ok:()=>mode==='drive'},
+ {tx:'Get in your rig: press L.',ok:()=>mode==='drive'},
  {tx:'Hold the LEFT mouse button to go. Move the mouse to steer. RIGHT button brakes.',ok:()=>mode==='drive'&&Math.abs(Bg.v)>14},
  {tx:'Roll the scroll wheel to set your top speed (up to 600 km/h).',ok:()=>TUT.wheel},
  {tx:'Press SPACE to take off. E climbs, Q drops, SPACE again to land.',ok:()=>TUT.fly>2.5},
@@ -7918,7 +7918,7 @@ function poolCam(){const G=POOL.grp;if(!G)return;const c=POOL.balls[0],dx=Math.s
 addEventListener('mouseup',()=>{POOL.hold=false;});addEventListener('keyup',e=>{if(e.code==='Space')POOL.hold=false;});
 /* the briefing screens by the landing pad: two big boards that run through the controls a slide at a time, each with its keycaps, a moving picture and a line of advice */
 const PRQ_SLIDES=[
- [['V'],'IN AND OUT OF THE RIG','The rig does not come when called. We tried.','car'],
+ [['L'],'IN AND OUT OF THE RIG','The rig does not come when called. We tried.','car'],
  [['HOLD','LEFT MOUSE'],'GO · THE MOUSE STEERS','Right button brakes. Brakes are for people with time.','car'],
  [['WHEEL'],'SET YOUR TOP SPEED','Up to 600 km/h. Z and X do it too. The print does not care how.','car'],
  [['SPACE'],'TAKE OFF · LAND','E climbs. Q drops. Mountains have the right of way.','fly'],
@@ -7928,7 +7928,7 @@ const PRQ_SLIDES=[
  [['F'],'BROKEN DOWN? REPAIR DRONE','It will fix you. It will also judge you.','wrench'],
  [['T'],'CALL A TOW','For when F is not enough and pride is gone.','wrench'],
  [['R'],'UNSTICK','For when you have parked it in a tree.','car'],
- [['L'],'INSIDE THE RIG','The driver\'s seat, the dials, your own two hands. L again to step back out of your head.','car'],  [['M'],'THE MAP','You are the orange one.','map'],
+ [['V'],'THE VIEW','Wide, medium, close. Medium puts you in the driver\'s seat. Close is only what your own eyes see.','car'],  [['M'],'THE MAP','You are the orange one.','map'],
  [['O'],'PLACES','Postcards of everywhere. Pick one and go. Send one to your mother.','map'],
  [['C'],'THE JOB CARD','Your assignment, on a card. C again puts it away.','reel'],
  [['U'],'CHANGE YOUR LOOK','Six outfits. Every one of them says courier.','car'],
@@ -10251,7 +10251,7 @@ function rglSound(on){const a=audio();if(!a)return;const t=a.currentTime;
   else{const S=RGL.snd;RGL.snd=null;if(!S)return;S.g.gain.setTargetAtTime(0,t,.3);S.ng.gain.setTargetAtTime(0,t,.4);setTimeout(()=>{try{S.o.stop();S.vib.stop();S.n.stop();}catch(e){}},2500);}}
 function rglPitch(f){const S=RGL.snd,a=audio();if(S&&a)S.o.frequency.setTargetAtTime(f,a.currentTime,.15);}
 function rglDing(){const a=audio();if(!a)return;const t=a.currentTime;for(const [f,d] of [[1568,0],[2093,.12]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.08,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.8);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+.85);}}
-function rglCall(){if(RGL.on)return;if(mode!=='drive'){toast('Rocket Glass comes to the buggy · get in first (V)');return;}const D=sefDmg();if(D.glass<=0){toast('Rocket Glass: your windscreen is fine. Call us when it is not!');return;}
+function rglCall(){if(RGL.on)return;if(mode!=='drive'){toast('Rocket Glass comes to the buggy · get in first (L)');return;}const D=sefDmg();if(D.glass<=0){toast('Rocket Glass: your windscreen is fine. Call us when it is not!');return;}
   const G=rglBuild();G.userData.pane.position.set(0,-.3,0);rglCable(G.userData);const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);RGL.on=true;RGL.ph='in';RGL.t=0;RGL.paid=false;RGL.from=new THREE.Vector3(P.x-fx*420+fz*120,P.y+160,P.z-fz*420-fx*120);G.position.copy(RGL.from);G.visible=true;rglSound(true);rglPitch(1100);
   toast('Rocket Glass Co. · on the way · $'+RGL.fee+' flat');}
 function rglTick(dt){if(!RGL.on){const D=(typeof sefDmg==='function')?sefDmg():null,now=performance.now();if(D&&started&&mode==='drive'&&D.glass>=15&&now>RGL.warnT){RGL.warnT=now+45000;toast('WINDSCREEN CRACKED · press . (period) to call ROCKET GLASS CO. · $'+RGL.fee);}return;}
@@ -19932,7 +19932,7 @@ document.addEventListener('keydown',e=>{if(!OFU.play||e.repeat)return;if(PKT.on!
   if(e.code==='KeyX'||e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();ofuStop();return;}
   if(e.code==='KeyY'||e.code==='KeyN'){e.preventDefault();e.stopImmediatePropagation();ofuKey(e.code);return;}
   if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();ofuFire();return;}
-  if(e.code==='KeyE'||e.code==='KeyV'||e.code==='KeyC'||e.code==='KeyG'||e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'){e.preventDefault();e.stopImmediatePropagation();}},true);
+  if(e.code==='KeyE'||e.code==='KeyV'||e.code==='KeyL'||e.code==='KeyC'||e.code==='KeyG'||e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD'){e.preventDefault();e.stopImmediatePropagation();}},true);
 document.addEventListener('mousedown',e=>{if(OFU.play&&e.button===0){ofuFire();}},true);
 /* the creator's menu */
 function swpMenuOpen(){rideSay('"What do you want?"');if(!SWP.mel){const st=document.createElement('style');st.textContent=`#swpMenu{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}#swpMenu.on{display:flex}#swpMenu .c{width:min(520px,92vw);background:#0f1318;border:2px solid #9fe39a;border-radius:10px;padding:16px 18px;font:600 14px/1.4 "IBM Plex Mono",monospace;color:#e8eef4;box-shadow:0 14px 40px rgba(0,0,0,.6)}
@@ -20488,7 +20488,7 @@ document.addEventListener('keydown',e=>{if(PKT.on!=='wgn'||e.repeat)return;const
   if(e.code==='KeyX'||e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();wgnStop(true);return;}
   if(R.ask&&(e.code==='KeyY'||e.code==='KeyN')){e.preventDefault();e.stopImmediatePropagation();R.ans=e.code==='KeyY'?'y':'n';return;}
   if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();R.boost=1;wgnSfx('whip');if(Math.random()<.35)wgnSfx('neigh');return;}
-  if(['KeyE','KeyV','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD','KeyY','KeyN'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
+  if(['KeyE','KeyV','KeyL','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD','KeyY','KeyN'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
 /* ---- PARK FLAIR (Dec 16): the amusement parks dress up like the old trolley parks did. A gate across the drive with two towers, an
    arch of bulbs and flags; a roadside sign on a tall yellow fin with the park's barker waving from it and three plaques; a lagoon
    with a white balustrade, lamp columns, a fountain and two swan boats; a red and gold pagoda tower; a carousel that turns; a
@@ -20721,7 +20721,7 @@ document.addEventListener('pointerlockchange',()=>{if(PKT.on==='flf'&&FLF.ride&&
 addEventListener('mousedown',e=>{if(PKT.on==='flf'&&FLF.ride&&e.button===2){e.preventDefault();e.stopImmediatePropagation();flfStop(true);return;}if(PKT.on!=='flf'||e.button!==0)return;if(FLF.ride){e.stopImmediatePropagation();e.preventDefault();flfClaw();}else if(FLF.in&&document.pointerLockElement){e.stopImmediatePropagation();flfStart();}},true);
 addEventListener('keydown',e=>{if(PKT.on!=='flf'||e.repeat)return;if(!FLF.ride){if(e.code==='KeyE'&&FLF.in){e.stopImmediatePropagation();flfStart();}return;}
   if(['KeyX','KeyQ','Escape','Backspace','Enter'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();flfStop(true);return;}if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();flfClaw();return;}
-  if(['KeyE','KeyV','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
+  if(['KeyE','KeyV','KeyL','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
 /* ---- THE MUMMY'S CURSE (Dec 17): the pyramid park's 5-D ride, inside a large sphinx. An arcade adventure that never left the 1980s, on a
    screen that wraps most of the way round you. Take a throne; the mouse turns your head, a click casts light from the Ankh of Ra at whatever
    you are looking at. Five scenes from the myths: the Nile by night, the tomb, the weighing of the heart, the serpent Apep, and the Pharaoh
@@ -21018,7 +21018,7 @@ document.addEventListener('pointerlockchange',()=>{if(PKT.on==='mmc'&&MMC.ride&&
 addEventListener('mousedown',e=>{if(PKT.on==='mmc'&&MMC.ride&&e.button===2){e.preventDefault();e.stopImmediatePropagation();mmcStop(true);return;}if(PKT.on!=='mmc'||e.button!==0)return;if(MMC.ride){e.stopImmediatePropagation();e.preventDefault();mmcFire();}else if(MMC.in&&document.pointerLockElement){e.stopImmediatePropagation();mmcStart();}},true);
 addEventListener('keydown',e=>{if(PKT.on!=='mmc'||e.repeat)return;if(!MMC.ride){if(e.code==='KeyE'&&MMC.in){e.stopImmediatePropagation();mmcStart();}return;}
   if(['KeyX','KeyQ','Escape','Backspace','Enter'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();mmcStop(true);return;}if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();mmcFire();return;}
-  if(['KeyE','KeyV','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
+  if(['KeyE','KeyV','KeyL','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
 /* ---- PLOTZ (Dec 16): the freakout generator in Dreamland's lobby. The whole west wall is a display; a pedestal stands off it with eight
    buttons, two levers and one big red button. Every button adds a pattern to the wall and plays a note; the patterns pile up, six deep,
    and the notes loop as a tune. SPEED does what it says. LOGIC decides how often Plotz does something you did not ask for. The big red
@@ -21091,7 +21091,7 @@ addEventListener('mousedown',e=>{if(PKT.on!=='dream')return;if(PLZ.on){e.prevent
 addEventListener('keydown',e=>{if(PKT.on!=='dream'||e.repeat)return;if(!PLZ.on){if(e.code==='KeyE'&&PLZ.near){e.stopImmediatePropagation();plzStart();}return;}
   if(['KeyX','KeyQ','Escape','Backspace'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();plzStop();return;}const d=/^Digit([1-8])$/.exec(e.code);if(d){e.preventDefault();e.stopImmediatePropagation();plzPress(+d[1]-1);return;}
   if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();plzBig();return;}if(e.code==='BracketLeft'||e.code==='BracketRight'){e.stopImmediatePropagation();plzLever(e.code==='BracketLeft'?0:1);return;}
-  if(['KeyE','KeyV','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD','KeyF','KeyM'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
+  if(['KeyE','KeyV','KeyL','KeyC','KeyG','KeyW','KeyA','KeyS','KeyD','KeyF','KeyM'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
 /* ---- THE BACK CORRIDORS (Dec 17): a second way out of the cellar under the Take-Up Reel. A grey door marked MAINTENANCE opens on a run of
    service corridors nobody maintains: mustard walls, damp carpet, strip lights, pipes, and a dozen doors that are all locked or worse. One
    door has no name on it. That one comes out at the back of the runners' picture house. It does not count as cracking the four-figure door
@@ -25407,19 +25407,19 @@ function makeOffers(){const out=[],px=P.x,pz=P.z;
   GAME.offers=out;GAME.offT=GAME.clock;GAME.offAt=[px,pz];return out;}
 const PREMIERES=['MOONLIGHT OVER MESA RIDGE','THE SILVER STALLION','NIGHT TRAIN TO WANDERFIELD','LOVE IN TECHNICOLOR','GUNSMOKE AT SUNDOWN','THE LAST REEL','DANCING ON BROADWAY','THE GIRL FROM STAGE 3'];
 function offersFresh(){if(!GAME.offAt||GAME.clock-GAME.offT>90||Math.hypot(P.x-GAME.offAt[0],P.z-GAME.offAt[1])>1500)makeOffers();return GAME.offers;}
-function acceptJob(o){if(GAME.job){toast('Finish or drop your current job first');return;}if(o.kind==='booth'){setDestination(o.from.x,o.from.z,o.from.name);GAME.offers=GAME.offers.filter(q=>q!==o);toast('Park at the '+o.from.name+', get out (V), and find the projection booth');return;}const need=o.dist/16+40;let dl=null;
+function acceptJob(o){if(GAME.job){toast('Finish or drop your current job first');return;}if(o.kind==='booth'){setDestination(o.from.x,o.from.z,o.from.name);GAME.offers=GAME.offers.filter(q=>q!==o);toast('Park at the '+o.from.name+', get out (L), and find the projection booth');return;}const need=o.dist/16+40;let dl=null;
   if(o.kind==='reels'||o.kind==='premiere'){let t=toDusk();if(t<need)t+=DAYLEN;dl=GAME.clock+t;}
   GAME.job={...o,stage:0,deadline:dl};GAME.offers=GAME.offers.filter(q=>q!==o);setDestination(o.from.x,o.from.z,o.from.name);toast(o.kind==='premiere'?'Premiere! '+o.film+' waits on the head table in the Wanderfield Pictures commissary':o.kind==='reels'?'Job: pick up the reels at '+o.from.name:'Job: collect the prints at '+o.from.name);}
 function dropJob(){if(!GAME.job)return;GAME.job=null;clearRoute();toast('Job dropped');}
 function jobR(t){return t.key==='studio'?1.8:t.key==='xash'?45:t.key&&t.key[0]==='x'?20:42;}
 function jobTarget(){const j=GAME.job;return j?(j.stage?j.to:j.from):null;}
 function jobTick(dt){const j=GAME.job;xfTick();if(!j){if(PAD.g)PAD.g.visible=false;return;}const t=jobTarget(),d=Math.hypot(t.x-P.x,t.z-P.z),slow=mode==='walk'||(Math.abs(Bg.v)<5&&!Bg.fly&&t.key!=='studio');
-  if(t.key==='studio'&&j.stage===0&&mode==='drive'&&d<120&&Math.abs(Bg.v)<3&&(!j.hintT||GAME.clock-j.hintT>15)){j.hintT=GAME.clock;toast('Park and walk in (V) · the print is on the head table in the commissary');}
+  if(t.key==='studio'&&j.stage===0&&mode==='drive'&&d<120&&Math.abs(Bg.v)<3&&(!j.hintT||GAME.clock-j.hintT>15)){j.hintT=GAME.clock;toast('Park and walk in (L) · the print is on the head table in the commissary');}
   const R=jobR(t);
   if(j.kind==='reels'||j.kind==='return'||j.kind==='premiere'){jobLiteral(j,dt);return;}
   // reels from an exchange with its own building wait inside on the dispatch counter: walk in for them
   {const xb=j.stage===0&&j.kind==='reels'?exBuilt.get(j.from.key):null;if(xb){if(mode==='walk'&&Math.hypot(P.x-xb.x,P.z-xb.z)<1.6&&Math.abs(P.y-xb.y)<2){j.stage=1;sfxBell();setDestination(j.to.x,j.to.z,j.to.name);toast('Reels collected at the dispatch counter · '+j.film+' → '+j.to.name);}
-    else if(mode==='drive'&&d<70&&Math.abs(Bg.v)<4&&(!j.hintT||GAME.clock-j.hintT>15)){j.hintT=GAME.clock;toast('Park and walk in (V) · the reels wait on the dispatch counter inside the lab');}return;}}
+    else if(mode==='drive'&&d<70&&Math.abs(Bg.v)<4&&(!j.hintT||GAME.clock-j.hintT>15)){j.hintT=GAME.clock;toast('Park and walk in (L) · the reels wait on the dispatch counter inside the lab');}return;}}
   if(d<R&&slow){if(j.stage===0){j.stage=1;setDestination(j.to.x,j.to.z,j.to.name);toast(j.kind==='premiere'?'Premiere print loaded · '+j.film+' → '+j.to.name:j.kind==='reels'?'Reels loaded · '+j.film+' → '+j.to.name:'Prints loaded · back to '+j.to.name);}
     else{if(mode==='drive'){const k=j.kind==='reels'?2:1;carCanDrop(k);}let pay=j.pay;const late=j.deadline!==null&&GAME.clock>j.deadline;if(late)pay=Math.round(pay*.5);else if(j.deadline!==null)pay=Math.round(pay*1.25);if(j.undercut)pay=Math.round(pay*.7);if(j.pdmg){pay=Math.round(pay*(1-j.pdmg/100));const pd=Math.round(j.pdmg);setTimeout(()=>toast('Scratched print · the audience noticed · '+pd+'% less'),1800);}
       GAME.lastTo=j.to.name;GAME.money+=pay;GAME.done++;if(j.to.key)GAME.rep[j.to.key]=(GAME.rep[j.to.key]||0)+1;GAME.job=null;clearRoute();gameSave();
@@ -25475,13 +25475,13 @@ function jobLiteral(j,dt){padBuild();if(!j.pad)j.pad=jobPadAt(j);const pd=j.pad,
   // the glowing spot: where to pick up, or where to set the print down
   const show=dP<600;PAD.g.visible=show;if(show){PAD.g.position.set(pd.x,pd.y,pd.z);const k=.85+Math.sin(now*4)*.15;PAD.ring.scale.set(k,k,k);PAD.col.material.opacity=(.07+Math.sin(now*2.2)*.03)*Math.min(1,.35+dP/12);/* fainter up close so it doesn't white out the view */PAD.disc.material.opacity=.2+Math.sin(now*4)*.08;if(PAD.rack){PAD.rack.rotation.y=Math.atan2(P.x-pd.x,P.z-pd.z);PAD.arrow.position.y=2.1+Math.sin(now*3.2)*.14;PAD.arrow.rotation.y=now*2.2;const want=j.stage===0?0:1;if(PAD.signK!==want){PAD.signK=want;PAD.sign.material.map=PAD.signT[want];PAD.sign.material.needsUpdate=true;}}}
   const busy=XF.some(x=>!x.end),slow=mode==='drive'&&Math.abs(Bg.v)<4&&!Bg.fly,hint=m=>{if(!j.hintT||GAME.clock-j.hintT>14){j.hintT=GAME.clock;toast(m);}};
-  if(j.stage===0){if(mode==='drive'&&dP<90&&slow)hint('Park, hop out (V) and walk to the glowing spot to pick up '+j.film);
+  if(j.stage===0){if(mode==='drive'&&dP<90&&slow)hint('Park, hop out (L) and walk to the glowing spot to pick up '+j.film);
     if(mode==='walk'&&!busy&&dP<((jobTarget()||{}).key==='studio'?2.1:1.6)&&Math.abs(P.y-pd.y)<2.2){j.stage=1;j.hand='hands';j.xfIn=true;j.pad=null;setDestination(j.to.x,j.to.z,j.to.name);try{sfxBell();}catch(e){}
       xfStart(new THREE.Vector3(pd.x,pd.y+.9,pd.z),handsAt,n,()=>{j.xfIn=false;});toast('Got '+j.film+' · carry '+(n>1?'them':'it')+' back to the buggy and load '+(n>1?'them':'it')+' in the back');}
     return;}
   // stage 1: in your hands, or riding in the back
   if(mode==='drive'&&j.hand==='hands'){j.hand='car';j.xfIn=false;toast('Print stowed in the back');}
-  if(mode==='drive'&&dP<90&&slow&&j.hand==='car')hint('Park and hop out (V) · the print comes with you');
+  if(mode==='drive'&&dP<90&&slow&&j.hand==='car')hint('Park and hop out (L) · the print comes with you');
   if(mode==='drive')j.inCar=true;if(mode!=='walk'||busy)return;const rear=carRear(),dR=rear?Math.hypot(P.x-rear.x,P.z-rear.z):1e9;/* stepping out of the buggy at the place the print is going: it comes out of the back and into your hands by itself */if(j.inCar){j.inCar=false;if(j.hand==='car'&&dP<=90&&!j.xfIn){j.hand='hands';if(rear){j.xfIn=true;xfStart(rear,handsAt,n,()=>{j.xfIn=false;});}toast('Print in hand · walk it to the glowing spot');return;}}
   if(j.hand==='hands'&&dR<1.7&&dP>45){j.xfIn=true;xfStart(handsAt(),()=>rear,n,()=>{j.hand='car';j.xfIn=false;toast('Loaded in the back · drive it to '+j.to.name);});return;}
   if(j.hand==='car'&&dR<1.7&&dP<=200){j.hand='hands';j.xfIn=true;xfStart(rear,handsAt,n,()=>{j.xfIn=false;});toast('Print in hand · walk it to the glowing spot');return;}
@@ -25557,7 +25557,7 @@ function sfxBoom(){try{const a=audio();if(!a)return;const t=a.currentTime,n=a.cr
   const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(28,t+.6);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.8);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.9);}catch(e){}}
 function towJet(on){try{const a=audio();if(!a)return;if(!TOW.jet){const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*2,a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;n.buffer=b;n.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.7;const g=a.createGain();g.gain.value=0;n.connect(f).connect(g).connect(a.destination);n.start();TOW.jet={g,f};}
   TOW.jet.g.gain.setTargetAtTime(on?.16:0,a.currentTime,.15);TOW.jet.f.frequency.setTargetAtTime(on===2?2600:900,a.currentTime,.3);}catch(e){}}
-function tow(){if(TOW.on)return;if(mode!=='drive'){if(subRecall())return;toast('Get in your buggy first (V) · then T for the tow');return;}const L=gasList(P.x,P.z,9000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z));
+function tow(){if(TOW.on)return;if(mode!=='drive'){if(subRecall())return;toast('Get in your buggy first (L) · then T for the tow');return;}const L=gasList(P.x,P.z,9000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z));
   if(!L.length){GAME.fuel=Math.min(GAME.cap,15);GAME.money-=25;toast('A farmer sells you a can of gas · −$25');return;}
   const st=L[0],d=Math.hypot(st.x-P.x,st.z-P.z),fee=1000;/* any time you like: a flat $1,000 */GAME.money-=fee;GAME.fuel=Math.max(GAME.fuel,6);Bg.fly=false;Bg.landing=false;Bg.air=false;Bg.v=0;gameSave();
   const sp0=gasSpots(st)[0],cx=sp0.x,cz=sp0.z;/* straight onto a pump spot, so it locks in */
@@ -25890,7 +25890,7 @@ function sefGlass(){let cv=document.getElementById('glassCrack');if(!cv){cv=docu
 function sefCrack(){const cv=sefGlass(),g=cv.getContext('2d');if(!g||!g.beginPath)return;const x=200+Math.random()*880,y=120+Math.random()*420,n=7+Math.random()*5|0;g.strokeStyle='rgba(235,245,255,.75)';g.lineWidth=1.4;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=2;
   for(let i=0;i<n;i++){let a=i/n*6.283+Math.random()*.4,px=x,py=y;g.beginPath();g.moveTo(px,py);const L=60+Math.random()*170;for(let s=0;s<6;s++){a+=(Math.random()-.5)*.5;px+=Math.cos(a)*L/6;py+=Math.sin(a)*L/6;g.lineTo(px,py);}g.stroke();}
   for(let r=0;r<2;r++){g.beginPath();g.arc(x,y,12+r*16+Math.random()*8,0,6.283);g.stroke();}g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(x,y,5,0,6.283);g.fill();}
-function sefGlassShow(){const cv=document.getElementById('glassCrack'),D=sefDmg(),want=Math.floor(D.glass/10);if(want>SEFF.cr){for(let i=SEFF.cr;i<want;i++)sefCrack();SEFF.cr=want;}if(cv)cv.style.display=started&&mode==='drive'&&D.glass>0?'block':'none';}
+function sefGlassShow(){const cv=document.getElementById('glassCrack'),D=sefDmg(),want=Math.floor(D.glass/10);if(want>SEFF.cr){for(let i=SEFF.cr;i<want;i++)sefCrack();SEFF.cr=want;}if(cv)cv.style.display=started&&mode==='drive'&&D.glass>0&&!(DASH.lvl>0)?'block':'none';}
 function sefGlassClear(){const cv=document.getElementById('glassCrack');if(cv){const g=cv.getContext('2d');g&&g.clearRect&&g.clearRect(0,0,cv.width,cv.height);cv.style.display='none';}SEFF.cr=0;}
 function sefHit(dir,hy){const D=sefDmg(),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),front=-(dir.x*fx+dir.z*fz)>.3;let k;
   if(hy<P.y+.6)k='wheels';else if(front)k=hy>P.y+1.15?'glass':'hood';else k=Math.random()<.5?'wheels':'hood';
@@ -25972,7 +25972,7 @@ function decoDrone(){if(TOW.deco)return TOW.deco;const G=new THREE.Group(),add=(
   const cables=[];for(const [x,z] of [[-.9,-1.2],[.9,-1.2],[-.9,1.2],[.9,1.2]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,5),CHR);c.geometry.translate(0,-.5,0);c.position.set(x,-.9,z);G.add(c);cables.push(c);}
   G.traverse(o=>o.frustumCulled=false);G.visible=false;scene.add(G);return TOW.deco={G,flame,cone,cables};}
 function mpJet(){const D=sefDmg();if(D.glass+D.hood+D.wheels<=0){toast('No damage · nothing for the motor pool to fix');return;}const H=prqSite();if(!H){toast('The motor pool is not answering. Try again in a moment');return;}
-  if(MPB.st||TOW.on||(typeof REC!=='undefined'&&REC.on))return;try{if(mode!=='drive')setMode('drive',false);}catch(e){}if(mode!=='drive'){toast('Get in your rig first (V) · then K');return;}
+  if(MPB.st||TOW.on||(typeof REC!=='undefined'&&REC.on))return;try{if(mode!=='drive')setMode('drive',false);}catch(e){}if(mode!=='drive'){toast('Get in your rig first (L) · then K');return;}
   const F=mpFrame(H),d=Math.hypot(F.x-P.x,F.z-P.z);if(d<12){Bg.fly=false;Bg.v=0;MPB.st={ph:'snap',t:0,x0:P.x,z0:P.z,y0:P.yaw};return;}
   if(TOW.dr&&TOW.dr!==TOW.deco){TOW.dr.G.visible=false;TOW.dr0=TOW.dr;}if(TOW.ph==='leave'&&TOW.dr)TOW.dr.G.visible=false;TOW.ph='';
   const Dd=decoDrone();TOW.dr=Dd;TOW.mp=H;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg.v=0;const dir=new THREE.Vector3(F.x-P.x,0,F.z-P.z).normalize();
@@ -26301,11 +26301,13 @@ function arcPromptTick(){try{pinCabTick();}catch(e){}const pe=arcEl.prompt;if(SG
 /* ---- INSIDE THE RIG (Dec 17): L, while driving, puts you in the driver's seat. Roll bar and a low windscreen round you, the hood ahead, your
    hands on the wheel, and a dash whose instruments are live: speed (with the speed you have set), fuel, food, the radio, the PRINT ABOARD lamp,
    and the job with its clock. L again for the chase view. Rides, the tow and the gunner's sight take the camera back while they need it. ---- */
-const DASH={on:false,G:null,cv:null,g:null,tex:null,t:0,W:null,reel:null,hd:null,st:0};
-try{DASH.on=localStorage.getItem('wf_dash')==='1';}catch(e){}
+const DASH={pov:0,lvl:0,hid:[],G:null,cv:null,g:null,tex:null,t:0,W:null,hd:null,st:0,gn:-1};
+try{const q=localStorage.getItem('wf_pov');DASH.pov=q!=null?Math.max(0,Math.min(2,+q||0)):(localStorage.getItem('wf_dash')==='1'?1:0);}catch(e){}
 function dashBuild(){if(DASH.G)return DASH.G;const D=new THREE.Group();bBody.add(D);DASH.G=D;const L=c=>new THREE.MeshLambertMaterial({color:c}),Bm=c=>new THREE.MeshBasicMaterial({color:c}),bx=(w,h,d,m,x,y,z,p)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);(p||D).add(o);return o;};
   bx(1.62,.1,.5,L(0xe8742c),0,1.3,-.78);const dash=bx(1.6,.3,.1,L(0x1c1e22),0,1.19,-.5);dash.rotation.x=-.28;bx(1.6,.05,.16,L(0x3a2a1a),0,1.345,-.5);
-  /* open car: nothing between you and the road (the little windscreen frame is gone) */
+  /* the windscreen: a tall frame of thin tube, its top bar above your eye line, and glass that shows whatever has been done to it */
+  {const tm=L(0x9aa1a8),tube=(len,x,y,z,rx,rz)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,len,8),tm);o.position.set(x,y,z);o.rotation.set(rx||0,0,rz||0);D.add(o);return o;};for(const sx of [-.77,.77])tube(.86,sx,1.76,-.95,.28,0);tube(1.54,0,2.17,-1.07,0,Math.PI/2);tube(1.54,0,1.35,-.83,0,Math.PI/2);
+   DASH.gc=document.createElement('canvas');DASH.gc.width=512;DASH.gc.height=256;DASH.gt=new THREE.CanvasTexture(DASH.gc);const gl=new THREE.Mesh(new THREE.PlaneGeometry(1.52,.84),new THREE.MeshBasicMaterial({map:DASH.gt,transparent:true,depthWrite:false,side:THREE.DoubleSide}));gl.position.set(0,1.76,-.95);gl.rotation.x=-.28;gl.renderOrder=3;D.add(gl);}
   /* the instruments sit to the right of the wheel so the rim does not hide them; a maker's plate goes behind the wheel */
   DASH.cv=document.createElement('canvas');DASH.cv.width=744;DASH.cv.height=208;DASH.g=DASH.cv.getContext('2d');DASH.tex=new THREE.CanvasTexture(DASH.cv);{const pan=new THREE.Mesh(new THREE.PlaneGeometry(.64,.179),new THREE.MeshBasicMaterial({map:DASH.tex}));pan.position.set(.5,1.222,-.44);pan.rotation.x=-.28;D.add(pan);}
   {const pl=new THREE.Mesh(new THREE.PlaneGeometry(.3,.07),prqSign(['PRINT RUNNER'],256,60,'#1c1e22','#e8742c',{edge:0}));pl.position.set(-.48,1.25,-.455);pl.rotation.x=-.28;D.add(pl);}
@@ -26336,12 +26338,25 @@ function dashDraw(){const g=DASH.g;if(!g||!g.fillRect)return;const W=744,H=208,t
   else{g.fillStyle='#8a5a52';g.font='700 15px "IBM Plex Mono",monospace';g.fillText('NO JOB',472,138);g.fillStyle='#6a4a48';g.font='700 12px "IBM Plex Mono",monospace';g.fillText('TAB FOR THE CONSOLE',472,164);}
   DASH.tex.needsUpdate=true;
   /* the card on the dash */const c=DASH.jc.getContext('2d');if(c&&c.fillRect){c.fillStyle='#f3e6c8';c.fillRect(0,0,200,130);c.fillStyle='#8a1a1a';c.font='900 18px Arial';c.textAlign='left';c.textBaseline='alphabetic';c.fillText('JOB CARD',12,26);c.fillStyle='#222';c.font='700 13px Arial';if(J){let a='',b='';try{a=J.from.name||'';b=J.to.name||'';}catch(e){}c.fillText((J.film?String(J.film).slice(0,24):J.kind==='reels'?'REELS':'ONE PRINT'),12,50);c.fillText('FROM '+String(a).slice(0,20),12,72);c.fillText('TO '+String(b).slice(0,22),12,94);c.fillText(J.pay!=null?'PAYS '+money(J.pay):'',12,116);}else{c.fillText('NOTHING ON THE BOOK',12,56);c.fillText('GO AND FIND WORK',12,80);}DASH.jt.needsUpdate=true;}}
-function dashTick(dt){/* the chase camera is always Bg.cam, so the rides that take the car are named one by one */const busy=(typeof BWR!=='undefined'&&BWR.on)||(typeof TOW!=='undefined'&&TOW.on)||(typeof SWOOP!=='undefined'&&SWOOP.on)||(typeof CWR!=='undefined'&&CWR.on),show=DASH.on&&mode==='drive'&&started&&!busy&&!(GUN.fpk>0);if(!show){if(DASH.G&&DASH.G.visible){DASH.G.visible=false;for(const c of DASH.hide||[])if(c.userData.dv!==undefined){c.visible=c.userData.dv;delete c.userData.dv;}if(DASH.fov0!=null){camera.fov=DASH.fov0;camera.updateProjectionMatrix();DASH.fov0=null;}}return false;}const D=dashBuild();if(!D.visible){D.visible=true;for(const c of DASH.hide||[]){c.userData.dv=c.visible;c.visible=false;}}for(const c of DASH.hide||[])if(c.visible)c.visible=false;if(DASH.fov0==null)DASH.fov0=camera.fov;if(camera.fov!==88){camera.fov=88;camera.updateProjectionMatrix();}/* a wide lens */if((DASH.t-=dt)<=0){DASH.t=.12;try{dashDraw();}catch(e){}}
-  const t=performance.now()/1000,yr=Bg.yr||0;DASH.st+=(Math.max(-1.7,Math.min(1.7,yr*1.5))-DASH.st)*Math.min(1,dt*8);DASH.W.rotation.z=DASH.st;
-  DASH.hd.rotation.x=Math.sin(t*9)*Math.min(.3,Math.abs(Bg.v)*.006)+.05;DASH.hd.rotation.z=.1-DASH.st*.12;
-  /* the eye: in the driver's seat, turned with the car in every axis, a touch nose-down so the dials are in view */
-  buggy.updateMatrixWorld(true);const v3=DASH.v||(DASH.v=new THREE.Vector3());camera.position.copy(bBody.localToWorld(v3.set(0,1.88+Math.sin(t*11)*Math.min(.012,Math.abs(Bg.v)*.0002),.3)));buggy.getWorldQuaternion(camera.quaternion);camera.rotateX(-.13);camera.rotateY(-DASH.st*.07);return true;}
-addEventListener('keydown',e=>{if(e.code!=='KeyL'||e.repeat||!started||mode!=='drive')return;const tg=document.activeElement&&document.activeElement.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(typeof mapOpen!=='undefined'&&mapOpen)return;DASH.on=!DASH.on;try{localStorage.setItem('wf_dash',DASH.on?'1':'0');}catch(er){}toast(DASH.on?'Inside the rig · L for the chase view':'Chase view · L to get in the seat');});
+/* THE VIEW (Dec 18): V steps through three views, walking or driving. WIDE is the camera behind you, as it always was. MEDIUM comes in close:
+   on foot, over your shoulder with your head in frame; in the rig, the driver's seat with the dash. CLOSE is only what your eyes would see:
+   no body on foot, and no car at all when driving or flying. (L now gets you in and out of the rig.) */
+function dashGlass(){/* the windscreen's damage, drawn on the glass itself: one starred crack for every dozen points of it */const D=sefDmg(),n=Math.min(9,Math.ceil(D.glass/12)),c=DASH.gc,g=c.getContext('2d');if(!g||!g.fillRect||DASH.gn===n)return;DASH.gn=n;g.clearRect(0,0,512,256);g.fillStyle='rgba(190,230,255,.05)';g.fillRect(0,0,512,256);
+  let sd=91;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};for(let k=0;k<n;k++){const x=40+r()*432,y=30+r()*196,rays=5+((r()*4)|0);g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(x,y,3+r()*3,0,7);g.fill();
+    for(let q=0;q<rays;q++){let a=q/rays*6.283+r(),px=x,py=y;g.strokeStyle='rgba(255,255,255,'+(.5+r()*.35)+')';g.lineWidth=1+r()*1.4;g.beginPath();g.moveTo(px,py);const segs=3+((r()*4)|0);for(let u=0;u<segs;u++){a+=(r()-.5)*.9;const l=14+r()*34;px+=Math.cos(a)*l;py+=Math.sin(a)*l;g.lineTo(px,py);}g.stroke();}
+    g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1;g.beginPath();g.arc(x,y,16+r()*18,r()*6,r()*6+2.5);g.stroke();}DASH.gt.needsUpdate=true;}
+function dashTick(dt){const busy=(typeof BWR!=='undefined'&&BWR.on)||(typeof TOW!=='undefined'&&TOW.on)||(typeof SWOOP!=='undefined'&&SWOOP.on)||(typeof CWR!=='undefined'&&CWR.on),lvl=(mode==='drive'&&started&&!busy&&!(GUN.fpk>0))?DASH.pov:0;
+  if(lvl!==DASH.lvl){/* put back whatever the last view had hidden, then hide what this one needs out of the way */for(const c of DASH.hid||[])if(c.userData.dv!==undefined){c.visible=c.userData.dv;delete c.userData.dv;}DASH.hid=[];if(DASH.G)DASH.G.visible=false;
+    if(DASH.fov0!=null){camera.fov=DASH.fov0;camera.updateProjectionMatrix();DASH.fov0=null;}DASH.lvl=lvl;
+    if(lvl===1){dashBuild().visible=true;DASH.hid=DASH.hide.slice();DASH.fov0=camera.fov;camera.fov=88;camera.updateProjectionMatrix();}else if(lvl===2){DASH.hid=buggy.children.slice();}
+    for(const c of DASH.hid){c.userData.dv=c.visible;c.visible=false;}}
+  if(!lvl)return false;for(const c of DASH.hid)if(c.visible)c.visible=false;if(lvl===1&&camera.fov!==88){camera.fov=88;camera.updateProjectionMatrix();}/* held each frame: the gunner's sight code puts the lens back otherwise */const t=performance.now()/1000;buggy.updateMatrixWorld(true);const v3=DASH.v||(DASH.v=new THREE.Vector3());
+  if(lvl===2){/* your eyes, and nothing of the car */camera.position.copy(bBody.localToWorld(v3.set(0,1.8,.2)));buggy.getWorldQuaternion(camera.quaternion);camera.rotateX(-.04);return true;}
+  if((DASH.t-=dt)<=0){DASH.t=.12;try{dashDraw();dashGlass();}catch(e){}}
+  const yr=Bg.yr||0;DASH.st+=(Math.max(-1.7,Math.min(1.7,yr*1.5))-DASH.st)*Math.min(1,dt*8);DASH.W.rotation.z=DASH.st;DASH.hd.rotation.x=Math.sin(t*9)*Math.min(.3,Math.abs(Bg.v)*.006)+.05;DASH.hd.rotation.z=.1-DASH.st*.12;
+  camera.position.copy(bBody.localToWorld(v3.set(0,1.88+Math.sin(t*11)*Math.min(.012,Math.abs(Bg.v)*.0002),.3)));buggy.getWorldQuaternion(camera.quaternion);camera.rotateX(-.13);camera.rotateY(-DASH.st*.07);return true;}
+addEventListener('keydown',e=>{if(e.code!=='KeyV'||e.repeat||!started)return;const tg=document.activeElement&&document.activeElement.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(typeof mapOpen!=='undefined'&&mapOpen)return;if(typeof PIN!=='undefined'&&PIN.open)return;
+  DASH.pov=(DASH.pov+1)%3;try{localStorage.setItem('wf_pov',String(DASH.pov));}catch(er){}toast('View · '+['WIDE','MEDIUM','CLOSE'][DASH.pov]+(DASH.pov===1?(mode==='drive'?' · the driver\'s seat':' · over your shoulder'):DASH.pov===2?' · what your eyes see':'')+' · V for the next');});
 /* the park gallery, done over on the lines of the one in the ghost town: you look down the sights, the lever takes a moment between rounds,
    fifteen rounds and seventy-five seconds, and everything in the booth moves. */
 function galSay(tx){SG.msg=tx;SG.msgT=2.4;}
@@ -27296,8 +27311,8 @@ function khintTick(dt){if((KHINT.t-=dt)>0)return;KHINT.t=.25;if(!KHINT.el){const
       if(GAME.fuelOn&&GAME.fuel<GAME.cap*.25)add('T','tow to fuel',1);
       if(Bg.fly)add('Space','land');else if(!Bg.air&&Math.abs(Bg.v)<2)add('Space','take off');
       if(!Bg.fly&&!Bg.air&&Math.abs(Bg.v)<.8&&steerMode==='easy')add('Mouse','look · scroll zooms');
-      add('V','walk');}
-    else if(mode==='walk')add('V','get in');
+      add('L','walk');add('V','view');}
+    else if(mode==='walk'){add('L','get in');add('V','view');}
     if(GAME.job)add('Tab','assignment');
     add('F2','send a note');}
   const key=L.map(x=>x.join()).join('|');if(key!==KHINT.last){KHINT.last=key;KHINT.el.innerHTML=L.slice(0,6).map(([k,t,h])=>'<span'+(h?' class="hot"':'')+'><b>'+k+'</b>'+t+'</span>').join('');}
@@ -29067,7 +29082,7 @@ document.addEventListener('keydown',e=>{if(e.repeat)return;
   if(UFO.ride){if(e.code==='KeyX'){e.preventDefault();e.stopImmediatePropagation();ufoEnd(true);return;}
     if(UFO.ride.ask&&(e.code==='KeyY'||e.code==='KeyN')){e.preventDefault();e.stopImmediatePropagation();UFO.ride.ans=e.code==='KeyY'?'y':'n';return;}
     if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();ufoFire();return;}
-    if(e.code==='KeyE'||e.code==='KeyV'||e.code==='KeyC'||e.code==='KeyG'){e.preventDefault();e.stopImmediatePropagation();return;}}
+    if(e.code==='KeyE'||e.code==='KeyV'||e.code==='KeyL'||e.code==='KeyC'||e.code==='KeyG'){e.preventDefault();e.stopImmediatePropagation();return;}}
   if(e.code==='KeyE'&&UFO.canSit&&!UFO.ride&&mode==='walk'){e.preventDefault();e.stopImmediatePropagation();ufoSit();}},true);
 document.addEventListener('mousedown',e=>{if(UFO.ride&&UFO.ride.sc==='battle'&&e.button===0){e.preventDefault();e.stopImmediatePropagation();ufoFire();}},true);
 function ufoPlaces(){const F=moonSite();if(!F)return [];const [x,z]=ffW(F,0,-48),[lx,lz]=ffW(F,0,-70);return [{x,z,lx,lz,name:'UFO Wars · the crashed-saucer ride behind the Moonbase'}];}
@@ -30452,7 +30467,7 @@ function hdmTick(){if(!started)return;const s=hdmSite();if(!s)return;const d=Mat
 
 // ---------- speed meter ----------
 const spC=document.getElementById('speedo'),spG=spC.getContext&&spC.getContext('2d');
-function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{racTick();}catch(e){if(!RAC.e2){RAC.e2=1;console.warn('rac',e);}}try{midTick();}catch(e){if(!MIDW.e2){MIDW.e2=1;console.warn('midway',e);}}try{dumpTick();}catch(e){if(!DUMP.e2){DUMP.e2=1;console.warn('dump',e);}}try{pinTick();}catch(e){if(!PINC.e2){PINC.e2=1;console.warn('pins',e);}}try{elxTick();}catch(e){}try{const R=window.ROOFL;if(R){const on=!!(typeof subFreight==='function'&&subFreight());if(on!==R.on){R.on=on;R.draw(on);R.tx.needsUpdate=true;R.cap.color.setHex(on?0xffe9a0:0x3a3428);}const now=performance.now(),dt=Math.min(.05,(now-R.t)/1000);R.t=now;const tg=on?0:.96;R.v+=((tg-R.k)*90-R.v*11)*dt;R.k+=R.v*dt;if(R.k>1){R.k=1;R.v=0;}R.flap.rotation.x=R.k*Math.PI/2;if(Math.abs(R.v)>.6&&Math.abs(tg-R.k)<.05&&!R.clk){R.clk=1;try{flBeep(on?1400:500,.05,'square',.02);}catch(e){}}if(Math.abs(tg-R.k)>.3)R.clk=0;R.halo.material.opacity=on&&R.k<.15?.18+.06*Math.sin(now/260):0;}}catch(e){}try{hdmTick();}catch(e){if(!HDM.e2){HDM.e2=1;console.warn('memorial',e);}}try{flTick();flHQs();}catch(e){if(!FL.e2){FL.e2=1;console.warn('flourish',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}try{lfTick();}catch(e){if(!LOSTF.err){LOSTF.err=1;console.warn('lost films',e);}}try{bathTick();}catch(e){if(!BATH.err){BATH.err=1;console.warn('bath row',e);}}try{if(mode!=='drive'&&DASH.G&&DASH.G.visible)dashTick(0);}catch(e){}/* out of the rig: the roll bar and the ordinary lens come back */if(!spG)return;const on=started&&mode==='drive'&&!(DASH.G&&DASH.G.visible);/* inside the rig the dash has the dials */if(spC.hidden===on)spC.hidden=!on;if(!on)return;
+function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(!BKY.e2){BKY.e2=1;console.warn('buckyrama',e);}}try{aptTick();}catch(e){if(!APT.e2){APT.e2=1;console.warn('airport',e);}}try{pierTick(1/60);}catch(e){if(!PIER.e2){PIER.e2=1;console.warn('piers',e);}}try{lktTick();}catch(e){if(!LKT.e2){LKT.e2=1;console.warn('lkt',e);}}try{sh72Tick();}catch(e){if(!SH72.e2){SH72.e2=1;console.warn('sh72',e);}}try{catrTick();}catch(e){if(!CATR.e2){CATR.e2=1;console.warn('catr',e);}}try{c2cTick();}catch(e){if(!C2C.e2){C2C.e2=1;console.warn('c2c',e);}}try{hopTick();}catch(e){}try{ufoTick();}catch(e){if(!UFO.e2){UFO.e2=1;console.warn('ufo',e);}}try{prfHQ();}catch(e){if(!PRF.e2){PRF.e2=1;console.warn('prfilm',e);}}try{racTick();}catch(e){if(!RAC.e2){RAC.e2=1;console.warn('rac',e);}}try{midTick();}catch(e){if(!MIDW.e2){MIDW.e2=1;console.warn('midway',e);}}try{dumpTick();}catch(e){if(!DUMP.e2){DUMP.e2=1;console.warn('dump',e);}}try{pinTick();}catch(e){if(!PINC.e2){PINC.e2=1;console.warn('pins',e);}}try{elxTick();}catch(e){}try{const R=window.ROOFL;if(R){const on=!!(typeof subFreight==='function'&&subFreight());if(on!==R.on){R.on=on;R.draw(on);R.tx.needsUpdate=true;R.cap.color.setHex(on?0xffe9a0:0x3a3428);}const now=performance.now(),dt=Math.min(.05,(now-R.t)/1000);R.t=now;const tg=on?0:.96;R.v+=((tg-R.k)*90-R.v*11)*dt;R.k+=R.v*dt;if(R.k>1){R.k=1;R.v=0;}R.flap.rotation.x=R.k*Math.PI/2;if(Math.abs(R.v)>.6&&Math.abs(tg-R.k)<.05&&!R.clk){R.clk=1;try{flBeep(on?1400:500,.05,'square',.02);}catch(e){}}if(Math.abs(tg-R.k)>.3)R.clk=0;R.halo.material.opacity=on&&R.k<.15?.18+.06*Math.sin(now/260):0;}}catch(e){}try{hdmTick();}catch(e){if(!HDM.e2){HDM.e2=1;console.warn('memorial',e);}}try{flTick();flHQs();}catch(e){if(!FL.e2){FL.e2=1;console.warn('flourish',e);}}try{fbrTick(1/60);}catch(e){}try{ctwTick(1/60);}catch(e){}try{mpcTick();}catch(e){if(!MPC.err){MPC.err=1;console.warn('pocket cull',e);}}try{swpTick(1/60);}catch(e){if(!SWP.err){SWP.err=1;console.warn('swp',e);}}try{hyperDraw(TOW.on&&TOW.ph==='fly'?HYP.want:0,1/60);}catch(e){}try{if(PKT.on!=='soda'&&SODA.mus)sodaMusic(false);}catch(e){}try{sodaSeal();}catch(e){}try{undTick(1/60);}catch(e){if(!UND.err){UND.err=1;console.warn('under',e);}}try{goldTick(1/60);}catch(e){if(!GOLDF.err){GOLDF.err=1;console.warn('gold',e);}}try{lfTick();}catch(e){if(!LOSTF.err){LOSTF.err=1;console.warn('lost films',e);}}try{bathTick();}catch(e){if(!BATH.err){BATH.err=1;console.warn('bath row',e);}}try{if(mode!=='drive'&&DASH.lvl)dashTick(0);}catch(e){}/* out of the rig: the roll bar and the ordinary lens come back */if(!spG)return;const on=started&&mode==='drive'&&!(DASH.G&&DASH.G.visible);/* inside the rig the dash has the dials */if(spC.hidden===on)spC.hidden=!on;if(!on)return;
   const g=spG,W=400,H=284,cx=200,cy=200,R=165,MAX=Bg.hyper?1500:600,a0=Math.PI*1.08,a1=Math.PI*1.92,ang=v=>a0+(a1-a0)*Math.min(1,Math.sqrt(v/MAX));
   const kmh=Math.abs(Bg.v)*3.6,set=Bg.vset*3.6;g.clearRect(0,0,W,H);
   g.fillStyle='rgba(12,18,16,.62)';g.beginPath();g.arc(cx,cy,R+22,Math.PI,0);g.lineTo(cx+R+22,H);g.lineTo(cx-R-22,H);g.closePath();g.fill();
@@ -30481,7 +30496,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
   try{skyTick(dt);}catch(e){console.warn('sky',e);}// the Sky-Diver moves before you and the camera are placed, so a rider stays fixed in the seat
   {const busy=!started||mapOpen||!menu.hidden||!$('hdMenu').hidden||ARC.open||SG.active||INTRO.on||!$('runResult').hidden;canvas.style.cursor=(typeof HOME!=='undefined'&&HOME.slotView)?'pointer':busy?'':'none';const on=started&&mode==='drive'&&steerMode==='easy'&&!Bg.fly,el=$('steerInd');if(el.hidden===on)el.hidden=!on;if(on)el.lastChild.style.transform='translateX('+(mouseSteer*68).toFixed(1)+'px)';}
   towAfter(dt);if(started&&mode==='drive'){MINE_NOW=null;if(TOW.on)towTick(dt);else if(CWR.on)cwRide(dt);else if(BWR.on)bwRide(dt);else if(SKB.on)skbRide(dt);else{swoopTick(dt);driveUpdate(dt);}if((Bg.mineT=(Bg.mineT||0)-dt)<=0){Bg.mineT=.5;if(GTC.size&&!Bg.fly)for(const v of gtNear(P.x,P.z)){const c=Math.cos(v.ry),s2=Math.sin(v.ry),po=v.portal||{x:-54.6,z:10},px=v.x+(po.x-po.dir*.6)*c+po.z*s2,pz=v.z-(po.x-po.dir*.6)*s2+po.z*c;
-    if(Math.hypot(P.x-px,P.z-pz)<12&&(!Bg.mineHint||performance.now()-Bg.mineHint>20000)){Bg.mineHint=performance.now();toast((v.kind==='pyr'?'The pyramid':'The mine')+' is on foot only · press V to get out and walk in');}}}}
+    if(Math.hypot(P.x-px,P.z-pz)<12&&(!Bg.mineHint||performance.now()-Bg.mineHint>20000)){Bg.mineHint=performance.now();toast((v.kind==='pyr'?'The pyramid':'The mine')+' is on foot only · press L to get out and walk in');}}}}
   else if(started){
     let f=(keys.KeyW||keys.ArrowUp||(MWALK.down&&performance.now()-MWALK.t0>140)?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;if(GOLF.on||SKD.ride||BOOTH.on||MM.ride||POOL.on||FTR.on||THR.on||ATR.on||PKT.ride||HAY.ride||UFO.ride){f=0;s=0;}if(GOLF.ret&&!GOLF.on){f=gfRetStep(dt)?1:0;s=0;}
     const l=Math.hypot(f,s);if(l>1){f/=l;s/=l;}
@@ -30533,17 +30548,17 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     camera.lookAt(P.x,P.y+1.6,P.z);try{dashTick(dt);}catch(e){}
     if(GUN.fpk>0){const k=GUN.fpk,s=k*k*(3-2*k);buggy.updateMatrixWorld(true);const a=TURRET.P2.localToWorld(new THREE.Vector3(0,.66,-.1)),t=TURRET.P2.localToWorld(new THREE.Vector3(0,.5,-40)),lt=new THREE.Vector3(P.x,P.y+1.6,P.z).lerp(t,s);camera.position.lerp(a,s);camera.lookAt(lt);}
     {const fp=GUN.fpk>.6;if(fp!==GUN.fpHid){GUN.fpHid=fp;for(const c of buggy.children)if(c!==TURRET.T){if(fp){c.userData.fpv=c.visible;c.visible=false;}else if(c.userData.fpv!==undefined){c.visible=c.userData.fpv;delete c.userData.fpv;}}}if(fp)MAN.visible=false;}}
-  if(mode==='drive'){/* placed after the buggy's final pose for the frame, so he rides it exactly */MAN.visible=buggy.visible&&!MINE_NOW&&!(DASH.G&&DASH.G.visible);// (from inside the rig you do not see yourself) you, sat at the wheel of the buggy: head and shoulders showing over the cowl
+  if(mode==='drive'){/* placed after the buggy's final pose for the frame, so he rides it exactly */MAN.visible=buggy.visible&&!MINE_NOW&&!(DASH.lvl>0);// (from inside the rig you do not see yourself) you, sat at the wheel of the buggy: head and shoulders showing over the cowl
     if(MAN.visible){buggy.updateMatrixWorld(true);/* the whole buggy, so the seat is where the buggy is this frame, not last frame */const v=new THREE.Vector3(-.35,1.44-.9*MAN_SC,.12);bBody.localToWorld(v);MAN.position.copy(v);bBody.getWorldQuaternion(MAN.quaternion);
       const U=MAN.userData;if(U.legs){U.hips.position.y=.9;U.hips.rotation.set(0,0,0);U.waist.rotation.set(.06,0,0);U.cans.visible=false;U.head.rotation.set(-.05,-(Bg.steer||0)*.3,0);
         U.legs.forEach((L,k)=>{L.th.rotation.set(1.45,0,(k?-1:1)*.08);L.kn.rotation.x=-1.35;L.an.rotation.x=.1;});
         U.arms.forEach((A2,k)=>{A2.sh.rotation.set(1.15,0,(k?-1:1)*.1);A2.el.rotation.set(.45,0,0);A2.wr.rotation.set(0,0,0);});}}}
-  else{const third=!(typeof ACTN!=='undefined'&&ACTN.on)&&!MINE_NOW&&GA_ceil===Infinity&&GA_ug===0&&!indoors()&&!(typeof MALL!=='undefined'&&MALL.slide&&MALL.slide.on);MAN.visible=third;// down the mine you see through your own eyes, always (the chase camera would sit in the rock)
+  else{const third=DASH.pov!==2&&!(typeof ACTN!=='undefined'&&ACTN.on)&&!MINE_NOW&&GA_ceil===Infinity&&GA_ug===0&&!indoors()&&!(typeof MALL!=='undefined'&&MALL.slide&&MALL.slide.on);MAN.visible=third;// down the mine you see through your own eyes, always (the chase camera would sit in the rock)
     if(Bg.park){buggy.position.set(Bg.park.x,Bg.park.y,Bg.park.z);buggy.rotation.set(0,Bg.park.yaw,0);}
     if(third){const U=MAN.userData,sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),fx=-sy,fz=-cy,rx=cy,rz=-sy,cp=Math.cos(P.pitch),spp=Math.sin(P.pitch);
       const vel=(P.bob-(MAN.userData.lb??P.bob))/1.25/Math.max(dt,1e-3);MAN.userData.lb=P.bob;MAN.userData.v=(MAN.userData.v||0)+(vel-(MAN.userData.v||0))*Math.min(1,dt*10);
       manPose(MAN.userData.v,dt,carryShow()||(GAME.job&&GAME.job.stage===1&&(GAME.job.hand?GAME.job.hand==='hands'&&!GAME.job.xfIn:true)));MAN.position.set(P.x,P.y,P.z);MAN.rotation.set(0,P.yaw,0);if(SKD.ride)skySeat(SKD.ride);
-      let cx=P.x-fx*cp*4.2+rx*.55,cz=P.z-fz*cp*4.2+rz*.55,cyy=P.y+1.65-spp*4.2;
+      const CD=DASH.pov===1?1.45:4.2,CSD=DASH.pov===1?.4:.55;/* medium: in close over the shoulder */let cx=P.x-fx*cp*CD+rx*CSD,cz=P.z-fz*cp*CD+rz*CSD,cyy=P.y+(DASH.pov===1?1.74:1.65)-spp*CD;
       {const hx=P.x,hy=P.y+1.45,hz=P.z;let k=1;for(let i=1;i<=12;i++){const f2=i/12;if(camBlocked(hx+(cx-hx)*f2,hy+(cyy-hy)*f2,hz+(cz-hz)*f2)){k=Math.max(.08,(i-1.6)/12);break;}}if(!MINE_NOW){const ts=camSeg(hx,hy,hz,cx,cyy,cz);if(ts<1)k=Math.min(k,Math.max(.06,ts-.04));}if(HAY.ride){const tr=hayCamRay(hx,hy,hz,cx,cyy,cz);if(tr<1)k=Math.min(k,Math.max(.06,tr));}
        Bg.camK=(Bg.camK??1)+(k-(Bg.camK??1))*(k<(Bg.camK??1)?1:Math.min(1,dt*3));cx=hx+(cx-hx)*Bg.camK;cyy=hy+(cyy-hy)*Bg.camK;cz=hz+(cz-hz)*Bg.camK;}try{const gg=groundAt(cx,cz,cyy+.3);if(cyy<gg+.5)cyy=gg+.5;}catch(e){}
       if(SKD.ride){cyy=Math.min(cyy,P.y+1.05);}camera.position.set(cx,cyy,cz);camera.rotation.set(P.pitch,P.yaw,0);if(Bg.camK<.22)MAN.visible=false;/* pressed right up to you: look over your own shoulder, not through your head */}
