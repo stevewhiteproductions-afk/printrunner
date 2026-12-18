@@ -26099,7 +26099,7 @@ function sefOpenRoad(){try{const x=P.x,z=P.z,mm=mmask(x,z);if(cityAt(x,z,mm)>.25
   for(const f of [()=>prqSite(),()=>fhSite(),()=>moonSite(),()=>bwSite(),()=>pmzSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite()]){try{const s=f();if(s&&Math.hypot(s.x-P.x,s.z-P.z)<450)return false;}catch(e){}}return true;}
 function sefDiff(){const H=prqSite(),dk=H?Math.hypot(P.x-H.x,P.z-H.z)/1000:0,J=GAME.job,pv=J&&J.stage===1?(J.pay||0):0;return clamp(dk/6+pv/600,0,1.5);}
 /* the warning: a far-off buzz that grows, and the radio calls it */
-function sefWarn(){SEF.warn=6;toast("⚠ BOGEYS · TWELVE O'CLOCK");try{if(RADIO.on&&RADIO.q)RADIO.q.unshift({r:'a1',t:"Bogeys! Twelve o'clock! SpeedEFilm, coming in low."});}catch(e){}
+function sefWarn(){if(catrHot()){SEF.t=Math.max(SEF.t,45);return;}SEF.warn=6;toast("⚠ BOGEYS · TWELVE O'CLOCK");try{if(RADIO.on&&RADIO.q)RADIO.q.unshift({r:'a1',t:"Bogeys! Twelve o'clock! SpeedEFilm, coming in low."});}catch(e){}
   const a=audio();if(!a)return;const t=a.currentTime,g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+5.5);g.gain.exponentialRampToValueAtTime(.0001,t+7.5);g.connect(a.destination);
   for(const f of [92,97.5,183]){const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.12,t+6);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;o.connect(lp).connect(g);o.start(t);o.stop(t+7.6);}}
 function sefSpawn(far){const DF=sefDiff(),n=Math.min(8,4+Math.round(DF*1.4)+Math.floor(Math.random()*2)),a0=Math.random()*6.283,job=jobTarget(),fx0=-Math.sin(P.yaw),fz0=-Math.cos(P.yaw),mid=(n-1)/2;SEF.waveN=(SEF.waveN|0)+1;
@@ -26135,7 +26135,9 @@ function sefKill(d){d.dead=true;try{sefCombo();}catch(e){}d.vy=4;d.spin=(Math.ra
 function sefTick(dt){const now=performance.now()/1000;sefTargets.dt=dt;try{sefFireTick(dt);}catch(e){if(!window.__sffE){window.__sffE=1;console.warn('drone fire',e);}}try{scrapTick(dt);sefMusicTick();}catch(e){if(!window.__spE){window.__spE=1;console.warn('drone payoff',e);}}
   GUN.armed=mode==='drive'&&SEF.list.some(d=>!d.dead&&Math.hypot(d.x-P.x,d.z-P.z)<700);GUN.ext=(GUN.ext||0)+((GUN.armed?1:0)-(GUN.ext||0))*Math.min(1,dt*(GUN.armed?2.2:1.4));if(Math.abs(GUN.ext-(GUN.armed?1:0))<.01)GUN.ext=GUN.armed?1:0;
   GUN.firing=GUN.armed&&GUN.ext>.9&&(keys.ShiftLeft||keys.ShiftRight)&&started;
-  if(started&&mode==='drive'&&!Bg.park&&!SEF.warn&&(SEF.t-=dt)<=0){if(!sefOpenRoad())SEF.t=20;else{SEF.t=180+Math.random()*120;if(SEF.list.filter(d=>!d.dead).length<3)sefWarn();}}
+  /* a cat emergency is a truce (Dec 18): once you are near Old Whisker, or lifting the cat, no wave is called, a wave already called is stood down, and any drones about turn for home. A drone hit used to ground you mid-rescue */
+  if(catrHot()){if(SEF.warn){SEF.warn=0;SEF.t=Math.max(SEF.t,90);}let n=0;for(const d of SEF.list)if(!d.dead&&!d.leave){d.leave=true;n++;}if((n||SEF.truceSay)&&performance.now()>(SEF.truceT||0)){SEF.truceT=performance.now()+60000;SEF.truceSay=0;toast('The SpeedEFilm drones peel off · nobody shoots near a stuck cat');}SEF.t=Math.max(SEF.t,45);}
+  if(started&&mode==='drive'&&!Bg.park&&!SEF.warn&&!catrHot()&&(SEF.t-=dt)<=0){if(!sefOpenRoad())SEF.t=20;else{SEF.t=180+Math.random()*120;if(SEF.list.filter(d=>!d.dead).length<3)sefWarn();}}
   if(SEF.warn){SEF.warn-=dt;if(SEF.warn<=0){SEF.warn=0;if(started&&mode==='drive')sefSpawn(true);}}
   // fly: head for the goal (a job's destination, or wherever you are), circle a while, then leave; hulls bob, rotors whirr, the cans swing
   for(let i=SEF.list.length-1;i>=0;i--){const d=SEF.list[i],U=d.m.userData;
@@ -28517,7 +28519,7 @@ addEventListener('keydown',e=>{if(!CATR.card||e.repeat)return;if(e.code==='KeyY'
 /* ---- G over the tree: take the cat ---- */
 function catrG(){if(!CATR.on||!CATR.B||!CATR.B.cat||CATR.ph!=='go'||mode!=='drive')return false;const T=CATR.tree;if(Math.hypot(T.x-P.x,T.z-P.z)>180)return false;
   if(!Bg.fly){toast('Take off first · then G over the tree');return true;}if(SWOOP.on)return false;
-  CATR.ph='fly';CATR.t=0;CATR.L=0;swoopLine();try{clawBeep([[300,0,.25],[200,.1,.3]],'sawtooth',.012);}catch(e){}toast('Going in for the cat · hold steady');return true;}
+  CATR.ph='fly';CATR.t=0;CATR.L=0;if(SEF.warn)SEF.truceSay=1;swoopLine();try{clawBeep([[300,0,.25],[200,.1,.3]],'sawtooth',.012);}catch(e){}toast('Going in for the cat · hold steady');return true;}
 function catrSteer(tx,tz,ty,dt){const dx=tx-P.x,dz=tz-P.z,d=Math.hypot(dx,dz),want=Math.atan2(-dx,-dz);let e=want-P.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));
   if(d<45){Bg.hop=null;Bg.avOff=0;Bg.avT=1;P.yaw+=clamp(e,-1.2,1.2)*Math.min(1,dt*4);Bg.course=P.yaw;}else Bg.course=want;mouseSteer*=Math.exp(-6*dt);
   const vt=clamp(d*.9,4,40)*(Math.abs(e)>.9?.3:1);Bg.v+=(vt-Bg.v)*Math.min(1,dt*2.5);Bg.thr=0;const g=Math.max(groundAt(P.x,P.z,P.y),FLOAT);Bg.alt=clamp(ty-g,3,400);if(P.y-(g+Bg.alt)>5)Bg.vy=Math.min(Bg.vy,-clamp((P.y-g-Bg.alt)*1.5,12,34));return d;}
@@ -28557,6 +28559,7 @@ function catrRelease(gy){const B=CATR.B,c=B.cat;c.position.y=gy;c.rotation.set(0
   toast('Cat saved! The crowd goes wild · +'+money(500)+' reward');rideSay(R0(['SAVE THE CAT · set down gently, and the whole street cheers. Five hundred dollars, and a lot of very loud purring.','The cat is down. The cat is fine. The cat is pretending it meant to be up there. Five hundred dollars.','Old Whisker gives up its cat. The crowd cheers, somebody faints, five hundred dollars changes hands.']));
   if(NAV.destName&&/^SAVE THE CAT/.test(NAV.destName)){try{clearRoute();}catch(e){}try{const j=jobTarget();if(j)setDestination(j.x,j.z,j.name);}catch(e){}}}
 function catrAbort(msg){if(!CATR.tree)return;const ln=SWOOP.line;if(ln)ln.visible=false;Bg.avT=0;const B=CATR.B;if(B&&B.cat&&B.cat.parent===scene){scene.remove(B.cat);B.G.add(B.cat);B.cat.position.copy(B.catHome);B.cat.rotation.set(0,-Math.PI/2,0);}CATR.ph='go';toast(msg);try{setDestination(CATR.tree.x,CATR.tree.z,'SAVE THE CAT · '+CATR.tree.name);}catch(e){}}
+function catrHot(){try{if(!CATR.on||!CATR.tree)return false;if(CATR.ph&&CATR.ph!=='go')return CATR.ph!=='home';return Math.hypot(CATR.tree.x-P.x,CATR.tree.z-P.z)<500;}catch(e){return false;}}
 function catrEnd(){catrUnstage();CATR.on=false;CATR.ph='';CATR.tree=null;CATR.next=performance.now()+(12+Math.random()*8)*60000;}
 
 /* ---------- C on foot: back to the buggy. Plans the best walking route round walls, buildings, trees and posts (A* on a metre grid over
