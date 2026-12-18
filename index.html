@@ -2933,7 +2933,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     lb(-11.6,11.6,-.6,0,HT-1.6,HT+.6,ACC,0);{const sm=multiSignMat(t);mesh(new THREE.PlaneGeometry(14,1.9),sm,0,HT-.5,-.62,ryw);}
     lb(-4.2,4.2,-2.6,0,4.2,4.6,ACC,0);mesh(unitBox,lampHeadMat,0,4.16,-1.3,ryw,8.2,.04,2.4);{const bm=multiBillMat(t);mesh(new THREE.PlaneGeometry(8.2,1.1),bm,0,5.2,-.42,ryw);lb(-4.2,4.2,-.4,0,4.6,5.8,DARK,0);}
     lb(-11.4,11.4,-3,.4,-1,.05,[.62,.6,.56],1);lb(-11,11,.4,D-.4,-1,.05,FLR,1);
-    lb(-4.05,-3.85,.4,1.9,0,3.4,[.7,.75,.8],0);lb(3.85,4.05,.4,1.9,0,3.4,[.7,.75,.8],0);
+    lb(-4.05,-3.85,-1.5,0,0,3.4,[.7,.75,.8],0);lb(3.85,4.05,-1.5,0,0,3.4,[.7,.75,.8],0);/* the doors open outward, onto the pavement (they used to stand open inside, across the foot of the stair) */
     // lobby: long concession counter on the left, the booth stair along the back wall, the hallway door in the middle
     lb(-10.25,-8.75,4.72,5.38,0,.98,ACC,1);lb(-6.65,-5.15,4.72,5.38,0,.98,ACC,1);lb(-8.75,-6.65,5.1,5.38,0,.98,ACC,1);/* solid either side; the candy case sits in the middle */{const cs=concBuild({L:5.5,back:1.55,ends:true,star:true,ch:HT-.2,R:2.1,seed:t.i&7}),[x,z]=thW(t,-7.7,5.05);cs.position.set(x-X0,g,z-Z0);cs.rotation.y=ryw;group.add(cs);}{const [x,z]=thW(t,-6.8,6.25);addStaff({jack:0xb3202a,shirt:0xf2efe6,jean:0x23262b,cap:0xb3202a},'counter',x,g,z,ryw+Math.PI);}mesh(new THREE.PlaneGeometry(5,1.3),menuTexMat,-7.7,3.1,4.38,ryw);lb(-10.2,-5.2,4.42,4.5,2.4,3.8,DARK,0);
     {const RS=4.6/22,SC=[.36,.37,.4],RL=[.75,.78,.82],NOS=[.9,.62,.2],sol=(u0,u1,w0,w1,top)=>{const [ax,az]=thW(t,u0,w0),[bx2,bz2]=thW(t,u1,w1);blds.push({x0:Math.min(ax,bx2),x1:Math.max(ax,bx2),z0:Math.min(az,bz2),z1:Math.max(az,bz2),top:g+top});};
@@ -3063,7 +3063,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
       for(let k=0;k<5;k++){const wA=-2.5-hash2(k,t.i)*9,wB=-2.5-hash2(t.j,k)*9,uA=-14+hash2(k*3,t.j)*6,uB=8+hash2(t.i,k*3)*6,[ax,az]=P3(uA,wA),[bx2,bz2]=P3(uB,wB);
         const f=addStaff(PALS[k],'stroll',ax,g+.07,az,0);f.userData.st={ax:ax-X0,az:az-Z0,bx:bx2-X0,bz:bz2-Z0,L:Math.hypot(bx2-ax,bz2-az),s:hash2(k,k+t.i)*Math.hypot(bx2-ax,bz2-az),dir:k%2?1:-1,wait:0,v:0};}
       if(g+36>maxH)maxH=g+36;}
-    lb(-3.05,-2.85,.4,1.9,0,3.4,GOLD,0);lb(2.85,3.05,.4,1.9,0,3.4,GOLD,0);// doors swung open (not solid)
+    lb(-3.05,-2.85,-1.5,0,0,3.4,GOLD,0);lb(2.85,3.05,-1.5,0,0,3.4,GOLD,0);// doors swung open, outward onto the pavement (not solid); inside they stood across the foot of the booth stair
     // open staircase up the right-hand side as you come in, with a railing; a sign points the way from the doors
     /* the booth stair: stone treads with a red runner and brass stair rods, brass balusters and rails, newel posts with globe lamps, sconces up
        the wall. Underfoot it is a smooth climb: the solid part is fine slices, so you walk straight up instead of catching on each step */
