@@ -5673,7 +5673,7 @@ function execTick(dt){const B=bvInfo(),on=!!B&&started&&Math.hypot(P.x-B.x,P.z-B
     if((p.gt-=dt)<=0){p.gt=.3;try{p.y=groundAt(p.x,p.z,p.y+1.5);}catch(e){}}
     /* only the ones you can see get drawn and posed: near, and not behind you */{const vx=p.x-camera.position.x,vz=p.z-camera.position.z,dd=Math.hypot(vx,vz),fw=camera.getWorldDirection(EXEC_V);p.g.visible=dd<70&&(dd<6||(vx*fw.x+vz*fw.z)/dd>-.25);if(!p.g.visible)continue;}
     manPose(p.v,dt,false,p.g);p.g.position.set(p.x,p.y,p.z);p.g.rotation.set(0,p.yaw,0);}}
-// ---------- jesters: a few fools in motley wander about wherever you are; walk up to one and he tells you a terrible joke ----------
+// ---------- jesters: a few fools in motley wander about wherever you are; hand one a hot dog token and he tells you a terrible joke ----------
 const JOKES=["WHY DID THE SCARECROW WIN AN AWARD? HE WAS OUTSTANDING IN HIS FIELD.","I TOLD MY WIFE SHE DREW HER EYEBROWS TOO HIGH. SHE LOOKED SURPRISED.","WHAT DO YOU CALL A FAKE NOODLE? AN IMPASTA.","WHY DON'T SKELETONS FIGHT? THEY DON'T HAVE THE GUTS.","I'M READING A BOOK ON ANTI-GRAVITY. I CAN'T PUT IT DOWN.",
 "WHAT DO YOU CALL A BEAR WITH NO TEETH? A GUMMY BEAR.","WHY DID THE BICYCLE FALL OVER? IT WAS TWO TIRED.","WHAT DO YOU CALL CHEESE THAT ISN'T YOURS? NACHO CHEESE.","I USED TO PLAY PIANO BY EAR. NOW I USE MY HANDS.","WHY CAN'T YOU TRUST ATOMS? THEY MAKE UP EVERYTHING.",
 "WHAT DID THE OCEAN SAY TO THE SHORE? NOTHING, IT JUST WAVED.","WHY DID THE COOKIE GO TO THE DOCTOR? IT FELT CRUMMY.","HOW DOES A PENGUIN BUILD ITS HOUSE? IGLOOS IT TOGETHER.","WHAT DO YOU CALL A DOG MAGICIAN? A LABRACADABRADOR.","WHY DID THE GOLFER BRING TWO PAIRS OF PANTS? IN CASE HE GOT A HOLE IN ONE.",
@@ -6750,14 +6750,20 @@ addEventListener('keydown',e=>{if(GPK.open&&(e.code==='Escape'||e.code==='Space'
   if(e.code==='Space'&&GUF.in&&PKT.on==='guff'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)gufPickOpen();}},true);
 
 function jestJoke(){if(!JEST.bag.length){JEST.bag=JOKES.map((_,i)=>i);for(let i=JEST.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[JEST.bag[i],JEST.bag[j]]=[JEST.bag[j],JEST.bag[i]];}}return JOKES[JEST.bag.pop()];}
+const JEST_PITCH=["A TOKEN FOR A JOKE?","GOT A HOT DOG TOKEN? I'VE GOT A JOKE.","JOKES! ONE TOKEN! CHEAP AT TWICE THE PRICE!","NO TOKEN, NO JOKE. UNION RULES."];
+function jestShow(p,txt){const tx=jestBubbleTex(txt);if(p.bub.material.map)p.bub.material.map.dispose();p.bub.material.map=tx;p.bub.material.needsUpdate=true;p.bub.visible=true;}
+function jestVoice(){if(JEST.voice!==undefined)return JEST.voice;try{const V=speechSynthesis.getVoices();if(!V.length)return null;const en=V.filter(v=>/^en/i.test(v.lang)&&!/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Organ|Pipe|Superstar|Trinoids|Whisper|Wobble|Zarvox|eSpeak/i.test(v.name));JEST.voice=en.find(v=>/en[-_]GB/i.test(v.lang))||en[0]||null;}catch(e){JEST.voice=null;}return JEST.voice;}
+/* hand a jester a token: he tells a joke, in the bubble and out loud */
+function jestGive(p){if(TOK.n<1)return;tokAdd(-1);try{tokClink(1);}catch(e){}const joke=jestJoke();p.pitch=false;p.talk=Math.max(7,joke.length*.085);p.cool=0;jestShow(p,joke);try{sfxBell&&sfxBell();}catch(e){}try{rideSay('JESTER · '+joke);}catch(e){}
+  try{if(window.speechSynthesis){const say=joke.charAt(0)+joke.slice(1).toLowerCase().replace(/([.?!]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bi\b/g,'I'),u=new SpeechSynthesisUtterance(say),v=jestVoice();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-GB';u.rate=1.04;u.pitch=1.25;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
 function jestTick(dt){const on=started&&mode==='walk'&&!MINE_NOW&&!Bg.fly;if(on)jestBuild();
   const spot=()=>{const a=Math.random()*6.283,r=35+Math.random()*60;return [P.x+Math.cos(a)*r,P.z+Math.sin(a)*r];};
   for(const p of JEST.list){if(!on){p.g.visible=false;continue;}
     if(!p.placed||Math.hypot(p.x-P.x,p.z-P.z)>150){[p.x,p.z]=spot();p.tx=p.x;p.tz=p.z;p.placed=true;try{p.y=groundAt(p.x,p.z,P.y+30);}catch(e){p.y=P.y;}if(p.y<WATER+.2){p.placed=false;p.g.visible=false;continue;}}
     const dP=Math.hypot(P.x-p.x,P.z-p.z);p.cool-=dt;
     if(p.talk>0){p.talk-=dt;p.v+=(0-p.v)*Math.min(1,dt*5);const want=Math.atan2(-(P.x-p.x),-(P.z-p.z));let e=want-p.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));p.yaw+=clamp(e,-4*dt,4*dt);
-      if(p.talk<=0||dP>12){p.talk=0;p.bub.visible=false;p.cool=6;}}
-    else if(dP<3.2&&p.cool<=0){p.talk=7;const tx=jestBubbleTex(jestJoke());if(p.bub.material.map)p.bub.material.map.dispose();p.bub.material.map=tx;p.bub.material.needsUpdate=true;p.bub.visible=true;sfxBell&&sfxBell();}
+      if(p.talk<=0||dP>12){p.talk=0;p.bub.visible=false;p.cool=p.pitch?22:6;p.pitch=false;}}
+    else if(dP<3.2&&p.cool<=0){/* no free jokes any more (Dec 18): he makes his pitch, and tells one when you hand him a hot dog token */p.talk=4.5;p.pitch=true;jestShow(p,JEST_PITCH[(Math.random()*JEST_PITCH.length)|0]);}
     else if(p.wait>0){p.wait-=dt;p.v+=(0-p.v)*Math.min(1,dt*4);if(p.wait<=0){const a=Math.random()*6.283,r=6+Math.random()*16;p.tx=p.x+Math.cos(a)*r;p.tz=p.z+Math.sin(a)*r;}}
     else{const dx=p.tx-p.x,dz=p.tz-p.z,d=Math.hypot(dx,dz);if(d<.6)p.wait=1+Math.random()*4;else{const want=Math.atan2(-dx,-dz);let e=want-p.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));p.yaw+=clamp(e,-3*dt,3*dt);p.v+=(1.2-p.v)*Math.min(1,dt*3);
         const nx=p.x-Math.sin(p.yaw)*p.v*dt,nz=p.z-Math.cos(p.yaw)*p.v*dt;let ny=p.y;try{ny=groundAt(nx,nz,p.y+1.5);}catch(e){}if(Math.abs(ny-p.y)>1||ny<WATER+.2){p.wait=.5;p.tx=p.x;p.tz=p.z;}else{p.x=nx;p.z=nz;}}}
@@ -25582,7 +25588,7 @@ function misOffer(){if(MIS.shown||!started||PIN.open||ARC.open)return;if(GAME.jo
   d.innerHTML='<div style="background:#e8b84a;color:#1d1626;font:900 13px/1 ui-monospace,monospace;letter-spacing:.18em;padding:8px 14px">INCOMING JOB · DISPATCH</div><canvas width="372" height="200" style="display:block;width:372px;height:200px"></canvas>'
    +'<div style="padding:12px 16px 4px"><div style="font:900 21px/1.15 Georgia,serif;color:#ffd77a">'+esc(o.film)+'</div><div style="margin-top:6px">Pick up the print at <b>'+esc(o.from.name)+'</b> and get it to <b>'+esc(o.to.name)+'</b>.</div>'
    +'<div style="margin-top:6px;color:#c9b88f;font-size:13px">'+fmtD(o.dist)+' · pays '+money(o.pay)+(o.kind==='reels'?' · bonus before dusk':'')+'</div></div>'
-   +'<div style="display:flex;gap:10px;padding:12px 16px 16px"><button id="misY" style="flex:1;padding:10px;border:0;border-radius:8px;background:#e8b84a;color:#1d1626;font:800 15px Georgia,serif;cursor:pointer">Accept · Y</button><button id="misN" style="flex:1;padding:10px;border:1px solid #6a5a7a;border-radius:8px;background:transparent;color:#c9b88f;font:700 15px Georgia,serif;cursor:pointer">Ignore · N</button></div><div style="padding:0 16px 12px;color:#8f7fa0;font-size:12px">C hides this card, and brings it back.</div>';
+   +'<div style="display:flex;gap:10px;padding:12px 16px 16px"><button id="misY" style="flex:1;padding:10px;border:0;border-radius:8px;background:#e8b84a;color:#1d1626;font:800 15px Georgia,serif;cursor:pointer">Accept · Y</button><button id="misN" style="flex:1;padding:10px;border:1px solid #6a5a7a;border-radius:8px;background:transparent;color:#c9b88f;font:700 15px Georgia,serif;cursor:pointer">Ignore · N</button></div><div style="padding:0 16px 12px;color:#8f7fa0;font-size:12px">L hides this card, and brings it back.</div>';
   MIS.job=false;document.body.appendChild(d);MIS.el=d;MIS.t0=performance.now();d.querySelector('#misY').onclick=()=>misClose(true);d.querySelector('#misN').onclick=()=>misClose(false);
   requestAnimationFrame(()=>{d.style.right='24px';});try{clawBeep([[660,0,.1],[880,.12,.14]],'triangle',.05);}catch(e){}MIS.cv=d.querySelector('canvas');misDraw();MIS.auto=setTimeout(()=>misClose(false,true),40000);}
 function misDraw(){if(!MIS.el)return;const c=MIS.cv,g=c.getContext('2d');if(!g||!g.fillRect)return;const W=c.width,H=c.height,t=(performance.now()-MIS.t0)/1000;
@@ -29559,18 +29565,19 @@ addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat)return;const r=racTa
 /* clicking the raccoon (Dec 18): with a token in your pocket and a raccoon within five metres, a small hand-ring cursor appears. Put it on the raccoon
    (the middle of the view while you are looking around; the pointer itself if the mouse is free) and it lights up; click to hand the token over. */
 function racAim(cx,cy){if(!started||mode!=='walk'||PKT.on||TOK.n<1)return null;const W=innerWidth,H=innerHeight;let best=null;
-  for(const r of RAC.list){const d=Math.hypot(r.x-P.x,r.z-P.z);if(d>5)continue;const v=new THREE.Vector3(r.x,r.y+.4+r.up*.25,r.z),dc=v.distanceTo(camera.position);v.project(camera);if(v.z>1||v.z<-1)continue;
-    const sx=(v.x*.5+.5)*W,sy=(-v.y*.5+.5)*H,rad=Math.max(26,.62/(dc*Math.tan(camera.fov*Math.PI/360))*H/2),on=Math.hypot(sx-cx,sy-cy)<rad;if(!best||on&&!best.on||(on===best.on&&d<best.d))best={r,d,on,sx,sy};}
+  const C=[];for(const r of RAC.list)C.push([r,r.x,r.y+.4+r.up*.25,r.z,.62,'rac']);try{for(const p of JEST.list)if(p.g.visible&&p.placed)C.push([p,p.x,p.y+1.05,p.z,.8,'jest']);}catch(e){}
+  for(const [r,x,y,z,size,kind] of C){const d=Math.hypot(x-P.x,z-P.z);if(d>5)continue;const v=new THREE.Vector3(x,y,z),dc=v.distanceTo(camera.position);v.project(camera);if(v.z>1||v.z<-1)continue;
+    const sx=(v.x*.5+.5)*W,sy=(-v.y*.5+.5)*H,rad=Math.max(26,size/(dc*Math.tan(camera.fov*Math.PI/360))*H/2),on=Math.hypot(sx-cx,sy-cy)<rad;if(!best||on&&!best.on||(on===best.on&&d<best.d))best={r,d,on,sx,sy,kind};}
   return best;}
 function racCursor(){let el=RAC.cur;const locked=document.pointerLockElement===canvas,cx=locked?innerWidth/2:(RAC.mx==null?innerWidth/2:RAC.mx),cy=locked?innerHeight/2:(RAC.my==null?innerHeight/2:RAC.my),a=racAim(cx,cy);
   if(!a){if(el&&el.style.display!=='none')el.style.display='none';RAC.aim=null;return;}
   if(!el){el=RAC.cur=document.createElement('div');el.style.cssText='position:fixed;z-index:58;pointer-events:none;transform:translate(-50%,-50%);text-align:center;font:800 13px Arial,Helvetica,sans-serif;color:#ffd23a;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap';
     el.innerHTML='<div id="racRing" style="width:30px;height:30px;margin:0 auto;border-radius:50%;border:3px solid #f2efe6;box-shadow:0 0 0 2px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.4);box-sizing:border-box;transition:all .12s"></div><div id="racLab" style="margin-top:6px"></div>';document.body.appendChild(el);}
   el.style.display='block';el.style.left=cx+'px';el.style.top=cy+'px';const ring=el.querySelector('#racRing'),lab=el.querySelector('#racLab');
-  if(a.on!==RAC.aimOn||RAC.aimN!==TOK.n){RAC.aimOn=a.on;RAC.aimN=TOK.n;ring.style.borderColor=a.on?'#ffd23a':'#f2efe6';ring.style.width=ring.style.height=a.on?'40px':'30px';ring.style.background=a.on?'rgba(255,210,58,.22)':'transparent';lab.textContent=a.on?'click · give a hot dog token ('+TOK.n+')':'';}
-  RAC.aim=a.on?a.r:null;}
+  if(a.on!==RAC.aimOn||RAC.aimN!==TOK.n||RAC.aimK0!==a.kind){RAC.aimOn=a.on;RAC.aimN=TOK.n;RAC.aimK0=a.kind;ring.style.borderColor=a.on?'#ffd23a':'#f2efe6';ring.style.width=ring.style.height=a.on?'40px':'30px';ring.style.background=a.on?'rgba(255,210,58,.22)':'transparent';lab.textContent=a.on?'click · give a hot dog token ('+TOK.n+')'+(a.kind==='jest'?' · for a joke':''):'';}
+  RAC.aim=a.on?a.r:null;RAC.aimKind=a.kind;}
 addEventListener('mousemove',e=>{RAC.mx=e.clientX;RAC.my=e.clientY;},true);
-addEventListener('mousedown',e=>{if(e.button!==0||!RAC.aim)return;const r=RAC.aim;e.preventDefault();e.stopImmediatePropagation();if(r.st!=='talk'){r.st='talk';r.lines=0;}racGive(r);},true);
+addEventListener('mousedown',e=>{if(e.button!==0||!RAC.aim)return;const r=RAC.aim;e.preventDefault();e.stopImmediatePropagation();if(RAC.aimKind==='jest'){jestGive(r);return;}if(r.st!=='talk'){r.st='talk';r.lines=0;}racGive(r);},true);
 function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now))/1000);RAC.lt=now;try{racCursor();}catch(e){}if(!started)return;
   /* keep two or three in the woods round you (four at night) */
   if(now>RAC.t){RAC.t=now+2000;for(let i=RAC.list.length-1;i>=0;i--){const r=RAC.list[i];if(Math.hypot(r.x-P.x,r.z-P.z)>170){scene.remove(r.G);RAC.list.splice(i,1);}}
