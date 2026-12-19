@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* start menu, Dec 19: buttons at the top, shortcuts below in short words and bigger type */
+#menu .row{order:0}#menu .row button{font-size:19px!important;padding:9px 18px!important}#menu .row .go{font-size:24px!important;padding:11px 28px!important}#menu .introBtns{margin-top:0}#menu .introBtns button{font-size:17px!important;padding:7px 14px!important}
+#menu .mode.small button{font-size:17px!important;padding:7px 16px!important}
+#menu .keysHead{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.18em;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+#menu .keys{font-size:17px!important;gap:7px 14px!important;grid-template-columns:repeat(4,auto 1fr)!important;align-items:center}#menu .keys .k{font-size:17px!important}#menu kbd{font-size:15px!important;padding:3px 8px!important;min-width:26px}
+@media (max-width:1100px){#menu .keys{grid-template-columns:repeat(3,auto 1fr)!important}}@media (max-width:760px){#menu .keys{grid-template-columns:repeat(2,auto 1fr)!important;font-size:15px!important}}
+</style></head><body>
 <meta charset="utf-8">
 <title>PRINTRUNNER</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,69 +295,6 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
     <h1>Print<span>runner</span></h1>
     <p class="sub">An endless world built as you walk. Forests, lakes, cities on a road grid, and tunnels carved through the mountains. Nothing to dig, nothing to build. Just keep going.</p>
     <div id="runResult" hidden></div>
-    <div class="mode small" id="goalSel" role="radiogroup" aria-label="Game"><button id="gOpen" role="radio" aria-checked="true">Open play</button><button id="gTarget" role="radio" aria-checked="false">Race to $10,000</button><button id="gTimed" role="radio" aria-checked="false">Best in 30 min</button></div>
-    <div id="goalBest"></div>
-    <div class="mode" role="radiogroup" aria-label="Mode" style="display:none"><button id="mWalk" role="radio" aria-checked="true">Walk</button><button id="mDrive" role="radio" aria-checked="false">Drive</button></div>
-    <div class="mode small" id="steerSel" role="radiogroup" aria-label="Steering" hidden style="display:none"><button id="sEasy" role="radio" aria-checked="true">Easy · mouse steers</button><button id="sWheel" role="radio" aria-checked="false">Wheel steering</button></div>
-    <div class="keys" id="kEasy" hidden>
-      <span class="k"><kbd>Move mouse</kbd></span><span>Steer left / right · eases back to straight</span>
-      <span class="k"><kbd>Scroll wheel</kbd></span><span>Set top speed, up to 600 km/h · hold 600 flat out for a few seconds for stage 2 (1,500 km/h, hard on parts)</span>
-      <span class="k"><kbd>Double-click</kbd></span><span>Cruise control on · click again to coast</span>
-      <span class="k"><kbd>Flick mouse</kbd></span><span>Choose left / right at the next junction</span>
-      <span class="k"><kbd>Tab</kbd> <kbd>M</kbd></span><span>Console · map, jobs, nearby gas, settings</span>
-      <span class="k"><kbd>T</kbd></span><span>Call the tow drone to the nearest gas station ($1,000)</span>
-      <span class="k"><kbd>F</kbd></span><span>Breakdown? Call the repair drone (costs money)</span>
-      <span class="k"><kbd>Hold left mouse</kbd></span><span>Go</span>
-      <span class="k"><kbd>Hold right mouse</kbd></span><span>Brake / reverse</span>
-      <span class="k"><kbd>Shift</kbd></span><span>Boost · with SpeedEFilm drones about: machine guns (mouse aims, the car holds its line)</span>
-      <span class="k"><kbd>C</kbd></span><span>Get out / back in</span><span class="k"><kbd>V</kbd></span><span>View: wide / medium / close</span>
-      <span class="k"><kbd>R</kbd></span><span>Stuck? Back to the road</span>
-      <span class="k"><kbd>L</kbd></span><span>The job card: your assignment, or the best offer going</span>
-      <span class="k"><kbd>J</kbd></span><span>The punch card: a hole for every attraction, awards for filling it</span>
-      <span class="k"><kbd>G</kbd></span><span>Swoop: fly down and grab a dropped print</span>
-      <span class="k"><kbd>B</kbd></span><span>News radio, in the car</span>
-      <span class="k"><kbd>U</kbd></span><span>Change your look: six outfits for the courier</span>
-      <span class="k"><kbd>O</kbd></span><span>Places menu: pick a theater, drive-in, exchange, Frankfurt, Bun Voyage, gas, park, pyramid, ghost town, cat town, robot town or the studio with the mouse</span>
-      <span class="k"><kbd>Space</kbd></span><span>Fly / land · drive into water to float</span>
-      <span class="k"><kbd>E</kbd><kbd>Q</kbd></span><span>Climb / descend when flying (or move the mouse up/down)</span>
-      <span class="k"><kbd>M</kbd> <kbd>N</kbd></span><span>Map · day / night</span>
-      <span class="k"><kbd>P</kbd></span><span>Screen grab (copies to clipboard)</span>
-    </div>
-    <div class="keys" id="kDrive" hidden>
-      <span class="k"><kbd>Hold left mouse</kbd></span><span>Gas</span>
-      <span class="k"><kbd>Mouse wheel</kbd></span><span>Steer · recenters when you stop</span>
-      <span class="k"><kbd>Z</kbd><kbd>X</kbd></span><span>Lower / raise top speed</span>
-      <span class="k"><kbd>Hold right mouse</kbd></span><span>Brake / reverse</span>
-      <span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Also drive · mouse to look around</span>
-      <span class="k"><kbd>Shift</kbd></span><span>Boost</span>
-      <span class="k"><kbd>C</kbd></span><span>Get out / back in</span><span class="k"><kbd>V</kbd></span><span>View: wide / medium / close</span>
-      <span class="k"><kbd>R</kbd></span><span>Stuck? Back to the road</span>
-      <span class="k"><kbd>L</kbd></span><span>The job card: your assignment, or the best offer going</span>
-      <span class="k"><kbd>J</kbd></span><span>The punch card: a hole for every attraction, awards for filling it</span>
-      <span class="k"><kbd>G</kbd></span><span>Swoop: fly down and grab a dropped print</span>
-      <span class="k"><kbd>B</kbd></span><span>News radio, in the car</span>
-      <span class="k"><kbd>U</kbd></span><span>Change your look: six outfits for the courier</span>
-      <span class="k"><kbd>O</kbd></span><span>Places menu: pick a theater, drive-in, exchange, Frankfurt, Bun Voyage, gas, park, pyramid, ghost town, cat town, robot town or the studio with the mouse</span>
-      <span class="k"><kbd>Space</kbd></span><span>Fly / land · drive into water to float</span>
-      <span class="k"><kbd>E</kbd><kbd>Q</kbd></span><span>Climb / descend when flying (or move the mouse up/down)</span>
-      <span class="k"><kbd>Tab</kbd> <kbd>N</kbd></span><span>Console · day / night</span>
-     <span class="k"><kbd>P</kbd></span><span>Screen grab (copies to clipboard)</span>
-      <span class="k"><kbd>T</kbd></span><span>Out of fuel? Call a tow</span>
-      <span class="k"><kbd>F</kbd></span><span>Breakdown? Call the repair drone</span>
-    </div>
-    <div class="keys" id="kWalk">
-      <span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk · mouse to look</span>
-      <span class="k"><kbd>W</kbd><kbd>W</kbd> · <kbd>R</kbd></span><span>Sprint: double-tap W, or hold R</span>
-      <span class="k"><kbd>Shift</kbd></span><span>Sneak (slow and low)</span>
-      <span class="k"><kbd>Space</kbd></span><span>Jump</span>
-      <span class="k"><kbd>Scroll</kbd></span><span>Lens: wide ↔ telephoto</span>
-      <span class="k"><kbd>M</kbd></span><span>Map zoom</span>
-      <span class="k"><kbd>Space</kbd></span><span>Jump</span>
-      <span class="k"><kbd>N</kbd></span><span>Day / night</span>
-      <span class="k"><kbd>C</kbd></span><span>Hop in the buggy</span><span class="k"><kbd>V</kbd></span><span>View: wide / medium / close</span>
-      <span class="k"><kbd>T</kbd></span><span>On foot, rig far away: a drone brings it to you ($50)</span>
-      <span class="k"><kbd>Esc</kbd></span><span>Pause</span>
-    </div>
     <div class="row">
       <button class="go" id="start">Start walking</button>
       <div class="introBtns"><button id="filmAgain">▶ The recruiting film</button><button id="introAgain">▶ The story</button><button id="tutAgain">Tutorial on next start</button></div>
@@ -360,6 +304,82 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <button id="loadmovie" hidden>Load a movie</button>
       <button id="bmovie" hidden>Random B-movie</button>
       <input type="file" id="movieIn" accept="video/*" hidden>
+    </div>
+    <div class="mode small" id="goalSel" role="radiogroup" aria-label="Game"><button id="gOpen" role="radio" aria-checked="true">Open play</button><button id="gTarget" role="radio" aria-checked="false">Race to $10,000</button><button id="gTimed" role="radio" aria-checked="false">Best in 30 min</button></div>
+    <div id="goalBest"></div>
+    <div class="mode" role="radiogroup" aria-label="Mode" style="display:none"><button id="mWalk" role="radio" aria-checked="true">Walk</button><button id="mDrive" role="radio" aria-checked="false">Drive</button></div>
+    <div class="mode small" id="steerSel" role="radiogroup" aria-label="Steering" hidden style="display:none"><button id="sEasy" role="radio" aria-checked="true">Easy · mouse steers</button><button id="sWheel" role="radio" aria-checked="false">Wheel steering</button></div>
+    <div class="keysHead">SHORTCUTS</div>
+    <div class="keys" id="kEasy" hidden>
+      <span class="k"><kbd>Mouse</kbd></span><span>Steer</span>
+      <span class="k"><kbd>Left mouse</kbd></span><span>Go</span>
+      <span class="k"><kbd>Right mouse</kbd></span><span>Brake</span>
+      <span class="k"><kbd>Scroll</kbd></span><span>Top speed</span>
+      <span class="k"><kbd>Double-click</kbd></span><span>Cruise</span>
+      <span class="k"><kbd>Shift</kbd></span><span>Boost</span>
+      <span class="k"><kbd>Space</kbd></span><span>Fly / land</span>
+      <span class="k"><kbd>E</kbd><kbd>Q</kbd></span><span>Up / down</span>
+      <span class="k"><kbd>C</kbd></span><span>In / out</span>
+      <span class="k"><kbd>V</kbd></span><span>View</span>
+      <span class="k"><kbd>L</kbd></span><span>Job card</span>
+      <span class="k"><kbd>I</kbd></span><span>Inventory</span>
+      <span class="k"><kbd>J</kbd></span><span>Punch card</span>
+      <span class="k"><kbd>O</kbd></span><span>Places</span>
+      <span class="k"><kbd>Tab</kbd><kbd>M</kbd></span><span>Map</span>
+      <span class="k"><kbd>B</kbd></span><span>Radio</span>
+      <span class="k"><kbd>G</kbd></span><span>Grab print</span>
+      <span class="k"><kbd>R</kbd></span><span>Unstick</span>
+      <span class="k"><kbd>T</kbd></span><span>Tow</span>
+      <span class="k"><kbd>F</kbd></span><span>Repair</span>
+      <span class="k"><kbd>N</kbd></span><span>Day / night</span>
+      <span class="k"><kbd>U</kbd></span><span>Outfit</span>
+      <span class="k"><kbd>P</kbd></span><span>Screen grab</span>
+      <span class="k"><kbd>Esc</kbd></span><span>Pause</span>
+    </div>
+    <div class="keys" id="kDrive" hidden>
+      <span class="k"><kbd>Left mouse</kbd></span><span>Gas</span>
+      <span class="k"><kbd>Mouse wheel</kbd></span><span>Steer</span>
+      <span class="k"><kbd>Right mouse</kbd></span><span>Brake</span>
+      <span class="k"><kbd>Z</kbd><kbd>X</kbd></span><span>Top speed</span>
+      <span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Drive</span>
+      <span class="k"><kbd>Shift</kbd></span><span>Boost</span>
+      <span class="k"><kbd>Space</kbd></span><span>Fly / land</span>
+      <span class="k"><kbd>E</kbd><kbd>Q</kbd></span><span>Up / down</span>
+      <span class="k"><kbd>C</kbd></span><span>In / out</span>
+      <span class="k"><kbd>V</kbd></span><span>View</span>
+      <span class="k"><kbd>L</kbd></span><span>Job card</span>
+      <span class="k"><kbd>I</kbd></span><span>Inventory</span>
+      <span class="k"><kbd>J</kbd></span><span>Punch card</span>
+      <span class="k"><kbd>O</kbd></span><span>Places</span>
+      <span class="k"><kbd>Tab</kbd><kbd>M</kbd></span><span>Map</span>
+      <span class="k"><kbd>B</kbd></span><span>Radio</span>
+      <span class="k"><kbd>G</kbd></span><span>Grab print</span>
+      <span class="k"><kbd>R</kbd></span><span>Unstick</span>
+      <span class="k"><kbd>T</kbd></span><span>Tow</span>
+      <span class="k"><kbd>F</kbd></span><span>Repair</span>
+      <span class="k"><kbd>N</kbd></span><span>Day / night</span>
+      <span class="k"><kbd>U</kbd></span><span>Outfit</span>
+      <span class="k"><kbd>P</kbd></span><span>Screen grab</span>
+      <span class="k"><kbd>Esc</kbd></span><span>Pause</span>
+    </div>
+    <div class="keys" id="kWalk">
+      <span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk</span>
+      <span class="k"><kbd>Mouse</kbd></span><span>Look</span>
+      <span class="k"><kbd>W</kbd><kbd>W</kbd></span><span>Sprint</span>
+      <span class="k"><kbd>Shift</kbd></span><span>Sneak</span>
+      <span class="k"><kbd>Space</kbd></span><span>Jump</span>
+      <span class="k"><kbd>Scroll</kbd></span><span>Zoom</span>
+      <span class="k"><kbd>E</kbd></span><span>Use / talk</span>
+      <span class="k"><kbd>C</kbd></span><span>Get in</span>
+      <span class="k"><kbd>V</kbd></span><span>View</span>
+      <span class="k"><kbd>L</kbd></span><span>Job card</span>
+      <span class="k"><kbd>I</kbd></span><span>Inventory</span>
+      <span class="k"><kbd>J</kbd></span><span>Punch card</span>
+      <span class="k"><kbd>Tab</kbd><kbd>M</kbd></span><span>Map</span>
+      <span class="k"><kbd>T</kbd></span><span>Call rig</span>
+      <span class="k"><kbd>N</kbd></span><span>Day / night</span>
+      <span class="k"><kbd>U</kbd></span><span>Outfit</span>
+      <span class="k"><kbd>Esc</kbd></span><span>Pause</span>
     </div>
     <div id="seed">Seed —</div>
     <div id="gpu" style="font-size:11px;color:var(--dim);margin-top:4px"></div>
