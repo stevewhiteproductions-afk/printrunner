@@ -20949,6 +20949,45 @@ PAR_M.muto.s3=function(T,S){const M=PAR_M.muto,i=Math.floor(S.c),f=S.c-i,u=f>.55
   [i,Math.min(M.N-1,i+1)].forEach((k,n)=>{const F=T.F[(k%2)];if(F.i!==k){F.i=k;const g=F.c.getContext('2d');if(g&&g.fillRect){M.card(g,k,460,345);F.t.needsUpdate=true;}}});
   T.cards.forEach((c,k)=>{let a;/* standing on the drum behind the stop, the one in front bending past it, the ones already gone hanging forward */if(k>i)a=-.06-(k-i-1)*.028;else if(k===i)a=u*1.9+(f>.3?(f-.3)*.12:0);else a=1.9+(i-k)*.05;c.piv.rotation.x=Math.min(a,4.6);c.m.material=(k===i||k===i+1)?T.F[k%2].m:T.blank;c.piv.visible=k>=i-40&&k<=i+60;});};
 PAR_M.muto.hud=S=>'CARD '+(Math.floor(S.c)+1)+' OF '+PAR_M.muto.N+'   ·   '+S.v.toFixed(0)+' A SECOND'+(S.over?'   ·   THE REEL HAS RUN OUT · SPACE: another penny':'');
+/* ---- ORACULO, THE MECHANICAL SEER (Dec 20): the fortune booth in Playland, with a brass robot in it that wakes, turns its head, works its jaw and
+   speaks. It works like bribing a raccoon: one hot dog token, one piece of news. What it tells you is about the theater you mean to build: first that
+   the old Bijou is for sale for next to nothing, then that you must see Gern Blanston about the permits to rebuild, then the rest in order; after
+   that, ordinary fortunes. How far through you are is kept (wf_oracle). ---- */
+const ORA={n:null,t:0,dur:0,X:5.6,Z:3.6,voice:undefined,
+ TIP:["I see a dark house on Bath Row. The old Bijou. It is for sale, and for a great deal less than it is worth. The bank wants it gone. Ask, before another does.",
+  "I see a man behind a desk, and a rubber stamp. Gern Blanston. No brick is laid in Miró Springs without him. Meet with him, and speak of permits to rebuild.",
+  "I see a way in that is not the front door. Round the back, two boards are off the stage door. And across the side street, an iron hatch, and a ladder down.",
+  "I see water where no water should be. The roof first. Then the piers under the floor: some are cracked. Do not seat a soul until they are mended.",
+  "I see a projector, cold and blind. It wants a lamp, and parts no shop will sell you. Look in the churches of the small towns. Look under their floors.",
+  "I see a sign with half its letters dark. Gloworks, on this very street, bends new glass. And Meridian Theater Supply has what a booth requires.",
+  "I see pictures the world believes are burned. They lie in the old gem mines, in heaps. One in a dozen still shines. A house that shows them will never be empty.",
+  "I see a woman with a sharp eye for paper. Mrs Vane, at the Second Reel. What you do not hang in your own lobby, she will pay for."],
+ LUCK:["You will go far, and then a little farther than you meant to.","Beware a drone bearing gifts.","A raccoon knows more than he says. He always does.","Tonight's picture will be better than its poster.","Your fuel is lower than you think.","Somebody is saving you a seat."]};
+function oraSt(){if(ORA.n===null){try{ORA.n=+localStorage.getItem('wf_oracle')||0;}catch(e){ORA.n=0;}}return ORA.n;}
+function oraNear(){if(PKT.on!=='penny')return false;const [lx,lz]=ffL(PKT.PK,P.x,P.z);return Math.hypot(lx-ORA.X+.9,lz-ORA.Z)<1.7;}
+function oraVoice(){if(ORA.voice!==undefined)return ORA.voice;try{const V=speechSynthesis.getVoices();if(!V.length)return null;const en=V.filter(v=>/^en/i.test(v.lang));ORA.voice=en.find(v=>/Daniel|Google UK English Male|Microsoft (George|David|Mark)|Fred|Alex/i.test(v.name))||en[0]||null;}catch(e){ORA.voice=null;}return ORA.voice;}
+function oraGo(){if(ORA.t>0)return;if(TOK.n<1){rideSay('ORACULO does not stir for money. One hot dog token in the slot.');try{sfxTick();}catch(e){}return;}tokAdd(-1);try{tokClink(1);}catch(e){}
+  const n=oraSt(),line=n<ORA.TIP.length?ORA.TIP[n]:ORA.LUCK[(n-ORA.TIP.length)%ORA.LUCK.length];ORA.n=n+1;try{if(!window.__wiped)localStorage.setItem('wf_oracle',String(ORA.n));}catch(e){}
+  ORA.dur=Math.max(6,line.length*.075);ORA.t=ORA.dur+1.2;try{ufoBeep(220,.9,'sawtooth',.03,330,0);ufoBeep(660,.5,'sine',.04,990,.5);}catch(e){}
+  setTimeout(()=>{rideSay('ORACULO: "'+line+'"'+(n<ORA.TIP.length?' · '+(n+1)+' of '+ORA.TIP.length+' about your theater':''));try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(line.replace(/Miró/g,'Mee-roh')),v=oraVoice();if(v)u.voice=v;u.pitch=.35;u.rate=.82;u.volume=1;speechSynthesis.speak(u);}catch(e){}},1100);}
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||PAR.open||!oraNear())return;e.preventDefault();e.stopImmediatePropagation();oraGo();},true);
+function oraBuild(K){const box=K.box,x=ORA.X,z=ORA.Z,BR=new THREE.MeshPhongMaterial({color:0xc9a348,shininess:90}),DKB=new THREE.MeshPhongMaterial({color:0x7a5a22,shininess:60}),eyeM=new THREE.MeshBasicMaterial({color:0x3a1208}),glM=new THREE.MeshBasicMaterial({color:0x2a4a5a}),lampM=new THREE.MeshBasicMaterial({color:0x4a3a1a});
+  /* the booth: a carved base, glass on three sides, a lit crown with the name */
+  box(1.1,1.05,1.1,x,0,z,0x5a1a10);box(1.2,.08,1.2,x,1.05,z,0xc9a348);for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]])box(.08,1.25,.08,x+sx*.5,1.13,z+sz*.5,0xc9a348);box(1.2,.5,1.2,x,2.38,z,0x5a1a10);box(1.3,.06,1.3,x,2.88,z,0xc9a348);box(1.04,1.25,.04,x+.5,1.13,z,0x1b1210);
+  K.sign(['ORACULO'],1,.28,x-.61,2.63,z,-Math.PI/2,'#5a1a10','#ffd86a');K.sign(['THE MECHANICAL SEER','ONE TOKEN · HE SPEAKS'],.9,.3,x-.56,.7,z,-Math.PI/2,'#f1e6c4','#5a1a10');box(.04,.16,.1,x-.57,.98,z+.36,0xc9a348);
+  const gl=K.mesh(new THREE.PlaneGeometry(1,1.25),new THREE.MeshLambertMaterial({color:0xbfd8e0,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}),x-.52,1.75,z);gl.rotation.y=-Math.PI/2;gl.renderOrder=3;
+  const lamp=K.mesh(new THREE.BoxGeometry(.9,.04,.9),lampM,x,2.36,z);
+  /* the robot: a brass bust facing the room (west), a domed head with two lamps for eyes and a hinged jaw, one arm over a glass ball */
+  const R=new THREE.Group();R.position.set(x+.05,1.13,z);R.rotation.y=-Math.PI/2;K.G.add(R);const M=(geo,mat,px,py,pz,par=R)=>{const o=new THREE.Mesh(geo,mat);o.position.set(px,py,pz);o.frustumCulled=false;par.add(o);return o;};
+  M(new THREE.CylinderGeometry(.26,.34,.5,14),DKB,0,.25,0);M(new THREE.BoxGeometry(.7,.1,.3),BR,0,.5,0);for(let k=0;k<4;k++)M(new THREE.SphereGeometry(.025,6,5),BR,-.12+k*.08,.36,.3);
+  const head=new THREE.Group();head.position.set(0,.6,0);R.add(head);M(new THREE.CylinderGeometry(.07,.09,.12,10),DKB,0,.02,0,head);M(new THREE.BoxGeometry(.36,.3,.32),BR,0,.25,0,head);M(new THREE.SphereGeometry(.19,16,10,0,6.283,0,Math.PI/2),BR,0,.4,0,head);M(new THREE.CylinderGeometry(.012,.012,.2,6),DKB,0,.66,0,head);const tip=M(new THREE.SphereGeometry(.035,8,6),eyeM,0,.77,0,head);
+  const eyes=[-.09,.09].map(sx=>M(new THREE.SphereGeometry(.045,10,8),eyeM,sx,.3,.165,head));M(new THREE.BoxGeometry(.3,.02,.02),DKB,0,.37,.165,head);const jaw=M(new THREE.BoxGeometry(.3,.09,.3),DKB,0,.08,.01,head);for(let k=0;k<5;k++)M(new THREE.BoxGeometry(.02,.05,.02),BR,-.1+k*.05,.15,.165,head);
+  const arm=new THREE.Group();arm.position.set(.36,.48,0);R.add(arm);M(new THREE.BoxGeometry(.08,.08,.42),BR,0,-.04,.2,arm);M(new THREE.BoxGeometry(.12,.04,.14),DKB,0,-.06,.44,arm);
+  const ball=M(new THREE.SphereGeometry(.13,16,12),glM,.1,.14,.46);M(new THREE.CylinderGeometry(.08,.11,.06,10),DKB,.1,.03,.46);
+  K.solid(x-.6,x+.6,z-.6,z+.6,2.9,-1);
+  let said=0;K.anim((t,dt)=>{const on=ORA.t>0;if(on)ORA.t=Math.max(0,ORA.t-dt);const sp=on&&ORA.t<ORA.dur,k=on?1:0;eyeM.color.setHex(on?(Math.sin(t*9)>-.6?0xff5a1a:0xffb060):(Math.sin(t*.7)>.985?0x8a2a10:0x3a1208));lampM.color.setHex(on?0xffe2a0:0x4a3a1a);glM.color.setHex(on?(0x40c0ff):0x2a4a5a);ball.scale.setScalar(on?1+Math.sin(t*6)*.06:1);
+    head.rotation.y+=((on?Math.sin(t*1.3)*.45:0)-head.rotation.y)*Math.min(1,dt*4);head.rotation.x+=((on?.06:.3)-head.rotation.x)*Math.min(1,dt*2);jaw.position.y=.08-(sp?Math.abs(Math.sin(t*13))*.045:0);arm.rotation.y+=((on?Math.sin(t*2.1)*.5-.2:0)-arm.rotation.y)*Math.min(1,dt*4);
+    if(!on&&!PAR.open&&oraNear()&&t>said){said=t+9;rideSay('ORACULO, THE MECHANICAL SEER · E: one hot dog token and he speaks'+(TOK.n?'':' · you have none'));}});}
 /* ---- the shop: door on Bath Row, the room, the machines ---- */
 const PAR_AT=[['pin',-3.2,-2.2,'BIG TOP · a pin game · 5¢'],['ball',3.2,-2.2,'PENNANT · baseball · 1¢'],['muto',-4.6,3.4,'MUTOSCOPE · THE STRONGMAN\'S MISTAKE · 1¢']];
 function parNear(){if(PKT.on!=='penny')return null;const [lx,lz]=ffL(PKT.PK,P.x,P.z);let best=null,bd=1.9;for(const m of PAR_AT){const d=Math.hypot(lx-m[1],lz-m[2]);if(d<bd){bd=d;best=m;}}return best;}
@@ -20968,7 +21007,7 @@ function parBuild(K){const box=K.box,put=K.put,W=7,Z0=-8,Z1=8,H=4.2,WD=0x5a4630,
   /* the Mutoscope: cast iron, on a pedestal, against the left wall */
   {const x=-6.1,z=3.4;put('c',.5,1,.5,x,.5,z,IR);put('c',.9,.08,.9,x,.04,z,IR);put('s',1.05,1.2,.7,x,1.6,z,IR);box(.5,.3,.44,x+.5,1.7,z,0x1b1c1e);put('c',.07,.5,.07,x+.1,1.6,z+.5,0x8a8f98,0,Math.PI/2);put('b',.06,.34,.06,x+.1,1.77,z+.76,0x8a8f98);put('s',.12,.12,.12,x+.1,1.94,z+.76,0x6a4426);K.sign(["THE STRONGMAN'S MISTAKE · 1¢"],1,.22,x+.56,2.3,z,Math.PI/2,'#e9dfc2','#2a1a14');K.solid(x-.6,x+.7,z-.5,z+.6,2.3,-1);}
   /* the ones that will never work again: a fortune teller under a sheet, a grip tester, three peep machines in a row */
-  {box(.9,1,.9,5.6,0,3.6,WD);box(.9,1.1,.9,5.6,1,3.6,0xcfc8b4);put('s',.5,.6,.5,5.6,1.5,3.6,0xb9b29e);K.solid(5.1,6.1,3.1,4.1,2.2,-1);K.sign(['MADAME ZOLTESKA SEES ALL'],.86,.16,5.14,.8,3.6,-Math.PI/2,'#2a1a14','#d9c9a0');
+  {try{oraBuild(K);}catch(e){console.warn('oraculo',e);}/* the fortune booth works (Dec 20); a second one stands dead under a sheet further along */box(.9,1,.9,5.6,0,6.4,WD);box(.9,1.1,.9,5.6,1,6.4,0xcfc8b4);put('s',.5,.6,.5,5.6,1.5,6.4,0xb9b29e);K.solid(5.1,6.1,5.9,6.9,2.2,-1);K.sign(['MADAME ZOLTESKA SEES ALL'],.86,.16,5.14,.8,6.4,-Math.PI/2,'#2a1a14','#d9c9a0');
     put('c',.3,1.5,.3,5.8,.75,0,0x7a1f14);put('c',.5,.06,.5,5.8,1.55,0,0xc9a348);K.sign(['TRY YOUR GRIP'],.5,.14,5.63,1.2,0,-Math.PI/2,'#f1e6c4','#7a1f14');K.solid(5.5,6.1,-.3,.3,1.7,-1);
     for(let k=0;k<3;k++){const z=5.2+k*.95;box(.6,1.5,.7,-6.4,0,z,[0x3f4a4f,0x5a3a1e,0x4a4238][k]);box(.3,.16,.3,-6.25,1.5,z,0x1b1c1e);}K.solid(-6.75,-6.05,4.8,7.5,1.7,-1);}
   let say=0,last=null;K.anim(t=>{const m=parNear();if(m&&!PAR.open&&(m!==last||t>say)){last=m;say=t+7;rideSay(m[3]+' · E: drop a coin');}if(!m)last=null;});
