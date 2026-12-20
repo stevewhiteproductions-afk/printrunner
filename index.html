@@ -955,7 +955,7 @@ const WF_BLADE=(()=>{const g=new THREE.BoxGeometry(2.2,34,.5);g.translate(0,18.5
 // ---------- the movie studio ----------
 // One old-Hollywood studio, Wanderfield Pictures, near the middle of the world: a walled lot off a road, found once.
 let STUDIO=undefined;
-function studioSite(){if(STUDIO!==undefined)return STUDIO;STUDIO=null;const cand=[];
+function studioSite(){if(STUDIO!==undefined)return STUDIO;/* START-UP (Dec 20): in the home world this search always gives the same answer and it was costing seconds on every launch, so the answer is kept here. If the terrain or siting rules change, delete this line, run once, and put the new answer in. */if(SEED===HOME_SEED){STUDIO={x:-2895,z:4317.384615384615,ry:1.5707963267948966,g:5.331998791013445,rg:2.331998791013445,off:175,key:'studio',name:'Wanderfield Pictures'};return STUDIO;}STUDIO=null;const cand=[];
   for(const e of [...crEdgesNear(0,0,12000),...edgesNear(0,0,12000)])for(let s0=60;s0<e.len-60;s0+=90){const [px,pz,tx,tz]=hwPos(e,s0);
     for(const side of [-1,1]){const nx=-tz,nz=tx,x=px+nx*side*175,z=pz+nz*side*175;cand.push([Math.hypot(x,z),x,z,Math.atan2(-side*nx,-side*nz),px,pz]);}}
   cand.sort((a,b)=>a[0]-b[0]);let tries=0;const fb=[];
@@ -6015,7 +6015,7 @@ function gufLineup(){if(GUF.lineup)return GUF.lineup;const L=GUF_NAMES.slice();f
 function gufCity(){const F=GUF.site;return F&&F.city||'Frankfurt';}
 function gufTitle(n){if(/^TRS-80/i.test(n))return "TRS-80's";return n.toLowerCase().replace(/(^|[\s'])([a-z])/g,(m,a,b)=>a+b.toUpperCase());}
 /* the site: the nearest city to the HQ that has a picture house, on open ground at its edge, facing into town */
-function gufSite(){if(GUF.seed===SEED&&(GUF.site||performance.now()<GUF.retry))return GUF.site;if(GUF.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
+function gufSite(){if(GUF.seed===SEED&&(GUF.site||performance.now()<GUF.retry))return GUF.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){GUF.seed=SEED;GUF.site={x:572,z:1174,g:4.888958247605631,ry:-1.5707963267948966,city:'Dalí Springs',key:'guff'};return GUF.site;}if(GUF.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
   GUF.busy=true;GUF.seed=SEED;GUF.site=null;GUF.retry=performance.now()+9000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];
   try{const others=[];for(const f of [()=>pmzSite(),()=>moonSite(),()=>fhSite(),()=>bwSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite()]){try{const s=f();if(s)others.push(s);}catch(e){}}others.push(H);
     const seen=new Set(),cities=theaterList(H.x,H.z,7000).filter(t=>t.city&&!seen.has(t.city)&&seen.add(t.city)).sort((a,b)=>Math.hypot(a.fx-H.x,a.fz-H.z)-Math.hypot(b.fx-H.x,b.fz-H.z)).slice(0,8);
@@ -7824,7 +7824,7 @@ const FF_ROWX=[-140,96],FF_ROWZ=[-98,58],FF_DZ=4;
    walk in, eat at the bar), a munitions depot behind sandbags, an ops tower, a workshop, a drone board with your own tally on it, and
    runners everywhere in their caps: forwards, backwards and sideways. ---- */
 const PRQS={seed:null,site:null,busy:false,retry:0},PRQ={G:null,grp:null,ck:null,F:null};
-function prqSite(){if(PRQS.seed===SEED&&(PRQS.site||performance.now()<PRQS.retry))return PRQS.site;if(PRQS.busy)return null;PRQS.busy=true;PRQS.seed=SEED;PRQS.site=null;PRQS.retry=performance.now()+6000;
+function prqSite(){if(PRQS.seed===SEED&&(PRQS.site||performance.now()<PRQS.retry))return PRQS.site;/* START-UP (Dec 20): in the home world this search always gives the same answer and it was costing seconds on every launch, so the answer is kept here. If the terrain or siting rules change, delete this line, run once, and put the new answer in. */if(SEED===HOME_SEED){PRQS.seed=SEED;PRQS.site={x:1921,z:2528,ry:0,g:10.328643106675623,key:'prq',sc:162.5};return PRQS.site;}if(PRQS.busy)return null;PRQS.busy=true;PRQS.seed=SEED;PRQS.site=null;PRQS.retry=performance.now()+6000;
   const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw],ed=sample.edge;
   try{const cand=[];let tries=0;
     for(let d=260;d<3800&&cand.length<8;d+=55){const na=Math.max(8,Math.round(d/45));for(let q=0;q<na&&cand.length<8;q++){const a=q/na*6.2832+d*.013,x=Math.round(Math.cos(a)*d),z=Math.round(Math.sin(a)*d);tries++;
@@ -9135,7 +9135,7 @@ function pmzGen(){let sd=195507;const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.i
    middle, where a giant projector lights up if (and only if) the film is threaded right. ---- */
 const PMZ={seed:null,site:null,busy:false,retry:0,plan:null,B:null,n:0,lit:false,path:[],sayT:0,hud:false,tpT:0,scT:0,won:false};
 const PMZ_U=2.6,PMZ_SAY=['SUPPLY REEL threaded. The film is on its way: two thousand feet of it, give or take a hedge','UPPER SPROCKET. Thirty-two teeth, every one of them judging your loop','UPPER LOOP. Leave some slack. A tight loop is a torn film and a booed projectionist','THE GATE. Twenty-four times a second the film stops here. You only have to once','LOWER LOOP. Lose this one and the sound drifts out of sync. Nobody will tell you. They will just leave','LOWER SPROCKET. Nearly there. Do not get cocky, the hedges can smell it','SOUND DRUM. This is where the talkies talk','TAKE-UP REEL. Threaded! Now find the court in the middle and start the show'];
-function pmzSite(){if(PMZ.seed===SEED&&(PMZ.site||performance.now()<PMZ.retry))return PMZ.site;if(PMZ.busy||PRQS.busy)return null;const H=prqSite();if(!H)return null;PMZ.busy=true;PMZ.seed=SEED;PMZ.site=null;PMZ.retry=performance.now()+8000;
+function pmzSite(){if(PMZ.seed===SEED&&(PMZ.site||performance.now()<PMZ.retry))return PMZ.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){PMZ.seed=SEED;PMZ.site={x:2217,z:2880,g:5.950722861573742,ry:-3.141592653589793,key:'pmz'};return PMZ.site;}if(PMZ.busy||PRQS.busy)return null;const H=prqSite();if(!H)return null;PMZ.busy=true;PMZ.seed=SEED;PMZ.site=null;PMZ.retry=performance.now()+8000;
   const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw],Wy=PMZ.why={};
   try{for(let d=460;d<4200&&!PMZ.site;d+=140)for(let q=0;q<18&&!PMZ.site;q++){const a=q/18*6.2832+d*.011,x=Math.round(H.x+Math.cos(a)*d),z=Math.round(H.z+Math.sin(a)*d),b=baseH(x,z);if(b<WATER+3||ashW(x,z)>0)continue;let ok=true,sum=0,n=0;
       for(let lx=-48;lx<=48&&ok;lx+=24)for(let lz=-48;lz<=48;lz+=24){const px=x+lx,pz=z+lz,h=baseH(px,pz);sum+=h;n++;
@@ -11152,7 +11152,7 @@ const MOON_PROC=['red','blue','arm','fire'],MOON_PNAME={red:'RED KEY',blue:'BLUE
 function moonSave(){try{if(!window.__wiped)localStorage.setItem('wf_moon',JSON.stringify(MOON.st));}catch(e){}}
 function moonSt(){if(!MOON.st){try{MOON.st=JSON.parse(localStorage.getItem('wf_moon')||'null');}catch(e){}if(!MOON.st||!MOON.st.b)MOON.st={b:{}};}return MOON.st;}
 /* the site: like the maze's search, further out, well away from the maze */
-function moonSite(){if(MOON.seed===SEED&&(MOON.site||performance.now()<MOON.retry))return MOON.site;if(MOON.busy||PRQS.busy||PMZ.busy)return null;const H=prqSite();if(!H)return null;const MZ=pmzSite();
+function moonSite(){if(MOON.seed===SEED&&(MOON.site||performance.now()<MOON.retry))return MOON.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){MOON.seed=SEED;MOON.site={x:1084,z:3457,g:7.974365954736123,ry:3.141592653589793,key:'moon'};return MOON.site;}if(MOON.busy||PRQS.busy||PMZ.busy)return null;const H=prqSite();if(!H)return null;const MZ=pmzSite();
   MOON.busy=true;MOON.seed=SEED;MOON.site=null;MOON.retry=performance.now()+8000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];
   try{for(let d=950;d<5200&&!MOON.site;d+=150)for(let q=0;q<18&&!MOON.site;q++){const a=q/18*6.2832+d*.017+1.3,x=Math.round(H.x+Math.cos(a)*d),z=Math.round(H.z+Math.sin(a)*d),b=baseH(x,z);
       if(b<WATER+3||ashW(x,z)>0||(MZ&&Math.hypot(MZ.x-x,MZ.z-z)<700))continue;let ok=true,sum=0,n=0;
@@ -11920,7 +11920,7 @@ function lostTick(dt){
    the slab office tower, cantilevered houses, the long low house on the lake, the farm with its silo), with perpetual-motion machines as
    public art all over town and, under the plaza, the Fountainhead Underground: a mall that is also one big escape room. ---- */
 const FH={seed:null,site:null,retry:0,busy:false,B:null};
-function fhSite(){if(FH.seed===SEED&&(FH.site||performance.now()<FH.retry))return FH.site;if(FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;const MZ=pmzSite(),MB=moonSite();
+function fhSite(){if(FH.seed===SEED&&(FH.site||performance.now()<FH.retry))return FH.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){FH.seed=SEED;FH.site={x:4770,z:1208,g:6.568312406576227,ry:-1.5707963267948966,key:'fh',R:100};return FH.site;}if(FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;const MZ=pmzSite(),MB=moonSite();
   FH.busy=true;FH.seed=SEED;FH.site=null;FH.retry=performance.now()+8000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];
   try{for(const R0 of [100,90,80])for(let d=1100;d<6800&&!FH.site;d+=170)for(let q=0;q<20&&!FH.site;q++){const a=q/20*6.2832+d*.013+2.1,x=Math.round(H.x+Math.cos(a)*d),z=Math.round(H.z+Math.sin(a)*d),b=baseH(x,z);
       if(b<WATER+3||ashW(x,z)>0||(MZ&&Math.hypot(MZ.x-x,MZ.z-z)<900)||(MB&&Math.hypot(MB.x-x,MB.z-z)<900))continue;let ok=true,lo=1e9,hi=-1e9,sum=0,n=0;
@@ -12195,7 +12195,7 @@ function fhPlaces(){const F=fhSite();if(!F)return [];const [x,z]=ffW(F,0,40),[lx
    lowers the house onto it, hung by cables. Every car in town is a three-wheeled Dymaxion teardrop. And, because people always ask, the
    Fuller Brush Company (no relation) has a shop on the square and a salesman working the houses. ---- */
 const FUL={seed:null,site:null,retry:0,busy:false,B:null,mats:{}},FUL_EXT=95;
-function fulSite(){if(FUL.seed===SEED&&(FUL.site||performance.now()<FUL.retry))return FUL.site;if(FUL.busy||FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
+function fulSite(){if(FUL.seed===SEED&&(FUL.site||performance.now()<FUL.retry))return FUL.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){FUL.seed=SEED;FUL.site={x:4332,z:-1977,g:2.9884151076186414,ry:0,key:'ful',R:100};return FUL.site;}if(FUL.busy||FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
   const others=[H];for(const f of [()=>pmzSite(),()=>moonSite(),()=>fhSite(),()=>bwSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite(),()=>gufSite()]){try{const s=f();if(s&&isFinite(s.x))others.push(s);}catch(e){}}
   FUL.busy=true;FUL.seed=SEED;FUL.site=null;FUL.retry=performance.now()+9000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];
   try{for(const R0 of [110,100,90])for(let d=1500;d<7500&&!FUL.site;d+=190)for(let q=0;q<22&&!FUL.site;q++){const a=q/22*6.2832+d*.011+4.4,x=Math.round(H.x+Math.cos(a)*d),z=Math.round(H.z+Math.sin(a)*d),b=baseH(x,z);
@@ -12430,7 +12430,7 @@ function fulTick(dt){const B=FUL.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch
    trestles carry it across the lake to the bottling works: a refinery's worth of tanks, columns, spheres, cooling towers and pipe racks.
    Park at the visitor centre and take the tour inside. POPTASTIC!, and somehow still small next to the falls. ---- */
 const SF={seed:null,site:null,retry:0,busy:false,B:null,R:430,mats:{}};
-function sfSite(){if(SF.seed===SEED&&(SF.site||performance.now()<SF.retry))return SF.site;if(SF.busy||FUL.busy||FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
+function sfSite(){if(SF.seed===SEED&&(SF.site||performance.now()<SF.retry))return SF.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){SF.seed=SEED;SF.site={x:-3060,z:-3740,g:4,ry:0,key:'sf',R:430};return SF.site;}if(SF.busy||FUL.busy||FH.busy||PRQS.busy||PMZ.busy||MOON.busy)return null;const H=prqSite();if(!H)return null;
   const others=[H];for(const f of [()=>pmzSite(),()=>moonSite(),()=>fhSite(),()=>bwSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite(),()=>gufSite(),()=>fulSite()]){try{const s=f();if(s&&isFinite(s.x))others.push(s);}catch(e){}}
   SF.busy=true;SF.seed=SEED;SF.site=null;SF.retry=performance.now()+12000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];let best=null;
   try{const C=[];for(let x=-8500;x<=8500;x+=340)for(let z=-8500;z<=8500;z+=340){if(Math.hypot(x-H.x,z-H.z)<1800)continue;
@@ -12446,7 +12446,7 @@ function sfSite(){if(SF.seed===SEED&&(SF.site||performance.now()<SF.retry))retur
    next door (built for the station's orchestra, now a picture palace), and out back the biggest transmission mast in the land. ---- */
 const RHQS={seed:null,site:null,busy:false,retry:0},RHQ={B:null,live:false,forced:false,figs:{},last:{g:['g1','g2']}};
 const RHQ_FOOT=[-100,100,-175,72];
-function rhqSite(){if(RHQS.seed===SEED&&(RHQS.site||performance.now()<RHQS.retry))return RHQS.site;if(RHQS.busy||PRQS.busy)return null;const H=prqSite();if(!H)return null;
+function rhqSite(){if(RHQS.seed===SEED&&(RHQS.site||performance.now()<RHQS.retry))return RHQS.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){RHQS.seed=SEED;RHQS.site={x:8068,z:894,ry:0,g:4.625851433867499,key:'rhq',R:150,sc:1317};return RHQS.site;}if(RHQS.busy||PRQS.busy)return null;const H=prqSite();if(!H)return null;
   const others=[H];for(const f of [()=>pmzSite(),()=>moonSite(),()=>fhSite(),()=>bwSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite(),()=>gufSite(),()=>fulSite(),()=>sfSite(),()=>APT.site]){try{const s=f();if(s&&isFinite(s.x))others.push(s);}catch(e){}}
   RHQS.busy=true;RHQS.seed=SEED;RHQS.site=null;RHQS.retry=performance.now()+9000;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw],ed=sample.edge;
   try{const cand=[];let budget=6000;
@@ -15692,7 +15692,7 @@ function prqUse(){const n=PRQ.near;if(!n||n==='pool')return;if(n==='bar'){if(GAM
     GAME.money-=6;try{leisEvent('plate');}catch(e){}GAME.food=Math.min(100,GAME.food+75);GAME.foodWarn=0;GAME.starveT=0;sfxBell();toast("Runner's Plate · hunger "+Math.round(GAME.food)+'% · "On the house next time. It is never next time."');gameSave();}
   else{sfxThunk&&sfxThunk();toast(R0(['Quartermaster: "Belts full, barrels clean. Bring the brass back."','Quartermaster: "You are loaded. Sign here. And here. Nobody reads it."','Quartermaster: "Drones are thick to the south. Lead them a little."','Quartermaster: "Same as always. Shoot the drone, not the print."']));}}
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||!PRQ.near||mode!=='walk')return;prqUse();});
-function ffSite(){if(FFS.seed===SEED&&(FFS.site||performance.now()<FFS.retry))return FFS.site;if(FFS.busy)return null;FFS.busy=true;FFS.seed=SEED;FFS.site=null;FFS.retry=performance.now()+4000;
+function ffSite(){if(FFS.seed===SEED&&(FFS.site||performance.now()<FFS.retry))return FFS.site;/* START-UP: kept answer for the home world, see hdmSite */if(SEED===HOME_SEED){FFS.seed=SEED;FFS.site={x:-1954,z:-1427,ry:1.5707963267948966,g:10.283012096000718,key:'ff'};return FFS.site;}if(FFS.busy)return null;FFS.busy=true;FFS.seed=SEED;FFS.site=null;FFS.retry=performance.now()+4000;
   try{const B=bvInfo();if(B){const W0=bvfSite(),sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];let best=null;
     for(let pass=0;pass<2&&!best;pass++)for(let q=0;q<48&&!best;q++){const a=q*.1309+1.9;for(let d=B.R+700;d<B.R+(pass?7000:2600)&&!best;d+=(pass?60:40)){const x=B.x+Math.cos(a)*d,z=B.z+Math.sin(a)*d;if(baseH(x,z)<WATER+3)continue;if(W0&&Math.hypot(W0.x-x,W0.z-z)<520)continue;
         const ang=Math.atan2(B.x-x,B.z-z),ry=Math.round(ang/(Math.PI/2))*(Math.PI/2),c=Math.cos(ry),s=Math.sin(ry),L=(lx,lz)=>[x+lx*c+lz*s,z-lx*s+lz*c];
@@ -20661,7 +20661,7 @@ addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||!vaneNear
    get within about 450 m in the rig and they scramble from the mountain and it is a dogfight, for as long as you stay. Hints to its whereabouts turn up
    now and then (the radio, and a raccoon's scrap that says only STAY AWAY). ================= */
 const SHQ={site:null,seed:null,retry:0,G:null,dr:[],cool:0,warnT:-1e9,waves:0,PORT:[[-30,7,1],[0,7,1],[30,7,1],[-18,31,-25],[18,31,-25],[0,53,-51]]};
-function shqSite(){if(SHQ.seed===SEED&&(SHQ.site||performance.now()<SHQ.retry))return SHQ.site;if(SHQ.busy||PRQS.busy)return null;const H=prqSite();if(!H)return null;SHQ.busy=true;SHQ.seed=SEED;SHQ.site=null;SHQ.retry=performance.now()+15000;
+function shqSite(){if(SHQ.seed===SEED&&(SHQ.site||performance.now()<SHQ.retry))return SHQ.site;/* START-UP (Dec 20): in the home world this search always gives the same answer and it was costing seconds on every launch, so the answer is kept here. If the terrain or siting rules change, delete this line, run once, and put the new answer in. */if(SEED===HOME_SEED){SHQ.seed=SEED;SHQ.site={x:-2447,z:-3995,g:0,ry:3.141592653589793,key:'shq',rise:-8};return SHQ.site;}if(SHQ.busy||PRQS.busy)return null;const H=prqSite();if(!H)return null;SHQ.busy=true;SHQ.seed=SEED;SHQ.site=null;SHQ.retry=performance.now()+15000;
   /* mountain country, dry level-ish ground out front, nothing built nearby, and the higher the natural ground behind the better. The mountainside itself
      is then made sure of by shqTerrain (the world's own mountains turned out to be ridges narrower than the building) */
   try{const hAt=(x,z)=>{sample(x,z);return S_h;};let best=null,bs=-1e9;
@@ -31496,7 +31496,7 @@ function martTick(B,dt,inStore){if(!B.mart)return;B.mart.visible=inStore;if(!inS
 /* ---------- the Hot Dog Memorial: in the thickest of the forest, a small clearing (25 feet across) and a 7-foot granite memorial
    to the Unknown Record Breaker, crushed by the World's Largest Hot Dog on July 4, 1972. The contest was retired. ---------- */
 var HDM={site:null,seed:null,G:null};
-function hdmSite(){if(HDM.seed===SEED)return HDM.site;HDM.seed=SEED;HDM.site=null;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];
+function hdmSite(){if(HDM.seed===SEED)return HDM.site;/* START-UP (Dec 20): in the home world this search always gives the same answer and it was costing seconds on every launch, so the answer is kept here. If the terrain or siting rules change, delete this line, run once, and put the new answer in. */if(SEED===HOME_SEED){HDM.seed=SEED;HDM.site={x:7821,z:4513,ry:1.0161332617087755,fd:0.8116906705276027};return HDM.site;}HDM.seed=SEED;HDM.site=null;const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw];
   try{const C=[];for(let x=-8400;x<=8400;x+=140)for(let z=-8400;z<=8400;z+=140){const f=fdens(x,z);if(f>.6)C.push([f,x,z]);}C.sort((a,b)=>b[0]-a[0]);
     const ok=(x,z)=>{sample(x,z);if(S_c>.02||S_t>.02||S_i>.02||S_ash>0||S_w>0||S_m>.3||S_h<WATER+3||S_h>55||S_rl<60||S_di>0||S_gt>.1)return false;for(const r of [0,25,50,80,120])for(let k=0;k<(r?12:1);k++){const qx=x+Math.cos(k*.5236)*r,qz=z+Math.sin(k*.5236)*r;if(r>=80){sample(qx,qz);if(S_w>0||S_h<WATER+2||S_c>.02||S_t>.02)return false;}tunnel(qx,qz);if(T_d<60)return false;try{if(railNear(qx,qz)&&R_d<40)return false;}catch(e){}}try{if(rhqNear(x,z)||prqNear(x,z))return false;}catch(e){}try{if(gfList(x,z,500).length||gtList(x,z,600).length||arcList(x,z,500).length||hdList(x,z,400).length||skyOver(x,z,300)||floatList(x,z,500).length||driveInList(x,z,600).length||gasList(x,z,400).length||catTownList(x,z,800).length||robotTownList(x,z,800).length)return false;}catch(e){return false;}
       for(const f of [()=>rhqSite(),()=>prqSite(),()=>pmzSite(),()=>moonSite(),()=>fhSite(),()=>bwSite(),()=>studioSite(),()=>bvfSite(),()=>ffSite(),()=>gufSite(),()=>fulSite(),()=>sfSite(),()=>APT.site]){try{const s=f();if(s&&isFinite(s.x)&&Math.hypot(s.x-x,s.z-z)<(s.R||150)+500)return false;}catch(e){}}return true;};
