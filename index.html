@@ -15841,31 +15841,45 @@ const NWR={t:0,ri:0,last:0,said:-1,cv:null,tex:null,spk:null,mus:null,on:false,
  {nm:"'FLAT-OUT' FRAN DELACROIX",town:'TOOHEYVILLE',S:[
   ['title',5,"Runner's News presents: Flat-Out Fran Delacroix, of Tooheyville!"],
   ['town',6,"A Tooheyville girl who learned to drive on the milk round, and never once let the milk go sour."],
-  ['fight',12,"Over Gunsmoke Canyon, six of Cine-E's drones on her tail! Fran doesn't fight. Fran doesn't need to. She simply goes faster.",{canyon:1,n:6,run:1}],
+  ['fight',9,"Over Gunsmoke Canyon, six of Cine-E's drones on her tail! Fran doesn't fight. Fran doesn't need to. She simply goes faster.",{canyon:1,n:6,run:1}],
+  ['pov',6,"From the driver's seat: a hundred and ten, downhill, and drones dead ahead.",{canyon:1,n:4}],
   ['clock',7,"Four thousand, one hundred and twelve prints. Not one of them late. Not one!"],
   ['parade',11,"Tooheyville turned out to say thank you. The whole town. Both streets.",{banner:'OUR FRAN'}],
   ['end',5,"Fran Delacroix. Never late. The print arrives.",{t:'SHE WAS NEVER LATE'}]]},
  {nm:'CAPT. SPROCKET McGRAW',town:'MIRÓ SPRINGS',S:[
   ['title',5,"Runner's News presents: Captain Sprocket McGraw, of Miró Springs!"],
   ['salute',6,"Miró Springs' own. A first-class runner, and a second-class shot."],
-  ['fight',12,"The day the drones came, Sprocket took aim at an advertising hoarding he had never liked. He missed the hoarding. He did not miss the drone.",{sign:1,n:3}],
+  ['pov',6,"Sprocket's own view of the road. He said afterwards he could see perfectly well.",{n:3,specs:1}],
+  ['fight',9,"The day the drones came, Sprocket took aim at an advertising hoarding he had never liked. He missed the hoarding. He did not miss the drone.",{sign:1,n:3}],
   ['medal',7,"The first drone ever brought down by a runner. He was given a medal, and a new pair of spectacles."],
   ['parade',11,"Miró Springs threw a parade. They took the sign down for the day, out of respect.",{banner:'HE WAS AIMING AT A SIGN'}],
   ['end',5,"Captain Sprocket McGraw. The print arrives.",{t:'FIRST TO DOWN A DRONE'}]]},
  {nm:"'TWO-REEL' TOMMY OKAFOR",town:'DALÍ SPRINGS',S:[
   ['title',5,"Runner's News presents: Two-Reel Tommy Okafor, of Dalí Springs!"],
   ['drivein',6,"A night run to the Twilight Drive-In, two reels aboard, and the drones out in force."],
-  ['fight',12,"In the fight, reel one went over the side. Tommy did not stop. Tommy never stopped.",{night:1,n:4,drop:1}],
+  ['pov',6,"Headlights off, reel two on the seat beside him, and the drones overhead.",{night:1,n:4,reel:1}],
+  ['fight',9,"In the fight, reel one went over the side. Tommy did not stop. Tommy never stopped.",{night:1,n:4,drop:1}],
   ['crowd',7,"He delivered reel two first. The audience had no idea what was going on, and they loved it."],
   ['parade',11,"Dalí Springs ran the picture backwards in his honour, and gave him the key to the town. Also backwards.",{banner:'REEL TWO',reel:1}],
   ['end',5,"Two-Reel Tommy Okafor. The print arrives.",{t:'THE AUDIENCE PREFERRED IT'}]]},
  {nm:'THE UNKNOWN RUNNER',town:'PARTS UNKNOWN',S:[
   ['title',5,"Runner's News presents: the Unknown Runner."],
   ['storm',6,"On the worst night of the war, with every road watched, one print had to get through."],
-  ['fight',12,"Nobody saw the driver. Some say a dozen drones went down that night. Some say twenty.",{storm:1,n:7,ghost:1}],
+  ['fight',9,"Nobody saw the driver. Some say a dozen drones went down that night. Some say twenty.",{storm:1,n:7,ghost:1}],
+  ['pov',6,"This is the only footage. Nobody knows who held the camera.",{storm:1,n:5}],
   ['door',7,"In the morning, the print was on the doorstep of the Bijou. Nobody saw it arrive."],
   ['parade',11,"They held the parade anyway. They left the driver's seat empty.",{banner:'WE NEVER KNEW YOUR NAME',empty:1}],
-  ['end',5,"We never knew your name. The print arrived.",{t:'THE PRINT ARRIVED'}]]}]};
+  ['end',5,"We never knew your name. The print arrived.",{t:'THE PRINT ARRIVED'}]]},
+ {nm:'THE BATTLE OF BUN HILL',town:'',sub:'THE WINTER CAMPAIGN · YEAR TWO',S:[
+  ['title',5,"Runner's News presents: The Battle of Bun Hill!"],
+  ['map',8,"Winter, the second year of the war. The Drone Corps held the high ground. The runners held the hot dogs."],
+  ['trench',8,"Over the top they went, and the hot dogs went first."],
+  ['grenade',6,"The standard-issue Mark Four frankfurter. Pull the pin. Count to three. Do not add mustard."],
+  ['gpov',6,"A runner's-eye view from the parapet. Every runner was issued six. Most came back with none."],
+  ['boom',7,"Bun Hill shook for nine hours. They say you could smell it in Tooheyville."],
+  ['map',7,"By afternoon the line had moved two miles. Uphill. Into the wind.",{fin:1}],
+  ['base',9,"At nightfall, a runner planted the flag on the drone works at the summit. Today it has another name, and another owner. They call it SpeedeFilm."],
+  ['end',5,"Bun Hill. We took it once. The print arrives.",{t:'WE TOOK IT ONCE'}]]}]};
 function nwrHash(a){const x=Math.sin(a*12.9898)*43758.5453;return x-Math.floor(x);}
 /* drawing helpers, all in greys */
 function nwrCar(g,x,y,s,a,o){g.save();g.translate(x,y);g.rotate(a||0);g.scale(s,s);g.fillStyle=o&&o.ghost?'rgba(20,20,20,.75)':'#1c1c1c';g.beginPath();g.moveTo(-30,4);g.lineTo(-24,-6);g.lineTo(-6,-9);g.lineTo(4,-18);g.lineTo(18,-18);g.lineTo(26,-8);g.lineTo(32,-4);g.lineTo(32,6);g.lineTo(-30,8);g.closePath();g.fill();
@@ -15881,10 +15895,76 @@ function nwrCrowd(g,W,H,y,t,n,salute){for(let k=0;k<n;k++){const x=(k+.5)*W/n+Ma
     if(salute){g.fillRect(x+3,y-28,10,3);}else if(k%3===0){g.fillRect(x+4,y-42-bob,2,20);g.fillStyle='#d8d8d8';g.fillRect(x+6,y-42-bob,12,8);g.fillStyle='#222';g.fillRect(x+6,y-42-bob,12,2);}else if(k%3===1){g.fillRect(x-12,y-30-bob-Math.abs(Math.sin(t*8+k))*6,4,10);}}}
 function nwrConfetti(g,W,H,t){for(let k=0;k<70;k++){const x=(nwrHash(k)*W+Math.sin(t*2+k)*20)%W,y=((nwrHash(k+99)*H+t*(40+nwrHash(k+7)*60))%H);g.fillStyle=k%2?'#eee':'#bbb';g.fillRect(x,y,3,2);}}
 function nwrBig(g,W,H,txt,y,sz,col){g.fillStyle=col||'#eee';g.textAlign='center';g.textBaseline='middle';let f=sz;g.font='800 '+f+'px "Barlow Condensed","Arial Narrow",sans-serif';while(g.measureText(txt).width>W*.86&&f>10){f-=2;g.font='800 '+f+'px "Barlow Condensed","Arial Narrow",sans-serif';}g.fillText(txt,W/2,y);}
+
+/* (Dec 21) the Mark Four frankfurter grenade: a hot dog in its bun with a pin ring and lever at one end */
+function nwrHG(g,x,y,s,a,pin){g.save();g.translate(x,y);g.rotate(a||0);g.scale(s,s);g.fillStyle='#d6d6d6';g.beginPath();g.ellipse(0,3,30,9,0,0,7);g.fill();g.fillStyle='#6a6a6a';g.beginPath();g.ellipse(0,-1,34,6,0,0,7);g.fill();
+  g.strokeStyle='#3a3a3a';g.lineWidth=1.4;for(let k=-3;k<=3;k++){g.beginPath();g.moveTo(k*8-2,-5);g.lineTo(k*8+2,3);g.stroke();}g.fillStyle='#b8b8b8';g.beginPath();g.ellipse(0,8,28,5,0,0,Math.PI);g.fill();
+  g.fillStyle='#2a2a2a';g.fillRect(30,-6,7,10);g.fillRect(28,-10,3,18);if(pin!==false){g.strokeStyle='#e8e8e8';g.lineWidth=2;g.beginPath();g.arc(40+(pin||0),-8,5,0,7);g.stroke();}g.restore();}
+function nwrBoom(g,x,y,k,sz){if(k<0||k>1)return;const r=sz*(.3+k*1.1);if(k<.18){g.fillStyle='rgba(255,255,255,'+(1-k*4)+')';g.beginPath();g.arc(x,y,r*1.4,0,7);g.fill();}
+  for(let q=0;q<9;q++){const a=q/9*6.283+x,d=r*(.5+k*.9),dy=-k*sz*.6;g.fillStyle='rgba('+(k<.3?200:50)+','+(k<.3?200:50)+','+(k<.3?200:50)+','+(.85-k*.7)+')';g.beginPath();g.arc(x+Math.cos(a)*d*.6,y+dy+Math.sin(a)*d*.45,r*(.45+nwrHash(q+x)*.3),0,7);g.fill();}
+  g.fillStyle='#1a1a1a';for(let q=0;q<10;q++){const a=-.3-nwrHash(q*3+x)*2.5,v=sz*2.2*(.5+nwrHash(q+y));g.fillRect(x+Math.cos(a)*v*k,y+Math.sin(a)*v*k+k*k*sz*1.6,3,3);}}
+function nwrSoldier(g,x,y,s,arm,hat){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#1c1c1c';g.fillRect(-7,-30,14,30);g.beginPath();g.arc(0,-36,6,0,7);g.fill();g.fillStyle='#3a3a3a';g.beginPath();g.ellipse(0,-40,10,4,0,Math.PI,0);g.fill();g.fillRect(-11,-41,22,2);
+  g.fillStyle='#1c1c1c';g.save();g.translate(5,-26);g.rotate(arm);g.fillRect(0,-2,18,5);g.restore();g.restore();}
+/* a runner's-eye view: the road through the windscreen, the hood, the dash, the drones coming in */
+function nwrPov(g,W,H,o,u,T){nwrSky(g,W,H,o.night||o.storm,T);const hz=H*.48,sh=Math.sin(T*31)*3+Math.sin(T*17)*2;g.save();g.translate(sh,Math.cos(T*29)*2);
+  if(o.canyon){g.fillStyle='#2a2a2a';g.beginPath();g.moveTo(0,0);g.lineTo(W*.34,hz-10);g.lineTo(W*.34,hz);g.lineTo(0,H);g.fill();g.beginPath();g.moveTo(W,0);g.lineTo(W*.66,hz-10);g.lineTo(W*.66,hz);g.lineTo(W,H);g.fill();}
+  g.fillStyle=o.night||o.storm?'#121212':'#6e6e6e';g.fillRect(0,hz,W,H-hz);g.fillStyle=o.night||o.storm?'#1e1e1e':'#4a4a4a';g.beginPath();g.moveTo(W*.47,hz);g.lineTo(W*.53,hz);g.lineTo(W*1.1,H);g.lineTo(-W*.1,H);g.fill();
+  g.fillStyle='#d8d8d8';for(let q=0;q<8;q++){const z=((q/8+T*1.6)%1),k=z*z,y=hz+k*(H-hz),w=1+k*10,h=2+k*26;g.fillRect(W/2-w/2,y,w,h);}
+  if(o.night){g.fillStyle='rgba(230,230,230,.12)';g.beginPath();g.moveTo(W*.38,H);g.lineTo(W*.48,hz);g.lineTo(W*.52,hz);g.lineTo(W*.62,H);g.fill();}
+  for(let k=0;k<o.n;k++){const ph=((u*1.3+k*.23)%1),sc=.25+ph*2.2,dx=W*(.5+Math.sin(k*2.1+T*.8)*(.15+ph*.25)),dy=hz-H*.12-ph*H*.18+Math.sin(T*2+k)*8;nwrDrone(g,dx,dy,H/260*sc,Math.sin(T*3+k)*.3,ph>.85?(ph-.85)*6:0);
+    if(Math.floor(T*7+k)%3===0&&ph<.85){g.strokeStyle='rgba(245,245,245,.75)';g.lineWidth=1+ph*2;g.beginPath();g.moveTo(dx,dy);g.lineTo(W*(.3+nwrHash(k+Math.floor(T*7))*.4),H*.7);g.stroke();}}
+  g.restore();
+  /* the glass and the frame: rain on it in the storm, the second lens of Sprocket's spectacles */
+  if(o.storm){g.strokeStyle='rgba(220,220,220,.35)';g.lineWidth=1;for(let q=0;q<40;q++){const x=nwrHash(q)*W,y=(nwrHash(q+5)*H+T*90*(1+nwrHash(q)))%H;g.beginPath();g.moveTo(x,y);g.lineTo(x+2,y+9);g.stroke();}if(nwrHash(Math.floor(T*2.7))>.82){g.fillStyle='rgba(255,255,255,.4)';g.fillRect(0,0,W,H);}}
+  g.fillStyle='#0c0c0c';g.beginPath();g.moveTo(0,0);g.lineTo(W*.1,0);g.lineTo(W*.02,H*.7);g.lineTo(0,H*.7);g.fill();g.beginPath();g.moveTo(W,0);g.lineTo(W*.9,0);g.lineTo(W*.98,H*.7);g.lineTo(W,H*.7);g.fill();g.fillRect(0,0,W,H*.05);
+  g.fillStyle='#262626';g.beginPath();g.moveTo(W*.18,H);g.quadraticCurveTo(W*.5,H*.66,W*.82,H);g.fill();g.fillStyle='#0e0e0e';g.fillRect(0,H*.84,W,H*.16);
+  for(const [gx,v] of [[.3,.5+Math.sin(T*9)*.15],[.7,.8+Math.sin(T*13)*.08]]){g.fillStyle='#d0d0d0';g.beginPath();g.arc(W*gx,H*.93,H*.075,0,7);g.fill();g.strokeStyle='#111';g.lineWidth=2;g.beginPath();g.moveTo(W*gx,H*.93);g.lineTo(W*gx+Math.cos(Math.PI*(1+v))*H*.065,H*.93+Math.sin(Math.PI*(1+v))*H*.065);g.stroke();}
+  if(o.reel){g.fillStyle='#bbb';g.beginPath();g.arc(W*.86,H*.86,H*.09,0,7);g.fill();g.fillStyle='#444';for(let q=0;q<5;q++){const a=q/5*6.283;g.beginPath();g.arc(W*.86+Math.cos(a)*H*.05,H*.86+Math.sin(a)*H*.05,H*.016,0,7);g.fill();}}
+  if(o.specs){g.strokeStyle='rgba(20,20,20,.9)';g.lineWidth=H*.03;g.beginPath();g.arc(W*.3,H*.42,H*.36,0,7);g.stroke();g.beginPath();g.arc(W*.7,H*.42,H*.36,0,7);g.stroke();g.beginPath();g.moveTo(W*.3+H*.36,H*.38);g.lineTo(W*.7-H*.36,H*.38);g.stroke();}}
+function nwrMap(g,W,H,o,u,T){g.fillStyle='#cfcfc8';g.fillRect(0,0,W,H);g.strokeStyle='rgba(90,90,90,.25)';g.lineWidth=1;for(let x=0;x<W;x+=W/12){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(let y=0;y<H;y+=H/8){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  const hx=W*.66,hy=H*.36;g.strokeStyle='#6a6a6a';g.lineWidth=1.5;for(let r=1;r<=5;r++){g.beginPath();g.ellipse(hx,hy,r*W*.035,r*H*.05,.2,0,7);g.stroke();}
+  g.strokeStyle='#8a8a8a';g.lineWidth=6;g.beginPath();g.moveTo(0,H*.72);g.bezierCurveTo(W*.3,H*.6,W*.4,H*.9,W,H*.66);g.stroke();
+  g.fillStyle='#2a2a2a';g.font='700 '+Math.round(H*.05)+'px Georgia,serif';g.textAlign='center';g.fillText('BUN HILL',hx,hy-H*.3);g.font='italic '+Math.round(H*.035)+'px Georgia,serif';g.fillText('Frank River',W*.2,H*.67);
+  if(o.fin){g.fillStyle='#111';g.fillRect(hx-W*.04,hy-H*.05,W*.08,H*.06);g.font='700 '+Math.round(H*.032)+'px Georgia,serif';g.fillText('DRONE WORKS',hx,hy+H*.08);g.font='italic '+Math.round(H*.028)+'px Georgia,serif';g.fillText('(today: SpeedeFilm)',hx,hy+H*.12);}
+  const en=o.fin?[[.6,.3],[.72,.42]]:[[.5,.4],[.62,.3],[.7,.5],[.56,.55]];en.forEach(([ex,ey],k)=>{const gone=o.fin?u>.75:u>.55+k*.1;g.globalAlpha=gone?.25:1;g.strokeStyle='#111';g.lineWidth=3;const X=W*ex,Y=H*ey;g.beginPath();g.moveTo(X-8,Y-8);g.lineTo(X+8,Y+8);g.moveTo(X+8,Y-8);g.lineTo(X-8,Y+8);g.stroke();g.globalAlpha=1;});
+  const arrows=o.fin?[[.3,.8,.62,.38],[.45,.9,.68,.44],[.2,.5,.6,.34]]:[[.05,.85,.42,.55],[.1,.6,.45,.42],[.2,.95,.52,.62]];const p=Math.min(1,u*1.25);
+  arrows.forEach(([x0,y0,x1,y1],k)=>{const q=Math.max(0,Math.min(1,p*1.1-k*.08)),X=W*(x0+(x1-x0)*q),Y=H*(y0+(y1-y0)*q);g.strokeStyle='#1a1a1a';g.lineWidth=H*.025;g.beginPath();g.moveTo(W*x0,H*y0);g.lineTo(X,Y);g.stroke();
+    const a=Math.atan2(H*(y1-y0),W*(x1-x0));g.fillStyle='#1a1a1a';g.beginPath();g.moveTo(X+Math.cos(a)*H*.05,Y+Math.sin(a)*H*.05);g.lineTo(X+Math.cos(a+2.4)*H*.05,Y+Math.sin(a+2.4)*H*.05);g.lineTo(X+Math.cos(a-2.4)*H*.05,Y+Math.sin(a-2.4)*H*.05);g.fill();});
+  g.setLineDash([8,6]);g.strokeStyle='#5a5a5a';g.lineWidth=2;g.beginPath();const fl=o.fin?.55+u*.2:.25+u*.25;g.moveTo(W*fl,0);g.bezierCurveTo(W*(fl+.08),H*.3,W*(fl-.06),H*.6,W*(fl+.04),H);g.stroke();g.setLineDash([]);
+  g.fillStyle='#2a2a2a';g.font='700 '+Math.round(H*.035)+'px Georgia,serif';g.textAlign='left';g.fillText('→ RUNNERS',W*.04,H*.08);g.fillText('✕ DRONE CORPS',W*.04,H*.14);}
 /* one scene */
 function nwrScene(g,W,H,R,sc,u,t){const [k,d,,o0]=sc,o=o0||{},T=t;
+  if(k==='pov'){nwrPov(g,W,H,o,u,T);return;}
+  if(k==='map'){nwrMap(g,W,H,o,u,T);return;}
+  if(k==='trench'){nwrSky(g,W,H,0,T);g.fillStyle='#5e5e5e';g.beginPath();g.moveTo(0,H*.55);for(let x=0;x<=W;x+=30)g.lineTo(x,H*.5+Math.sin(x*.02)*10-(x>W*.6?(x-W*.6)*.25:0));g.lineTo(W,H);g.lineTo(0,H);g.fill();
+    for(let q=0;q<9;q++){const x=W*(.3+q*.08);g.fillStyle='#222';g.fillRect(x,H*.52-q*3,2,14);g.strokeStyle='#333';g.lineWidth=1;g.beginPath();for(let z=0;z<4;z++){g.arc(x+12+z*6,H*.56-q*3,3,0,7);}g.stroke();}
+    for(let q=0;q<4;q++)nwrBoom(g,W*(.45+q*.13),H*(.5-q*.03),((u*1.8+q*.27)%1)*1.15-.1,H*.09);
+    g.fillStyle='#3a3a3a';g.fillRect(0,H*.78,W,H*.22);g.fillStyle='#4e4e4e';for(let q=0;q<14;q++){g.beginPath();g.ellipse(q*W/13,H*.78,W/24,H*.03,0,0,7);g.fill();}
+    for(let q=0;q<5;q++){const ph=(u*2+q*.31)%1,up=ph<.5,x=W*(.08+q*.08);nwrSoldier(g,x,H*.8-(up?H*.06:0),H/190,up?-1.6-ph*2:-.4,1);
+      if(ph>.25&&ph<.95){const v=(ph-.25)/.7;nwrHG(g,x+v*W*(.3+q*.06),H*.7-Math.sin(v*Math.PI)*H*.35,H/700,v*9);}}return;}
+  if(k==='grenade'){g.fillStyle='#4a4a4a';g.fillRect(0,0,W,H);g.fillStyle='#3a3a3a';for(let q=0;q<10;q++){g.beginPath();g.ellipse(nwrHash(q)*W,H*(.2+nwrHash(q+4)*.4),W*.12,H*.05,0,0,7);g.fill();}
+    const th=u>.62?(u-.62)/.38:0,hx=W*.48+th*W*.4,hy=H*.62-th*H*.5,s=H/120*(1-th*.75);
+    if(th<.2){g.fillStyle='#1a1a1a';g.beginPath();g.ellipse(W*.46,H*.86,W*.2,H*.2,-.2,0,7);g.fill();g.fillRect(W*.3,H*.88,W*.3,H*.2);for(let q=0;q<4;q++){g.beginPath();g.ellipse(W*(.34+q*.06),H*.66,W*.025,H*.07,0,0,7);g.fill();}}
+    const pin=u<.38?false:u<.55?((u-.38)/.17)*40:null;nwrHG(g,hx,hy,s,-.25+th*6,u<.38?0:false);if(pin!==null&&pin!==false){g.save();g.translate(hx,hy);g.scale(s,s);g.strokeStyle='#eee';g.lineWidth=2;g.beginPath();g.arc(40+pin,-8-pin*.6,5,0,7);g.stroke();g.restore();
+      g.fillStyle='#161616';g.beginPath();g.ellipse(hx+W*.16+pin*s,hy-H*.05-pin*s*.4,W*.05,H*.05,0,0,7);g.fill();}
+    if(u>.4&&u<.52){nwrBig(g,W,H,'PING!',H*.18,H*.12,'#f2f2f2');}return;}
+  if(k==='gpov'){nwrSky(g,W,H,0,T);g.fillStyle='#606060';g.beginPath();g.moveTo(0,H*.55);for(let x=0;x<=W;x+=20)g.lineTo(x,H*.5-Math.max(0,Math.sin((x/W)*Math.PI))*H*.16+nwrHash(Math.floor(x/20))*4);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+    for(let q=0;q<3;q++)nwrBoom(g,W*(.3+q*.22),H*(.42+q*.02),((u*1.4+q*.37)%1)*1.2-.15,H*.07);
+    g.save();g.translate(Math.sin(T*25)*2,Math.cos(T*21)*2);g.fillStyle='#7a7a7a';for(let q=0;q<8;q++){g.beginPath();g.ellipse(q*W/7,H*.86,W/12,H*.07,0,0,7);g.fill();}g.fillStyle='#5a5a5a';g.fillRect(0,H*.9,W,H*.1);
+    const th=u<.35?u/.35:1,fly=u>.35?(u-.35)/.45:0;if(fly<1){if(th<1||fly<.15){g.fillStyle='#1c1c1c';g.save();g.translate(W*.78,H*(1.05-th*.35));g.rotate(-.5-th*.6);g.fillRect(-14,0,28,H*.4);g.restore();}
+      nwrHG(g,W*(.75-fly*.35),H*(.68-th*.08)-Math.sin(fly*Math.PI)*H*.3+fly*H*.05,H/200*(1-fly*.85),fly*10,false);}
+    if(fly>=1)nwrBoom(g,W*.4,H*.4,(u-.8)/.2,H*.1);g.restore();return;}
+  if(k==='boom'){nwrSky(g,W,H,0,T);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,H);for(let q=0;q<4;q++)nwrSmoke(g,W*(.2+q*.22),H*.62,12,T+q);g.fillStyle='#1a1a1a';g.beginPath();g.moveTo(0,H*.72);for(let x=0;x<=W;x+=24)g.lineTo(x,H*.68+nwrHash(Math.floor(x/24))*H*.05);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+    for(let q=0;q<8;q++)nwrBoom(g,W*(.06+nwrHash(q+11)*.88),H*(.6+nwrHash(q+3)*.12),((u*2.4+q*.13)%1)*1.15-.1,H*(.13+nwrHash(q)*.1));
+    if(Math.floor(T*9)%7===0){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,0,W,H);}return;}
+  if(k==='base'){nwrSky(g,W,H,0,T);g.fillStyle='rgba(10,10,10,.45)';g.fillRect(0,0,W,H);g.fillStyle='#262626';g.beginPath();g.moveTo(0,H);g.lineTo(W*.15,H*.7);g.lineTo(W*.45,H*.36);g.lineTo(W*.6,H*.32);g.lineTo(W*.95,H*.66);g.lineTo(W,H);g.fill();
+    g.fillStyle='#050505';g.beginPath();g.moveTo(W*.4,H*.42);g.lineTo(W*.62,H*.36);g.lineTo(W*.66,H*.5);g.lineTo(W*.38,H*.56);g.fill();g.fillStyle='#d8d8d8';for(let q=0;q<4;q++)g.fillRect(W*(.42+q*.055),H*(.46-q*.012),W*.03,H*.012);
+    g.save();g.filter='invert(.55)';for(let q=0;q<7;q++){const v=Math.min(1,u*1.3+q*.04),x=W*(.08+q*.05+v*.3),y=H*(.95-v*.55-q*.015);nwrSoldier(g,x,y,H/240,-.8+Math.sin(T*8+q)*.4,1);}g.restore();
+    const fp=Math.max(0,Math.min(1,(u-.45)/.4)),fx=W*.53,fy=H*.33;g.fillStyle='#bbb';g.fillRect(fx,fy-H*.22*fp,3,H*.22*fp);if(fp>0){g.fillStyle='#e8e8e8';g.beginPath();g.moveTo(fx+3,fy-H*.22*fp);for(let q=0;q<=6;q++)g.lineTo(fx+3+q*W*.016,fy-H*.22*fp+Math.sin(T*8+q)*3);g.lineTo(fx+3+W*.096,fy-H*.22*fp+H*.07);g.lineTo(fx+3,fy-H*.22*fp+H*.07);g.fill();
+      g.fillStyle='#222';g.font='800 '+Math.round(H*.035)+'px "Barlow Condensed",sans-serif';g.textAlign='left';g.fillText('RUNNERS',fx+8,fy-H*.22*fp+H*.05);}
+    nwrSmoke(g,W*.8,H*.5,10,T);nwrSmoke(g,W*.25,H*.62,8,T);return;}
   if(k==='title'){g.fillStyle='#101010';g.fillRect(0,0,W,H);g.save();g.translate(W/2,H*.42);for(let i=0;i<24;i++){g.rotate(Math.PI/12);g.fillStyle=i%2?'#2a2a2a':'#1a1a1a';g.beginPath();g.moveTo(0,0);g.lineTo(W,-30);g.lineTo(W,30);g.fill();}g.restore();
-    g.strokeStyle='#ddd';g.lineWidth=3;g.strokeRect(W*.08,H*.1,W*.84,H*.8);if(u<.4){nwrBig(g,W,H,"RUNNER'S NEWS",H*.4,H*.2);nwrBig(g,W,H,'· THE PRINT ARRIVES ·',H*.6,H*.07,'#aaa');}else{nwrBig(g,W,H,R.nm,H*.42,H*.13);nwrBig(g,W,H,'OF '+R.town,H*.6,H*.07,'#bbb');}return;}
+    g.strokeStyle='#ddd';g.lineWidth=3;g.strokeRect(W*.08,H*.1,W*.84,H*.8);if(u<.4){nwrBig(g,W,H,"RUNNER'S NEWS",H*.4,H*.2);nwrBig(g,W,H,'· THE PRINT ARRIVES ·',H*.6,H*.07,'#aaa');}else{nwrBig(g,W,H,R.nm,H*.42,H*.13);nwrBig(g,W,H,R.sub||('OF '+R.town),H*.6,H*.07,'#bbb');}return;}
   if(k==='end'){g.fillStyle='#0c0c0c';g.fillRect(0,0,W,H);nwrBig(g,W,H,o.t,H*.4,H*.11);nwrBig(g,W,H,'THE PRINT ARRIVES',H*.6,H*.07,'#aaa');g.strokeStyle='#888';g.lineWidth=2;g.strokeRect(W*.2,H*.27,W*.6,H*.46);return;}
   if(k==='fight'){nwrSky(g,W,H,o.night||o.storm,T);if(o.storm&&nwrHash(Math.floor(T*3))>.8){g.fillStyle='rgba(255,255,255,.5)';g.fillRect(0,0,W,H);}
     if(o.night){for(let s2=0;s2<2;s2++){const a=-.8+Math.sin(T*.7+s2*2)*.5;g.fillStyle='rgba(220,220,220,.14)';g.beginPath();g.moveTo(W*(.25+s2*.5),H);g.lineTo(W*(.25+s2*.5)+Math.sin(a)*H*1.4-40,0);g.lineTo(W*(.25+s2*.5)+Math.sin(a)*H*1.4+40,0);g.fill();}}

@@ -2257,3 +2257,18 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **No trees on the line:** trees are now taken out along the whole line instead of being routed round where possible. That covers within 3.4 m of the rails, the platform, the ramp and gate, the two streets and the figures. Both the drawn trees and their trunks' collision go. Chunks now record their tree instances (`group.userData.TI`), and `sttTrim` clears them, again whenever a chunk is rebuilt. Checked: 50 trees taken out at Busted Flush, and 0 standing trees within 2.6 m of the rails.
 - The rocks no longer set `flatShading` on a Lambert material (the cause of the old three.js console warning); the faceted look comes from the geometry.
 - Full ride test re-run: boarded, ran, stopped and set down at the platform; no errors. Not checked: by ear, by hand, or at any other ghost town.
+
+## 2026-12-21 — Newsreels: POV shots, and a fifth reel, The Battle of Bun Hill
+- **POV shots** (`nwrPov`): each of the four runner reels gets a 6 s runner's-eye shot through the windscreen. It shows A-pillars, the hood, a dashboard with two shaking gauges, the road rushing at you, drones closing in with tracer fire, and camera shake. The dogfight is cut from 12 s to 9 s to make room. Fran: down Gunsmoke Canyon. Sprocket: through his spectacles. Tommy: headlights off, reel two on the seat. The Unknown Runner: rain on the glass and lightning, "the only footage. Nobody knows who held the camera."
+- **The Battle of Bun Hill** (fifth reel, 61 s; the screen now cycles through five), in nine scenes:
+  - Title card: THE WINTER CAMPAIGN · YEAR TWO.
+  - Troop-movement map: BUN HILL contours, Frank River, runner arrows advancing, Drone Corps ✕ positions falling, and a moving dashed front line.
+  - Trench combat: soldiers going over the top lobbing hot dog grenades, explosions across no-man's land, barbed wire.
+  - Close-up of the Mark Four frankfurter grenade: pin ring, lever, "PING!", the throw.
+  - POV over the parapet: a hand throws one, and it bursts in the distance.
+  - Explosion montage.
+  - Second map: the arrows converge on DRONE WORKS "(today: SpeedeFilm)".
+  - Nightfall: runners climb to the black drone works in the mountainside and raise a RUNNERS flag. Narration: "Today it has another name, and another owner. They call it SpeedeFilm."
+  - End card: WE TOOK IT ONCE.
+- New drawing helpers: `nwrHG`, `nwrBoom`, `nwrSoldier`, `nwrMap`. The title card takes an optional `sub` line in place of "OF town".
+- Checked in the rig: 24 frames drawn across every new scene and all four POV shots, with no draw or page errors, and looked at. Not checked: the narration by ear, or watching on the HQ screen by hand.
