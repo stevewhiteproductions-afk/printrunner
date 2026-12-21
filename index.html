@@ -15939,7 +15939,7 @@ function nwrBuild(G){if(NWR.cv)return;const cv=document.createElement('canvas');
 setInterval(()=>{try{const Q=PRQ;let inside=false;if(started&&Q&&Q.G&&Q.F&&!PKT.on){const [lx,lz]=ffL(Q.F,P.x,P.z);inside=Math.abs(lx)<12.6&&lz<-26.3&&lz>-49.6&&Math.abs(P.y-Q.F.g)<4;}
   const now=performance.now(),dt=Math.min(.25,(now-(NWR.last||now))/1000);NWR.last=now;
   /* (Dec 21) the sound goes with your eyes: face the screen and the newsreel has it (the radio hushes); look away and the radio comes back */
-  let watch=false;if(inside){const w=ffW(Q.F,4.4,-49.7),dx=w[0]-P.x,dz=w[1]-P.z,d=Math.hypot(dx,dz)||1,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);watch=(dx*fx+dz*fz)/d>.45;}
+  const watch=inside&&hqFocus()==='nwr';
   if(watch&&!NWR.watch){NWR.watch=true;try{radioQuiet();}catch(e){}NWR.said=-1;}else if(!watch&&NWR.watch){NWR.watch=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}
   if(inside&&NWR.cv){if(!NWR.on){NWR.on=true;NWR.said=-1;}NWR.t+=dt;const R=NWR.R[NWR.ri],tot=R.S.reduce((a,s2)=>a+s2[1],0);if(NWR.t>=tot+1.5){NWR.t=0;NWR.ri=(NWR.ri+1)%NWR.R.length;NWR.said=-1;}const r=nwrFrame();if(r&&r[0]!==NWR.said&&NWR.t<tot&&NWR.watch){NWR.said=r[0];nwrSay(r[1][2]);}nwrMusic(NWR.watch);}
   else{if(NWR.on){NWR.on=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}NWR.watch=false;nwrMusic(false);}}catch(e){if(!NWR.err){NWR.err=1;console.warn('newsreel',e);}}},83);
@@ -30990,7 +30990,7 @@ function prfFrame(t){if(!PRF.cv){PRF.cv=document.createElement('canvas');PRF.cv.
   if(!PRF.vig){PRF.vig=g.createRadialGradient(320,180,120,320,180,380);PRF.vig.addColorStop(0,'rgba(0,0,0,0)');PRF.vig.addColorStop(1,'rgba(0,0,0,.6)');}g.fillStyle=PRF.vig;g.fillRect(0,0,PRF.W,PRF.H);
   if(Math.random()<.02){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,PRF.W,PRF.H);}}
 /* the sound and the voice follow the clock */
-function prfCues(t,vol){if(vol<=.02)return;for(const [at,tx] of PRF_VO)if(t>=at&&t<at+1.5&&!PRF.said[at]){PRF.said[at]=1;prfSay(tx);}
+function prfCues(t,vol){if(vol<=.02){prfMusic(false);return;}for(const [at,tx] of PRF_VO)if(t>=at&&t<at+1.5&&!PRF.said[at]){PRF.said[at]=1;prfSay(tx);}
   for(const at of [0,1.4,2.8])if(t>=at&&!PRF.said['b'+at]){PRF.said['b'+at]=1;try{const a=audio(),o=a.createOscillator(),e=a.createGain();o.frequency.value=1000;e.gain.setValueAtTime(.08*vol,a.currentTime);e.gain.setValueAtTime(0,a.currentTime+.08);o.connect(e).connect(a.destination);o.start();o.stop(a.currentTime+.1);}catch(e){}}
   if(t>=4.2&&t<84)prfMusic(true,vol);else prfMusic(false);}
 function prfStop(){PRF.on=false;PRF.said={};prfMusic(false);try{speechSynthesis.cancel();}catch(e){}}
@@ -31011,6 +31011,12 @@ function exsTick(){if(!EXS.mat||PRF.full||(PRF.hq&&PRF.hq.in))return;let here=nu
   if(!EXS.in)return;const t=((performance.now()-EXS.t0)/1000)%(PRF.dur+6);if(t<.1)PRF.said={};if(t>PRF.dur){prfMusic(false);return;}
   if((EXS.n=(EXS.n||0)+1)%2)return;prfFrame(t);EXS.tex.image=PRF.cv;EXS.tex.needsUpdate=true;prfCues(t,1);}
 /* on the wall over the door in the Take-Up Reel: plays while you're inside, from the top each time you come in */
+/* (Dec 21) the Take-Up Reel has two screens with sound: the recruiting film over the door and the newsreel behind the pool table. Only one has
+   the sound at a time: the one you are facing (within 20 m); if you face neither, the nearer one within 9 m; otherwise neither. */
+function hqFocus(){const now=performance.now();if(hqFocus.t&&now-hqFocus.t<60)return hqFocus.v;hqFocus.t=now;let v=null;try{const F=prqSite();if(F&&started&&mode==='walk'&&!PKT.on){const l=ffL(F,P.x,P.z);if(Math.abs(l[0])<12.6&&l[1]<-26.2&&l[1]>-49.8&&Math.abs(P.y-F.g)<4){
+  const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),sc=(lx,lz)=>{const w=ffW(F,lx,lz),dx=w[0]-P.x,dz=w[1]-P.z,d=Math.hypot(dx,dz)||1;return {d,f:(dx*fx+dz*fz)/d};},A=sc(4.4,-49.7),B=sc(0,-26.5);
+  const fa=A.f>.45&&A.d<20,fb=B.f>.45&&B.d<20;if(fa&&fb)v=A.f/A.d>B.f/B.d?'nwr':'prf';else if(fa)v='nwr';else if(fb)v='prf';else{const n=A.d<B.d?['nwr',A.d]:['prf',B.d];if(n[1]<9)v=n[0];}}}}catch(e){}
+  if(v!==hqFocus.v){const was=hqFocus.v;hqFocus.v=v;if(was){try{speechSynthesis.cancel();}catch(e){}if(was==='nwr'){NWR.spk=null;}}if(v==='nwr')NWR.said=-1;}return v;}
 function prfHQ(){const F=prqSite();if(!F||PRF.full)return;const [lx,lz]=ffL(F,P.x,P.z),inside=Math.abs(lx)<12.6&&lz<-26.2&&lz>-49.8&&Math.abs(P.y-F.g)<4&&mode==='walk';
   if(!PRF.hq){const B=PRQS.B||null;if(!inside)return;const G=new THREE.Group();G.position.set(F.x,F.g,F.z);G.rotation.y=F.ry||0;scene.add(G);
     const tex=new THREE.CanvasTexture((prfFrame(0),PRF.cv));const fr=new THREE.Mesh(new THREE.BoxGeometry(6,3.5,.12),new THREE.MeshLambertMaterial({color:0x1a0d0a}));fr.position.set(0,4.75,-26.42);G.add(fr);
@@ -31021,7 +31027,7 @@ function prfHQ(){const F=prqSite();if(!F||PRF.full)return;const [lx,lz]=ffL(F,P.
   if(inside&&!H.in){H.in=true;H.t0=performance.now();PRF.said={};PRF.on=true;PRF.mode='hq';}
   if(!inside&&H.in){H.in=false;prfStop();}
   if(!H.in)return;const t=((performance.now()-H.t0)/1000)%(PRF.dur+6);if(t<.1)PRF.said={};if(t>PRF.dur){prfMusic(false);return;}
-  if((H.n=(H.n||0)+1)%2)return;prfFrame(t);H.tex.image=PRF.cv;H.tex.needsUpdate=true;const d=Math.hypot(lx,lz+26.5);prfCues(t,d<26?1:0);}
+  if((H.n=(H.n||0)+1)%2)return;prfFrame(t);H.tex.image=PRF.cv;H.tex.needsUpdate=true;prfCues(t,hqFocus()==='prf'?1:0);}
 
 /* ---------- raccoons: they live in the woods and potter about. Walk near one and it waddles over, stands up and asks, in a voice like
    gravel in a coffee can, where a fella can find some good trash. Walk off and it takes it personally. ---------- */
