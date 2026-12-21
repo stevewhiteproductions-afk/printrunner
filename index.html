@@ -8101,8 +8101,8 @@ function prqBuild(F,group,X0,Z0,blds,addStaff,ck){for(let i=BIGSOL.length-1;i>=0
         names.forEach((nm,i)=>{const x=46+(i%6)*160,y=70+Math.floor(i/6)*164;g.fillStyle='#d8c090';g.fillRect(x,y,132,150);g.fillStyle=['#8fb0c8','#c8b88f','#a8c89a','#c89a9a'][i%4];g.fillRect(x+8,y+8,116,104);
           g.fillStyle=['#e0b08a','#c68e64','#8a5a3c','#d9a87c'][i%4];g.fillRect(x+44,y+44,44,48);g.fillStyle=['#e8742c','#14213d','#b3202a','#3a5a2a','#111'][i%5];g.fillRect(x+40,y+32,52,16);if(i%3===0)g.fillRect(x+30,y+42,26,7);else if(i%3===1)g.fillRect(x+78,y+42,26,7);else g.fillRect(x+48,y+26,36,7);
           g.fillStyle=['#5a3a22','#3a4a2e','#1d2f5a','#7a1f1f'][i%4];g.fillRect(x+30,y+92,72,20);g.fillStyle='#111';g.fillRect(x+54,y+64,5,5);g.fillRect(x+73,y+64,5,5);g.fillStyle='#2a1a10';g.font='700 21px "Barlow Condensed","Arial Narrow",Impact,sans-serif';g.fillText(nm,x+66,y+132);});});
-      plane(10,3.6,new THREE.MeshBasicMaterial({map:t}),2.6,2.6,-49.7,0,IN);}
-    /* (Dec 21) the newsreel screen, inside the front wall to the right of the door */try{nwrBuild();Bi(4.8,2.85,.12,7,1.98,-26.28,0x1a1410);const sc=plane(4.4,2.47,new THREE.MeshBasicMaterial({map:NWR.tex}),7,3.4,-26.36,Math.PI,IN);sc.renderOrder=2;plane(3.2,.36,prqSign(["RUNNER'S NEWS · THE FOUR IN BRONZE"],512,58,'#14213d','#f2c21b',{edge:0}),7,1.72,-26.36,Math.PI,IN);}catch(e){console.warn('newsreel screen',e);}
+      plane(6,2.16,new THREE.MeshBasicMaterial({map:t}),-1.5,3.5,-49.7,0,IN);}
+    /* (Dec 21) the newsreel screen, on the back wall behind the pool table */try{nwrBuild();Bi(4.8,2.85,.12,4.4,1.98,-49.78,0x1a1410);const sc=plane(4.4,2.47,new THREE.MeshBasicMaterial({map:NWR.tex}),4.4,3.4,-49.7,0,IN);sc.renderOrder=2;plane(3.2,.36,prqSign(["RUNNER'S NEWS · THE FOUR IN BRONZE"],512,58,'#14213d','#f2c21b',{edge:0}),4.4,1.72,-49.7,0,IN);}catch(e){console.warn('newsreel screen',e);}
     plane(4.2,1.1,prqSign(['NO PRINT, NO SHOW','NO SHOW, NO TAB'],512,140,'#14213d','#f2efe6',{sub:1}),-7.4,3.1,-49.7,0,IN);
     plane(2.6,.9,prqSign(["RUNNER'S PLATE  $6",'CHILI DOG · FRIES · A COLD ONE'],512,180,'#16241c','#f4ecd0',{sub:.5}),-11.15,2.98,-39,Math.PI/2,IN);
     /* a drone, shot down and hung from the roof */
@@ -15938,8 +15938,11 @@ function nwrMusic(on){const A=(typeof AC!=='undefined'&&AC)?AC:null;if(!A||A.sta
 function nwrBuild(G){if(NWR.cv)return;const cv=document.createElement('canvas');cv.width=480;cv.height=270;NWR.cv=cv;NWR.tex=new THREE.CanvasTexture(cv);NWR.tex.minFilter=THREE.LinearFilter;NWR.tex.generateMipmaps=false;}
 setInterval(()=>{try{const Q=PRQ;let inside=false;if(started&&Q&&Q.G&&Q.F&&!PKT.on){const [lx,lz]=ffL(Q.F,P.x,P.z);inside=Math.abs(lx)<12.6&&lz<-26.3&&lz>-49.6&&Math.abs(P.y-Q.F.g)<4;}
   const now=performance.now(),dt=Math.min(.25,(now-(NWR.last||now))/1000);NWR.last=now;
-  if(inside&&NWR.cv){if(!NWR.on){NWR.on=true;NWR.said=-1;}NWR.t+=dt;const R=NWR.R[NWR.ri],tot=R.S.reduce((a,s2)=>a+s2[1],0);if(NWR.t>=tot+1.5){NWR.t=0;NWR.ri=(NWR.ri+1)%NWR.R.length;NWR.said=-1;}const r=nwrFrame();if(r&&r[0]!==NWR.said&&NWR.t<tot){NWR.said=r[0];nwrSay(r[1][2]);}nwrMusic(true);}
-  else{if(NWR.on){NWR.on=false;try{speechSynthesis.cancel();}catch(e){}}nwrMusic(false);}}catch(e){if(!NWR.err){NWR.err=1;console.warn('newsreel',e);}}},83);
+  /* (Dec 21) the sound goes with your eyes: face the screen and the newsreel has it (the radio hushes); look away and the radio comes back */
+  let watch=false;if(inside){const w=ffW(Q.F,4.4,-49.7),dx=w[0]-P.x,dz=w[1]-P.z,d=Math.hypot(dx,dz)||1,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);watch=(dx*fx+dz*fz)/d>.45;}
+  if(watch&&!NWR.watch){NWR.watch=true;try{radioQuiet();}catch(e){}NWR.said=-1;}else if(!watch&&NWR.watch){NWR.watch=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}
+  if(inside&&NWR.cv){if(!NWR.on){NWR.on=true;NWR.said=-1;}NWR.t+=dt;const R=NWR.R[NWR.ri],tot=R.S.reduce((a,s2)=>a+s2[1],0);if(NWR.t>=tot+1.5){NWR.t=0;NWR.ri=(NWR.ri+1)%NWR.R.length;NWR.said=-1;}const r=nwrFrame();if(r&&r[0]!==NWR.said&&NWR.t<tot&&NWR.watch){NWR.said=r[0];nwrSay(r[1][2]);}nwrMusic(NWR.watch);}
+  else{if(NWR.on){NWR.on=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}NWR.watch=false;nwrMusic(false);}}catch(e){if(!NWR.err){NWR.err=1;console.warn('newsreel',e);}}},83);
 function prqTick(dt){const Q=PRQ;if(!Q.G)return;const ch=chunks.get(Q.ck);if(!ch||ch.group!==Q.grp){Q.G=null;Q.near=null;if(Q.el)Q.el.hidden=true;if(POOL.on)poolExit();POOL.grp=null;POOL.near=false;return;}
   const [lx,lz]=ffL(Q.F,P.x,P.z),d=Math.hypot(lx,lz);if(d>420){if(Q.near){Q.near=null;if(Q.el)Q.el.hidden=true;}return;}const t=performance.now()/1000;
   {const pa=Q.flag.geometry.attributes.position,b=Q.flag0;for(let i=0;i<pa.count;i++){const x=b[i*3],u=x/6;pa.setZ(i,(Math.sin(x*1.5-t*5.2)*.3+Math.sin(x*.7-t*3.1)*.16)*u);pa.setY(i,b[i*3+1]+Math.sin(x*1.1-t*4.3)*.07*u-u*u*.3);}pa.needsUpdate=true;}
@@ -31112,6 +31115,8 @@ function racCursor(){let el=RAC.cur;const locked=document.pointerLockElement===c
   RAC.aim=a.on?a.r:null;RAC.aimKind=a.kind;}
 addEventListener('mousemove',e=>{RAC.mx=e.clientX;RAC.my=e.clientY;},true);
 addEventListener('mousedown',e=>{if(e.button!==0||!RAC.aim)return;const r=RAC.aim;e.preventDefault();e.stopImmediatePropagation();if(RAC.aimKind==='jest'){jestGive(r);return;}if(r.st!=='talk'){r.st='talk';r.lines=0;}racGive(r);},true);
+/* (Dec 21) raccoons stay out of the HQ building (the Take-Up Reel): is a point inside it, with a margin? */
+function hqInside(x,z,pad){try{const F=prqSite();if(!F)return false;const l=ffL(F,x,z),m=pad||0;return Math.abs(l[0])<13.4+m&&l[1]<-25.6+m&&l[1]>-50.4-m;}catch(e){return false;}}
 function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now))/1000);RAC.lt=now;try{racCursor();}catch(e){}if(!started)return;
   /* keep two or three in the woods round you (four at night) */
   if(now>RAC.t){RAC.t=now+2000;for(let i=RAC.list.length-1;i>=0;i--){const r=RAC.list[i];if(Math.hypot(r.x-P.x,r.z-P.z)>170){scene.remove(r.G);RAC.list.splice(i,1);}}
@@ -31129,7 +31134,7 @@ function racTick(){const now=performance.now(),dt=Math.min(.1,(now-(RAC.lt||now)
     if(r.st==='talk'){face=Math.atan2(-dx,-dz);stand=1;if(!foot||dp>6.5){r.st='leave';r.t=3.5;racSay(r,racPick('bye',r));}
       else if(now>r.next){if(r.lines<2){r.lines++;racSay(r,racPick(r.lines===1?'ask':'more',r));r.next=now+10000+Math.random()*4000;}else{r.st='wander';r.cd=now+90000;racSay(r,racPick('off',r));const a=Math.atan2(-dx,-dz)+Math.PI;r.tx=r.x-Math.sin(a)*14;r.tz=r.z-Math.cos(a)*14;r.t=10;}}}
     if(r.st==='leave'){if(r.t>1.5&&dp>2.5){sp=2.2;face=Math.atan2(-dx,-dz);}else{face=Math.atan2(-dx,-dz);stand=1;}if(r.t<=0){r.st='pause';r.t=3;r.cd=now+60000;}}
-    if(sp>0&&face!=null){let dy=face-r.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));r.yaw+=dy*Math.min(1,dt*6);r.x-=Math.sin(r.yaw)*sp*dt;r.z-=Math.cos(r.yaw)*sp*dt;}
+    if(sp>0&&face!=null){let dy=face-r.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));r.yaw+=dy*Math.min(1,dt*6);const nx=r.x-Math.sin(r.yaw)*sp*dt,nz=r.z-Math.cos(r.yaw)*sp*dt;if(hqInside(nx,nz,1.2)&&!hqInside(r.x,r.z,1.2)){/* not in there: turn back */r.st='pause';r.t=2+Math.random()*3;r.cd=now+30000;r.yaw+=Math.PI;}else{r.x=nx;r.z=nz;}}
     else if(face!=null){let dy=face-r.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));r.yaw+=dy*Math.min(1,dt*5);}
     if(Math.hypot(r.x-P.x,r.z-P.z)<1.3&&(r.st==='talk'||r.st==='leave')){const k=1.3/Math.max(.01,Math.hypot(r.x-P.x,r.z-P.z));r.x=P.x+(r.x-P.x)*k;r.z=P.z+(r.z-P.z)*k;}
     if(sp>0||!(r.gy>=0)||(r.gn=(r.gn||0)+1)%10===0){try{r.y=groundAt(r.x,r.z,r.y+2);}catch(e){}}
@@ -31291,7 +31296,7 @@ function dumpTick(){const now=performance.now(),dt=Math.min(.1,(now-(DUMP.lt||no
     if(d>200)continue;
     /* the next one climbs out every few seconds */
     if(now>D.nt&&D.rs.length<5){D.nt=now+3200+Math.random()*3400;const m=new THREE.Mesh(dumpRacGeo(),DUMP_MAT);m.frustumCulled=false;const lt=dumpLoot();m.add(lt);scene.add(m);
-      const a=Math.atan2(D.ax,D.az)+(Math.random()-.5)*1.3;D.rs.push({m,t:0,ph:Math.random()*6,a,len:24+Math.random()*12,x:D.x,z:D.z,y:D.y+1.35,pitch:1.3+Math.random()*.3});}
+      let a=Math.atan2(D.ax,D.az)+(Math.random()-.5)*1.3;{/* (Dec 21) never a path through the HQ building */let ok=false;for(let q=0;q<10&&!ok;q++){const cand=q?Math.atan2(D.ax,D.az)+(q%2?1:-1)*Math.ceil(q/2)*.5:a;let hit=false;for(let w=0;w<40&&!hit;w+=2)if(hqInside(D.x+Math.sin(cand)*(1.6+w),D.z+Math.cos(cand)*(1.6+w),1))hit=true;if(!hit){a=cand;ok=true;}}if(!ok)a=null;}if(a!==null)D.rs.push({m,t:0,ph:Math.random()*6,a,len:24+Math.random()*12,x:D.x,z:D.z,y:D.y+1.35,pitch:1.3+Math.random()*.3});else scene.remove(m);}
     for(let i=D.rs.length-1;i>=0;i--){const r=D.rs[i];r.t+=dt;const m=r.m;
       if(r.t<.7){const u=r.t/.7;m.position.set(D.x+Math.sin(r.a)*u*1.6,D.y+1.35+Math.sin(u*Math.PI)*.6-u*1.35,D.z+Math.cos(r.a)*u*1.6);m.rotation.set(-.4*(1-u),r.a+Math.PI,0);}
       else{const w=(r.t-.7)*1.5,x=D.x+Math.sin(r.a)*(1.6+w),z=D.z+Math.cos(r.a)*(1.6+w);if(!r.gy||((r.gn=(r.gn||0)+1)%8===0)){try{r.gy=groundAt(x,z,(r.gy||D.y)+2);}catch(e){r.gy=D.y;}}
@@ -32909,7 +32914,7 @@ function radioToggle(){if(!started)return;if(!RADIO.on&&mode!=='drive'&&mode!=='
   if(RADIO.on){radioVoices();radioCtx();radioTuneIn();el.hidden=false;el.querySelector('.tx').textContent='…';toast('Radio on · WNDR 1955 AM · B turns it off');}
   else{radioSave();radioQuiet();RADIO.q=[];el.hidden=true;radioJingle('off');toast('Radio off');}}
 addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.repeat||!started||mapOpen||document.activeElement.tagName==='INPUT'||(typeof PM!=='undefined'&&PM.open)||(typeof DEV!=='undefined'&&DEV.open))return;radioToggle();});
-function radioTick(dt){if(!RADIO.on||HAY.ride||UFO.ride||PRF.on||performance.now()<RAC.quiet)return;const live=started&&(mode==='drive'||mode==='walk');if(!live){if(RADIO.was){RADIO.was=false;radioQuiet();RADIO.q=[];radioEl().hidden=true;}return;}
+function radioTick(dt){if(!RADIO.on||HAY.ride||UFO.ride||PRF.on||performance.now()<RAC.quiet)return;if(typeof NWR!=='undefined'&&NWR.watch)return;/* watching the newsreel: it has the sound */const live=started&&(mode==='drive'||mode==='walk');if(!live){if(RADIO.was){RADIO.was=false;radioQuiet();RADIO.q=[];radioEl().hidden=true;}return;}
   if(!RADIO.was){RADIO.was=true;radioEl().hidden=false;RADIO.gap=.6;radioTuneIn();}
   RADIO.air+=dt;radioBedTick();
   if(RADIO.busy)return;if((RADIO.gap-=dt)>0)return;if(!RADIO.q.length)radioFill();const it=RADIO.q.shift();if(!it)return;
