@@ -15941,7 +15941,7 @@ setInterval(()=>{try{const Q=PRQ;let inside=false;if(started&&Q&&Q.G&&Q.F&&!PKT.
   /* (Dec 21) the sound goes with your eyes: face the screen and the newsreel has it (the radio hushes); look away and the radio comes back */
   const watch=inside&&hqFocus()==='nwr';
   if(watch&&!NWR.watch){NWR.watch=true;try{radioQuiet();}catch(e){}NWR.said=-1;}else if(!watch&&NWR.watch){NWR.watch=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}
-  if(inside&&NWR.cv){if(!NWR.on){NWR.on=true;NWR.said=-1;}NWR.t+=dt;const R=NWR.R[NWR.ri],tot=R.S.reduce((a,s2)=>a+s2[1],0);if(NWR.t>=tot+1.5){NWR.t=0;NWR.ri=(NWR.ri+1)%NWR.R.length;NWR.said=-1;}const r=nwrFrame();if(r&&r[0]!==NWR.said&&NWR.t<tot&&NWR.watch){NWR.said=r[0];nwrSay(r[1][2]);}nwrMusic(NWR.watch);}
+  if(inside&&NWR.cv){if(!NWR.on){NWR.on=true;NWR.said=-1;}if(!POOL.on)NWR.t+=dt;const R=NWR.R[NWR.ri],tot=R.S.reduce((a,s2)=>a+s2[1],0);if(NWR.t>=tot+1.5){NWR.t=0;NWR.ri=(NWR.ri+1)%NWR.R.length;NWR.said=-1;}const r=nwrFrame();if(r&&r[0]!==NWR.said&&NWR.t<tot&&NWR.watch){NWR.said=r[0];nwrSay(r[1][2]);}nwrMusic(NWR.watch);}
   else{if(NWR.on){NWR.on=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}NWR.watch=false;nwrMusic(false);}}catch(e){if(!NWR.err){NWR.err=1;console.warn('newsreel',e);}}},83);
 function prqTick(dt){const Q=PRQ;if(!Q.G)return;const ch=chunks.get(Q.ck);if(!ch||ch.group!==Q.grp){Q.G=null;Q.near=null;if(Q.el)Q.el.hidden=true;if(POOL.on)poolExit();POOL.grp=null;POOL.near=false;return;}
   const [lx,lz]=ffL(Q.F,P.x,P.z),d=Math.hypot(lx,lz);if(d>420){if(Q.near){Q.near=null;if(Q.el)Q.el.hidden=true;}return;}const t=performance.now()/1000;
@@ -31014,7 +31014,7 @@ function exsTick(){if(!EXS.mat||PRF.full||(PRF.hq&&PRF.hq.in))return;let here=nu
 /* on the wall over the door in the Take-Up Reel: plays while you're inside, from the top each time you come in */
 /* (Dec 21) the Take-Up Reel has two screens with sound: the recruiting film over the door and the newsreel behind the pool table. Only one has
    the sound at a time: the one you are facing (within 20 m); if you face neither, the nearer one within 9 m; otherwise neither. */
-function hqFocus(){const now=performance.now();if(hqFocus.t&&now-hqFocus.t<60)return hqFocus.v;hqFocus.t=now;let v=null;try{const F=prqSite();if(F&&started&&mode==='walk'&&!PKT.on){const l=ffL(F,P.x,P.z);if(Math.abs(l[0])<12.6&&l[1]<-26.2&&l[1]>-49.8&&Math.abs(P.y-F.g)<4){
+function hqFocus(){const now=performance.now();if(hqFocus.t&&now-hqFocus.t<60)return hqFocus.v;hqFocus.t=now;let v=null;try{const F=prqSite();if(F&&started&&mode==='walk'&&!PKT.on&&!POOL.on/* at the pool table both screens hold their picture and go quiet */){const l=ffL(F,P.x,P.z);if(Math.abs(l[0])<12.6&&l[1]<-26.2&&l[1]>-49.8&&Math.abs(P.y-F.g)<4){
   const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),sc=(lx,lz)=>{const w=ffW(F,lx,lz),dx=w[0]-P.x,dz=w[1]-P.z,d=Math.hypot(dx,dz)||1;return {d,f:(dx*fx+dz*fz)/d};},A=sc(4.4,-49.7),B=sc(0,-26.5);
   const fa=A.f>.45&&A.d<20,fb=B.f>.45&&B.d<20;if(fa&&fb)v=A.f/A.d>B.f/B.d?'nwr':'prf';else if(fa)v='nwr';else if(fb)v='prf';else{const n=A.d<B.d?['nwr',A.d]:['prf',B.d];if(n[1]<9)v=n[0];}}}}catch(e){}
   if(v!==hqFocus.v){const was=hqFocus.v;hqFocus.v=v;if(was){try{speechSynthesis.cancel();}catch(e){}if(was==='nwr'){NWR.spk=null;}}if(v==='nwr')NWR.said=-1;}return v;}
@@ -31027,7 +31027,7 @@ function prfHQ(){const F=prqSite();if(!F||PRF.full)return;const [lx,lz]=ffL(F,P.
   const H=PRF.hq;if(H.F!==F){scene.remove(H.G);PRF.hq=null;return;}
   if(inside&&!H.in){H.in=true;H.t0=performance.now();PRF.said={};PRF.on=true;PRF.mode='hq';}
   if(!inside&&H.in){H.in=false;prfStop();}
-  if(!H.in)return;const t=((performance.now()-H.t0)/1000)%(PRF.dur+6);if(t<.1)PRF.said={};if(t>PRF.dur){prfMusic(false);return;}
+  if(!H.in)return;if(POOL.on){const n=performance.now();H.t0+=n-(H.pz||n);H.pz=n;prfMusic(false);return;}H.pz=0;const t=((performance.now()-H.t0)/1000)%(PRF.dur+6);if(t<.1)PRF.said={};if(t>PRF.dur){prfMusic(false);return;}
   if((H.n=(H.n||0)+1)%2)return;prfFrame(t);H.tex.image=PRF.cv;H.tex.needsUpdate=true;prfCues(t,hqFocus()==='prf'?1:0);}
 
 /* ---------- raccoons: they live in the woods and potter about. Walk near one and it waddles over, stands up and asks, in a voice like
