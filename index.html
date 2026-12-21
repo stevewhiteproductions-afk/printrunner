@@ -2141,30 +2141,116 @@ function bribeMast(S){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMateri
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.8),new THREE.MeshLambertMaterial({color:0xc8302a,side:THREE.DoubleSide}));fl.position.set(.85,H+4.6,-4.4);G.add(fl);const pole=new THREE.Mesh(new THREE.BoxGeometry(.06,2.2,.06),L(IR));pole.position.set(0,H+4.5,-4.4);G.add(pole);
   G.userData={wh,glow,fl};G.traverse(o=>{o.frustumCulled=false;});return G;}
 function bribeBuild(S){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c}),W=1.2,H=2.7,GAP=.06;G.rotation.y=S.ry;BRIBE.posts=[];
-  const base=new THREE.Mesh(new THREE.BoxGeometry(4.6,.3,2.2),L(0x6a6258));base.position.y=.15;G.add(base);
-  for(let k=0;k<3;k++){const px=(k-1)*(W+GAP),T=new THREE.Group();T.position.set(px,.3,0);G.add(T);
+  /* (Dec 21) the posts stand on a plinth a metre high, so the wheels out front never hide the bottom line */const base=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.1,2.2),L(0x6a6258));base.position.y=.55;G.add(base);
+  for(let k=0;k<3;k++){const px=(k-1)*(W+GAP),T=new THREE.Group();T.position.set(px,1.1,0);G.add(T);
     /* the gear under the post: a toothed wheel that turns with it */const gear=new THREE.Mesh(new THREE.CylinderGeometry(.74,.74,.16,24),L(0x8a5a2a));gear.position.y=.08;T.add(gear);for(let q=0;q<12;q++){const a=q/12*6.283,tb=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.2),L(0x7a4a22));tb.position.set(Math.cos(a)*.8,.08,Math.sin(a)*.8);tb.rotation.y=-a;T.add(tb);}
     const core=new THREE.Mesh(new THREE.BoxGeometry(W-.02,H,W-.02),L(0x5a4630));core.position.y=.16+H/2;T.add(core);const cap=new THREE.Mesh(new THREE.ConeGeometry(.9,.5,4),L(0x4a3826));cap.position.y=.16+H+.25;cap.rotation.y=Math.PI/4;T.add(cap);
     for(let f=0;f<4;f++){const geo=new THREE.PlaneGeometry(W,H),uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,(k+uv.getX(i))/3);const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:bribeTex(BRIBE.ORD[k][f])}));
       const a=-f*Math.PI/2;m.position.set(Math.sin(a)*(W/2),.16+H/2,Math.cos(a)*(W/2));m.rotation.y=a;T.add(m);}
-    /* a crank handle out front, the thing you turn */const hd=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.5,8),L(0x2a2c30));hd.rotation.x=Math.PI/2;hd.position.set(px,.42,1.02);G.add(hd);const kn=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),L(0xc8302a));kn.position.set(px,.42,1.28);G.add(kn);
     T.rotation.y=BRIBE.rot[k]*Math.PI/2;BRIBE.ang[k]=T.rotation.y;BRIBE.posts.push(T);}
-  /* where to stand to read it, and a board that gives nothing away */const st=new THREE.Mesh(new THREE.CylinderGeometry(.7,.75,.12,14),L(0x8a8478));st.position.set(0,.06,5.2);G.add(st);
-  try{const bd=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.42),prqSign(['TURN THE GEARS','UNTIL IT MAKES SENSE'],512,144,'#3a2a1a','#e8d8b0',{edge:0}));bd.position.set(-3.3,1.0,1.4);/* off to one side, so it never covers the bottom word */bd.rotation.x=-.5;G.add(bd);for(const sx of [-.6,.6]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.07,.9,.07),L(0x3a2a1a));lg.position.set(-3.3+sx,.45,1.5);G.add(lg);}}catch(e){}
+  /* where to stand to read it, and a board that gives nothing away */const st=new THREE.Mesh(new THREE.CylinderGeometry(.7,.75,.12,14),L(0x8a8478));st.position.set(0,.06,6.2);G.add(st);
+  try{BRIBE.wheels=gearPoles(G);}catch(e){}
   G.traverse(o=>{o.frustumCulled=false;});return G;}
-function bribeNear(){const S=BRIBE.site;if(!S||!BRIBE.G||mode!=='walk'||PKT.on)return -1;const dx=P.x-S.x,dz=P.z-S.z,c=Math.cos(S.ry),s2=Math.sin(S.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(lz<.4||lz>3.2||Math.abs(lx)>2.4)return -1;return Math.max(0,Math.min(2,Math.round(lx/1.26)+1));}
+function bribeNear(){const S=BRIBE.site;if(!S||!BRIBE.G||mode!=='walk'||PKT.on)return -1;return poleNear(S,GEAR_POLE_X,GEAR_POLE_Z,1.4);}
 function bribeTurn(k){BRIBE.rot[k]=(BRIBE.rot[k]+1)%4;try{sfxThunk();ufoBeep(180+k*40,.18,'sawtooth',.04,90);}catch(e){}
   if(BRIBE.rot.every(r=>r===0)){setTimeout(()=>{try{sfxBell();}catch(e){}if(!BRIBE.done){BRIBE.done=true;try{localStorage.setItem('wf_bribe','1');}catch(e){}tokAdd(3);tokClink(3);rideSay('The letters line up: BRIBE THE RACCOON. Three hot dog tokens drop out of the middle post. You have '+TOK.n+'.');}else rideSay('BRIBE THE RACCOON. The posts have nothing more to add.');},700);}}
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started)return;const k=bribeNear();if(k<0)return;e.preventDefault();e.stopImmediatePropagation();bribeTurn(k);},true);
-function bribeTick(dt){if(SEED!==HOME_SEED||!started)return;const S=bribeSite();if(!S)return;const d=Math.hypot(P.x-S.x,P.z-S.z),want=d<340&&!(PKT&&PKT.on);
+/* (Dec 21) the gear controls stand on their own poles three metres out in front of the posts, well apart, each with a big numbered hand wheel
+   in its own colour, so it is plain which one you are at. You work the one you are standing at. Shared by BRIBE THE RACCOON and the other gear puzzles. */
+const GEAR_POLE_X=[-1.9,0,1.9],GEAR_POLE_Z=3.2;
+function gearPoles(G){const L=c=>new THREE.MeshLambertMaterial({color:c}),out=[],COL=[0xc8302a,0xe8a82a,0x2a7ac8];
+  for(let k=0;k<3;k++){const x=GEAR_POLE_X[k],z=GEAR_POLE_Z;const p=new THREE.Mesh(new THREE.BoxGeometry(.18,1.25,.18),L(0x2f2a26));p.position.set(x,.62,z);G.add(p);const pad=new THREE.Mesh(new THREE.CylinderGeometry(.45,.5,.08,14),L(0x8a8478));pad.position.set(x,.04,z+.7);G.add(pad);
+    const wh=new THREE.Group();wh.position.set(x,1.32,z+.02);G.add(wh);const rim=new THREE.Mesh(new THREE.TorusGeometry(.34,.05,8,24),L(COL[k]));wh.add(rim);for(let q=0;q<10;q++){const a=q/10*6.283,t=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,.08),L(COL[k]));t.position.set(Math.cos(a)*.41,Math.sin(a)*.41,0);t.rotation.z=a;wh.add(t);}
+    for(let q=0;q<3;q++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.66,.05,.04),L(COL[k]));sp.rotation.z=q*Math.PI/3;wh.add(sp);}const hb=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.12,10),L(0x2f2a26));hb.rotation.x=Math.PI/2;wh.add(hb);
+    try{const nb=new THREE.Mesh(new THREE.PlaneGeometry(.3,.22),prqSign([String(k+1)],128,96,'#e8d8b0','#2a1a0e',{edge:0}));nb.position.set(x,.88,z+.1);G.add(nb);}catch(e){}out.push(wh);}
+  try{const bd=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.42),prqSign(['TURN THE WHEELS','UNTIL IT MAKES SENSE'],512,144,'#3a2a1a','#e8d8b0',{edge:0}));bd.position.set(-3.6,1.0,GEAR_POLE_Z);bd.rotation.x=-.4;G.add(bd);for(const sx of [-.6,.6]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.07,.9,.07),L(0x3a2a1a));lg.position.set(-3.6+sx,.45,GEAR_POLE_Z+.1);G.add(lg);}}catch(e){}
+  return out;}
+/* which pole you are at: the nearest one within reach, standing in front of it */
+function poleNear(S,XS,Z,reach){const dx=P.x-S.x,dz=P.z-S.z,c=Math.cos(S.ry),s2=Math.sin(S.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(lz<Z-.3||lz>Z+reach+.9)return -1;let best=-1,bd=1e9;XS.forEach((x,k)=>{const d=Math.hypot(lx-x,lz-(Z+.6));if(d<bd){bd=d;best=k;}});return bd<reach?best:-1;}
+/* ================= MORE ROADSIDE PUZZLES (Dec 21): like the gear posts, each stands off on its own with a landmark you can see from far off, and
+   each, once solved, gives up a big hint about the game and three hot dog tokens. Two kinds: GEAR POSTS (turn three posts until the letters line
+   up, as at BRIBE THE RACCOON) and LAMP ROWS (six lamps; working one switches it and its neighbours; light them all and the board turns round).
+   wf_pz keeps which are solved. ================= */
+const RPZ={st:null,R:{},L:[
+ {id:'reels',kind:'gear',col:0x6ad8ff,r:[70,260],words:[['FOLLOW','THE','REELS'],['FISH','ARE','FRIENDS'],['NEVER','REWIND','A DUCK'],['BUTTER','THE','POPCORN']],
+  anchor:()=>{const F=prqSite();const L=uwNear(F.x,F.z,3200).sort((a,b)=>Math.hypot(a.x-F.x,a.z-F.z)-Math.hypot(b.x-F.x,b.z-F.z));return L[0]?{x:L[0].x,z:L[0].z}:null;},
+  say:'The letters line up: FOLLOW THE REELS. Down in the old mines, somebody chalked little film reels on the walls. The side the film comes off is the way to go.'},
+ {id:'seer',kind:'gear',col:0xc88aff,r:[480,820],words:[['ASK','THE','SEER'],['TRUST','THE','TOASTER'],['FEED','THE','METER'],['DUST','THE','ORGAN']],
+  anchor:()=>{const F=prqSite(),B=bribeSite();if(!B)return {x:F.x,z:F.z,away:null};return {x:F.x,z:F.z,away:Math.atan2(B.x-F.x,B.z-F.z)};},
+  say:'The letters line up: ASK THE SEER. Oraculo, in the penny arcade on Bath Row, takes a hot dog token and tells you about the old theater.'},
+ {id:'cellars',kind:'lamp',col:0x7aff9a,r:[170,420],lines:['THE CELLARS','ALL CONNECT'],
+  anchor:()=>{const F=bathSite();return F?{x:F.x,z:F.z}:null;},
+  say:'Every lamp lit, and the board turns round: THE CELLARS ALL CONNECT. Under Bath Row, every cellar opens onto the same old tunnel. Look for the shack in the woods.'},
+ {id:'church',kind:'lamp',col:0xfff0c0,r:[90,300],lines:['CHURCHES OPEN','FROM BELOW'],
+  anchor:()=>{const F=prqSite();const C=chNear(F.x,F.z,6000).sort((a,b)=>Math.hypot(a.x-F.x,a.z-F.z)-Math.hypot(b.x-F.x,b.z-F.z))[0];return C?{x:C.x,z:C.z}:null;},
+  say:'Every lamp lit, and the board turns round: CHURCHES OPEN FROM BELOW. The country churches are bolted shut. Come up through the trapdoor from the mines and you can slide the bolt.'}]};
+function rpSt(){if(!RPZ.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_pz')||'null');}catch(e){}RPZ.st={done:(d&&d.done)||{}};}return RPZ.st;}
+function rpSave(){try{if(!window.__wiped)localStorage.setItem('wf_pz',JSON.stringify(RPZ.st));}catch(e){}}
+function rpSite(D){const R=RPZ.R[D.id]||(RPZ.R[D.id]={});if(R.seed===SEED&&R.site!==undefined)return R.site;R.seed=SEED;R.site=null;let A=null;try{A=D.anchor();}catch(e){}if(!A)return null;
+  const others=[];try{const B=bribeSite();if(B)others.push(B);}catch(e){}for(const o of RPZ.L){if(o===D)break;const s=RPZ.R[o.id]&&RPZ.R[o.id].site;if(s)others.push(s);}
+  let hs=0;for(const ch of D.id)hs=(hs*31+ch.charCodeAt(0))%997;
+  for(let r=D.r[0];r<=D.r[1]&&!R.site;r+=30)for(let q=0;q<24;q++){const a=(A.away!=null?A.away+Math.PI+(q%2?1:-1)*Math.floor(q/2)*.22:q/24*6.283+hs*.1+r*.013),x=A.x+Math.sin(a)*r,z=A.z+Math.cos(a)*r;try{
+      if(others.some(o=>Math.hypot(o.x-x,o.z-z)<160))continue;if(wetAt(x,z)>.05)continue;sample(x,z);const h=S_h;if(h<WATER+2||S_rw>0||S_c>.05||S_t>.2||S_i>.2)continue;sample(x+8,z);const h1=S_h;sample(x,z+8);const h2=S_h;sample(x-8,z);const h3=S_h;if(Math.abs(h1-h)>1.2||Math.abs(h2-h)>1.2||Math.abs(h3-h)>1.2)continue;
+      R.site={x,z,ry:Math.atan2(A.x-x,A.z-z)};break;}catch(e){}}
+  return R.site;}
+function rpTex(D,p){const R=RPZ.R[D.id];R.tx=R.tx||{};if(R.tx[p])return R.tx[p];const c=document.createElement('canvas');c.width=768;c.height=768;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);if(g&&g.fillRect){g.fillStyle='#d8c9a0';g.fillRect(0,0,768,768);
+    for(let i=0;i<70;i++){g.fillStyle='rgba(90,60,30,'+(.04+((i*37)%7)*.012)+')';g.fillRect(0,(i*53)%768,768,2+(i%4));}g.textAlign='center';g.textBaseline='middle';g.fillStyle='#2a1a0e';
+    D.words[p].forEach((w,r)=>{let f=230;g.font='900 '+f+'px "Arial Black",Arial,sans-serif';while(g.measureText(w).width>740&&f>40){f-=6;g.font='900 '+f+'px "Arial Black",Arial,sans-serif';}g.save();g.translate(384,128+r*256);g.scale(1,Math.min(2.6,210/f));g.fillText(w,0,6);g.restore();});
+    g.strokeStyle='rgba(60,40,20,.5)';g.lineWidth=4;for(const y of [256,512]){g.beginPath();g.moveTo(0,y);g.lineTo(768,y);g.stroke();}}t.needsUpdate=true;return R.tx[p]=t;}
+function rpBuildGear(D,S){const R=RPZ.R[D.id],G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c}),W=1.2,H=2.7,GAP=.06;G.rotation.y=S.ry;R.posts=[];
+  if(!R.rot){let h=0;for(const ch of D.id)h=(h*7+ch.charCodeAt(0))%97;R.rot=rpSt().done[D.id]?[0,0,0]:[1+h%3,1+(h>>1)%3,1+(h>>2)%3];R.ang=[0,0,0];}
+  /* (Dec 21) the posts stand on a plinth a metre high, so the wheels out front never hide the bottom line */const base=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.1,2.2),L(0x6a6258));base.position.y=.55;G.add(base);
+  for(let k=0;k<3;k++){const px=(k-1)*(W+GAP),T=new THREE.Group();T.position.set(px,1.1,0);G.add(T);const gear=new THREE.Mesh(new THREE.CylinderGeometry(.74,.74,.16,24),L(0x8a5a2a));gear.position.y=.08;T.add(gear);for(let q=0;q<12;q++){const a=q/12*6.283,tb=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.2),L(0x7a4a22));tb.position.set(Math.cos(a)*.8,.08,Math.sin(a)*.8);tb.rotation.y=-a;T.add(tb);}
+    const core=new THREE.Mesh(new THREE.BoxGeometry(W-.02,H,W-.02),L(0x5a4630));core.position.y=.16+H/2;T.add(core);const cap=new THREE.Mesh(new THREE.ConeGeometry(.9,.5,4),L(0x4a3826));cap.position.y=.16+H+.25;cap.rotation.y=Math.PI/4;T.add(cap);
+    for(let f=0;f<4;f++){const geo=new THREE.PlaneGeometry(W,H),uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,(k+uv.getX(i))/3);const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:rpTex(D,BRIBE.ORD[k][f])}));const a=-f*Math.PI/2;m.position.set(Math.sin(a)*(W/2),.16+H/2,Math.cos(a)*(W/2));m.rotation.y=a;T.add(m);}
+    T.rotation.y=R.rot[k]*Math.PI/2;R.ang[k]=T.rotation.y;R.posts.push(T);}
+  R.wheels=gearPoles(G);
+  G.traverse(o=>{o.frustumCulled=false;});return G;}
+function rpBuildLamp(D,S){const R=RPZ.R[D.id],G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c});G.rotation.y=S.ry;R.lamps=[];
+  if(!R.on)R.on=rpSt().done[D.id]?[1,1,1,1,1,1]:[1,0,0,1,0,1];
+  const base=new THREE.Mesh(new THREE.BoxGeometry(9.6,.3,2),L(0x6a6258));base.position.y=.15;G.add(base);
+  for(let k=0;k<6;k++){const x=-3.75+k*1.5;const p=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,2.1,8),L(0x2f2a26));p.position.set(x,1.35,0);G.add(p);const cage=new THREE.Mesh(new THREE.CylinderGeometry(.3,.26,.12,10),L(0x2f2a26));cage.position.set(x,2.46,0);G.add(cage);
+    const m=new THREE.MeshBasicMaterial({color:0x3a3426}),gl=new THREE.Mesh(new THREE.SphereGeometry(.27,14,10),m);gl.position.set(x,2.72,0);G.add(gl);const hl=new THREE.Mesh(new THREE.SphereGeometry(.55,12,8),new THREE.MeshBasicMaterial({color:D.col,transparent:true,opacity:0,depthWrite:false}));hl.position.copy(gl.position);G.add(hl);
+    const ps=new THREE.Mesh(new THREE.BoxGeometry(.16,1.05,.16),L(0x2f2a26));ps.position.set(x,.52,2.6);G.add(ps);const bx=new THREE.Mesh(new THREE.BoxGeometry(.34,.3,.24),L(0x5a4630));bx.position.set(x,1.12,2.6);G.add(bx);try{const nb=new THREE.Mesh(new THREE.PlaneGeometry(.26,.2),prqSign([String(k+1)],128,96,'#e8d8b0','#2a1a0e',{edge:0}));nb.position.set(x,1.12,2.73);G.add(nb);}catch(e){}const lv=new THREE.Group();lv.position.set(x,1.27,2.6);lv.rotation.x=.5;G.add(lv);const ar=new THREE.Mesh(new THREE.BoxGeometry(.06,.42,.06),L(0x2a2c30));ar.position.y=.21;lv.add(ar);const kn=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),L(0xc8302a));kn.position.y=.44;lv.add(kn);R.lamps.push({m,hl,lv});}
+  /* the board behind the row: one face says what to do, the other the hint; it turns round when every lamp is lit */
+  const pv=new THREE.Group();pv.position.set(0,2.2,-1.1);G.add(pv);const bw=5.2,bh=1.6;
+  const fr=new THREE.Mesh(new THREE.BoxGeometry(bw+.2,bh+.2,.1),L(0x3a2a1a));pv.add(fr);
+  try{const a=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),prqSign(['LIGHT THEM ALL'],1024,320,'#2a1a0e','#e8d8b0',{edge:0}));a.position.z=.06;pv.add(a);const b=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),prqSign(D.lines,1024,320,'#e8d8b0','#2a1a0e',{edge:'#8a2a1a'}));b.position.z=-.06;b.rotation.y=Math.PI;pv.add(b);}catch(e){}
+  for(const sx of [-1,1]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.14,3.2,.14),L(0x2f2a26));lg.position.set(sx*(bw/2+.2),1.6,-1.1);G.add(lg);}
+  R.pv=pv;R.pvA=rpSt().done[D.id]?Math.PI:0;pv.rotation.y=R.pvA;G.traverse(o=>{o.frustumCulled=false;});return G;}
+/* the landmark: a mast with a big gear for the gear posts, a tall lamp standard with a crown of globes for the lamp rows; the top lamp ignores fog */
+function rpMast(D,S){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c}),IR=0x2f2a26,H=16;G.rotation.y=S.ry;const U={};
+  if(D.kind==='gear'){for(const [x,z] of [[-.9,-4],[.9,-4],[0,-5.4]]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.22,H,.22),L(IR));lg.position.set(x,H/2,z);G.add(lg);}for(let y=2;y<H;y+=2.4){const r=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.12),L(IR));r.position.set(0,y,-4);G.add(r);}
+    const hub=new THREE.Group();hub.position.set(0,H+2.4,-4.4);G.add(hub);const wh=new THREE.Group();hub.add(wh);const br=new THREE.MeshPhongMaterial({color:0xb08a3a,shininess:60});wh.add(new THREE.Mesh(new THREE.TorusGeometry(2.1,.28,8,40),br));for(let q=0;q<20;q++){const a=q/20*6.283,t=new THREE.Mesh(new THREE.BoxGeometry(.5,.45,.42),br);t.position.set(Math.cos(a)*2.5,Math.sin(a)*2.5,0);t.rotation.z=a;wh.add(t);}for(let q=0;q<6;q++){const sp=new THREE.Mesh(new THREE.BoxGeometry(4.1,.22,.2),br);sp.rotation.z=q*Math.PI/6;wh.add(sp);}const ax=new THREE.Mesh(new THREE.BoxGeometry(.4,2.6,.4),L(IR));ax.position.set(0,-1.3,0);hub.add(ax);U.wh=wh;}
+  else{const st=new THREE.Mesh(new THREE.CylinderGeometry(.22,.4,H+2,10),L(IR));st.position.set(0,(H+2)/2,-4.4);G.add(st);const crown=new THREE.Group();crown.position.set(0,H+2,-4.4);G.add(crown);U.globes=[];for(let q=0;q<6;q++){const a=q/6*6.283,arm=new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,.12),L(IR));arm.position.set(Math.cos(a)*.8,0,Math.sin(a)*.8);arm.rotation.y=-a;crown.add(arm);const g=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),new THREE.MeshBasicMaterial({color:D.col,fog:false}));g.position.set(Math.cos(a)*1.6,.3,Math.sin(a)*1.6);crown.add(g);U.globes.push(g);}U.crown=crown;}
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),new THREE.MeshBasicMaterial({color:D.col,fog:false}));lamp.position.set(0,H+5.6,-4.4);G.add(lamp);const glow=new THREE.Mesh(new THREE.SphereGeometry(1.4,12,10),new THREE.MeshBasicMaterial({color:D.col,transparent:true,opacity:.22,depthWrite:false,fog:false}));glow.position.copy(lamp.position);G.add(glow);U.glow=glow;
+  G.userData=U;G.traverse(o=>{o.frustumCulled=false;});return G;}
+function rpLocal(S){const dx=P.x-S.x,dz=P.z-S.z,c=Math.cos(S.ry),s2=Math.sin(S.ry);return [dx*c-dz*s2,dx*s2+dz*c];}
+function rpNear(){if(mode!=='walk'||PKT.on)return null;for(const D of RPZ.L){const R=RPZ.R[D.id];if(!R||!R.G||!R.site)continue;const k=D.kind==='gear'?poleNear(R.site,GEAR_POLE_X,GEAR_POLE_Z,1.4):poleNear(R.site,[-3.75,-2.25,-.75,.75,2.25,3.75],2.6,.85);if(k>=0)return [D,k];}return null;}
+function rpSolved(D){const st=rpSt(),first=!st.done[D.id];setTimeout(()=>{try{sfxBell();}catch(e){}if(first){st.done[D.id]=1;rpSave();try{tokAdd(3);tokClink(3);}catch(e){}rideSay(D.say+' Three hot dog tokens drop into the tray. You have '+TOK.n+'.');}else rideSay(D.say);},700);}
+function rpUse(D,k){const R=RPZ.R[D.id];try{sfxThunk();}catch(e){}
+  if(D.kind==='gear'){R.rot[k]=(R.rot[k]+1)%4;try{ufoBeep(180+k*40,.18,'sawtooth',.04,90);}catch(e){}if(R.rot.every(r=>r===0))rpSolved(D);return;}
+  if(R.on.every(v=>v))return;for(const j of [k-1,k,k+1])if(j>=0&&j<6)R.on[j]^=1;R.lamps[k].lv.rotation.x=-.6;setTimeout(()=>{try{R.lamps[k].lv.rotation.x=.5;}catch(e){}},260);try{ufoBeep(420+k*60,.12,'triangle',.04,300);}catch(e){}if(R.on.every(v=>v))rpSolved(D);}
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started)return;const n=rpNear();if(!n)return;e.preventDefault();e.stopImmediatePropagation();rpUse(n[0],n[1]);},true);
+function rpTick(dt){if(SEED!==HOME_SEED||!started)return;const inP=!!(PKT&&PKT.on),now=performance.now(),t=now*.001;
+  for(const D of RPZ.L){const S=rpSite(D);if(!S)continue;const R=RPZ.R[D.id],d=Math.hypot(P.x-S.x,P.z-S.z);
+    {const mw=d<900&&!inP;if(mw&&!R.M){R.M=rpMast(D,S);scene.add(R.M);R.my=null;}else if(!mw&&R.M&&d>950){scene.remove(R.M);R.M=null;}
+     if(R.M){if(R.my==null||R.msoft){const has=chunks.has(key(Math.floor(S.x/CS),Math.floor(S.z/CS)));sample(S.x,S.z);R.my=S_h;R.msoft=!has;R.M.position.set(S.x,S_h-.05,S.z);}const U=R.M.userData;U.glow.material.opacity=.14+night*.3+Math.sin(t*2.2)*.05;U.glow.scale.setScalar(1+night*.8);if(U.wh)U.wh.rotation.z-=dt*.35;if(U.crown){U.crown.rotation.y+=dt*.4;U.globes.forEach((g,i)=>g.visible=rpSt().done[D.id]||((Math.floor(t*2)+i)%3!==0));}}}
+    const want=d<340&&!inP;if(!want){if(R.G&&d>420){scene.remove(R.G);R.G=null;}continue;}
+    if(!R.G){R.G=D.kind==='gear'?rpBuildGear(D,S):rpBuildLamp(D,S);scene.add(R.G);R.y=null;}
+    if(R.y==null||R.soft){const has=chunks.has(key(Math.floor(S.x/CS),Math.floor(S.z/CS)));sample(S.x,S.z);let y=S_h;if(has){try{const q=groundAt(S.x,S.z,S_h+1.5);if(isFinite(q)&&Math.abs(q-S_h)<2)y=q;}catch(e){}}R.y=y;R.soft=!has;R.G.position.set(S.x,y-.05,S.z);}
+    if(D.kind==='gear'){for(let k=0;k<3;k++){const T=R.posts[k];if(!T)continue;if(R.wheels&&R.wheels[k])R.wheels[k].rotation.z=-R.ang[k]*2;let tg=R.rot[k]*Math.PI/2;while(tg<R.ang[k]-.01)tg+=Math.PI*2;R.ang[k]+=(tg-R.ang[k])*Math.min(1,dt*7);if(Math.abs(tg-R.ang[k])<.004)R.ang[k]=R.rot[k]*Math.PI/2;T.rotation.y=R.ang[k];}}
+    else{R.lamps.forEach((l,i)=>{const on=R.on[i];l.m.color.setHex(on?D.col:0x3a3426);l.hl.material.opacity=on?.18+night*.2:0;});const tg=R.on.every(v=>v)?Math.PI:0;R.pvA+=(tg-R.pvA)*Math.min(1,dt*2.5);R.pv.rotation.y=R.pvA;}}
+  const n=rpNear();if(n&&now>(RPZ.hintT||0)){RPZ.hintT=now+9000;toast(n[0].kind==='gear'?'Click · turn wheel '+(n[1]+1)+' ('+['left','middle','right'][n[1]]+' post)':'Click · work lever '+(n[1]+1));}}
+function bribeTick(dt){try{rpTick(dt);}catch(e){if(!BRIBE.pzErr){BRIBE.pzErr=1;console.warn('puzzles',e);}}if(SEED!==HOME_SEED||!started)return;const S=bribeSite();if(!S)return;const d=Math.hypot(P.x-S.x,P.z-S.z),want=d<340&&!(PKT&&PKT.on);
   {const mw=d<900&&!(PKT&&PKT.on);if(mw&&!BRIBE.M){BRIBE.M=bribeMast(S);scene.add(BRIBE.M);BRIBE.my=null;}else if(!mw&&BRIBE.M&&d>950){scene.remove(BRIBE.M);BRIBE.M=null;}
    if(BRIBE.M){if(BRIBE.my==null||BRIBE.msoft){const has=chunks.has(key(Math.floor(S.x/CS),Math.floor(S.z/CS)));sample(S.x,S.z);BRIBE.my=S_h;BRIBE.msoft=!has;BRIBE.M.position.set(S.x,S_h-.05,S.z);}
      const U=BRIBE.M.userData,t=performance.now()*.001;U.wh.rotation.z-=dt*.35;U.glow.material.opacity=.14+night*.3+Math.sin(t*2.2)*.05;U.glow.scale.setScalar(1+night*.8);U.fl.rotation.y=Math.sin(t*1.7)*.35;}}
   if(!want){if(BRIBE.G&&d>420){scene.remove(BRIBE.G);BRIBE.G=null;}return;}
   if(!BRIBE.G){BRIBE.G=bribeBuild(S);scene.add(BRIBE.G);BRIBE.y=null;}
   if(BRIBE.y===null||BRIBE.soft){const has=chunks.has(key(Math.floor(S.x/CS),Math.floor(S.z/CS)));sample(S.x,S.z);let y=S_h;if(has){try{const q=groundAt(S.x,S.z,S_h+1.5);if(isFinite(q)&&Math.abs(q-S_h)<2)y=q;}catch(e){}}BRIBE.y=y;BRIBE.soft=!has;BRIBE.G.position.set(S.x,y-.05,S.z);}
-  for(let k=0;k<3;k++){const T=BRIBE.posts[k];if(!T)continue;let tg=BRIBE.rot[k]*Math.PI/2;while(tg<BRIBE.ang[k]-.01)tg+=Math.PI*2;BRIBE.ang[k]+=(tg-BRIBE.ang[k])*Math.min(1,dt*7);if(Math.abs(tg-BRIBE.ang[k])<.004)BRIBE.ang[k]=BRIBE.rot[k]*Math.PI/2;T.rotation.y=BRIBE.ang[k];}
-  const k=bribeNear(),now=performance.now();if(k>=0&&now>BRIBE.hintT){BRIBE.hintT=now+9000;toast('E · turn the '+['left','middle','right'][k]+' gear');}}
+  for(let k=0;k<3;k++){const T=BRIBE.posts[k];if(!T)continue;let tg=BRIBE.rot[k]*Math.PI/2;while(tg<BRIBE.ang[k]-.01)tg+=Math.PI*2;BRIBE.ang[k]+=(tg-BRIBE.ang[k])*Math.min(1,dt*7);if(Math.abs(tg-BRIBE.ang[k])<.004)BRIBE.ang[k]=BRIBE.rot[k]*Math.PI/2;T.rotation.y=BRIBE.ang[k];if(BRIBE.wheels&&BRIBE.wheels[k])BRIBE.wheels[k].rotation.z=-BRIBE.ang[k]*2;}
+  const k=bribeNear(),now=performance.now();if(k>=0&&now>BRIBE.hintT){BRIBE.hintT=now+9000;toast('Click · turn wheel '+(k+1)+' ('+['left','middle','right'][k]+' post)');}}
 function lfTick(){if(SEED!==HOME_SEED||!started)return;const st=lfSt(),t=performance.now()*.001,inP=!!(PKT&&PKT.on);
   for(let i=0;i<8;i++){const f=LOSTF_L[i],gone=st.have.includes(i)||st.done.includes(i),d=Math.hypot(P.x-f[0],P.z-f[1]),want=!gone&&d<420&&!inP;let G=LOSTF.G[i];
     if(!want){if(G){scene.remove(G);LOSTF.G[i]=null;}continue;}
@@ -8308,13 +8394,21 @@ function misToggle(){if(!started)return;if(MIS.el){misClose(false,true);return;}
   MIS.o=o;MIS.job=!!j;MIS.shown=true;const kind=/drive|in$/i.test(o.to.name)||driveInList(o.to.x,o.to.z,60).some(d=>d.key===o.to.key)?'Drive-in':/exchange/i.test(o.to.name)?'Film exchange':'Movie palace';MIS.img=new Image();MIS.img.src=PLACE_SHOTS[kind]||'';
   const d=document.createElement('div');d.id='misCard';d.style.cssText='position:fixed;top:18%;right:-440px;width:372px;z-index:70;background:linear-gradient(#1d1626,#120d18);border:2px solid #e8b84a;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);color:#f3e6c8;font:15px/1.45 Georgia,serif;transition:right .6s cubic-bezier(.2,.9,.2,1.1);overflow:hidden';
   let body;if(j){const t=jobTarget(),dist=Math.hypot(t.x-P.x,t.z-P.z),left=j.deadline!==null&&j.deadline!==undefined?j.deadline-GAME.clock:null;
-    body='<div style="margin-top:6px">'+(j.stage?'The print is aboard. Get it to <b>'+esc(j.to.name)+'</b>.':'Pick up the print at <b>'+esc(j.from.name)+'</b>, then on to <b>'+esc(j.to.name)+'</b>.')+'</div><div style="margin-top:6px;color:#c9b88f;font-size:13px">'+fmtD(dist)+' to go · pays '+money(j.pay)+(left!==null?(left>0?' · show in '+fmtT(left):' · <b style="color:#ff7a5a">LATE</b>'):'')+'</div>';}
+    MIS.sig=misSig();body='<div style="margin-top:6px">'+(j.stage?'The print is aboard. Get it to <b>'+esc(j.to.name)+'</b>.':'Pick up the print at <b>'+esc(j.from.name)+'</b>, then on to <b>'+esc(j.to.name)+'</b>.')+'</div><div id="misLive" style="margin-top:6px;color:#c9b88f;font-size:13px">'+misLive()+'</div>';}
   else body='<div style="margin-top:6px">Pick up the print at <b>'+esc(o.from.name)+'</b> and get it to <b>'+esc(o.to.name)+'</b>.</div><div style="margin-top:6px;color:#c9b88f;font-size:13px">'+fmtD(o.dist)+' · pays '+money(o.pay)+(o.kind==='reels'?' · bonus before dusk':'')+'</div>';
   d.innerHTML='<div style="background:#e8b84a;color:#1d1626;font:900 13px/1 ui-monospace,monospace;letter-spacing:.18em;padding:8px 14px;display:flex;justify-content:space-between"><span>'+(j?'YOUR JOB':'INCOMING JOB')+' · DISPATCH</span><span>L · HIDE</span></div><canvas width="372" height="200" style="display:block;width:372px;height:200px"></canvas>'
    +'<div style="padding:12px 16px 4px"><div style="font:900 21px/1.15 Georgia,serif;color:#ffd77a">'+esc(o.film||'Prints')+'</div>'+body+'</div>'
    +(j?'<div style="padding:10px 16px 16px;color:#8f7fa0;font-size:12px">The route is on the map (M). More work on the console (TAB).</div>':'<div style="display:flex;gap:10px;padding:12px 16px 16px"><button id="misY" style="flex:1;padding:10px;border:0;border-radius:8px;background:#e8b84a;color:#1d1626;font:800 15px Georgia,serif;cursor:pointer">Accept · Y</button><button id="misN" style="flex:1;padding:10px;border:1px solid #6a5a7a;border-radius:8px;background:transparent;color:#c9b88f;font:700 15px Georgia,serif;cursor:pointer">Ignore · N</button></div>');
   document.body.appendChild(d);MIS.el=d;MIS.t0=performance.now()-4000;if(!j){d.querySelector('#misY').onclick=()=>misClose(true);d.querySelector('#misN').onclick=()=>misClose(false);}
   requestAnimationFrame(()=>{d.style.right='24px';});MIS.cv=d.querySelector('canvas');misDraw();clearTimeout(MIS.auto);}
+/* (Dec 21) the card keeps up with the job: taking a job (on the console, TAB, or from the card) brings the card in showing it; picking up the
+   print, or swapping jobs, redraws it; while it is up, the distance and the time to the show count down */
+function misSig(){const j=GAME.job;return j?(j.film||'')+'|'+(j.from&&j.from.key)+'|'+(j.to&&j.to.key)+'|'+(j.stage|0):'';}
+function misLive(){const j=GAME.job;if(!j)return '';let t=null;try{t=jobTarget();}catch(e){}const dist=t?Math.hypot(t.x-P.x,t.z-P.z):0,left=j.deadline!==null&&j.deadline!==undefined?j.deadline-GAME.clock:null;
+  return fmtD(dist)+' to go · pays '+money(j.pay)+(left!==null?(left>0?' · show in '+fmtT(left):' · <b style="color:#ff7a5a">LATE</b>'):'');}
+function misRefresh(){if(!started)return;const d=MIS.el;if(d){d.style.transition='none';d.remove();MIS.el=null;}clearTimeout(MIS.auto);misToggle();if(d&&MIS.el){MIS.el.style.transition='none';MIS.el.style.right='24px';requestAnimationFrame(()=>{if(MIS.el)MIS.el.style.transition='right .6s cubic-bezier(.2,.9,.2,1.1)';});}}
+{const _aj=acceptJob;acceptJob=function(o){const had=GAME.job;const r=_aj.apply(this,arguments);if(GAME.job&&GAME.job!==had)setTimeout(()=>{try{misRefresh();}catch(e){}},350);return r;};}
+setInterval(()=>{try{if(!MIS.el||!MIS.job)return;if(!GAME.job){misClose(false,true);return;}if(misSig()!==MIS.sig){misRefresh();return;}const el=MIS.el.querySelector('#misLive');if(el){const h=misLive();if(el.innerHTML!==h)el.innerHTML=h;}}catch(e){}},1000);
 addEventListener('keydown',e=>{if(e.code!=='KeyL'||e.repeat||!started||mapOpen||document.activeElement.tagName==='INPUT'||(typeof PM!=='undefined'&&PM.open)||(typeof DEV!=='undefined'&&DEV.open)||GOLF.on||BOOTH.on||POOL.on)return;if(mode==='walk'&&Bg.park){c2cToggle();return;}misToggle();});
 /* ---- R & R: every third to fifth delivery the Guild tells you to take a break. One of the attractions, nearest suitable one, with a bonus for
    actually doing the thing there: riding the ride, catching the show, sinking a ball. It rides alongside print jobs and waits until you get to it. ---- */
@@ -23610,6 +23704,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(PST.offer&&performance.now()-PST.nearT<1500)return 'own';}catch(e){}
   try{if(PKT.on==='antq'&&vaneNear()&&invSt().posters.length)return 'E';}catch(e){}
   try{if(!PKT.on&&bribeNear()>=0)return 'E';}catch(e){}
+  try{if(!PKT.on&&rpNear())return 'E';}catch(e){}
   try{if(PKT.on==='wgn'&&WGN.near&&!WGN.ride)return 'E';}catch(e){}
   try{if(UFO.canSit&&!UFO.ride)return 'E';}catch(e){}
   try{if(SH72.lev&&!SH72.ride)return 'E';}catch(e){}
