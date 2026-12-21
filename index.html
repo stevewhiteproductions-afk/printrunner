@@ -2151,13 +2151,13 @@ function bribeBuild(S){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMater
   /* where to stand to read it, and a board that gives nothing away */const st=new THREE.Mesh(new THREE.CylinderGeometry(.7,.75,.12,14),L(0x8a8478));st.position.set(0,.06,6.2);G.add(st);
   try{BRIBE.wheels=gearPoles(G);}catch(e){}
   G.traverse(o=>{o.frustumCulled=false;});return G;}
-function bribeNear(){const S=BRIBE.site;if(!S||!BRIBE.G||mode!=='walk'||PKT.on)return -1;return poleNear(S,GEAR_POLE_X,GEAR_POLE_Z,1.4);}
+function bribeNear(){const S=BRIBE.site;if(!S||!BRIBE.G||mode!=='walk'||PKT.on)return -1;return gearPick(S,BRIBE.wheels);}
 function bribeTurn(k){BRIBE.rot[k]=(BRIBE.rot[k]+1)%4;try{sfxThunk();ufoBeep(180+k*40,.18,'sawtooth',.04,90);}catch(e){}
   if(BRIBE.rot.every(r=>r===0)){setTimeout(()=>{try{sfxBell();}catch(e){}if(!BRIBE.done){BRIBE.done=true;try{localStorage.setItem('wf_bribe','1');}catch(e){}tokAdd(3);tokClink(3);rideSay('The letters line up: BRIBE THE RACCOON. Three hot dog tokens drop out of the middle post. You have '+TOK.n+'.');}else rideSay('BRIBE THE RACCOON. The posts have nothing more to add.');},700);}}
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started)return;const k=bribeNear();if(k<0)return;e.preventDefault();e.stopImmediatePropagation();bribeTurn(k);},true);
 /* (Dec 21) the gear controls stand on their own poles three metres out in front of the posts, well apart, each with a big numbered hand wheel
    in its own colour, so it is plain which one you are at. You work the one you are standing at. Shared by BRIBE THE RACCOON and the other gear puzzles. */
-const GEAR_POLE_X=[-1.9,0,1.9],GEAR_POLE_Z=3.2;
+const GEAR_POLE_X=[-1,0,1],GEAR_POLE_Z=3.2;/* (Dec 21) a metre apart: all three in reach from one spot */
 function gearPoles(G){const L=c=>new THREE.MeshLambertMaterial({color:c}),out=[],COL=[0xc8302a,0xe8a82a,0x2a7ac8];
   for(let k=0;k<3;k++){const x=GEAR_POLE_X[k],z=GEAR_POLE_Z;const p=new THREE.Mesh(new THREE.BoxGeometry(.18,1.25,.18),L(0x2f2a26));p.position.set(x,.62,z);G.add(p);const pad=new THREE.Mesh(new THREE.CylinderGeometry(.45,.5,.08,14),L(0x8a8478));pad.position.set(x,.04,z+.7);G.add(pad);
     const wh=new THREE.Group();wh.position.set(x,1.32,z+.02);G.add(wh);const rim=new THREE.Mesh(new THREE.TorusGeometry(.34,.05,8,24),L(COL[k]));wh.add(rim);for(let q=0;q<10;q++){const a=q/10*6.283,t=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,.08),L(COL[k]));t.position.set(Math.cos(a)*.41,Math.sin(a)*.41,0);t.rotation.z=a;wh.add(t);}
@@ -2166,6 +2166,9 @@ function gearPoles(G){const L=c=>new THREE.MeshLambertMaterial({color:c}),out=[]
   /* (Dec 21) no sign saying what to do: it is meant to be a mystery */
   return out;}
 /* which pole you are at: the nearest one within reach, standing in front of it */
+/* the gear wheels: stand anywhere in front of the three, look at the one you want; the hand shows when you are on one */
+function gearPick(S,wheels){if(!S||!wheels||wheels.length<3)return -1;const dx=P.x-S.x,dz=P.z-S.z,c=Math.cos(S.ry),s2=Math.sin(S.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(lz<GEAR_POLE_Z-.2||lz>GEAR_POLE_Z+3.2||Math.abs(lx)>2.6)return -1;
+  camera.updateMatrixWorld();const f=new THREE.Vector3();camera.getWorldDirection(f);const w=new THREE.Vector3();let best=-1,ba=.42;wheels.forEach((wh,k)=>{wh.getWorldPosition(w);if(Math.hypot(w.x-P.x,w.y-P.y-1.4,w.z-P.z)>3.8)return;w.sub(camera.position);const d=w.length();const a=Math.acos(clamp(w.dot(f)/d,-1,1));if(a<ba){ba=a;best=k;}});return best;}
 function poleNear(S,XS,Z,reach){const dx=P.x-S.x,dz=P.z-S.z,c=Math.cos(S.ry),s2=Math.sin(S.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(lz<Z-.3||lz>Z+reach+.9)return -1;let best=-1,bd=1e9;XS.forEach((x,k)=>{const d=Math.hypot(lx-x,lz-(Z+.6));if(d<bd){bd=d;best=k;}});return bd<reach?best:-1;}
 /* ================= MORE ROADSIDE PUZZLES (Dec 21): like the gear posts, each stands off on its own with a landmark you can see from far off, and
    each, once solved, gives up a big hint about the game and three hot dog tokens. Two kinds: GEAR POSTS (turn three posts until the letters line
@@ -2226,7 +2229,7 @@ function rpMast(D,S){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMateria
   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),new THREE.MeshBasicMaterial({color:D.col,fog:false}));lamp.position.set(0,H+5.6,-4.4);G.add(lamp);const glow=new THREE.Mesh(new THREE.SphereGeometry(1.4,12,10),new THREE.MeshBasicMaterial({color:D.col,transparent:true,opacity:.22,depthWrite:false,fog:false}));glow.position.copy(lamp.position);G.add(glow);U.glow=glow;
   G.userData=U;G.traverse(o=>{o.frustumCulled=false;});return G;}
 function rpLocal(S){const dx=P.x-S.x,dz=P.z-S.z,c=Math.cos(S.ry),s2=Math.sin(S.ry);return [dx*c-dz*s2,dx*s2+dz*c];}
-function rpNear(){if(mode!=='walk'||PKT.on)return null;for(const D of RPZ.L){const R=RPZ.R[D.id];if(!R||!R.G||!R.site)continue;const k=D.kind==='gear'?poleNear(R.site,GEAR_POLE_X,GEAR_POLE_Z,1.4):poleNear(R.site,[-3.75,-2.25,-.75,.75,2.25,3.75],2.6,.85);if(k>=0)return [D,k];}return null;}
+function rpNear(){if(mode!=='walk'||PKT.on)return null;for(const D of RPZ.L){const R=RPZ.R[D.id];if(!R||!R.G||!R.site)continue;const k=D.kind==='gear'?gearPick(R.site,R.wheels):poleNear(R.site,[-3.75,-2.25,-.75,.75,2.25,3.75],2.6,.85);if(k>=0)return [D,k];}return null;}
 function rpSolved(D){const st=rpSt(),first=!st.done[D.id];setTimeout(()=>{try{sfxBell();}catch(e){}if(first){st.done[D.id]=1;rpSave();try{tokAdd(3);tokClink(3);}catch(e){}rideSay(D.say+' Three hot dog tokens drop into the tray. You have '+TOK.n+'.');}else rideSay(D.say);},700);}
 function rpUse(D,k){const R=RPZ.R[D.id];try{sfxThunk();}catch(e){}
   if(D.kind==='gear'){R.rot[k]=(R.rot[k]+1)%4;try{ufoBeep(180+k*40,.18,'sawtooth',.04,90);}catch(e){}if(R.rot.every(r=>r===0))rpSolved(D);return;}
