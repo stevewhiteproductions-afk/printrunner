@@ -257,7 +257,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 <canvas id="sefRadar" width="300" height="300" hidden></canvas>
 <div id="hunger" hidden><span>HUNGER</span><div class="hb"><i></i></div><span id="hungerPct">100%</span></div>
 <div id="carPrompt" hidden>Press C to drive</div>
-<div id="hdPrompt" hidden><b>Bun Voyage</b>click or press E to order</div>
+<div id="hdPrompt" hidden><b>Bun Voyage</b>click to order</div>
 <div id="arcPrompt" hidden></div>
 <div id="intro" hidden><div class="term"><div class="bar"><span>PRINTRUNNER PRINT EXCHANGE</span><span id="introClock">DISPATCH TERMINAL 35</span></div><div class="tick"><span>+++ BULLETIN +++ NEW RELEASES SHIP AT DAWN +++ SPEEDEFILM CORP. DRONE SIGHTINGS UP 40% +++ PRINT RUNNERS PROTECTION ACT NOW IN FORCE +++ KEEP YOUR REELS DRY +++ BUN VOYAGE: THE ONLY FOOD YOU WILL EVER NEED +++ MAINTENANCE DRONES STANDING BY +++ NO PRINT, NO SHOW +++</span></div><div class="ibody"><pre id="introTxt"></pre><div class="mon"><div class="mtop"><span>DISPATCH VIDEO · CH <b id="monCh">00</b></span><span class="rec">● LIVE</span></div><div class="scr" id="monScr"><canvas id="monNoise" width="128" height="80"></canvas></div><div class="mcap" id="monCap"></div></div></div></div><div class="hint"><span>CLICK OR SPACE: FASTER · ESC: SKIP</span><b id="introGo"></b></div></div>
 <div id="tut" hidden><div class="tt"><span>RUNNER TRAINING</span><span id="tutN"></span></div><div class="tx" id="tutTx"></div><div class="dots">J: SKIP TRAINING</div></div>
@@ -369,7 +369,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <span class="k"><kbd>Shift</kbd></span><span>Sneak</span>
       <span class="k"><kbd>Space</kbd></span><span>Jump</span>
       <span class="k"><kbd>Scroll</kbd></span><span>Zoom</span>
-      <span class="k"><kbd>E</kbd></span><span>Use / talk</span>
+      <span class="k"><kbd>Click</kbd></span><span>Use / talk</span>
       <span class="k"><kbd>C</kbd></span><span>Get in</span>
       <span class="k"><kbd>V</kbd></span><span>View</span>
       <span class="k"><kbd>L</kbd></span><span>Job card</span>
@@ -2225,7 +2225,7 @@ function bathGhost(k,w,h,brick,panels){BATH.gs=BATH.gs||{};if(BATH.gs[k])return 
     g.fillStyle=brick;g.fillRect(0,0,cw,ch);for(let y=0,r=0;y<ch;y+=BH,r++)for(let x=-(r%2)*BW/2;x<cw;x+=BW){const v=R();g.fillStyle=v<.5?'rgba(0,0,0,'+(.04+v*.22)+')':'rgba(255,220,190,'+((v-.5)*.2)+')';g.fillRect(x+1,y+1,BW-2,BH-2);}
     q.clearRect(0,0,cw,ch);q.textAlign='center';q.textBaseline='middle';
     for(const P of panels){const x=P[0]*cw,y=P[1]*ch,pw=P[2]*cw,ph=P[3]*ch,L=P[6];q.globalAlpha=Math.min(1,(P[7]||.82)+.12);q.fillStyle=P[4];q.fillRect(x,y,pw,ph);q.strokeStyle=P[5];q.lineWidth=Math.max(2,ph*.02);q.strokeRect(x+ph*.05,y+ph*.05,pw-ph*.1,ph-ph*.1);q.fillStyle=P[5];
-      const tot=L.reduce((a,l)=>a+(l[1]||1),0),u=ph*.8/tot;let yy=y+ph*.1;for(const l of L){const lh=u*(l[1]||1);let sz=lh*.84;do{q.font=F[l[2]||0].replace('SZ',sz.toFixed(1));if(q.measureText(l[0]).width<=pw*.86)break;sz-=1.5;}while(sz>8);q.fillText(l[0],x+pw/2,yy+lh/2);yy+=lh;}}
+      const tot=L.reduce((a,l)=>a+(l[1]||1),0),u=ph*.8/tot;let yy=y+ph*.1;for(const l of L){const lh=u*(l[1]||1);let sz=lh*.84;do{q.font=F[l[2]||0].replace('SZ',sz.toFixed(1));if(q.measureText(l[0]).width<=pw*.86)break;sz-=1.5;}while(sz>8);q.fillText(l[0],x+pw/2,yy+lh/2);yy+=lh;}if(P[8]){try{icoDraw(q,P[8],x+pw/2,y+ph/2,Math.min(pw*.42,ph*.4),P[5],P[4]);}catch(e){}}}
     /* the weather: blotches worn right through, rain streaks, a general thinning */
     q.globalAlpha=1;q.globalCompositeOperation='destination-out';for(let i=0;i<230;i++){q.globalAlpha=.1+R()*.42;q.beginPath();q.ellipse(R()*cw,R()*ch,3+R()*R()*40,2+R()*R()*24,R()*3,0,7);q.fill();}
     for(let i=0;i<90;i++){q.globalAlpha=.08+R()*.22;q.fillRect(R()*cw,R()*ch,1+R()*4,20+R()*ch*.4);}for(let y=0;y<ch;y+=BH){q.globalAlpha=.1+R()*.2;q.fillRect(0,y-1,cw,1.8);}
@@ -2673,6 +2673,15 @@ function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(
    W('arcadeE',-8,1,-44,-8,.9,8.3,'#b9ad92',[[.03,.06,.56,.86,'#1d3b36',K,[['MERIDIAN',1.2,2],['DRY GOODS',1.2],['NOTIONS · HATS · GLOVES',.6,1]]],[.62,.14,.35,.7,'#a8391f',K,[['DRINK',.6,1],['SODA FALLS',1],['GINGER BEER',1],['5¢',1.1,2]],.76]]);
    W('supplyE',-8,1,16,44,.9,8.3,'#7a3f2e',[[.03,.08,.5,.82,'#e9dfc4','#7a1f14',[["FRANKFURT'S FINEST",1,1],['WIENERS 5¢',1.4],['EAT TWO',.8,2]],.7],[.56,.12,.41,.74,'#15171b',Y,[['TURBO',.9],['ENCABULATOR',1.1],['SALES & SERVICE',.6,1]],.8]]);
    W('cafW',8,-1,16,40,.9,9.2,'#b3a88c',[[.03,.06,.94,.5,'#1f3a5a',K,[['TAKE THE TROLLEY TO BATH ROW',1.2,2],['A CAR EVERY TWELVE MINUTES',.7,1]]],[.03,.6,.6,.34,'#15171b',Y,[['SPRING LANE BATH HOUSE',1],["LADIES' HOURS 9 TO 12",.7,1]],.7]]);
+    /* (Dec 21) more of them, the whole side of a building at a time: flying machines and the electric lamp, painted when both were news */
+    {const lc=k=>'#'+BATH_LOTS.find(l=>l.k===k).c.toString(16).padStart(6,'0'),N='#15171b',B2='#1f3a5a',R2='#7a1f14',G2='#1f4a3a';
+    W('hotelW',-78,-1,-39,-7,1.2,16.4,lc('hotel'),[[.03,.04,.94,.2,N,K,[['ELECTRIC LIGHT IN EVERY ROOM',1.2,2]]],[.03,.26,.4,.5,B2,Y,[],.8,'bulbray'],[.45,.26,.52,.5,N,K,[['THE SPRINGS HOTEL',1.2,2],['THE NEW INCANDESCENT LAMP',.8],['BURNS WITHOUT FLAME, SMOKE OR ODOR',.6,1],['NO MATCH REQUIRED',.9],['DO NOT ATTEMPT TO BLOW IT OUT',.6,1]]],[.03,.79,.94,.17,R2,K,[['A TURN OF THE KEY · LIGHT AS OF NOON',.9,1]],.7]]);
+    W('theaterE',23,1,-47,-29,1,10.6,lc('theater'),[[.03,.05,.94,.22,R2,K,[['SEE THE BIRDMEN!',1.3,2]]],[.03,.3,.56,.42,B2,K,[],.82,'biplane'],[.61,.3,.36,.42,N,Y,[['AERIAL',1,2],['CIRCUS',1.2,2],['LOOPS · SPINS',.7],['WING WALKING',.7]]],[.03,.75,.94,.2,N,K,[['FAIRGROUND FIELD · SATURDAY · 25¢',1,1],['WEATHER AND NERVE PERMITTING',.6,1]],.72]]);
+    W('flatW',-78,-1,15,43,1.2,12.6,lc('flatiron'),[[.03,.05,.5,.5,G2,K,[],.8,'biplane'],[.55,.05,.42,.5,N,K,[['AIR MAIL',1.4,2],['TO THE COAST',.8],['IN 33 HOURS',1]]],[.03,.58,.94,.36,N,Y,[['LEAVE LETTERS AT THE FLATIRON CIGAR COUNTER',.9,1],['THE AEROPLANE DOES NOT WAIT',.7,1]],.74]]);
+    W('cafE',40,1,17,41,1,9.6,lc('cafeteria'),[[.03,.05,.36,.9,B2,Y,[],.82,'bulbray'],[.41,.05,.56,.55,N,K,[['MIRÓ SPRINGS',.8,1],['ELECTRIC CO.',1.2,2],['LIGHT BY WIRE',.9],['A CHILD MAY OPERATE IT',.6,1]]],[.41,.63,.56,.32,R2,K,[['SEE ONE BURN NIGHTLY',.9],['IN OUR WINDOW',.9]],.72]]);
+    W('applE',78,1,-29,-7,1,6.2,lc('appliance'),[[.03,.06,.3,.88,N,Y,[],.8,'bulbray'],[.35,.06,.62,.88,N,K,[['BRIGHTWELL LAMPS',1.2,2],['40 CANDLE POWER',.9],['THE SUN, BOTTLED',.7,1]]]]);
+    W('pennyW',88,-1,15,33,1,7,lc('penny'),[[.03,.06,.42,.88,B2,K,[],.8,'biplane'],[.47,.06,.5,.88,R2,K,[['SKYLARK',1.2,2],['FLOUR',1.2,2],['RISES HIGHER',.7,1]]]]);}
+
    const TG=(n,x,f,z,y,sz)=>{sz*=1.55;mesh(new THREE.PlaneGeometry(sz,sz/2),bathTag(n),x+f*.1,y+.2,z,f*Math.PI/2).renderOrder=2;};
    TG(0,8,-1,-12,.62,1.7);TG(2,8,-1,-30,.5,1.3);TG(1,-8,1,-20,.55,1.4);TG(3,-8,1,-38,.5,1.2);TG(4,-8,1,22,.6,1.6);TG(1,8,-1,34,.5,1.2);TG(0,-30,1,-14,.55,1.3);TG(2,-26,-1,-30,.5,1.2);
    /* and one across the boarded doors of the theater */
@@ -2812,6 +2821,24 @@ function bathBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(
       Bx(4.3,1.4,.22,sx,5.9,sz,DK);Bx(4.3,1.15,.22,sx,4.68,sz,0x5a1810);
       const rs=mesh(new THREE.CircleGeometry(.9,28),new THREE.MeshBasicMaterial({map:bathSign(['AUTHORIZED','SERVICE'],1.8,1.8,'#15171b','#f1e6c4').map,side:THREE.DoubleSide}),X1-5,4.1,ZF+1.25,0);rs.renderOrder=2;Bx(.06,.06,1.3,X1-5,4.95,ZF+.65,DK);Bx(.05,.5,.05,X1-5,4.5,ZF+1.25,DK);
       const px=114.6,pz=-9;Bx(1.2,.16,1.9,px,.02,pz,0xd8d2c0);Bx(.62,.14,.5,px,.2,pz,0x8a8f98);Bx(.5,1.5,.38,px,.34,pz,RED);Bx(.56,.1,.44,px,1.84,pz,0x7a1f14);Cy(.07,.16,px,1.94,pz,0xc8ccd4);Mg.put('s',.44,.44,.3,px,2.3,pz,0xf6f2e4);for(const s2 of [-1,1]){Bx(.02,.62,.3,px+s2*.26,1.08,pz,0xf6f2e4);Mg.put('c',.26,.02,.26,px+s2*.275,1.46,pz,0xf6f2e4,0,0,Math.PI/2);}Bx(.045,.95,.045,px,.68,pz+.25,0x15171b);sol(px-.4,px+.4,pz-.35,pz+.35,2.4);}}
+  /* (Dec 21) cars nobody came back for, on the side streets off Bath Row: flat tyres, rust coming through, one up on cinder blocks with its wheels gone
+     and its hood up, one with a door hanging and weeds under it */
+  {const CHR=0x8a8f98,TYR=0x1b1c1f,RU=0x6a3a22,wreck=(x,z,yaw,col,o={})=>{const c=Math.cos(yaw),s=Math.sin(yaw),up=o.blocks?.16:-.1,p=(t,sx,sy,sz,lx,cy,lz,cl,rx=0,rz=0)=>Mg.put(t,sx,sy,sz,x+lx*c+lz*s,cy+up,z-lx*s+lz*c,cl,yaw,rx,rz),q=(t,sx,sy,sz,lx,cy,lz,cl,ry2=0,rx=0)=>Mg.put(t,sx,sy,sz,x+lx*c+lz*s,cy,z-lx*s+lz*c,cl,yaw+ry2,rx,0),wh=(dia,len,lx,cy,lz,cl)=>Mg.put('c',dia,len,dia,x+lx*c+lz*s,cy,z-lx*s+lz*c,cl,yaw,0,Math.PI/2);
+      p('b',1.78,.5,4.5,0,.72,0,col);p('b',1.6,.16,1.2,0,1.0,1.6,col);p('b',1.5,.52,1.9,0,1.3,.15,o.top||col);/* body, trunk, cabin */
+      if(o.hood)p('b',1.56,.06,1.5,0,1.62,-1.0,col,-.95);else p('b',1.6,.2,1.5,0,1.02,-1.45,col);if(o.hood){p('b',1.3,.3,1.1,0,.95,-1.5,0x2a2c30);p('c',.34,.2,.34,.2,1.12,-1.5,0x4a4038);}
+      p('b',1.4,.36,.04,0,1.3,-.82,o.glass?0x9aa8a8:0x27384a,0,-.35);if(!o.noRear)p('b',1.4,.34,.04,0,1.3,1.12,0x27384a,0,.4);
+      for(const sx of [-1,1]){p('b',.03,.34,.8,sx*.76,1.3,-.3,0x27384a);if(!(o.door&&sx>0))p('b',.03,.34,.7,sx*.76,1.3,.55,0x27384a);
+        for(const lz of [-1.45,1.45]){p('b',.3,.3,1.0,sx*.84,.78,lz,col);if(o.blocks){q('b',.42,.2,.22,sx*.62,.1,lz,0x9a968c);q('b',.22,.2,.42,sx*.62,.3,lz,0x8a867c);wh(.3,.1,sx*.8,.62,lz,RU);}else{const fl=(sx*lz>0)||o.flat;wh(.74,.24,sx*.82,fl?.3:.37,lz,TYR);wh(.3,.27,sx*.84,fl?.3:.37,lz,RU);}}
+        if(!(o.eye&&sx<0))p('s',.3,.3,.3,sx*.6,.86,-2.2,0xb8b09a);}
+      p('b',1.9,.14,.16,0,.5,o.bump?-2.2:-2.33,CHR,0,0,o.bump?.12:0);if(!o.noRear)p('b',1.9,.14,.16,0,.5,2.33,CHR);
+      /* rust, and what collects round a car that never moves */for(const [lx,cy,lz,w2,h2] of [[.9,.62,.6,.02,.3],[-.9,.6,-1,.02,.26],[.3,1.57,.3,.5,.02],[-.4,1.11,1.7,.6,.02]])p('b',lx===.9||lx===-.9?.03:w2,h2,lx===.9||lx===-.9?.7:.5,lx,cy,lz,RU);
+      if(o.door){q('b',.06,.5,.95,1.25,.72+up,.3,col,.9);q('b',.03,.32,.7,1.27,1.28+up,.3,0x27384a,.9);}
+      for(let i=0;i<7;i++){const a=i*.9+yaw,r=1.3+((i*37)%10)*.13;Mg.put('b',.05,.3+((i*13)%5)*.08,.05,x+Math.cos(a)*r,.15,z+Math.sin(a)*r*1.6,i%2?0x5a6a3a:0x6f7a44,i,(i%3-1)*.2);}
+      const ax=Math.abs(c)>.7?1.2:2.5,az=Math.abs(c)>.7?2.5:1.2;sol(x-ax,x+ax,z-az,z+az,1.6);};
+    wreck(1.5,-22,.04,0x4a5a52,{top:0x3a4640,flat:true,eye:true});
+    wreck(-1.5,-37,3.2,0x7a5a3a,{blocks:true,hood:true,noRear:true,glass:true});
+    wreck(1.4,27,-.06,0x5a2a22,{door:true,bump:true});
+    wreck(-1.3,45,2.7,0x8a8f7a,{top:0x23262b,flat:true,glass:true});}
   let shack=null;try{shack=ratShack(F,G,mesh,Bx,Cy,Mg,sol);}catch(e){console.warn('rat alley shack',e);}
   const m=Mg.mesh();if(m){m.frustumCulled=false;G.add(m);}
   return BATH.B={F,G,grp:group,ck,shack};}
@@ -11353,7 +11380,7 @@ PKT_DEF.dream={off:[0,0],spawn:[0,22.6,0,-1],tint:['#2a1040',.05],hello:'DREAMLA
 PKT_DEF.gmap={off:[0,0],spawn:[0,2.6,0,-1],tint:['#3a2a14',.04],hello:'TREASURE MAPS. Every wall is maps. Every bin is maps. The man behind the counter is pretending to be busy.',build:K=>gmapBuild(K)};
 PKT_DEF.flf={off:[0,0],spawn:[0,14.4,0,-1],tint:['#3a2a14',.03],hello:'FELINE FINE! Through the little box and into the big one: cat beds in rows, fans, a screen. Click to take your seat.',build:K=>flfBuild(K)};
 PKT_DEF.mmc={off:[0,0],spawn:[0,14.4,0,-1],tint:['#2a1c08',.03],hello:"THE MUMMY'S CURSE. Inside the sphinx: gold thrones, and a screen that goes most of the way round. Click to take your throne.",build:K=>mmcBuild(K)};
-PKT_DEF.wgn={off:[0,0],spawn:[5.6,7.4,-.6,-1],tint:['#1a1612',.02],hello:'WAGONS WEST! A wagon, four horses, and five more outfits waiting in the half dark. Walk up to the wagon and press E to climb to the seat.',build:K=>wgnBuild(K)};
+PKT_DEF.wgn={off:[0,0],spawn:[5.6,7.4,-.6,-1],tint:['#1a1612',.02],hello:'WAGONS WEST! A wagon, four horses, and five more outfits waiting in the half dark. Walk up to the wagon and click to climb to the seat.',build:K=>wgnBuild(K)};
 function moonRack(){const r=MOON.ui.rack;if(!r)return;r.forEach((m,i)=>{m.visible=i>=MOON.boxes;});}
 function moonPanel(){const P2=MOON.ui.pan;if(!P2)return;const z=MOON.puz;for(const k of MOON_PROC){const on=z.ctrl||z.seq.includes(k);P2[k].l.material.color.setHex(on?0x5dff7a:0x3a2a14);P2[k].m.rotation.x=on&&k!=='fire'?.8:0;}}
 function moonClock(){const C=MOON.ui.clk;if(!C)return;const g=C.g,z=MOON.puz,n=z.run>=0?z.run:z.clock;g.fillStyle='#0a0c0a';g.fillRect(0,0,256,128);g.fillStyle=z.silo?'#5dff7a':z.run>=0?'#ff5a3a':'#f2d23a';g.font='700 26px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(z.silo?'LIFT-OFF WINDOW OPEN':'T-MINUS',128,30);
@@ -11405,7 +11432,7 @@ function moonTick(dt){const B=MOON.B;if(B){const ch=chunks.get(B.ck);if(!ch||ch.
   /* the HUD: Geiger meter, what you carry, the action */
   MOON.act=moonActs(lx,lz);const lvl=Math.min(1,rate/29),carry=MOON.carry.map(c=>(MOON_IT.find(q=>q.id===c.id).hot?(c.boxed?'▣ ':'☢ '):'')+MOON_IT.find(q=>q.id===c.id).n).join(' · ');
   thrHud('<span class="k">☢ GEIGER</span><div class="p"><i style="width:'+(lvl*100).toFixed(0)+'%;background:'+(lvl>.7?'#ff5a3a':lvl>.35?'#f2d23a':'#5dff7a')+'"></i></div>'+
-    (MOON.act?'<b>E</b> '+MOON.act.t+'<br>':'')+'<span class="k">'+(carry?'CARRYING: '+carry:'CARRYING NOTHING')+' · LEAD BOXES: '+MOON.boxes+' · VAULT '+Object.keys(st.b).length+'/'+MOON_IT.length+(MOON.hotT>0?' · <b style="color:#ff5a3a">TOO HOT: '+Math.ceil(MOON.hotT)+' s</b>':'')+'</span>');}
+    (MOON.act?'<b>CLICK</b> '+MOON.act.t+'<br>':'')+'<span class="k">'+(carry?'CARRYING: '+carry:'CARRYING NOTHING')+' · LEAD BOXES: '+MOON.boxes+' · VAULT '+Object.keys(st.b).length+'/'+MOON_IT.length+(MOON.hotT>0?' · <b style="color:#ff5a3a">TOO HOT: '+Math.ceil(MOON.hotT)+' s</b>':'')+'</span>');}
 function moonPlaces(){const F=moonSite();if(!F)return [];const [x,z]=ffW(F,0,30),[lx,lz]=ffW(F,0,0);return [{x,z,lx,lz,name:'Moonbase · Atomic Test Site'}];}
 /* ---- THE NEW RIDES: at every pyramid, the SAND SLED down the east face and out across the sand; at every gold mine, the RUNAWAY ORE TRAIN
    (a short wild loop through a spoil heap, under the headframe, ending in a cave-in) and the SHOOTING GALLERY (a western diorama full of
@@ -11907,7 +11934,7 @@ addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat)return;if(PKT.on==='
 function lostTick(dt){
   if(LOST.down){const D=LOST.down;D.t+=dt;try{rbxTint('#000',Math.min(.96,D.t/2.2).toFixed(3));}catch(e){}const n=Math.floor(D.t/.5);if(n>D.n&&n<6){D.n=n;try{sfxTick();}catch(e){}}
     if(D.t>2.6){const v=D.v,w=ffW(v,-33.6,-33);LOST.down=null;if(LOST.hud){thrHud(null);LOST.hud=false;}pktEnter('lost',v,[w[0],w[1],v.g+.1]);}return;}
-  if(PKT.on!=='lost'){LOST.surfV=lostSurf();if(LOST.surfV){thrHud('<b>E</b> RING THREE BELLS: LOWER THE CAGE <span class="k">· No. 2 shaft · Level 5 has been sealed since 1889</span>');LOST.hud=true;}else if(LOST.hud){thrHud(null);LOST.hud=false;}return;}
+  if(PKT.on!=='lost'){LOST.surfV=lostSurf();if(LOST.surfV){thrHud('<b>CLICK</b> RING THREE BELLS: LOWER THE CAGE <span class="k">· No. 2 shaft · Level 5 has been sealed since 1889</span>');LOST.hud=true;}else if(LOST.hud){thrHud(null);LOST.hud=false;}return;}
   LOST.surfV=null;const [lx,lz]=ffL(PKT.PK,P.x,P.z),t=performance.now()*.001;
   const rm=LOST.rooms.find(r=>lx>r.x0-.2&&lx<r.x1+.2&&lz>r.z0-.2&&lz<r.z1+.2);if(rm&&rm!==LOST.room){LOST.room=rm;if(rm.say)rideSay(rm.say);}
   if(LOST.raft){const R=LOST.raft;R.t+=dt/7;const k=Math.min(1,R.t),e=k*k*(3-2*k);LOST.rx=R.from+(R.to-R.from)*e;LOST.ui.raft.position.set(LOST.rx,.12+Math.sin(t*2)*.03,0);LOST.ui.raft.rotation.z=Math.sin(t*1.7)*.02;
@@ -11915,7 +11942,7 @@ function lostTick(dt){
     if(k>=1){const end=R.to>58?70.8:45.4,w2=ffW(PKT.PK,end,0);P.x=w2[0];P.z=w2[1];P.y=PKT.PK.Y+.1;LOST.raft=null;rideSay(R.to>58?'The raft bumps the far dock. A door ahead: PAYMASTER.':'Back at the card-room dock.');}}
   else LOST.ui.raft.position.y=.12+Math.sin(t*1.5)*.025;
   const B=LOST.ui.box;if(B&&B.taken&&B.t!=null){B.t+=dt;B.lid.rotation.x=-1.9*Math.min(1,B.t*1.5);if(B.t>1.2)B.gold.visible=false;}
-  LOST.act=LOST.raft?null:lostActs(lx,lz);if(LOST.act){thrHud('<b>E</b> '+LOST.act.t);LOST.hud=true;}else if(LOST.hud){thrHud(null);LOST.hud=false;}}
+  LOST.act=LOST.raft?null:lostActs(lx,lz);if(LOST.act){thrHud('<b>CLICK</b> '+LOST.act.t);LOST.hud=true;}else if(LOST.hud){thrHud(null);LOST.hud=false;}}
 /* ---- FOUNTAINHEAD: a city of 1950s modernist buildings in the manner of the architect's sketches (the stepped brick factory with its fins,
    the slab office tower, cantilevered houses, the long low house on the lake, the farm with its silo), with perpetual-motion machines as
    public art all over town and, under the plaza, the Fountainhead Underground: a mall that is also one big escape room. ---- */
@@ -14516,7 +14543,7 @@ function mallTick(dt){if(PKT.on!=='mall'){if(MALL.hud){thrHud(null);MALL.hud=fal
   MALL.poke=null;if(!MALL.act&&MALL.pokes){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),[wfx,wfz]=[fx,fz],LV=ly>3?1:0;let bd=2.7;const w0=ffW(PKT.PK,0,0),w1=ffW(PKT.PK,1,0),c=w1[0]-w0[0],sn=w1[1]-w0[1];const lfx=wfx*c+wfz*sn,lfz=-wfx*sn+wfz*c;
     for(const q of MALL.pokes){if((q.lv||0)!==LV)continue;const dx=q.x-lx,dz=q.z-lz,d=Math.hypot(dx,dz);if(d<bd&&(d<.9||(dx*lfx+dz*lfz)/d>.25)){bd=d;MALL.poke=q;}}}
   if(z.pager){const key=[z.A,z.B,z.Cdone,z.D,z.card,z.E,z.done].join();if(key!==z.pgK){z.pgK=key;z.pgT=0;}else if(!z.done&&(z.pgT=(z.pgT||0)+dt)>55){z.pgT=0;mallPager(mallHintText());}}const tm=z.done?'ESCAPED':mallFmt((performance.now()-z.t0)/1000);
-  thrHud((MALL.act?'<b>E</b> '+MALL.act.t+'<br>':MALL.poke?'<span class="k">CLICK · '+MALL.poke.label+'</span><br>':'')+'<span class="k">FOUNTAINHEAD UNDERGROUND · '+tm+' · H for a hint</span>');MALL.hud=true;}
+  thrHud((MALL.act?'<b>CLICK</b> '+MALL.act.t+'<br>':MALL.poke?'<span class="k">CLICK · '+MALL.poke.label+'</span><br>':'')+'<span class="k">FOUNTAINHEAD UNDERGROUND · '+tm+' · H for a hint</span>');MALL.hud=true;}
 
 /* POTUS BIGFOOT by Johnny P. Whiplash: the cover, painted once and shared by every copy, display and screen */
 function bigfootCover(){if(MALL.bfc)return MALL.bfc;const c=document.createElement('canvas');c.width=512;c.height=768;const g=c.getContext('2d');MALL.bfc=c;if(!g||!g.fillRect)return c;const W=512,H=768;
@@ -15687,7 +15714,7 @@ function prqTick(dt){const Q=PRQ;if(!Q.G)return;const ch=chunks.get(Q.ck);if(!ch
   if((Q.bt=(Q.bt||0)-dt)<=0){Q.bt=2;prqBoardDraw();}
   if(d<75&&!Q.hi){Q.hi=1;toast('Print Runners HQ · the Take-Up Reel is open');}else if(d>260)Q.hi=0;
   let near=null;if(mode==='walk'&&Math.abs(P.y-Q.F.g)<2.5){if(lx>-7.75&&lx<-5.4&&lz>-46.3&&lz<-31.7)near='bar';else if(Math.hypot(lx+49,lz+29.6)<2.2)near='ammo';else if(Math.abs(lx-4.2)<1.95&&Math.abs(lz+45.6)<2.55)near='pool';}if(POOL.on)near=null;POOL.near=near==='pool';poolTick(dt);
-  if(near!==Q.near){Q.near=near;const el=prqPromptEl();el.innerHTML=near==='bar'?"<b>E</b> RUNNER'S PLATE · chili dog, fries, a cold one · $6":near==='ammo'?'<b>E</b> CHECK IN WITH THE QUARTERMASTER':near==='pool'?'<b>click</b> SHOOT SOME POOL':'';el.hidden=!near;}}
+  if(near!==Q.near){Q.near=near;const el=prqPromptEl();el.innerHTML=near==='bar'?"<b>CLICK</b> RUNNER'S PLATE · chili dog, fries, a cold one · $6":near==='ammo'?'<b>CLICK</b> CHECK IN WITH THE QUARTERMASTER':near==='pool'?'<b>click</b> SHOOT SOME POOL':'';el.hidden=!near;}}
 function prqUse(){const n=PRQ.near;if(!n||n==='pool')return;if(n==='bar'){if(GAME.food>=100){toast('You are full · the bartender nods anyway');return;}if(GAME.money-6<-1000){toast('No credit left · the bartender has heard that before');return;}
     GAME.money-=6;try{leisEvent('plate');}catch(e){}GAME.food=Math.min(100,GAME.food+75);GAME.foodWarn=0;GAME.starveT=0;sfxBell();toast("Runner's Plate · hunger "+Math.round(GAME.food)+'% · "On the house next time. It is never next time."');gameSave();}
   else{sfxThunk&&sfxThunk();toast(R0(['Quartermaster: "Belts full, barrels clean. Bring the brass back."','Quartermaster: "You are loaded. Sign here. And here. Nobody reads it."','Quartermaster: "Drones are thick to the south. Lead them a little."','Quartermaster: "Same as always. Shoot the drone, not the print."']));}}
@@ -19321,8 +19348,8 @@ function pyTick(dt){try{pzTick(dt);}catch(e){}try{mzTick(dt);}catch(e){}mnDoorTi
   const [lx,lz]=pyLocal(v);
   // the nugget is too heavy for the steps
   if(PYR&&q&&q.k==='psteps'&&st.i.nugget==='c'&&lx>-47){const [wx,wz]=pyWorld(v,-47,lz);P.x=wx;P.z=wz;if((PYT.stepT-=dt)<=0){PYT.stepT=4;pySay("THE NUGGET IS TOO HEAVY. YOU WON'T GET IT UP THE STEPS.");}}else PYT.stepT=Math.max(0,PYT.stepT-dt);
-  if(PYR&&!st.sp&&Math.hypot(lx+15,lz+14.6)<1.7&&Math.abs(P.y-gtMine(v).R.find(r=>r.k==='gods').Fa)<3&&(PYT.spT=(PYT.spT||0)-dt)<=0){PYT.spT=6;pySay(st.i.statue==='c'?'THE SERPENT HISSES. (CLICK OR E: THROW THE STATUE)':'A HUGE GREEN FIERCE SERPENT BARS THE WAY! (THE BIRD GOD IS NO FRIEND OF SNAKES. YOU WILL NEED THE STATUE BOX TO CARRY HIM.)');}
-  if(PYR&&!st.br&&q&&q.k==='gods'&&Math.abs(lx+22)<4.5&&(PYT.pitT=(PYT.pitT||0)-dt)<=0){PYT.pitT=6;pySay(st.i.scep==='c'?'A BOTTOMLESS PIT, TOO WIDE TO JUMP. (CLICK OR E: WAVE THE SCEPTRE)':'A BOTTOMLESS PIT, TOO WIDE TO JUMP. (THE SCEPTRE WITH AN ANKH, IN THE POTTERY ROOM UPSTAIRS, WILL HELP.)');}
+  if(PYR&&!st.sp&&Math.hypot(lx+15,lz+14.6)<1.7&&Math.abs(P.y-gtMine(v).R.find(r=>r.k==='gods').Fa)<3&&(PYT.spT=(PYT.spT||0)-dt)<=0){PYT.spT=6;pySay(st.i.statue==='c'?'THE SERPENT HISSES. (CLICK: THROW THE STATUE)':'A HUGE GREEN FIERCE SERPENT BARS THE WAY! (THE BIRD GOD IS NO FRIEND OF SNAKES. YOU WILL NEED THE STATUE BOX TO CARRY HIM.)');}
+  if(PYR&&!st.br&&q&&q.k==='gods'&&Math.abs(lx+22)<4.5&&(PYT.pitT=(PYT.pitT||0)-dt)<=0){PYT.pitT=6;pySay(st.i.scep==='c'?'A BOTTOMLESS PIT, TOO WIDE TO JUMP. (CLICK: WAVE THE SCEPTRE)':'A BOTTOMLESS PIT, TOO WIDE TO JUMP. (THE SCEPTRE WITH AN ANKH, IN THE POTTERY ROOM UPSTAIRS, WILL HELP.)');}
   // the mummy: once, deep down, he takes what you carry off to his chest in the maze
   if(q&&q!==PYT.room){PYT.room=q;const tr=pyCarry(st).filter(id=>PYD[id].t&&id!=='chest'&&id!=='scep');if(!st.mu&&st.i.chest===undefined&&tr.length>=2&&q.Fa<v.g-(PYR?15:18)&&Math.random()<.18){st.mu=1;gameSave();mumStart(v,q,tr);}}
   mumTick(v,dt);
@@ -19567,7 +19594,7 @@ function swpTrails(t0){const S=swpAll().filter(B=>B.S),want=new Map();
 
 /* the prompt: what E (or a click) will do here */
 function swpPrompt(t){if(!SWP.el){const st=document.createElement('style');st.textContent='#swpAct{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:30;pointer-events:none;font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#eef2ea;background:rgba(12,14,18,.78);border:1px solid #ffc65c;border-radius:6px;padding:8px 14px;text-shadow:0 1px 2px #000;display:none}#swpAct b{color:#ffc65c;margin-right:8px}';document.head.appendChild(st);SWP.el=document.createElement('div');SWP.el.id='swpAct';document.body.appendChild(SWP.el);}
-  const v=t||'';if(SWP.el.dataset.t!==v){SWP.el.dataset.t=v;SWP.el.innerHTML=v?'<b>E</b>'+v:'';SWP.el.style.display=v?'block':'none';}}
+  const v=t||'';if(SWP.el.dataset.t!==v){SWP.el.dataset.t=v;SWP.el.innerHTML=v?'<b>CLICK</b>'+v:'';SWP.el.style.display=v?'block':'none';}}
 function swpTick(){const now=performance.now(),dt=Math.min(.1,(now-(SWP.lt||now))/1000);SWP.lt=now;if(!started){swpPrompt('');return;}try{mgcTick();}catch(e){}
   if(now>SWP.t&&!PKT.on){SWP.t=now+250;const t0=performance.now();const C=2200,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);let built=0;const busy=()=>performance.now()-t0>6;
     for(let i=ci-1;i<=ci+1&&!built;i++)for(let j=cj-1;j<=cj+1&&!built;j++){const k=i+':'+j;if(SWP.cells.has(k))continue;let S=null;try{S=swpSite(i,j);}catch(e){}let B=null;if(S){try{B=swpBuild(S);}catch(e){console.warn('swp',e);}}SWP.cells.set(k,B);built++;}
@@ -20654,7 +20681,7 @@ PKT_DEF.chap={off:[0,0],spawn:[0,4.2,0,-1],tint:['#f6e6b0',.05],hello:'A small-t
 /* Mrs Vane buys rare posters at the till in Second Reel Antiques: stand at the counter, E sells the one she names */
 function vaneNear(){if(PKT.on!=='antq')return false;const [lx,lz]=ffL(PKT.PK,P.x,P.z);return Math.hypot(lx-5.6,lz-9.5)<1.9;}
 function vaneBuild(K){const m=K.sign(['RARE POSTERS BOUGHT','ASK AT THE TILL'],2.2,.5,5.6,.62,10.17,Math.PI,'#2a1a14','#f2d9a0');m.renderOrder=3;let nx=0;
-  K.anim(t=>{const st=invSt();if(!st.posters.length||!vaneNear()||t<nx)return;nx=t+9;const p=st.posters[0];rideSay('MRS VANE: "Is that the one-sheet for '+p[0]+'? Unhung? I could go to '+money(p[2])+', dear." · E sells it'+(st.posters.length>1?' · you have '+st.posters.length:''));});}
+  K.anim(t=>{const st=invSt();if(!st.posters.length||!vaneNear()||t<nx)return;nx=t+9;const p=st.posters[0];rideSay('MRS VANE: "Is that the one-sheet for '+p[0]+'? Unhung? I could go to '+money(p[2])+', dear." · Click: sell it'+(st.posters.length>1?' · you have '+st.posters.length:''));});}
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||!vaneNear())return;const st=invSt();if(!st.posters.length)return;e.preventDefault();e.stopImmediatePropagation();const p=st.posters.shift();st.sold+=p[2];st.soldN++;invSave();GAME.money+=p[2];try{sfxTill();gameSave();}catch(er){}
   rideSay('Sold: the "'+p[0]+'" one-sheet · '+money(p[2])+'. Mrs Vane has it in a frame before you have counted the money'+(st.posters.length?' · E sells the next':''));},true);
 /* ================= SPEEDEFILM HQ (Dec 20): somewhere out in the mountains, a dark, sleek, mostly black complex built into a mountainside. Drones come
@@ -20941,10 +20968,13 @@ function par3Stage(camPos,look,fov){const sc=new THREE.Scene(),cam=new THREE.Per
 const par3M=(c,sh=20)=>new THREE.MeshPhongMaterial({color:c,shininess:sh}),PAR3_STEEL=()=>new THREE.MeshPhongMaterial({color:0xd8dce4,shininess:140,specular:0xffffff}),PAR3_WOOD=0x6a4426;
 function par3Cab(T,w,l,back){/* a board w by l inches on a sloped table: rails, a box under it, four legs, a backbox with the lamp panel on its face */const G=new THREE.Group();T.sc.add(G);const B=(sx,sy,sz,x,y,z,m,par=G)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),typeof m==='number'?par3M(m):m);o.position.set(x,y,z);par.add(o);return o;};
   B(w+3,5,l+3,0,-2.6,0,PAR3_WOOD);for(const sx of [-1,1])B(1.2,2.2,l+3,sx*(w/2+.9),1,0,0x5a3a1e);B(w+3,2.2,1.2,0,1,l/2+.9,0x5a3a1e);B(w+3,2.2,1.2,0,1,-l/2-.9,0x5a3a1e);
-  for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]])B(1.6,30,1.6,sx*(w/2),-19,sz*(l/2-1),0x3d2513);
+  /* (Dec 21) the legs used to be part of the tilted table, so all four leaned with it. A real one stands on plumb legs, the back pair longer:
+     that is where the slope comes from. Each leg now runs straight down from its corner of the box to the floor, with a brass foot. */
+  {const A=.113,c=Math.cos(A),s2=Math.sin(A),FL=-34;for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const lx=sx*(w/2-.2),ly=-4.6,lz=sz*(l/2-1.2),wy=ly*c-lz*s2,wz=ly*s2+lz*c,hh=wy-FL;const leg=new THREE.Mesh(new THREE.BoxGeometry(1.7,hh,1.7),par3M(0x3d2513));leg.position.set(lx,FL+hh/2,wz);T.sc.add(leg);const ft=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,.5,12),par3M(0xb08a3a,80));ft.position.set(lx,FL+.25,wz);T.sc.add(ft);}
+    for(const sz of [-1,1]){const lz=sz*(l/2-1.2),wy=-4.6*c-lz*s2-7,wz=-4.6*s2+lz*c;const br=new THREE.Mesh(new THREE.BoxGeometry(w-.4,1.1,.9),par3M(0x3d2513));br.position.set(0,wy,wz);T.sc.add(br);}}
   const bb=new THREE.Group();bb.position.set(0,2,-l/2-1.6);bb.rotation.x=-.113;G.add(bb);B(w+5,back.h+3,3,0,back.h/2,0,PAR3_WOOD,bb);const t=par3Win(...back.win);T.texs.push(t);const pl=new THREE.Mesh(new THREE.PlaneGeometry(w+2.4,back.h),new THREE.MeshBasicMaterial({map:t}));pl.position.set(0,back.h/2,1.56);bb.add(pl);
   G.rotation.x=.113;return {G,B};}
-PAR_M.pin.b3=function(){const T=par3Stage([0,36,50],[0,3,-9],46),{G,B}=par3Cab(T,19.4,42,{h:19,win:[546,26,430,400]}),P3=(x,y)=>[x-9.7,y-21];
+PAR_M.pin.b3=function(){/* the view of someone standing at the front rail: eyes about 64 inches off the floor, a foot back from the glass */const T=par3Stage([0,30,36],[0,3.2,-1.5],64),{G,B}=par3Cab(T,19.4,42,{h:19,win:[546,26,430,400]}),P3=(x,y)=>[x-9.7,y-21];
   const bd=new THREE.Mesh(new THREE.PlaneGeometry(19.4,42),par3M(0xc9a15a,30));bd.rotation.x=-Math.PI/2;G.add(bd);
   {/* the wooden corners outside the arch */const sh=new THREE.Shape();sh.moveTo(-9.7,-21);sh.lineTo(9.7,-21);sh.lineTo(9.7,-11.3);sh.absarc(0,-11.3,9.7,0,Math.PI,true);sh.lineTo(-9.7,-21);const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:1.6,bevelEnabled:false}),par3M(0x4a2c16));m.rotation.x=Math.PI/2;m.position.y=1.6;G.add(m);}
   B(.3,1.5,31.4,7.7,.75,5.3,0x3d2513);const st=PAR3_STEEL(),S0=PAR_M.pin.init(),pg=new THREE.CylinderGeometry(.11,.11,1,8),im=new THREE.InstancedMesh(pg,st,S0.pins.length),mt=new THREE.Matrix4();S0.pins.forEach((p,i)=>{const q=P3(p[0],p[1]);mt.makeTranslation(q[0],.5,q[1]);im.setMatrixAt(i,mt);});G.add(im);
@@ -21020,7 +21050,7 @@ function oraBuild(K){const box=K.box,x=ORA.X,z=ORA.Z,BR=new THREE.MeshPhongMater
   K.solid(x-.6,x+.6,z-.6,z+.6,2.9,-1);
   let said=0;K.anim((t,dt)=>{const on=ORA.t>0;if(on)ORA.t=Math.max(0,ORA.t-dt);const sp=on&&ORA.t<ORA.dur,k=on?1:0;eyeM.color.setHex(on?(Math.sin(t*9)>-.6?0xff5a1a:0xffb060):(Math.sin(t*.7)>.985?0x8a2a10:0x3a1208));lampM.color.setHex(on?0xffe2a0:0x4a3a1a);glM.color.setHex(on?(0x40c0ff):0x2a4a5a);ball.scale.setScalar(on?1+Math.sin(t*6)*.06:1);
     head.rotation.y+=((on?Math.sin(t*1.3)*.45:0)-head.rotation.y)*Math.min(1,dt*4);head.rotation.x+=((on?.06:.3)-head.rotation.x)*Math.min(1,dt*2);jaw.position.y=.08-(sp?Math.abs(Math.sin(t*13))*.045:0);arm.rotation.y+=((on?Math.sin(t*2.1)*.5-.2:0)-arm.rotation.y)*Math.min(1,dt*4);
-    if(!on&&!PAR.open&&oraNear()&&t>said){said=t+9;rideSay('ORACULO, THE MECHANICAL SEER · E: one hot dog token and he speaks'+(TOK.n?'':' · you have none'));}});}
+    if(!on&&!PAR.open&&oraNear()&&t>said){said=t+9;rideSay('ORACULO, THE MECHANICAL SEER · Click: one hot dog token and he speaks'+(TOK.n?'':' · you have none'));}});}
 /* ---- the shop: door on Bath Row, the room, the machines ---- */
 const PAR_AT=[['pin',-3.2,-2.2,'BIG TOP · a pin game · 5¢'],['ball',3.2,-2.2,'PENNANT · baseball · 1¢'],['muto',-4.6,3.4,'MUTOSCOPE · THE STRONGMAN\'S MISTAKE · 1¢']];
 function parNear(){if(PKT.on!=='penny')return null;const [lx,lz]=ffL(PKT.PK,P.x,P.z);let best=null,bd=1.9;for(const m of PAR_AT){const d=Math.hypot(lx-m[1],lz-m[2]);if(d<bd){bd=d;best=m;}}return best;}
@@ -21045,7 +21075,7 @@ function parBuild(K){const box=K.box,put=K.put,W=7,Z0=-8,Z1=8,H=4.2,WD=0x5a4630,
     put('c',.3,1.5,.3,5.8,.75,0,0x7a1f14);put('c',.5,.06,.5,5.8,1.55,0,0xc9a348);{const m=K.mesh(new THREE.PlaneGeometry(.56,.3),parArt({w:.56,h:.3,res:520,bg:'#f1e6c4',border:'double',bc:'#7a1f14',worn:.5,L:[{t:'TRY YOUR',f:'book',s:.24,y:.4,fill:'#2a1a14',ls:.1},{t:'GRIP',f:'fat',s:.42,y:.84,fill:'#b5352a',sh:'#2a1a14'}]}),5.63,1.2,0);m.rotation.y=-Math.PI/2;}K.solid(5.5,6.1,-.3,.3,1.7,-1);
     for(let k=0;k<3;k++){const z=5.2+k*.95;box(.6,1.5,.7,-6.4,0,z,[0x3f4a4f,0x5a3a1e,0x4a4238][k]);box(.3,.16,.3,-6.25,1.5,z,0x1b1c1e);}K.solid(-6.75,-6.05,4.8,7.5,1.7,-1);}
   /* the cellar hatch in the back corner: down to Rat Alley */box(1.1,.04,1.1,-6,.0,-6.9,0x1b1410);for(const [bx2,bz,w2,d2] of [[-6,-7.5,1.3,.1],[-6,-6.3,1.3,.1],[-6.6,-6.9,.1,1.3],[-5.4,-6.9,.1,1.3]])box(w2,.07,d2,bx2,0,bz,WD);put('b',1.1,.06,1.1,-6.3,.6,-7.4,WD,0,1.2);K.sign(['CELLAR'],.7,.18,-6,1.9,Z0+.03,0,'#2a1a14','#d9c9a0');K.zone(-6.4,-5.6,-7.3,-6.5,()=>{if(performance.now()>PKT.cool&&!PAR.open)ratIn('penny','Down through the hatch into Playland\'s cellar.');});
-  let say=0,last=null;K.anim(t=>{const m=parNear();if(m&&!PAR.open&&(m!==last||t>say)){last=m;say=t+7;rideSay(m[3]+' · E: drop a coin');}if(!m)last=null;});
+  let say=0,last=null;K.anim(t=>{const m=parNear();if(m&&!PAR.open&&(m!==last||t>say)){last=m;say=t+7;rideSay(m[3]+' · Click: drop a coin');}if(!m)last=null;});
   K.zone(-1,1,Z1-.45,Z1+.5,()=>{if(performance.now()>PKT.cool&&!PAR.open)pktBack('Out into Bath Row.');});}
 PKT_DEF.penny={off:[0,0],spawn:[0,6.6,0,-1],tint:['#d9c9a0',.05],hello:'PLAYLAND. Shut since before you were born, dust on everything, and one bulb still burning. The machines have been waiting.',build:K=>parBuild(K)};
 /* ================= SPROCKETRON (Dec 20): the legendary projector repair robot of 1999, one of the last and most advanced ever made and the only one to
@@ -21103,7 +21133,7 @@ function sprkBuild(K,L){const s=L.s,x0=L.cx-2.4,x1=L.cx+.4,z=s*4.1,G=sprkMesh();
     /* the lamps run when he tests */U.lamps.forEach((l,i)=>l.m.color.setHex(SPRK.test>0&&Math.floor(t*9+i)%3===0?l.on:SPRK.talk>0&&i===Math.floor(t*3)%6?l.on:0x3a2a1a));
     /* arms: they swing as he walks, gesture as he talks, and the third comes over to work when he tests */const tk=SPRK.talk>0?1:0,ts=SPRK.test>0?1:0,A=U.arms;A[0].sh.rotation.x=-sw*.8-tk*(.5+Math.sin(t*3)*.3);A[0].el.rotation.x=-.25-tk*(.7+Math.sin(t*4.1)*.3)-ts*.9;A[1].sh.rotation.x=sw*.8-tk*(.3+Math.sin(t*2.3+1)*.25)-ts*1.1;A[1].el.rotation.x=-.25-tk*.5-ts*(.6+Math.sin(t*14)*.08);A[1].wr.rotation.y=ts?t*9:0;
     A[2].sh.rotation.x=.5+(ts?-2.3:tk?-1.7+Math.sin(t*1.9)*.2:0);A[2].el.rotation.x=-.9+(ts?-.4+Math.sin(t*6)*.15:tk?-.5:0);
-    if(near&&!SPRK.hi&&SPRK.talk<=0){SPRK.hi=1;rideSay('A robot in brushed nickel and blue, three arms, gears turning in a window in his chest. He looks you over · E: talk to him');}if(!near)SPRK.hi=0;});}
+    if(near&&!SPRK.hi&&SPRK.talk<=0){SPRK.hi=1;rideSay('A robot in brushed nickel and blue, three arms, gears turning in a window in his chest. He looks you over · Click: talk to him');}if(!near)SPRK.hi=0;});}
 /* ================= ICONS, ERA ADVERTISING, PARODY ONE-SHEETS, THE MAGIC COMPASS (Dec 20) ================= */
 PAR_F.bar='"Barlow Condensed","Arial Narrow",sans-serif';
 /* small flat pictures, drawn in a unit box, shared by the wall advertising and the posters */
@@ -21137,6 +21167,14 @@ function icoDraw(g,n,x,y,r,c1,c2){g.save();g.translate(x,y);g.scale(r,r);g.fillS
    case 'paddle':E(-.1,-.2,.5);B(.2,.15,.16,.7,c2,.06);g.save();g.translate(.28,.2);g.rotate(-.6);B(-.08,0,.16,.7,c2,.06);g.restore();E(.75,-.6,.12,.12,c2);break;
    case 'birds':Ln([[-1,.2],[1,.05]],c2,.04);for(const [a,b] of [[-.55,.02],[0,-.02],[.5,-.06]]){E(a,b,.17,.2);E(a+.08,b-.22,.11);Pg([[a+.17,b-.24],[a+.34,b-.2],[a+.17,b-.16]],c2);}break;
    case 'paw':E(0,.3,.42,.36);for(const [a,b] of [[-.5,-.2],[-.18,-.5],[.18,-.5],[.5,-.2]])E(a,b,.16,.2);break;
+   case 'biplane':{/* side on, nose to the left: two wings with struts between, a radial nose, a spinning airscrew, wheels, a skid, the pilot's head */
+     B(-.95,-.52,1.5,.11,c1,.05);B(-.9,.02,1.4,.11,c1,.05);for(const x of [-.75,-.25,.25])Ln([[x,-.42],[x+.06,.04]],c1,.035);Ln([[-.75,-.42],[-.19,.04]],c1,.02);Ln([[-.25,-.42],[.31,.04]],c1,.02);
+     g.beginPath();g.moveTo(-.98,-.13);g.quadraticCurveTo(-.4,-.32,.3,-.18);g.lineTo(1,-.1);g.lineTo(1,-.02);g.quadraticCurveTo(-.3,.2,-.98,.1);g.closePath();g.fill();Pg([[.72,-.1],[.98,-.46],[1.06,-.42],[1,-.06]]);B(.74,-.12,.34,.07,c1,.03);E(-1,-.01,.1,.15);E(-1.1,-.01,.03,.5,c1);E(-.33,-.3,.08,.08);
+     Ln([[-.6,.1],[-.72,.42]],c1,.035);Ln([[-.4,.1],[-.6,.42]],c1,.035);E(-.66,.44,.14,.14);E(-.66,.44,.05,.05,c2);Ln([[.9,.02],[.98,.2]],c1,.03);for(let i=0;i<3;i++)Ln([[1.15+i*.05,-.3+i*.14],[1.5+i*.08,-.3+i*.14]],c1,.025);break;}
+   case 'bulbray':{/* an electric lamp as a wonder: pear glass, a looped filament, a screw cap, and rays all round */
+     for(let i=0;i<16;i++){const a=i*.3927-1.5708;if(Math.abs(a-1.5708)<.5)continue;Ln([[Math.cos(a)*.62,-.2+Math.sin(a)*.62],[Math.cos(a)*(i%2?.82:.98),-.2+Math.sin(a)*(i%2?.82:.98)]],c1,i%2?.03:.05);}
+     g.lineWidth=.06;g.beginPath();g.moveTo(-.16,.42);g.quadraticCurveTo(-.2,.2,-.38,.02);g.arc(0,-.24,.46,2.55,.59);g.quadraticCurveTo(.2,.2,.16,.42);g.closePath();g.stroke();g.lineWidth=.035;g.beginPath();g.moveTo(-.07,.42);g.lineTo(-.1,.02);g.bezierCurveTo(-.3,-.5,.02,-.5,0,-.12);g.bezierCurveTo(-.02,-.5,.3,-.5,.1,.02);g.lineTo(.07,.42);g.stroke();
+     B(-.17,.42,.34,.3,c1,.03);for(let i=0;i<3;i++)Ln([[-.17,.5+i*.08],[.17,.47+i*.08]],c2,.02);Pg([[-.1,.72],[.1,.72],[0,.84]]);break;}
    case 'radio':B(-.7,-.2,1.4,.9,c1,.08);g.beginPath();g.arc(0,-.2,.7,Math.PI,0);g.fill();E(0,-.15,.34,.34,c2);E(-.4,.42,.09,.09,c2);E(.4,.42,.09,.09,c2);break;
    case 'drop':g.beginPath();g.moveTo(0,-.9);g.quadraticCurveTo(.75,.1,.42,.5);g.arc(0,.38,.44,.28,Math.PI-.28);g.quadraticCurveTo(-.75,.1,0,-.9);g.fill();E(-.15,.35,.1,.16,c2);break;
    case 'leaf':Ln([[0,.9],[0,-.1]],c1,.1);E(-.3,-.2,.34,.16,c1,.7);E(.3,-.35,.34,.16,c1,-.7);E(0,-.62,.16,.34);break;
@@ -21344,7 +21382,7 @@ function bshBuild(K){const k=BSH.k,S=BSH.S[k],L=BSH.L,put=K.put,box=K.box,W=6,Z0
    appliance:()=>{tin(["HONEST AL'S",'IF IT SPINS, AL FIXES IT'],2.6,.5,-.4,2.6,Z0+.02,0,'#f2efe2','#a8391f');for(let q=0;q<5;q++){const x=-1.2+q*.9,z=.1+(q%2)*.1,p=P3(x,z,q===3?.25:0),dry=q%2;p('b',.8,.95,.75,0,.48,0,q===2?0xc9a13b:q===4?0x6b7a3a:WH);p('b',.8,.22,.1,0,1.06,-.32,q===2?0xc9a13b:q===4?0x6b7a3a:WH);if(dry){p.cz(.46,.03,0,.5,.38,0x9aa8a8);p.cz(.52,.02,0,.5,.375,CH);}else p('b',.6,.03,.5,0,.97,.04,0xd8d4c4,q===0?-.5:0);for(let c=0;c<3;c++)p.cz(.07,.03,-.22+c*.2,1.08,-.26,DK);K.solid(x-.4,x+.4,z-.38,z+.38,1,-1);}tin(['AS IS','$40'],.5,.4,-1.2,1.45,.5,0,'#f2c21b','#23262b');}};
   try{(X[k]||(()=>{}))();}catch(e){console.warn('shop',k,e);}
   /* ---- the hidden part: a fitted case on the floor by the shelves, lid up ---- */
-  if(S.part!=null){const st=invSt(),flag='bsh_'+k;if(!st.ch[flag]){let name=INV.PARTS[S.part];if(st.parts.includes(name)){const o=INV.PARTS.find(q=>!st.parts.includes(q));if(o)name=o;}const x=k==='camera'?-1.6:2.2,z=k==='camera'?-5.2:-5.4;const p=P3(x,z,0);p('b',.7,.3,.5,0,.15,0,0x4e3a22);p('b',.7,.5,.04,0,.5,-.25,0x4e3a22,-.2);p('b',.62,.04,.42,0,.3,0,0x7a1f14);const g=K.mesh(new THREE.CylinderGeometry(.14,.14,.12,14),new THREE.MeshPhongMaterial({color:0xc9a348,shininess:90,emissive:0x3a2a08}),x,.4,z);const g2=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,18),new THREE.MeshBasicMaterial({color:0xffe08a}));g2.rotation.x=HP;g.add(g2);p.sol(.7,.5,.34);BSH.item={x,z:z+.5,name,flag,mesh:g};const said={v:0};K.anim(t=>{if(g.visible){g.rotation.y=t*.8;g2.scale.setScalar(1+Math.sin(t*3)*.15);}});K.trig(x,z+.9,1.5,()=>{if(!said.v&&!BSH.item.gone){said.v=1;rideSay((k==='camera'?'A fitted lens case, lid up, behind the counter stock. Something in it was never sold':'A parts case with the lid up, MERIDIAN stencilled on it. One compartment is still full')+' · E: take it');}});}
+  if(S.part!=null){const st=invSt(),flag='bsh_'+k;if(!st.ch[flag]){let name=INV.PARTS[S.part];if(st.parts.includes(name)){const o=INV.PARTS.find(q=>!st.parts.includes(q));if(o)name=o;}const x=k==='camera'?-1.6:2.2,z=k==='camera'?-5.2:-5.4;const p=P3(x,z,0);p('b',.7,.3,.5,0,.15,0,0x4e3a22);p('b',.7,.5,.04,0,.5,-.25,0x4e3a22,-.2);p('b',.62,.04,.42,0,.3,0,0x7a1f14);const g=K.mesh(new THREE.CylinderGeometry(.14,.14,.12,14),new THREE.MeshPhongMaterial({color:0xc9a348,shininess:90,emissive:0x3a2a08}),x,.4,z);const g2=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,18),new THREE.MeshBasicMaterial({color:0xffe08a}));g2.rotation.x=HP;g.add(g2);p.sol(.7,.5,.34);BSH.item={x,z:z+.5,name,flag,mesh:g};const said={v:0};K.anim(t=>{if(g.visible){g.rotation.y=t*.8;g2.scale.setScalar(1+Math.sin(t*3)*.15);}});K.trig(x,z+.9,1.5,()=>{if(!said.v&&!BSH.item.gone){said.v=1;rideSay((k==='camera'?'A fitted lens case, lid up, behind the counter stock. Something in it was never sold':'A parts case with the lid up, MERIDIAN stencilled on it. One compartment is still full')+' · Click: take it');}});}
     else{const x=k==='camera'?-1.6:2.2,z=k==='camera'?-5.2:-5.4,p=P3(x,z,0);p('b',.7,.3,.5,0,.15,0,0x4e3a22);p('b',.7,.5,.04,0,.5,-.25,0x4e3a22,-.2);p('b',.62,.04,.42,0,.3,0,0x7a1f14);p.sol(.7,.5,.34);}}
   if(tubes.length)K.anim(t=>{const on=Math.sin(t*31)+Math.sin(t*5.7)>-.6;for(const m of tubes)m.material.color.setHex(on?0xf4f8ff:0x6a6e74);});}
 PKT_DEF.bshop={off:[0,0],spawn:[4.8,-4.2,0,1],tint:['#d9c9a0',.05],hello:()=>{const S=BSH.S[BSH.k];return S?S.hello:'';},build:K=>bshBuild(K)};
@@ -21557,7 +21595,7 @@ function wgnBuild(K){const G=K.G,G0=wgnGeo(),add=(geo,mat,x,y,z,par=G)=>{const m
   K.anim((t,dt,lx,lz)=>{if(WGN.in!==I)return;if(WGN.ride){wgnRun(I,WGN.ride,dt);return;}
     /* waiting: the team stands, a tail goes, an ear */
     for(const h of I.team){wgnGait(h,0,0);h.T.rotation.x=-.2+Math.sin(t*1.3+h.ph)*.2;h.N.rotation.x=Math.sin(t*.5+h.ph)*.08;}for(const r of I.riv)for(const h of r.hs){wgnGait(h,0,0);h.N.rotation.x=Math.sin(t*.4+h.ph)*.1;}
-    wgnLight(I,dt,'depot');const near=Math.hypot(lx-1.6,lz-.2)<3.4;wgnHud().r.style.display=near?'block':'none';if(near){wgnSet('p','E · climb up · WAGONS WEST!');wgnSet('c','');wgnSet('s','');wgnSet('b','');wgnSet('u','');wgnSet('f',0);if(WGN.keyE){WGN.keyE=false;wgnStart(I);}}WGN.keyE=false;});}
+    wgnLight(I,dt,'depot');const near=Math.hypot(lx-1.6,lz-.2)<3.4;wgnHud().r.style.display=near?'block':'none';WGN.near=near;if(near){wgnSet('p','Click · climb up · WAGONS WEST!');wgnSet('c','');wgnSet('s','');wgnSet('b','');wgnSet('u','');wgnSet('f',0);if(WGN.keyE){WGN.keyE=false;wgnStart(I);}}WGN.keyE=false;});}
 /* put a scenery place somewhere new, as whatever belongs in this country */
 function wgnSpawn(I,s,bio,z){const tab=WGN_SPAWN[bio]||[];let r=Math.random(),k=null;for(const [n,p] of tab){if(r<p){k=n;break;}r-=p;}for(const n in s.ch)s.ch[n].visible=n===k;s.g.visible=!!k;s.z=z;s.k=k;if(!k)return;const side=Math.random()<.5?-1:1,big=k==='pine'||k==='spine'||k==='cactus'||k==='dead';s.x=side*(k==='bison'?26+Math.random()*60:k==='cross'||k==='bones'?4.5+Math.random()*14:5+Math.pow(Math.random(),1.6)*90);const sc=(big?.9:.8)+Math.random()*(big?.9:.7);s.g.scale.setScalar(sc);s.g.rotation.y=k==='bison'?(Math.random()-.5):Math.random()*6.28;s.g.position.set(s.x,0,z);}
 function wgnMesa(I,f){const s=Math.random()<.5?-1:1,w=40+Math.random()*80;f.m.position.x=s*(55+Math.random()*(I.cf||400)*.55);f.sy=26+Math.random()*52;f.m.scale.set(w,f.sy,w*(.6+Math.random()*.6));f.m.rotation.y=Math.random()*3;}
@@ -22250,7 +22288,7 @@ function plzBuild(K,lab){const {G,box,cyl,put}=K,DK=0x0c0c12,CH=0x9aa3ad;PLZ.G=G
   /* and one who got to the controls first. He plays until you walk over, then steps aside and watches you do it wrong */
   const bot=K.mesh(rbxBotGeo(),new THREE.MeshLambertMaterial({color:0xff8a2a,vertexColors:true}),-6.75,0,20.4);bot.rotation.y=Math.PI/2;const B={z:20.4,x:-6.75,next:1.5,aside:false};
   lab(-6.6,20.4,'Plotz. A freakout generator. The robots cannot look away. It is only a program.',2.2);
-  let said=0;K.anim((t,dt,lx,lz)=>{if(PLZ.G!==G)return;const inL=lz>13.6;PLZ.near=inL&&Math.hypot(lx+6.4,lz-20.4)<1.7&&!PLZ.on;if(PLZ.near&&t-said>12){said=t;rideSay('PLOTZ · click or press E to work the controls');}
+  let said=0;K.anim((t,dt,lx,lz)=>{if(PLZ.G!==G)return;const inL=lz>13.6;PLZ.near=inL&&Math.hypot(lx+6.4,lz-20.4)<1.7&&!PLZ.on;if(PLZ.near&&t-said>12){said=t;rideSay('PLOTZ · click to work the controls');}
     {const d=Math.hypot(lx+7.1,lz-20.4),was=B.aside;if(!B.aside&&inL&&(d<3.6||PLZ.on)){B.aside=true;if(!PLZ.on)rideSay('The robot at the controls looks round, lets go of the lever and steps aside. After you.');}else if(B.aside&&!PLZ.on&&(d>6.5||!inL))B.aside=false;
       const tz=B.aside?23.2:20.4,tx=B.aside?-7.6:-6.75,k=Math.min(1,dt*3.5);B.z+=(tz-B.z)*k;B.x+=(tx-B.x)*k;const mv=Math.abs(tz-B.z)>.05;bot.position.set(B.x,mv?Math.abs(Math.sin(t*10))*.05:0,B.z);bot.rotation.y=mv?(tz>B.z?0:Math.PI):B.aside?Math.PI/2+.5:Math.PI/2;
       if(!B.aside&&!mv&&PLZ.freak<=0&&(B.next-=dt)<0){B.next=.7+Math.random()*1.6;PLZ.mute=!inL;const r=Math.random();if(r<.08)plzLever((Math.random()*2)|0);else if(r<.11&&inL)plzBig();else plzPress((Math.random()*8)|0);PLZ.mute=false;bot.rotation.z=.12;}bot.rotation.z*=.85;}
@@ -23063,7 +23101,7 @@ addEventListener('mousedown',e=>{if(PKT.on!=='shop'||!HOME.slot)return;
   if(HOME.slotView){if(e.target&&e.target.id==='slotLeave')return;e.preventDefault();e.stopImmediatePropagation();if(e.button===0&&slotRay(e))slotPull();return;}
   if(e.button===0&&document.pointerLockElement&&HOME.slot.near&&!HOME.slot.spin){e.preventDefault();e.stopImmediatePropagation();slotEnter();}},true);
 addEventListener('click',e=>{if(HOME.slotView&&!(e.target&&e.target.id==='slotLeave')){e.preventDefault();e.stopImmediatePropagation();}},true);
-function slotHint(on){let el=HOME.slotEl;if(!el){if(!on)return;el=HOME.slotEl=document.createElement('div');el.style.cssText='position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(20,16,12,.82);color:#f2c21b;font:600 15px system-ui,sans-serif;padding:8px 14px;border-radius:6px;pointer-events:none;z-index:50;letter-spacing:.04em';el.textContent='Click the slot machine (or press E) to play · three hot dogs pays $100';document.body.appendChild(el);}
+function slotHint(on){let el=HOME.slotEl;if(!el){if(!on)return;el=HOME.slotEl=document.createElement('div');el.style.cssText='position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(20,16,12,.82);color:#f2c21b;font:600 15px system-ui,sans-serif;padding:8px 14px;border-radius:6px;pointer-events:none;z-index:50;letter-spacing:.04em';el.textContent='Click the slot machine to play · three hot dogs pays $100';document.body.appendChild(el);}
   el.style.display=on&&PKT.on==='shop'?'block':'none';}
 function slotClick(g){try{const a=audio();if(!a)return;const t=a.currentTime,o=a.createOscillator(),v=a.createGain();o.type='square';o.frequency.value=180+Math.random()*60;v.gain.setValueAtTime(.06*g,t);v.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+.07);}catch(e){}}
 /* HOT DOG TOKENS (Dec 18): what the slot machines pay out. A token buys a hot dog at any Bun Voyage, or goes to a raccoon, who pays you back
@@ -23435,7 +23473,7 @@ function vendTick(){const now=performance.now()/1000,dt=Math.min(.1,VEND.lt?now-
     if(Math.abs(lx)<.8&&lz>.5&&lz<2&&Math.abs(P.y-h.g)<2)VEND.near=s;}
   vendHint(!!VEND.near&&!HOME.slotView);
   /* the drop: down the chute into the compartment, a clank, a little bounce */for(const s of VEND.pool){const D=s&&s.drop;if(!D)continue;D.t=(performance.now()-D.t0)/1000;const it=s.M.item;if(D.t<.9){it.visible=false;continue;}it.visible=true;const k=Math.min(1,(D.t-.9)/.28);it.position.set(0,.56+.1*(1-k*k)+(k>=1?.008*Math.abs(Math.sin(D.t*18))*Math.max(0,1-(D.t-1.18)*3):0),.37);if(k>=1&&!D.clank){D.clank=1;vendClank();s.M.flap.rotation.x=-.5;}if(D.clank)s.M.flap.rotation.x*=.9;}}
-function vendHint(on){let el=VEND.el;if(!el){if(!on)return;el=VEND.el=document.createElement('div');el.style.cssText='position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(20,16,12,.82);color:#f2c21b;font:600 15px system-ui,sans-serif;padding:8px 14px;border-radius:6px;pointer-events:none;z-index:50';el.textContent='Click the Bun Voyage machine (or press E) · hot dog $3 · soda $1 · or one hot dog token each';document.body.appendChild(el);}el.style.display=on?'block':'none';}
+function vendHint(on){let el=VEND.el;if(!el){if(!on)return;el=VEND.el=document.createElement('div');el.style.cssText='position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(20,16,12,.82);color:#f2c21b;font:600 15px system-ui,sans-serif;padding:8px 14px;border-radius:6px;pointer-events:none;z-index:50';el.textContent='Click the Bun Voyage machine · hot dog $3 · soda $1 · or one hot dog token each';document.body.appendChild(el);}el.style.display=on?'block':'none';}
 function vendClank(){try{const a=audio();if(!a)return;const t=a.currentTime;for(const [f,d,v] of [[180,.25,.25],[720,.5,.08],[1130,.35,.05]]){const o=a.createOscillator(),g=a.createGain();o.type=f<300?'triangle':'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.8,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d);}
   const len=a.sampleRate*.08,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const s=a.createBufferSource();s.buffer=b;const g=a.createGain();g.gain.value=.3;s.connect(g);g.connect(a.destination);s.start(t);}catch(e){}}
 /* using one: the close-up, the buttons, the compartment */
@@ -23463,7 +23501,21 @@ addEventListener('keydown',e=>{if(PKT.on)return;if(HOME.mach&&HOME.slotView){if(
    Walk away and the camera drops back behind you. ---- */
 const ACTN={on:false,t:0,el:null,click:false};
 function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (the keypad, the wiring, the safe…): clicks belong to it */if(typeof MALL!=='undefined'&&MALL.padEl&&!MALL.padEl.hidden)return null;if(typeof mapOpen!=='undefined'&&mapOpen)return null;if(typeof HOME!=='undefined'&&HOME.slotView)return null;
-  const vis=id=>{const el=document.getElementById(id);return el&&!el.hidden&&el.getClientRects().length>0&&/>E<\/b>/.test(el.innerHTML);};
+  const vis=id=>{const el=document.getElementById(id);return el&&!el.hidden&&el.getClientRects().length>0&&/>(E|CLICK)<\/b>/.test(el.innerHTML);};
+  /* (Dec 21) everything you can use on foot now shows the hand and takes a click, so walking about needs no keys: the penny arcade machines and
+     Oraculo, Sprocketron, the parts cases in the shut shops, Mrs Vane's till, the gear posts, the wagon, the UFO WARS seats, the moonbase lever,
+     and the rides and Plotz (which already took a click but showed no hand). E still works everywhere. */
+  try{if(typeof PAR!=='undefined'&&PAR.open)return null;}catch(e){}/* playing a machine: clicks are the machine's */
+  try{if(PKT.on==='penny'&&(parNear()||oraNear()))return 'E';}catch(e){}
+  try{if(PKT.on==='rat'&&sprkNear())return 'E';}catch(e){}
+  try{if(PKT.on==='bshop'&&BSH.item&&!BSH.item.gone){const q=ffL(PKT.PK,P.x,P.z);if(Math.hypot(q[0]-BSH.item.x,q[1]-BSH.item.z)<=2)return 'E';}}catch(e){}
+  try{if(PST.offer&&performance.now()-PST.nearT<1500)return 'own';}catch(e){}
+  try{if(PKT.on==='antq'&&vaneNear()&&invSt().posters.length)return 'E';}catch(e){}
+  try{if(!PKT.on&&bribeNear()>=0)return 'E';}catch(e){}
+  try{if(PKT.on==='wgn'&&WGN.near&&!WGN.ride)return 'E';}catch(e){}
+  try{if(UFO.canSit&&!UFO.ride)return 'E';}catch(e){}
+  try{if(SH72.lev&&!SH72.ride)return 'E';}catch(e){}
+  try{if((PKT.on==='flf'&&FLF.in&&!FLF.ride)||(PKT.on==='mmc'&&MMC.in&&!MMC.ride)||(PKT.on==='dream'&&PLZ.near&&!PLZ.on))return 'own';}catch(e){}
   /* ones that only answer to E: a click is turned into E for these */
   try{if(PKT.on==='mall'&&typeof M2!=='undefined'&&M2.vkT!=null&&M2.vkT<3)return 'own';}catch(e){}/* watching the T-key turn */
   try{if(typeof POOL!=='undefined'&&(POOL.near||POOL.on))return 'own';}catch(e){}/* the pool table takes its own click: turning it into E meant the cue never came off the rack */
@@ -27503,7 +27555,7 @@ function ndlTick(){if(mode!=='drive')for(const N of ndlList())if(N.ride){const r
         g.font='600 22px "IBM Plex Mono",monospace';g.fillStyle='#aaa';g.fillText(t<15?'BOARDING · WALK IN':'NEXT RIDE IN '+Math.ceil(NDL_T-t)+' S',256,170);N.sign.tex.needsUpdate=true;}}
     if(N.wasIn&&Math.abs(P.y-y)<1.6){if(t>=15&&!N.toldUp){N.toldUp=1;toast('Going up · 1000 feet');}if(t<15)N.toldUp=0;}}}
 function arcPromptTick(){try{pinCabTick();}catch(e){}const pe=arcEl.prompt;if(SG.active||ARC.open||PIN.open||!started||mapOpen){if(!pe.hidden)pe.hidden=true;return;}const m=arcTarget();if(!m){if(!pe.hidden)pe.hidden=true;return;}
-  const t=m.kind==='pin'?'<b style="color:'+PB_DEF[m.game].col+'">'+PB_DEF[m.game].name+'</b> · click or E to play · 50¢ · 3 balls':m.kind==='gallery'?'<b style="color:#ffd23f">SHOOTING GALLERY</b> · click or E to take the rifle · 25¢ · 15 rounds':'<b style="color:'+ARCG[m.game].col+'">'+ARCG[m.game].name+'</b> · click or E to play · 25¢';if(pe.innerHTML!==t)pe.innerHTML=t;pe.hidden=false;}
+  const t=m.kind==='pin'?'<b style="color:'+PB_DEF[m.game].col+'">'+PB_DEF[m.game].name+'</b> · click to play · 50¢ · 3 balls':m.kind==='gallery'?'<b style="color:#ffd23f">SHOOTING GALLERY</b> · click to take the rifle · 25¢ · 15 rounds':'<b style="color:'+ARCG[m.game].col+'">'+ARCG[m.game].name+'</b> · click to play · 25¢';if(pe.innerHTML!==t)pe.innerHTML=t;pe.hidden=false;}
 /* ---- INSIDE THE RIG (Dec 17): L, while driving, puts you in the driver's seat. Roll bar and a low windscreen round you, the hood ahead, your
    hands on the wheel, and a dash whose instruments are live: speed (with the speed you have set), fuel, food, the radio, the PRINT ABOARD lamp,
    and the job with its clock. L again for the chase view. Rides, the tow and the gunner's sight take the camera back while they need it. ---- */
@@ -30292,7 +30344,7 @@ function ufoTick(){const now=performance.now(),dt=Math.min(.1,(now-(UFO.lt||now)
   const R=UFO.ride;
   /* walking about inside: the seat hint */
   const inRoom=!R&&mode==='walk'&&Math.hypot(lx-B.RC[0],lz-B.RC[1])<6.2&&Math.abs(P.y-F.g-B.FY)<1.2;UFO.canSit=inRoom;
-  if(inRoom&&now>UFO.hint){UFO.hint=now+12000;toast('E · take a seat · UFO WARS starts when you sit');}
+  if(inRoom&&now>UFO.hint){UFO.hint=now+12000;toast('Click · take a seat · UFO WARS starts when you sit');}
   if(!R&&mode==='walk'&&Math.abs(lx)<2&&lz>-64&&lz<-50&&now>(UFO.hint2||0)){UFO.hint2=now+20000;rideSay(R0(['UFO WARS · crashed into the mountain in 1981, says the brochure. It is a ride. It still runs.','UFO WARS · up the ramp and through the hatch. Twenty seats. One minute. Hold on.']));}
   /* the screen: full speed while riding, a slow attract loop otherwise */
   const close=d<60;if(R||(close&&now>(UFO.dt||0))){if(!R)UFO.dt=now+100;ufoDraw(B,t,R?dt:.1);}
