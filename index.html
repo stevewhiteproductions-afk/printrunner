@@ -4920,7 +4920,7 @@ function collide(p,feet,PR=.4,soft=false){softHits=0;rockHits=0;thinHit=false;if
 // ---------- player ----------
 const P={x:0,y:0,z:0,vy:0,yaw:0,pitch:0,ground:true,walked:0,bob:0};
 function spawn(){
-  try{const F=prqSite();if(F){const [x,z]=ffW(F,0,37);P.x=x;P.z=z;P.y=F.g;P.vy=0;P.yaw=F.ry;P.pitch=0;return;}}catch(e){}/* home is the runners' field, facing the flag; the old search is the fallback */
+  try{const F=prqSite();if(F){/* (Dec 21) further back on the apron, by the gate, so there is room to get going before the buildings */const [x,z]=ffW(F,0,52);P.x=x;P.z=z;P.y=F.g;P.vy=0;P.yaw=F.ry;P.pitch=0;return;}}catch(e){}/* home is the runners' field, facing the flag; the old search is the fallback */
   for(let r=0;r<4000;r+=24){for(let a=0;a<6.28;a+=.5){const x=Math.cos(a)*r,z=Math.sin(a)*r;sample(x,z);
     if(S_h>WATER+1.5&&S_h<18&&S_c<.25&&S_i<.2&&S_t<.2&&S_w===0&&S_m<.3){P.x=x;P.z=z;P.y=S_h;P.vy=0;P.yaw=a+Math.PI;P.pitch=0;return;}}}
   P.x=0;P.z=0;sample(0,0);P.y=S_h;
