@@ -2163,7 +2163,7 @@ function gearPoles(G){const L=c=>new THREE.MeshLambertMaterial({color:c}),out=[]
     const wh=new THREE.Group();wh.position.set(x,1.32,z+.02);G.add(wh);const rim=new THREE.Mesh(new THREE.TorusGeometry(.34,.05,8,24),L(COL[k]));wh.add(rim);for(let q=0;q<10;q++){const a=q/10*6.283,t=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,.08),L(COL[k]));t.position.set(Math.cos(a)*.41,Math.sin(a)*.41,0);t.rotation.z=a;wh.add(t);}
     for(let q=0;q<3;q++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.66,.05,.04),L(COL[k]));sp.rotation.z=q*Math.PI/3;wh.add(sp);}const hb=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.12,10),L(0x2f2a26));hb.rotation.x=Math.PI/2;wh.add(hb);
     try{const nb=new THREE.Mesh(new THREE.PlaneGeometry(.3,.22),prqSign([String(k+1)],128,96,'#e8d8b0','#2a1a0e',{edge:0}));nb.position.set(x,.88,z+.1);G.add(nb);}catch(e){}out.push(wh);}
-  try{const bd=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.42),prqSign(['TURN THE WHEELS','UNTIL IT MAKES SENSE'],512,144,'#3a2a1a','#e8d8b0',{edge:0}));bd.position.set(-3.6,1.0,GEAR_POLE_Z);bd.rotation.x=-.4;G.add(bd);for(const sx of [-.6,.6]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.07,.9,.07),L(0x3a2a1a));lg.position.set(-3.6+sx,.45,GEAR_POLE_Z+.1);G.add(lg);}}catch(e){}
+  /* (Dec 21) no sign saying what to do: it is meant to be a mystery */
   return out;}
 /* which pole you are at: the nearest one within reach, standing in front of it */
 function poleNear(S,XS,Z,reach){const dx=P.x-S.x,dz=P.z-S.z,c=Math.cos(S.ry),s2=Math.sin(S.ry),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(lz<Z-.3||lz>Z+reach+.9)return -1;let best=-1,bd=1e9;XS.forEach((x,k)=>{const d=Math.hypot(lx-x,lz-(Z+.6));if(d<bd){bd=d;best=k;}});return bd<reach?best:-1;}
@@ -2215,7 +2215,7 @@ function rpBuildLamp(D,S){const R=RPZ.R[D.id],G=new THREE.Group(),L=c=>new THREE
   /* the board behind the row: one face says what to do, the other the hint; it turns round when every lamp is lit */
   const pv=new THREE.Group();pv.position.set(0,2.2,-1.1);G.add(pv);const bw=5.2,bh=1.6;
   const fr=new THREE.Mesh(new THREE.BoxGeometry(bw+.2,bh+.2,.1),L(0x3a2a1a));pv.add(fr);
-  try{const a=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),prqSign(['LIGHT THEM ALL'],1024,320,'#2a1a0e','#e8d8b0',{edge:0}));a.position.z=.06;pv.add(a);const b=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),prqSign(D.lines,1024,320,'#e8d8b0','#2a1a0e',{edge:'#8a2a1a'}));b.position.z=-.06;b.rotation.y=Math.PI;pv.add(b);}catch(e){}
+  try{const a=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshLambertMaterial({color:0x3a2a1a}));a.position.z=.06;pv.add(a);const b=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),prqSign(D.lines,1024,320,'#e8d8b0','#2a1a0e',{edge:'#8a2a1a'}));b.position.z=-.06;b.rotation.y=Math.PI;pv.add(b);}catch(e){}
   for(const sx of [-1,1]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.14,3.2,.14),L(0x2f2a26));lg.position.set(sx*(bw/2+.2),1.6,-1.1);G.add(lg);}
   R.pv=pv;R.pvA=rpSt().done[D.id]?Math.PI:0;pv.rotation.y=R.pvA;G.traverse(o=>{o.frustumCulled=false;});return G;}
 /* the landmark: a mast with a big gear for the gear posts, a tall lamp standard with a crown of globes for the lamp rows; the top lamp ignores fog */
@@ -2241,7 +2241,7 @@ function rpTick(dt){if(SEED!==HOME_SEED||!started)return;const inP=!!(PKT&&PKT.o
     if(R.y==null||R.soft){const has=chunks.has(key(Math.floor(S.x/CS),Math.floor(S.z/CS)));sample(S.x,S.z);let y=S_h;if(has){try{const q=groundAt(S.x,S.z,S_h+1.5);if(isFinite(q)&&Math.abs(q-S_h)<2)y=q;}catch(e){}}R.y=y;R.soft=!has;R.G.position.set(S.x,y-.05,S.z);}
     if(D.kind==='gear'){for(let k=0;k<3;k++){const T=R.posts[k];if(!T)continue;if(R.wheels&&R.wheels[k])R.wheels[k].rotation.z=-R.ang[k]*2;let tg=R.rot[k]*Math.PI/2;while(tg<R.ang[k]-.01)tg+=Math.PI*2;R.ang[k]+=(tg-R.ang[k])*Math.min(1,dt*7);if(Math.abs(tg-R.ang[k])<.004)R.ang[k]=R.rot[k]*Math.PI/2;T.rotation.y=R.ang[k];}}
     else{R.lamps.forEach((l,i)=>{const on=R.on[i];l.m.color.setHex(on?D.col:0x3a3426);l.hl.material.opacity=on?.18+night*.2:0;});const tg=R.on.every(v=>v)?Math.PI:0;R.pvA+=(tg-R.pvA)*Math.min(1,dt*2.5);R.pv.rotation.y=R.pvA;}}
-  const n=rpNear();if(n&&now>(RPZ.hintT||0)){RPZ.hintT=now+9000;toast(n[0].kind==='gear'?'Click · turn wheel '+(n[1]+1)+' ('+['left','middle','right'][n[1]]+' post)':'Click · work lever '+(n[1]+1));}}
+  const n=rpNear();if(n&&now>(RPZ.hintT||0)){RPZ.hintT=now+9000;/* no instructions */}}
 function bribeTick(dt){try{rpTick(dt);}catch(e){if(!BRIBE.pzErr){BRIBE.pzErr=1;console.warn('puzzles',e);}}if(SEED!==HOME_SEED||!started)return;const S=bribeSite();if(!S)return;const d=Math.hypot(P.x-S.x,P.z-S.z),want=d<340&&!(PKT&&PKT.on);
   {const mw=d<900&&!(PKT&&PKT.on);if(mw&&!BRIBE.M){BRIBE.M=bribeMast(S);scene.add(BRIBE.M);BRIBE.my=null;}else if(!mw&&BRIBE.M&&d>950){scene.remove(BRIBE.M);BRIBE.M=null;}
    if(BRIBE.M){if(BRIBE.my==null||BRIBE.msoft){const has=chunks.has(key(Math.floor(S.x/CS),Math.floor(S.z/CS)));sample(S.x,S.z);BRIBE.my=S_h;BRIBE.msoft=!has;BRIBE.M.position.set(S.x,S_h-.05,S.z);}
@@ -2250,7 +2250,7 @@ function bribeTick(dt){try{rpTick(dt);}catch(e){if(!BRIBE.pzErr){BRIBE.pzErr=1;c
   if(!BRIBE.G){BRIBE.G=bribeBuild(S);scene.add(BRIBE.G);BRIBE.y=null;}
   if(BRIBE.y===null||BRIBE.soft){const has=chunks.has(key(Math.floor(S.x/CS),Math.floor(S.z/CS)));sample(S.x,S.z);let y=S_h;if(has){try{const q=groundAt(S.x,S.z,S_h+1.5);if(isFinite(q)&&Math.abs(q-S_h)<2)y=q;}catch(e){}}BRIBE.y=y;BRIBE.soft=!has;BRIBE.G.position.set(S.x,y-.05,S.z);}
   for(let k=0;k<3;k++){const T=BRIBE.posts[k];if(!T)continue;let tg=BRIBE.rot[k]*Math.PI/2;while(tg<BRIBE.ang[k]-.01)tg+=Math.PI*2;BRIBE.ang[k]+=(tg-BRIBE.ang[k])*Math.min(1,dt*7);if(Math.abs(tg-BRIBE.ang[k])<.004)BRIBE.ang[k]=BRIBE.rot[k]*Math.PI/2;T.rotation.y=BRIBE.ang[k];if(BRIBE.wheels&&BRIBE.wheels[k])BRIBE.wheels[k].rotation.z=-BRIBE.ang[k]*2;}
-  const k=bribeNear(),now=performance.now();if(k>=0&&now>BRIBE.hintT){BRIBE.hintT=now+9000;toast('Click · turn wheel '+(k+1)+' ('+['left','middle','right'][k]+' post)');}}
+  const k=bribeNear(),now=performance.now();if(k>=0&&now>BRIBE.hintT){BRIBE.hintT=now+9000;/* no instructions */}}
 function lfTick(){if(SEED!==HOME_SEED||!started)return;const st=lfSt(),t=performance.now()*.001,inP=!!(PKT&&PKT.on);
   for(let i=0;i<8;i++){const f=LOSTF_L[i],gone=st.have.includes(i)||st.done.includes(i),d=Math.hypot(P.x-f[0],P.z-f[1]),want=!gone&&d<420&&!inP;let G=LOSTF.G[i];
     if(!want){if(G){scene.remove(G);LOSTF.G[i]=null;}continue;}
