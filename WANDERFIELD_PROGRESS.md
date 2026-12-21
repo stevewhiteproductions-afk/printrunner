@@ -2272,3 +2272,13 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - End card: WE TOOK IT ONCE.
 - New drawing helpers: `nwrHG`, `nwrBoom`, `nwrSoldier`, `nwrMap`. The title card takes an optional `sub` line in place of "OF town".
 - Checked in the rig: 24 frames drawn across every new scene and all four POV shots, with no draw or page errors, and looked at. Not checked: the narration by ear, or watching on the HQ screen by hand.
+
+## 2026-12-21 — PR NETWORK ident between newsreels (colour)
+- New `nwrIdent()` / `nwrJingle()`: a 7 s colour station ident plays before the first reel and between every reel on the HQ newsreel screen. It is drawn clean, with no film weave or grain.
+  - Deep-blue sunburst turning behind.
+  - Six-colour stripes sweeping in, and a film reel rolling in from the left and spinning.
+  - Gold "P" and "R" drop in with a bounce and a sparkle, and "NETWORK" slides through on a dark bar, its letters flickering colour.
+  - A red CHANNEL 35 bug, the tagline "Print Runner Television · The Print Arrives", and a fade to black.
+- Sound (when you're watching): a rising square-wave arpeggio, two bass hits as P and R land, a held chord, then the announcer: "You're watching the P R Network. Print Runner television." The march is silent during the ident.
+- Reel switching now goes reel → ident → next reel (`NWR.id`, `NWR.IDT=7`).
+- Checked in the rig: six ident frames drawn and looked at. Facing the screen, the end of a reel switched to the ident with the next reel queued, and the ident's end started that reel. No errors. Not checked: jingle and announcer by ear.

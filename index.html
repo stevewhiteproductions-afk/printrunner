@@ -15836,7 +15836,7 @@ function prqPromptEl(){if(PRQ.el)return PRQ.el;const st=document.createElement('
    Reel, on a screen inside the front wall, RUNNER'S NEWS runs their newsreels one after another: shaky black-and-white footage of the dogfights
    with Cine-E's drones, what each of them did, and the parade their home town threw for them. A narrator, a march under him, and title cards
    so it reads without sound. It plays while you are inside, and picks up where it left off. All drawn here; the march is our own tune. ================= */
-const NWR={t:0,ri:0,last:0,said:-1,cv:null,tex:null,spk:null,mus:null,on:false,
+const NWR={id:1,IDT:7,t:0,ri:0,last:0,said:-1,cv:null,tex:null,spk:null,mus:null,on:false,
  R:[
  {nm:"'FLAT-OUT' FRAN DELACROIX",town:'TOOHEYVILLE',S:[
   ['title',5,"Runner's News presents: Flat-Out Fran Delacroix, of Tooheyville!"],
@@ -16010,6 +16010,28 @@ function nwrFrame(){const cv=NWR.cv,g=cv.getContext('2d');if(!g||!g.fillRect)ret
   if(sc[0]!=='title'&&sc[0]!=='end'){const line=sc[2];g.font='600 '+Math.round(H*.052)+'px Georgia,serif';g.textAlign='center';g.textBaseline='bottom';const words=line.split(' '),rows=[];let cur='';for(const w of words){if(g.measureText(cur+' '+w).width>W*.86&&cur){rows.push(cur);cur=w;}else cur=cur?cur+' '+w:w;}rows.push(cur);
     rows.slice(-3).forEach((r2,i,a)=>{const y=H*.97-(a.length-1-i)*H*.065;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(W/2-g.measureText(r2).width/2-6,y-H*.06,g.measureText(r2).width+12,H*.065);g.fillStyle='#f2f2f2';g.fillText(r2,W/2,y);});}
   NWR.tex.needsUpdate=true;return [si,sc];}
+
+/* (Dec 21) the PR NETWORK ident: seven seconds of colour between the newsreels. A sunburst, a spinning reel, the letters PR dropping in with a
+   bounce, NETWORK sliding through on rainbow stripes, CHANNEL 35 and the tagline. Clean picture: no film weave or grain. */
+function nwrIdent(){const cv=NWR.cv,g=cv.getContext('2d');if(!g||!g.fillRect)return;const W=cv.width,H=cv.height,t=NWR.t,e=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3),bo=x=>{x=Math.min(1,Math.max(0,x));const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d){x-=1.5/d;return n*x*x+.75;}if(x<2.5/d){x-=2.25/d;return n*x*x+.9375;}x-=2.625/d;return n*x*x+.984375;};
+  const bg=g.createRadialGradient(W/2,H*.45,10,W/2,H*.45,W*.75);bg.addColorStop(0,'#1d3f9a');bg.addColorStop(1,'#08102e');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const C=['#ff3b30','#ff9500','#ffcc00','#34c759','#00b7ff','#af52de'];g.save();g.translate(W/2,H*.45);g.rotate(t*.35);for(let i=0;i<24;i++){g.rotate(Math.PI/12);g.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.0)';g.beginPath();g.moveTo(0,0);g.lineTo(W,-W*.14);g.lineTo(W,W*.14);g.fill();}g.restore();
+  /* the rainbow stripes sweep across behind */const sw=e((t-.3)/1.2);for(let k=0;k<6;k++){g.fillStyle=C[k];const y=H*.58+k*H*.028,x0=-W+sw*W*1.05+k*W*.03;g.beginPath();g.moveTo(x0,y);g.lineTo(x0+W*1.6,y);g.lineTo(x0+W*1.6-H*.03,y+H*.028);g.lineTo(x0-H*.03,y+H*.028);g.fill();}
+  /* the reel rolls in from the left and spins behind the letters */const rx=W*.22+(1-e(t/1.1))*-W*.5,ry=H*.42,rr=H*.22;g.save();g.translate(rx,ry);g.rotate(t*4-(1-e(t/1.1))*8);g.fillStyle='#e8e8f0';g.beginPath();g.arc(0,0,rr,0,7);g.fill();g.fillStyle='#c0c4d0';g.beginPath();g.arc(0,0,rr*.9,0,7);g.fill();
+    g.fillStyle='#1d3f9a';for(let q=0;q<6;q++){const a=q/6*6.283;g.beginPath();g.arc(Math.cos(a)*rr*.55,Math.sin(a)*rr*.55,rr*.2,0,7);g.fill();}g.fillStyle='#ffcc00';g.beginPath();g.arc(0,0,rr*.14,0,7);g.fill();g.restore();
+  /* P and R drop in with a bounce, gold with a red edge */const big=H*.34;g.font='900 '+big+'px "Barlow Condensed","Arial Black",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';
+  [['P',W*.47,.9],['R',W*.63,1.15]].forEach(([ch,x,d])=>{const k=bo((t-d)/.8),y=H*.56-(1-k)*H*.8;if(t<d)return;g.lineWidth=H*.03;g.strokeStyle='#c8102e';g.lineJoin='round';g.strokeText(ch,x,y);const gr=g.createLinearGradient(0,y-big,0,y);gr.addColorStop(0,'#fff3b0');gr.addColorStop(.5,'#ffcc00');gr.addColorStop(1,'#ff9500');g.fillStyle=gr;g.fillText(ch,x,y);
+    if(k>.98&&t<d+1.1){g.fillStyle='rgba(255,255,255,'+(.8-(t-d-.8)*2.5)+')';for(let q=0;q<6;q++){const a=q/6*6.283,rd=H*.1+(t-d-.8)*H*.3;g.fillRect(x+Math.cos(a)*rd,y-big*.4+Math.sin(a)*rd,3,3);}}});
+  /* NETWORK slides through the stripes */if(t>1.9){const k=e((t-1.9)/.7),x=W*.55+(1-k)*W*.7;g.font='800 '+Math.round(H*.1)+'px "Barlow Condensed","Arial Narrow",sans-serif';g.letterSpacing='0px';g.fillStyle='#0a0f26';g.fillRect(x-W*.2,H*.6,W*.4,H*.13);g.fillStyle='#ffffff';g.textBaseline='middle';
+    const L='NETWORK';for(let q=0;q<L.length;q++){g.fillStyle=t>2.6&&Math.floor((t*6+q))%7===0?C[q%6]:'#ffffff';g.fillText(L[q],x-W*.165+q*W*.055,H*.665);}}
+  /* channel bug and tagline */if(t>3.1){const k=e((t-3.1)/.5);g.globalAlpha=k;g.fillStyle='#c8102e';g.beginPath();g.arc(W*.85,H*.2,H*.085,0,7);g.fill();g.strokeStyle='#ffcc00';g.lineWidth=3;g.stroke();g.fillStyle='#fff';g.font='900 '+Math.round(H*.07)+'px "Barlow Condensed",sans-serif';g.textBaseline='middle';g.fillText('35',W*.85,H*.195);g.font='700 '+Math.round(H*.026)+'px "Barlow Condensed",sans-serif';g.fillText('CHANNEL',W*.85,H*.255);
+    g.font='600 '+Math.round(H*.05)+'px Georgia,serif';g.fillStyle='#e8ecff';g.fillText('Print Runner Television · The Print Arrives',W/2,H*.86);g.globalAlpha=1;}
+  /* a quick white flash on each landing, and a fade to black at the end */for(const d of [1.7,1.95]){if(t>d&&t<d+.12){g.fillStyle='rgba(255,255,255,.25)';g.fillRect(0,0,W,H);}}if(t>NWR.IDT-.6){g.fillStyle='rgba(0,0,0,'+Math.min(1,(t-NWR.IDT+.6)/.6)+')';g.fillRect(0,0,W,H);}
+  NWR.tex.needsUpdate=true;}
+/* the ident's jingle: a bright rising arpeggio, two landing hits for P and R, a held chord */
+function nwrJingle(){const A=(typeof AC!=='undefined'&&AC)?AC:null;if(!A||A.state!=='running')return;const t0=A.currentTime+.05,out=A.createGain();out.gain.value=.11;out.connect(A.destination);
+  const n=(m,t,d,type,v)=>{const o=A.createOscillator(),gg=A.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(v,t+.02);gg.gain.setTargetAtTime(0,t+d,.12);o.connect(gg).connect(out);o.start(t);o.stop(t+d+.6);};
+  [60,64,67,72,76,79].forEach((m,i)=>n(m,t0+i*.11,.14,'square',.35));n(48,t0+.9,.3,'sawtooth',.6);n(55,t0+1.15,.3,'sawtooth',.6);for(const m of [72,76,79,84])n(m,t0+1.95,1.6,'triangle',.4);n(60,t0+1.95,1.6,'sawtooth',.3);}
 /* the narrator and the march */
 function nwrSay(line){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(line),V=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),v=V.find(v=>/Daniel|George|Arthur|Microsoft (David|Mark|George)|Google UK English Male|Alex/i.test(v.name))||V[0];if(v)u.voice=v;u.rate=1.08;u.pitch=.82;u.volume=1;NWR.spk=u;speechSynthesis.speak(u);}catch(e){}}
 const NWR_TUNE=[[67,1],[72,1],[72,1],[76,1],[79,2],[76,1],[72,1],[69,1],[69,1],[72,1],[77,1],[76,2],[74,2],[67,1],[72,1],[76,1],[79,1],[81,2],[79,1],[76,1],[74,1],[76,1],[77,1],[74,1],[72,4]],NWR_BASS=[48,48,53,55,48,53,55,48];
@@ -16025,7 +16047,10 @@ setInterval(()=>{try{const Q=PRQ;let inside=false;if(started&&Q&&Q.G&&Q.F&&!PKT.
   /* (Dec 21) the sound goes with your eyes: face the screen and the newsreel has it (the radio hushes); look away and the radio comes back */
   const watch=inside&&hqFocus()==='nwr';
   if(watch&&!NWR.watch){NWR.watch=true;try{radioQuiet();}catch(e){}NWR.said=-1;}else if(!watch&&NWR.watch){NWR.watch=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}
-  if(inside&&NWR.cv){if(!NWR.on){NWR.on=true;NWR.said=-1;}if(!POOL.on)NWR.t+=dt;const R=NWR.R[NWR.ri],tot=R.S.reduce((a,s2)=>a+s2[1],0);if(NWR.t>=tot+1.5){NWR.t=0;NWR.ri=(NWR.ri+1)%NWR.R.length;NWR.said=-1;}const r=nwrFrame();if(r&&r[0]!==NWR.said&&NWR.t<tot&&NWR.watch){NWR.said=r[0];nwrSay(r[1][2]);}nwrMusic(NWR.watch);}
+  if(inside&&NWR.cv){if(!NWR.on){NWR.on=true;NWR.said=-1;}if(!POOL.on)NWR.t+=dt;const R=NWR.R[NWR.ri],tot=R.S.reduce((a,s2)=>a+s2[1],0);
+    /* (Dec 21) between reels, the PR Network ident, in colour */if(NWR.id){if(NWR.t>=NWR.IDT){NWR.id=0;NWR.t=0;NWR.said=-1;}}else if(NWR.t>=tot+1.5){NWR.id=1;NWR.t=0;NWR.ri=(NWR.ri+1)%NWR.R.length;NWR.said=-1;}
+    if(NWR.id){nwrIdent();if(NWR.watch&&NWR.said!==-2&&!POOL.on){NWR.said=-2;nwrJingle();setTimeout(()=>{try{if(NWR.id&&NWR.watch)nwrSay("You're watching the P R Network. Print Runner television.");}catch(e){}},2600);}nwrMusic(false);}
+    else{const r=nwrFrame();if(r&&r[0]!==NWR.said&&NWR.t<tot&&NWR.watch){NWR.said=r[0];nwrSay(r[1][2]);}nwrMusic(NWR.watch);}}
   else{if(NWR.on){NWR.on=false;if(NWR.spk){try{speechSynthesis.cancel();}catch(e){}NWR.spk=null;}}NWR.watch=false;nwrMusic(false);}}catch(e){if(!NWR.err){NWR.err=1;console.warn('newsreel',e);}}},83);
 function prqTick(dt){const Q=PRQ;if(!Q.G)return;const ch=chunks.get(Q.ck);if(!ch||ch.group!==Q.grp){Q.G=null;Q.near=null;if(Q.el)Q.el.hidden=true;if(POOL.on)poolExit();POOL.grp=null;POOL.near=false;return;}
   const [lx,lz]=ffL(Q.F,P.x,P.z),d=Math.hypot(lx,lz);if(d>420){if(Q.near){Q.near=null;if(Q.el)Q.el.hidden=true;}return;}const t=performance.now()/1000;
