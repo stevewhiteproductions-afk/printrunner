@@ -2282,3 +2282,19 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - Sound (when you're watching): a rising square-wave arpeggio, two bass hits as P and R land, a held chord, then the announcer: "You're watching the P R Network. Print Runner television." The march is silent during the ident.
 - Reel switching now goes reel → ident → next reel (`NWR.id`, `NWR.IDT=7`).
 - Checked in the rig: six ident frames drawn and looked at. Facing the screen, the end of a reel switched to the ident with the next reel queued, and the ident's end started that reel. No errors. Not checked: jingle and announcer by ear.
+
+## 2026-12-21 — The Mutoscope has ten subjects; a different one every time you walk up
+- `MUTO.R` holds ten subjects. Each has its own title card (three lines) and a `draw(g,t,w,h,i)` across the 71 picture cards, in the same ink on toned card:
+  1. THE STRONGMAN'S MISTAKE (the original).
+  2. A RIDE ON THE PENNY-FARTHING: the high wheel meets a puddle; header; his top hat rolls on without him.
+  3. A SHAVE BY THE SNEEZING BARBER: "AH— AH— AHH— CHOO!", and lather everywhere.
+  4. THE DANCING BEAR: the bear dances to the squeezebox, takes it off him, and the keeper has to dance.
+  5. THE WAYWARD HAT: the wind takes it; he chases it; it doubles back and lands on his head as he dives.
+  6. A DIFFERENCE OF OPINION IN CUSTARD: he throws, the other ducks, a policeman walks into it and throws back.
+  7. A VOYAGE BY THE MOON EXPRESS: BOOM, the shell crosses the stars and hits the moon in the eye. OUCH.
+  8. THE PROJECTIONIST'S NIGHTMARE: the machine runs wild and wraps him up in film. HELP!
+  9. THE FRANKFURTER THIEF: a dog steals a sausage off the hot dog cart, the vendor gives chase, and the cart rolls off by itself.
+  10. THE CLOCKWORK BUTLER: wound up, he brings the tea, spins (WHIRR), and pours it over the master's top hat. SPLASH.
+- Shared helpers: `mFig` (stick player with hats, moustache, walking, sitting, kicking), `mGround`, `mSplash`, `mStars`, `mPh`.
+- Walking within 3.2 m of the machine picks a subject different from the last one. The prompt label and the brass card on the cabinet show the current title. The 3D drum's card cache is keyed by subject. The cabinet's sign now reads MOVING PICTURES · A NEW SUBJECT EVERY VISIT.
+- Checked in the rig: 50 cards drawn (title plus four picture cards from each subject) with no draw errors, and looked at. Six approaches in a row gave six subjects, never the same twice running. One page error showed up in that test; it is likely from the rig faking the penny arcade's state, but this is not confirmed. Not checked: cranking it by hand in the real arcade, or the 3D view.
