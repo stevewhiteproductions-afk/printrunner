@@ -31004,7 +31004,7 @@ function midBoard(txt,col){if(MIDB.has(txt))return MIDB.get(txt);const c=documen
 /* ---------- behind most of the attractions: a dumpster, and a steady stream of raccoons climbing out of it with something,
    hopping down, and waddling off with their prize. They're busy; they don't stop to chat. ---------- */
 const DUMP={map:new Map(),t:0,lt:0,geo:null,geoD:null,said:0};
-const DUMP_SKIP=new Set(['Gas station','Cat town','Robot town','Fishing pier','Lake kart raceway']);
+const DUMP_SKIP=new Set(['Gas station','Cat town','Robot town','Fishing pier','Lake kart raceway','The Bearing Works']);/* (Dec 21) none at the Bearing Works: it landed inside the shed, in line with the IN door */
 /* one merged, vertex-coloured raccoon for the crowd (cheap: one mesh each) */
 function dumpRacGeo(){if(DUMP.geo)return DUMP.geo;const parts=[],add=(geo,col,m)=>{let g=geo.index?geo.toNonIndexed():geo;g.applyMatrix4(m);const n=g.attributes.position.count,c=new Float32Array(n*3);for(let i=0;i<n;i++)c.set(col,i*3);g.setAttribute('color',new THREE.BufferAttribute(c,3));parts.push(g);},
     M=(x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz)),FUR=[.48,.46,.43],DK=[.16,.15,.14],LT=[.85,.83,.79];
