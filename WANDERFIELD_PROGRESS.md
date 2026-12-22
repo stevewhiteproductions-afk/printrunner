@@ -2374,3 +2374,57 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Stopwatch counting, then red near the end.
   - No errors.
 - **Not checked:** by hand, sound by ear, and being paid for the print on leaving the bunker in play (it uses the existing rare print payment).
+
+## 2026-12-22 — THE ARCHIVE: the Museum of the Moving Picture; rare prints are delivered by landing on its roof
+- **Where:** home world, its own campus at (-808,-87), 3.8 km from HQ, front facing south (`arxSite`, `ARX`). Found by a search for open, level, roadside ground clear of towns, sites and attractions. The plot is levelled by `arxTerrain` (±120 m by -110..+140 m, easing out over 50 m), and trees are kept off it (`arxIn` in the tree filter). Built within 2.6 km and dropped beyond 3.2 km (`arxBuild`/`arxDrop`).
+- **Outside:**
+  - A palace for film: a 68 m grand hall, 24 m to the cornice, with the largest roof.
+  - Four corner towers with copper spires and turning gold film reels at 55 m.
+  - Three 15 m wings joined to the hall, with arched windows and a film-strip frieze round everything.
+  - An eight-column portico with a pediment and the sign THE ARCHIVE · MUSEUM OF THE MOVING PICTURE · SAVED FROM THE FIRE, and great bronze doors with a lit fanlight.
+  - A forecourt with paving, a fountain, lamps, hedges and two flags.
+  - All of it solid.
+- **The roof is the landing pad:** a 62 m yellow-and-black target with a film reel in the bullseye, THE ARCHIVE / RARE PRINTS · LAND HERE, a ring of 24 lights, and a solid parapet.
+- **Rare prints (home world):** they no longer pay automatically when you surface (`rareTick` returns in the home world).
+  - Carrying one sets a route to the Archive and shows a strip: RARE PRINT · "title" (year) · THE ARCHIVE · distance · land on the roof.
+  - The ring lights chase and four searchlights stand up off the roof while a print is on its way.
+  - Pressing L with no job routes you there too.
+  - Land on the roof (buggy stopped, or on foot) and an archivist takes it: pays `RARE.PAY`, and the print is added to `rareSt().given` (now saved) to run in the galleries.
+  - Inventory text updated.
+- **Inside** (pocket `arx`, through the portico doors; the doors take you back out):
+  - **Entrance hall:** info desk with an attendant, signs for the wings.
+  - **Rotunda** (52 m by 54 m, 22 m high): four columns, arched windows, a 12 m gold film reel turning overhead with film spiralling down to the SAVED FROM THE FIRE honour roll (every print you've brought in), an archivist in white gloves, and lamps.
+  - Arches lead to the three wings.
+- **The six screening galleries** (east): a corridor of six dark rooms, each with a projector port over its arch, a beam, and a 13 m screen on the far wall.
+  - Each runs one delivered print as a silent black-and-white film with weave, scratches, dust, vignette and an intertitle every 12 s.
+  - Scenes by title (`arxScene`): Martian clock tower, hat swapping, moonlit bench, kick line, telegraph boy on his bicycle, automat, glacier or Yukon, ship at sea, the boomerang pie, phantom projectionist, burning picture, picture house.
+  - Galleries without a print run countdown leader: "This gallery awaits a rare print".
+  - Only the galleries near you redraw.
+- **How Film Is Made** (west):
+  - **The camera opened up** (`arxMechanism`): a 35 mm camera about eight times life size on a dais inside a glass ring.
+    - Feed and take-up reels whose film packs shrink and grow, each turning at film speed over its own radius.
+    - Two sprockets with keepers, turning steadily, and the two loops taking up the difference.
+    - The gate, and the claw pulling the film down one frame then out and back up, worked by a cam.
+    - The half-disc shutter on the lens axis, shut during the pull.
+    - A light through the lens that falls on the frame only while it stands still.
+    - The gear train and the hand crank.
+    - The film is a ribbon rebuilt every frame whose picture travels with it: blank above the gate, exposed frames below.
+    - One frame every 2.4 s. Labelled parts and an explanatory plaque.
+  - **The crane:** arm rising and falling and slewing, the operator and camera riding it, the director in his DIRECTOR chair with a beret and megaphone.
+  - **The dolly:** 18 m of track, the camera and operator, two grips pushing it back and forth, an actress at the end.
+- **Recreated sets** (north), each with a painted backing, props, actors, a cameraman cranking a hand-cranked camera, lamps on stands, a rope and a plaque:
+  - THE CLOCKMAKER OF MARS (1924): Martian clock tower, a workbench of turning gears.
+  - MIDNIGHT AT THE AUTOMAT (1933): the wall of little windows, the actress at one.
+  - WHISKERS OF THE YUKON (1921): cabin in the snow, falling snow, the bearded prospector and his dog.
+- **Visitors** (`arxVisitors`), on a walking graph through the rooms, stopping to face exhibits:
+  - A teacher leading ten schoolchildren two by two in her footsteps; they point when she stops.
+  - Three cats in top hats and red bow ties.
+  - Three robots in bowlers and blue neckties.
+- **Checked in the rig:**
+  - Built; seen from the road, the air and the portico.
+  - The carry strip and route.
+  - A buggy dropped onto the roof landed on the deck and delivered (paid, added to the given list).
+  - Entered by the doors.
+  - Looked at the rotunda, a gallery running "Moon over Miró Springs", an empty gallery's leader, the mechanism at two moments, the crane, the dolly, the three sets, and visitors in the rotunda.
+  - 1742 meshes in the interior. No errors.
+- **Not checked:** by hand, flying in and landing for real, sounds by ear, and frame rate inside on real hardware (the interior is large).
