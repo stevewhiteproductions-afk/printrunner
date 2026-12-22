@@ -2328,3 +2328,27 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - While you're one-tenth size (and not held in the booth), the camera always follows from behind, even indoors where it is normally first person. You see the little runner walking among giant things. The camera sits 2.6 body-scales back (0.26 m) and about 0.18 m up.
 - The camera's collision paddings now scale with you (`camBlocked`, and `camSeg`'s PD and roof test). Before this, at one-tenth size the floor's own padding counted as an obstacle and pulled the camera into your head, hiding the body.
 - Checked in the rig, in the bunker at one-tenth size: walking forward, the body shows with the camera 0.25 m behind. Turning through four headings kept the camera behind (camK 0.99–1.0) with the body visible. Growing back returns to the bunker's normal first-person view. No errors. Not checked by hand.
+
+## 2026-12-21 — LITTLETON: a 1:10 town in the makers' bunker, with full-size cats
+- New `cityReserve(OCC)`, called before the bunker's junk is scattered so the junk keeps off it, and `cityBuild(K,OCC)`, called after the booth.
+- **Where:** home world, bunker-local (-7,-54.5): 11 m from where the tunnel enters the hall and 9.7 m from the Shrink-O-Matic. It keeps clear of the centre aisle, the walking routes, the prototype coaster's whole track and legs (which aren't in the solids list; the first attempt landed under them), the cat bed and the fountain. If 6 m doesn't fit, it falls back to 5.2 m or 4.4 m.
+- **The town** (6 m baseboard = 60 m at scale):
+  - Grass board, a solid walkable surface at street height (0.052 m).
+  - Two avenues each way with dashed lines and kerbs.
+  - Eight blocks of 2–3 buildings each, 0.25–1.55 m tall, with roofs and lit-window texture, all solid.
+  - The BIJOU with marquee and vertical sign; a water tower over a depot.
+  - A central park with crossing paths, a fountain with a moving jet, and trees.
+  - 16 lit street lamps and six parked cars.
+  - Full-size sign: LITTLETON · POP. NOBODY YET / A TOWN AT 1:10 · BEST SEEN SMALL · SHRINK-O-MATIC NEARBY.
+- **The scrap of paper** leaning against the front of the baseboard: lined paper with a torn edge, a crossed-out sketch of the town ("littleton? 1:10"), and TOO STUPID scrawled across it.
+- **Cats:** three full-size cats (ginger, grey, black) walk the avenues node to node, pausing to sit, tails swishing. If you're small and in the way, one nudges you aside: "A cat the size of a building steps over you. It does not notice."
+- **Physics at small size:** body radius in `collide` and the step-up limit in walking now scale with you, so you can walk 0.2 m alleys and can't step onto buildings. The ground's own step rule stays as it was. Scaling it let a small player fall through floors on a long frame, which was caught in testing and reverted.
+- **Checked in the rig:**
+  - Placement and distances as above.
+  - Looked at from above.
+  - Shrunk in the main street: feet on the road at 0.052, the body visible from behind, lit windows, lamps and the water tower in view; walked along it.
+  - A cat 0.9 m away.
+  - The paper close up: readable.
+  - No errors.
+- **Not checked:** by hand, or the cats' nudge in actual play.
+- Note: small things in pockets are distance-culled (off beyond ~60 m), which is why the paper didn't show from the tunnel mouth in the first test.
