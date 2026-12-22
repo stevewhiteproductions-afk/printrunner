@@ -21158,6 +21158,7 @@ const INV_IC={map:'<path d="M8 10l10-4 12 4 10-4v32l-10 4-12-4-10 4z" fill="#e9d
   prize:'<path d="M24 5l5.6 12 13 1.6-9.6 9 2.6 13L24 34l-11.6 6.6 2.6-13-9.6-9 13-1.6z" fill="#f2c21b" stroke="#7a5a1a" stroke-width="2"/>',
   idol:'<path d="M17 42V22l-4-8 5-8h12l5 8-4 8v20z" fill="#3fae8a" stroke="#1a5a44" stroke-width="2"/><circle cx="21" cy="16" r="2" fill="#17140f"/><circle cx="27" cy="16" r="2" fill="#17140f"/>',
   key:'<circle cx="15" cy="24" r="8" fill="none" stroke="#c8ccd4" stroke-width="4"/><path d="M23 24h19M34 24v7M40 24v5" stroke="#c8ccd4" stroke-width="4" fill="none"/>',
+  crystal:'<rect x="8" y="26" width="32" height="14" rx="2" fill="#5a3a22" stroke="#2a1a10" stroke-width="2"/><path d="M14 27l3-14 3 14z" fill="#9a5ad0"/><path d="M21 27l3-18 3 18z" fill="#8fd0ff"/><path d="M28 27l3-12 3 12z" fill="#2fb070"/><path d="M18 27l2-8 2 8z" fill="#f2c23a"/>',
   box:'<rect x="9" y="14" width="30" height="24" fill="#8a6a44" stroke="#3f2c1c" stroke-width="2"/><path d="M9 22h30M24 14v24" stroke="#3f2c1c" stroke-width="2"/>',
   cash:'<rect x="6" y="14" width="36" height="20" rx="2" fill="#4f8a4a" stroke="#1f4a22" stroke-width="2"/><circle cx="24" cy="24" r="6" fill="#cfe6c0"/>',
   card:'<rect x="7" y="12" width="34" height="24" rx="3" fill="#f1cf5a" stroke="#7a5a1a" stroke-width="2"/><g fill="#17140f"><circle cx="15" cy="20" r="2.4"/><circle cx="24" cy="20" r="2.4"/><circle cx="33" cy="20" r="2.4"/><circle cx="15" cy="29" r="2.4"/><circle cx="24" cy="29" r="2.4"/></g>'};
@@ -21169,6 +21170,7 @@ function invItems(){const st=invSt(),L=[],add=(ic,name,sub,n)=>{const it={ic,nam
   try{const L0=lfSt();for(const i of L0.have||[])add('rare',LOSTF_L[i][2],'lost film · '+LOSTF_L[i][3]);goldLoad();if(GOLDF.have)add('rare','The gold reel','aboard');}catch(e){}
   for(const p of st.posters){add('poster',p[0],'one-sheet · '+p[1]+' · '+money(p[2]));try{L[L.length-1].img=pstURL(p[0],p[1]);}catch(e){}}try{const cn=cmpSt().list.length;if(cn)add('compass','Magic compass','wants one thing · Z on foot',cn);}catch(e){}
   for(const m of st.maps){const d=Math.hypot(m.x-P.x,m.z-P.z),it=add('map',m.warn?'Raccoon map':'Raccoon map',(m.warn?'STAY AWAY · ':'')+(d>=950?(d/1000).toFixed(1)+' km':Math.round(d/10)*10+' m')+' '+['N','NE','E','SE','S','SW','W','NW'][Math.round(Math.atan2(m.x-P.x,-(m.z-P.z))/(Math.PI/4)+8)%8]);it.map=m;try{const c=racScrap(null,{x:m.x,z:m.z},m.warn,true);if(c)it.img=c.toDataURL('image/png');}catch(e){}}
+  try{const n=cryCount();if(n>0){const b=crySt().box,it=add('crystal','Crystal box',n+' / 20 · '+Object.keys(b).map(k=>k+(b[k]>1?' ×'+b[k]:'')).join(', '),1);it.n=1;}}catch(e){}
   for(const p of st.parts)add('part',p,'for your theater');try{if(sprkSt().fixed)add('part','The Bijou projector','repaired by Sprocketron');}catch(e){}
   try{for(const j of KIT.pins)add('pin',PINS[j].n||PINS[j].r,'pin · on the dash');if(KIT.mug>=0)add('mug',String(MUGS[KIT.mug].t).replace(/\n/g,' '),'mug · on the dash');}catch(e){}
   try{if((CLAW.won|0)>0)add('plush','Claw-machine plush','',CLAW.won|0);}catch(e){}try{if((MIDW.pr|0)>0)add('prize','Midway prize','',MIDW.pr|0);}catch(e){}
@@ -21183,7 +21185,7 @@ function invShow(){let el=INV.el;if(!el){const stl=document.createElement('style
   if(!el.wired){el.wired=1;el.addEventListener('mousedown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();const t=e.target;if(t.closest('.rt')||t.closest('.bk2')){invClose();return;}if(t.closest('.bk')){INV.cur=null;invShow();return;}const u=t.closest('.u');if(u&&INV.cur){invUse(INV.cur);return;}const s2=t.closest('.s[data-k]');if(s2){const it=(INV.items||[])[+s2.dataset.k];if(it)invInspect(it);}});}
   try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}for(const k in keys)keys[k]=false;try{lockHint(false);setTimeout(()=>{try{if(INV.open)lockHint(false);}catch(e){}},120);}catch(e){}}
 /* (Dec 21) looking at one thing: a big picture, what it is, what it is for, and a button when there is something to do with it */
-const INV_NOTE={cash:'Spend it on jobs, fuel, repairs and odd things.',token:'Hot dog tokens work the slot machines, buy a hot dog or a soda, and buy a raccoon\u2019s advice: walk up to one and click him.',box:'A job from a raccoon. Take it to the theater he named.',can:'Prints aboard for delivery. The route is on the map.',rare:'Take it to THE ARCHIVE and land on the roof: the Archive pays for it.',poster:'Mrs Vane buys rare one-sheets at the till in Second Reel Antiques on Bath Row.',compass:'A raccoon made it. It wants one thing, and when it gets there it falls to bits. It shows when you are on foot.',part:'Rare projector parts. Sprocketron, in the cellar under Meridian Theater Supply, needs five different ones.',pin:'On the dash.',mug:'On the dash.',map:'A raccoon drew it on whatever he had. The X is where he meant.'};
+const INV_NOTE={crystal:'Crystals found sparkling in the woods, each one in its own slot. About twenty of them will power a crystal generator for your theater.',cash:'Spend it on jobs, fuel, repairs and odd things.',token:'Hot dog tokens work the slot machines, buy a hot dog or a soda, and buy a raccoon\u2019s advice: walk up to one and click him.',box:'A job from a raccoon. Take it to the theater he named.',can:'Prints aboard for delivery. The route is on the map.',rare:'Take it to THE ARCHIVE and land on the roof: the Archive pays for it.',poster:'Mrs Vane buys rare one-sheets at the till in Second Reel Antiques on Bath Row.',compass:'A raccoon made it. It wants one thing, and when it gets there it falls to bits. It shows when you are on foot.',part:'Rare projector parts. Sprocketron, in the cellar under Meridian Theater Supply, needs five different ones.',pin:'On the dash.',mug:'On the dash.',map:'A raccoon drew it on whatever he had. The X is where he meant.'};
 function invInspect(it){INV.cur=it;const el=INV.el;let pic='';if(it.ic==='poster'){try{const c=document.createElement('canvas');c.width=300;c.height=444;pstDraw(c.getContext('2d'),300,444,it.name,(invSt().posters.find(p=>p[0]===it.name)||[])[1]||'');pic='<img src="'+c.toDataURL('image/jpeg',.9)+'">';}catch(e){}}
   else if(it.map){try{pic='<img src="'+racScrap(null,{x:it.map.x,z:it.map.z},it.map.warn,true).toDataURL('image/png')+'">';}catch(e){}}else if(it.img)pic='<img src="'+it.img+'">';if(!pic)pic='<svg viewBox="0 0 48 48">'+(INV_IC[it.ic]||INV_IC.box)+'</svg>';
   let note=INV_NOTE[it.ic]||'',use='';if(it.map){note=it.map.warn?'He said stay away from here, and drew a black arrowhead over the X. Whatever it is, he did not want to be near it.':note;use=it.map.warn?'GO ANYWAY':'FOLLOW IT';}
@@ -24605,6 +24607,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(!PKT.on&&bribeNear()>=0)return 'E';}catch(e){}
   try{if(!PKT.on&&rpNear())return 'E';}catch(e){}
   try{if(!PKT.on&&sttBoardable())return 'E';}catch(e){}
+  try{if(!PKT.on&&CRY.near)return 'E';}catch(e){}
   try{if(PKT.on==='wgn'&&WGN.near&&!WGN.ride)return 'E';}catch(e){}
   try{if(UFO.canSit&&!UFO.ride)return 'E';}catch(e){}
   try{if(SH72.lev&&!SH72.ride)return 'E';}catch(e){}
@@ -26632,6 +26635,54 @@ function paraTick(){const G=PARA.G;if(!G||(!PARA.on&&!PARA.pack)){if(G)G.visible
   if(mode!=='walk'||PKT.on){PARA.on=false;PARA.pack=0;G.visible=false;return;}
   if(PARA.on){PARA.k=Math.min(1,PARA.k+dt*2.5);const e=1-Math.pow(1-PARA.k,3);G.scale.set(e,e*(1+Math.sin(now/180)*.03),e);G.position.set(P.x,P.y,P.z);G.rotation.set(Math.sin(now/900)*.08,P.yaw,Math.cos(now/1100)*.08);}
   else{PARA.pack=Math.min(1,PARA.pack+dt*1.1);const k=PARA.pack,e=Math.max(0,1-k);/* it folds down and in toward your back */const bx=P.x+Math.sin(P.yaw)*.25,bz=P.z+Math.cos(P.yaw)*.25;G.position.set(bx,P.y+1.2*(1-e)*0+P.y*0,bz);G.position.y=P.y+(1-e)*1.25;G.scale.set(e*.9,e*e,e*.9);G.rotation.y+=dt*6*k;if(k>=1){PARA.pack=0;G.visible=false;}}}
+
+/* ======= (Dec 22) CRYSTALS: now and then, in the woods, something sparkles. Walk up and click: it comes up in a window of its own, turning, with its
+   name. Click again and it goes in your crystal box. About twenty of them will power a crystal generator for your theater, one day. ======= */
+const CRY={st:null,live:new Map(),chk:0,near:null,open:null,R:null,
+  T:[['Amethyst',0x9a5ad0,'common','Purple as a cinema curtain. Grows in geodes, and in the woods, apparently.',30],['Clear Quartz',0xe8f4ff,'common','Clear as a new lens. Old projectionists kept one in the booth for luck.',30],
+     ['Citrine',0xf2c23a,'uncommon','The yellow of a marquee bulb. Warm to hold.',16],['Rose Quartz',0xf2a0b8,'uncommon','The pink of an usherette’s torch filter.',16],['Fluorite',0x7ad0a8,'uncommon','Green going to violet, and it glows under a black light.',14],
+     ['Smoky Quartz',0x5a5058,'uncommon','The colour of the haze in a projector beam.',12],['Emerald',0x2fb070,'rare','Deep green. Every jeweller in Bath Row would want it.',6],['Sapphire',0x2a5ad0,'rare','Blue as the hour before the show starts.',6],
+     ['Ruby',0xd0203a,'rare','Red as the seats in the Bijou were, once.',6],['Opal',0xe8f0ff,'rare','Every colour at once, turning. Hard to look away from.',5],['Celluloid Quartz',0xe8a84a,'very rare','Amber, and inside it, a single frame of film. Nobody knows how it got there.',3],
+     ['Arc-Light Crystal',0xcfefff,'legendary','It glows on its own, white-blue, like the carbon arc in an old projector. It hums.',1]]};
+function crySt(){if(!CRY.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_cry')||'null');}catch(e){}CRY.st={taken:(d&&d.taken)||{},box:(d&&d.box)||{}};}return CRY.st;}
+function crySave(){try{if(!window.__wiped)localStorage.setItem('wf_cry',JSON.stringify(CRY.st));}catch(e){}}
+function cryCount(){const b=crySt().box;let n=0;for(const k in b)n+=b[k]|0;return n;}
+function cryType(h){const tot=CRY.T.reduce((a,t)=>a+t[4],0);let r=h*tot;for(let i=0;i<CRY.T.length;i++){r-=CRY.T[i][4];if(r<=0)return i;}return 0;}
+function cryModel(ti,big){const T=CRY.T[ti],G=new THREE.Group(),glow=ti===11||ti===10,mat=new THREE.MeshPhongMaterial({color:T[1],emissive:new THREE.Color(T[1]).multiplyScalar(glow?.6:.18),shininess:140,specular:0xffffff,transparent:true,opacity:ti===1?.7:.88,flatShading:true});
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.22,0),new THREE.MeshLambertMaterial({color:0x6a645a}));rock.scale.set(1.3,.55,1.1);rock.position.y=.06;G.add(rock);
+  const n=ti===11?7:5+(ti%3);let rs=ti*17+3;const R=()=>{rs=(rs*9301+49297)%233280;return rs/233280;};for(let k=0;k<n;k++){const h=.22+R()*.34,r=.045+R()*.035,c=new THREE.Group(),a=k/n*6.283+R()*.6,tilt=k===0?0:.25+R()*.45;
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.05,h,6),mat);body.position.y=h/2;c.add(body);const tip=new THREE.Mesh(new THREE.ConeGeometry(r,r*2.4,6),mat);tip.position.y=h+r*1.2;c.add(tip);
+    c.position.set(k?Math.cos(a)*.08:0,.1,k?Math.sin(a)*.08:0);c.rotation.set(Math.sin(a)*tilt,0,-Math.cos(a)*tilt);G.add(c);}
+  if(ti===10){const f=new THREE.Mesh(new THREE.PlaneGeometry(.06,.05),new THREE.MeshBasicMaterial({color:0x3a2a1a,side:THREE.DoubleSide}));f.position.set(0,.25,0);G.add(f);}
+  G.userData.mat=mat;if(big)G.scale.setScalar(3.6);return G;}
+function crySparkTex(){if(CRY.sp)return CRY.sp;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(g&&g.fillRect){const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.2,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);g.fillStyle='#fff';g.fillRect(30,2,4,60);g.fillRect(2,30,60,4);}return CRY.sp=new THREE.CanvasTexture(c);}
+function crySpawn(k,ch,i,j){const TI=ch.group&&ch.group.userData.TI;if(!TI||TI.L.length<24)return;const h=hash2(i*7+SEED%97,j*13-5);if(h>.2)return;const key=SEED+':'+k;if(crySt().taken[key])return;
+  const t=TI.L[Math.floor(hash2(i+31,j+17)*TI.L.length)],a=hash2(i-3,j+9)*6.283,x=t[0]+Math.cos(a)*1.6,z=t[1]+Math.sin(a)*1.6;sample(x,z);if(S_rw>.2||S_h<WATER+.5)return;let y=S_h;try{y=groundAt(x,z,S_h+2);}catch(e){}
+  const ti=cryType(hash2(i*3+11,j*5+7)),G=cryModel(ti);G.position.set(x,y,z);G.rotation.y=a;const S=[];for(let q=0;q<4;q++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:crySparkTex(),color:CRY.T[ti][1],transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));sp.position.set((q-1.5)*.12,.35+q*.07,(q%2-.5)*.15);sp.scale.setScalar(.01);G.add(sp);S.push(sp);}
+  G.traverse(o=>{o.frustumCulled=false;});scene.add(G);CRY.live.set(k,{G,S,x,z,y,ti,key,ph:h*50});}
+function cryTick(){const now=performance.now();if(!started)return;
+  if(now>CRY.chk){CRY.chk=now+600;const ci=Math.floor(P.x/CS),cj=Math.floor(P.z/CS),R=Math.ceil(230/CS);
+    for(const [k,c] of CRY.live){const ch=chunks.get(k);if(!ch||!ch.group||Math.hypot(c.x-P.x,c.z-P.z)>300||PKT.on){scene.remove(c.G);CRY.live.delete(k);}}
+    if(!PKT.on)for(let i=ci-R;i<=ci+R;i++)for(let j=cj-R;j<=cj+R;j++){const k=key(i,j);if(CRY.live.has(k))continue;const ch=chunks.get(k);if(ch&&ch.group)try{crySpawn(k,ch,i,j);}catch(e){}}}
+  const t=now/1000;CRY.near=null;let bd=2.3;for(const [k,c] of CRY.live){c.G.rotation.y+=.004;c.S.forEach((sp,q)=>{const f=Math.max(0,Math.sin(t*2.6+c.ph+q*1.9));sp.scale.setScalar(.05+Math.pow(f,8)*.55);sp.material.opacity=.3+.7*Math.pow(f,4);});
+    if(c.ti>=10)c.G.userData.mat.emissive.setHSL((t*.1)%1,.5,.3);const d=Math.hypot(c.x-P.x,c.z-P.z);if(mode==='walk'&&d<bd&&Math.abs(P.y-c.y)<2.2){bd=d;CRY.near=k;}
+    if(d<40&&!c.said&&mode==='walk'){c.said=1;rideSay('Something is sparkling in the trees');}}
+  if(CRY.open&&(!CRY.near||CRY.near!==CRY.open.k))cryClose();}
+/* the window: the crystal turning in its own little 3D view */
+function cryPop(c){let el=CRY.el;if(!el){el=CRY.el=document.createElement('div');el.style.cssText='position:fixed;right:5%;top:16%;width:340px;z-index:60;background:linear-gradient(#141a26,#0c1018);border:2px solid #8fd0ff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6);color:#e8f2ff;font:14px/1.4 Georgia,serif;pointer-events:none;overflow:hidden';
+    el.innerHTML='<canvas width="340" height="260" style="display:block;width:340px;height:260px"></canvas><div class="tx" style="padding:10px 16px 14px"></div>';document.body.appendChild(el);}
+  if(!CRY.R){const cv=el.firstChild;CRY.R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});CRY.R.setSize(340,260,false);const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x334455,.9));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(2,3,4);sc.add(dl);const dl2=new THREE.DirectionalLight(0x88ccff,.5);dl2.position.set(-3,1,-2);sc.add(dl2);
+    const cam=new THREE.PerspectiveCamera(32,340/260,.1,50);cam.position.set(0,1.9,6.2);cam.lookAt(0,1.05,0);CRY.vs={sc,cam,m:null};}
+  const V=CRY.vs;if(V.m)V.sc.remove(V.m);V.m=cryModel(c.ti,true);V.sc.add(V.m);const T=CRY.T[c.ti];
+  el.querySelector('.tx').innerHTML='<div style="font:900 22px/1.1 Georgia,serif;color:#'+new THREE.Color(T[1]).offsetHSL(0,0,.15).getHexString()+'">'+T[0]+'</div><div style="color:#8fd0ff;letter-spacing:.12em;font:700 11px ui-monospace,monospace;margin:4px 0 6px">'+T[2].toUpperCase()+' · CRYSTAL BOX '+cryCount()+' / 20</div><div>'+T[3]+'</div><div style="margin-top:8px;color:#ffd77a">Click again: into the crystal box</div>';
+  el.style.display='block';const spin=()=>{if(!CRY.open||!V.m)return;V.m.rotation.y+=.02;V.m.rotation.x=Math.sin(performance.now()/1400)*.15;CRY.R.render(V.sc,V.cam);requestAnimationFrame(spin);};requestAnimationFrame(spin);}
+function cryClose(){CRY.open=null;if(CRY.el)CRY.el.style.display='none';}
+function cryClick(){const k=CRY.near,c=k&&CRY.live.get(k);if(!c)return false;
+  if(!CRY.open){CRY.open={k};cryPop(c);try{ufoBeep(1560,.25,'sine',.04,2400,0);fxNoise(.3,.03,5000,3000);}catch(e){}return true;}
+  const st=crySt(),T=CRY.T[c.ti];st.taken[c.key]=1;st.box[T[0]]=(st.box[T[0]]|0)+1;crySave();scene.remove(c.G);CRY.live.delete(k);cryClose();try{sfxBell();}catch(e){}
+  const n=cryCount();toast(T[0]+' · into the crystal box · '+n+' / 20'+(n>=20?' · enough for a crystal generator':''));return true;}
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||!CRY.near)return;if(cryClick()){e.preventDefault();e.stopImmediatePropagation();}},true);
+setInterval(()=>{try{cryTick();}catch(e){if(!CRY.err){CRY.err=1;console.warn('crystals',e);}}},33);
 const Bg={vset:28,v:0,vy:0,steer:0,pitch:0,roll:0,air:false,cam:null,spin:0,fly:false,landing:false,flyK:0,boatK:0,climb:0};
 const camT=new THREE.Vector3(),lookT=new THREE.Vector3();
 function unstick(){Bg.hinted=false;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg.vy=0;Bg.v=0;Bg.thr=0;Bg.yr=0;Bg.yawV=0;Bg.road=null;mouseSteer=0;

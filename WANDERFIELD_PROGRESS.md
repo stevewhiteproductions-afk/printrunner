@@ -2446,3 +2446,19 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - A gatehouse at the front of the plot: two spired towers and an arch over the drive, THE ARCHIVE on both faces.
 - **The reel sundial:** a giant gold film reel laid flat on a plinth as the dial, Roman hours round the rim, TEMPUS FUGIT · 24 FRAMES A SECOND, and a standing strip of film as the gnomon. Its shadow turns with the game's time of day (noon along the gnomon, faint at night). Plaque: IT KEEPS THE WORLD'S TIME, NOT YOURS.
 - Checked in the rig: rendered from the air, the gate, beside the vault, beside the library, and the dial at about 3 pm. Ground at every outbuilding is level grass at the campus height. No errors.
+
+## 2026-12-22 — Crystals in the woods
+- New `CRY` (`crySt`/`crySave` in `wf_cry`, `cryModel`, `crySpawn`, `cryTick`, `cryPop`, `cryClick`).
+- **Where:** about one wooded chunk in five (chunks with 24+ trees) has a crystal, set 1.6 m off one of its trees, on dry ground off the road. Taken ones never come back (keyed by seed and chunk). They are made as chunks near you load (within about 230 m) and removed as they go.
+- **The look:** a cluster of hexagonal crystal points on a little rock, glassy and faintly glowing, turning slowly, with four twinkling sparkles. The two rarest shift colour. "Something is sparkling in the trees" when you're within 40 m.
+- **Twelve kinds**, weighted by rarity:
+  - Common: Amethyst, Clear Quartz.
+  - Uncommon: Citrine, Rose Quartz, Fluorite, Smoky Quartz.
+  - Rare: Emerald, Sapphire, Ruby, Opal.
+  - Very rare: Celluloid Quartz (amber, with a frame of film inside).
+  - Legendary: the Arc-Light Crystal (glows white-blue and hums).
+  - Each has a line of its own.
+- **Picking one up:** within about 2 m the hand shows. The first click opens a window with the crystal turning in its own 3D view (a second small renderer), its name in its colour, its rarity, CRYSTAL BOX n / 20, its line, and "Click again: into the crystal box". The second click puts it in the box with a chime and a toast (n / 20). Walking away closes the window.
+- **Inventory:** a Crystal box tile with a box-of-crystals icon, "n / 20 · Amethyst ×2, Ruby, …", and a note: about twenty will power a crystal generator for your theater.
+- Checked in the rig: walked the woods round HQ until one appeared (a Fluorite), walked up (hand showed), clicked (window, turning, text), clicked again (into the box: 1 / 20, gone from the woods, inventory tile shown). No errors.
+- **Not yet:** the crystal generator itself (for later, with the theater).
