@@ -2461,8 +2461,8 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   const sg=(lines,w,h,x,y,z,ry,bg,fg)=>{const m0=bathSign(lines,w,h,bg,fg),m=K.mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:m0.map||null,transparent:true}),x,y,z);m.rotation.y=ry;return m;};
   const rake=z=>z>=9?0:z<=-9?-1.8:-1.8*(9-z)/18,rowY=i=>-(i+1)*.1;/* the house floor: level at the back, falling to the stage */
   /* ================= the outer walls, all the way down to the boiler room and up to the roof ================= */
-  for(const sx of [-1,1]){const x=sx*7.5;wx(x,-12,11,-1.9,9,-sx,OCH,.42,.7);if(sx<0)wx(x,11,27,0,9,-sx,CRM,.4,.6);else{wx(x,11,12.9,0,9,-1,CRM,.4,.6);wx(x,14.5,27,0,9,-1,CRM,.4,.6);wx(x,12.9,14.5,2.4,9,-1,CRM,.4,.6);}wx(x,-21,-12,-.8,12,-sx,0x5a544a,.35);if(sx>0)wx(x,-21,-12,-7.8,-.8,-sx,CONC,.35,.6);else{wx(x,-21,-17.9,-7.8,-.8,1,CONC,.35,.6);wx(x,-16.1,-12,-7.8,-.8,1,CONC,.35,.6);wx(x,-17.9,-16.1,-5.6,-.8,1,CONC,.35,.6);}wx(x,-12,9,-4.3,-1.9,-sx,BRK,.4,.5);
-    if(sx<0){SO(-7.9,-7.5,-21.4,-17.9,13,-9);SO(-7.9,-7.5,-16.1,27.4,13,-9);SO(-7.9,-7.5,-17.9,-16.1,13,-5.6);}else{SO(7.5,7.9,-21.4,12.9,13,-9);SO(7.5,7.9,14.5,27.4,13,-9);SO(7.5,7.9,12.9,14.5,13,2.4);}}
+  for(const sx of [-1,1]){const x=sx*7.5;wx(x,-12,11,-1.9,9,-sx,OCH,.42,.7);if(sx<0)wx(x,11,27,0,9,-sx,CRM,.4,.6);else{wx(x,11,12.9,0,9,-1,CRM,.4,.6);wx(x,14.5,27,0,9,-1,CRM,.4,.6);wx(x,12.9,14.5,2.4,9,-1,CRM,.4,.6);}wx(x,-21,-12,-.8,12,-sx,0x5a544a,.35);if(sx>0){wx(x,-21,-15.6,-7.8,-.8,-sx,CONC,.35,.6);wx(x,-14.2,-12,-7.8,-.8,-sx,CONC,.35,.6);wx(x,-15.6,-14.2,-5.4,-.8,-sx,CONC,.35,.6);}else{wx(x,-21,-17.9,-7.8,-.8,1,CONC,.35,.6);wx(x,-16.1,-12,-7.8,-.8,1,CONC,.35,.6);wx(x,-17.9,-16.1,-5.6,-.8,1,CONC,.35,.6);}wx(x,-12,9,-4.3,-1.9,-sx,BRK,.4,.5);
+    if(sx<0){SO(-7.9,-7.5,-21.4,-17.9,13,-9);SO(-7.9,-7.5,-16.1,27.4,13,-9);SO(-7.9,-7.5,-17.9,-16.1,13,-5.6);}else{SO(7.5,7.9,-21.4,-15.6,13,-9);SO(7.5,7.9,-14.2,12.9,13,-9);SO(7.5,7.9,-15.6,-14.2,13,-5.4);SO(7.5,7.9,14.5,27.4,13,-9);SO(7.5,7.9,12.9,14.5,13,2.4);}}
   wz(-7.5,7.5,-21,-7.8,12,1,0x5a544a,.38,.5);SO(-7.9,4.4,-21.4,-21,13,-9);SO(6.4,7.9,-21.4,-21,13,-9);SO(4.4,6.4,-21.4,-21,13,1.5);SO(4.4,6.4,-21.4,-21,-.85,-9);
   wz(-7.5,7.5,27,0,9,-1,CRM,.4,.6);SO(-7.9,7.9,27,27.4,13,-9);
   /* ================= stage level ================= */
@@ -2604,7 +2604,22 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   wz(-7.5,6.2,19,6.4,9,-1,0x4a4a46,.3);wz(-7.5,4.9,19.2,6.18,9,1,OCH,.42,.7);SO(-7.5,6.2,19,19.2,9,6.18);
   
   /* the booth: two machines on their pedestals, both stripped; the rewind bench; cans; a fire shutter half down */
-  for(const x of [-2,2]){box(.6,1,.7,x,6.4,14.6,IRON);put('b',.5,.6,1,x,7.7,14.5,0x2a2d33);put('b',.46,.56,.6,x,7.75,15.3,0x3a3d42);put('c',.2,.3,.2,x,7.7,13.9,0x5a5a5a,0,Math.PI/2);for(const dz of [-.3,.5])put('c',.8,.05,.8,x+.3,8.35,14.5+dz,0x4a4a4a,0,0,Math.PI/2);put('b',.3,.3,.02,x-.26,7.75,15.3,0x0a0a0a);SO(x-.4,x+.4,14,15.6,8.4,6.3);}
+  /* (Dec 22) the two machines, built properly; power comes up from the crystal generator below */
+  const PJ=[-2,2].map(x=>{SO(x-.45,x+.45,14,15.7,8.6,6.3);return bijProjector(K,x,6.2,14.7);});
+  {/* the conduit: up through the floor in the west corner from the generator below, along the wall to the panel, and on to each machine */
+   box(.12,.12,3.6,-7.3,6.42,15.2,IRON);box(.12,2.4,.12,-7.3,6.4,13.5,IRON);for(const x of [-2,2])box(Math.abs(-7.3-x),.08,.08,(-7.3+x)/2,6.42,15.9,IRON);
+   box(.7,1,.22,-7.32,7.2,16,0x2a2c30);const lampOn=K.mesh(new THREE.SphereGeometry(.06,10,8),new THREE.MeshBasicMaterial({color:0x3a0a0a}),-7.18,8,15.85);const lampG=K.mesh(new THREE.SphereGeometry(.06,10,8),new THREE.MeshBasicMaterial({color:0x0a2a0a}),-7.18,8,16.15);
+   const ks=new THREE.Group();ks.position.set(-7.18,7.6,16);K.G.add(ks);{const h=new THREE.Mesh(new THREE.BoxGeometry(.05,.34,.05),new THREE.MeshPhongMaterial({color:0xb8bcc4}));h.position.y=.15;ks.add(h);}
+   sg(['BOOTH POWER','FROM THE CRYSTAL GENERATOR BELOW'],1.1,.28,-7.36,8.35,16,Math.PI/2,'#1d1626','#e8dcc0');
+   /* the booth's own lights, dead until the generator runs */const BL=[];for(const [x,z] of [[-4,16],[0,16],[4,16]]){box(.05,.3,.05,x,8.7,z,IRON);BL.push(K.mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshBasicMaterial({color:0x2a2622}),x,8.6,z));}
+   const pl=new THREE.PointLight(0xffe2b0,0,13,1.4);pl.position.set(0,8.3,16);K.G.add(pl);
+   /* the beam, when a machine can run: from the port, across the dark, to the screen */const bm=new THREE.Mesh(new THREE.ConeGeometry(4.4,1,24,1,true),new THREE.MeshBasicMaterial({color:0xfff2d8,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,fog:false}));
+   const a=new THREE.Vector3(2,7.62,13.0),b=new THREE.Vector3(0,3.4,-11.6),len=a.distanceTo(b);bm.scale.y=len;bm.position.copy(a).add(b).multiplyScalar(.5);bm.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),b.clone().sub(a).normalize());K.G.add(bm);
+   let was=null,ph=0;K.anim((t,dt)=>{dt=Math.min(dt,.1);const on=genOn(),p=genPower(),fixed=(()=>{try{return !!sprkSt().fixed;}catch(e){return false;}})(),run=on&&fixed;
+     if(on!==was){was=on;lampOn.material.color.setHex(on?0x30ff40:0x3a0a0a);lampG.material.color.setHex(on?0x30ff40:0x0a2a0a);ks.rotation.z=on?0:-1.1;for(const m of BL)m.material.color.setHex(on?0xfff0c8:0x2a2622);pl.intensity=on?1.3:0;
+       if(on&&PKT.on==='bijou'){const [lx,lz]=ffL(PKT.PK,P.x,P.z);if(lz>12&&P.y>PKT.PK.Y+5)rideSay(fixed?'The booth lights come on. The right-hand machine hums, the lamp strikes, and light goes out through the port onto the screen.':'The booth lights come on. The machines have power now; the right-hand one still needs Sprocketron’s repair before it will run.');}}
+     else if(!on&&p>0){lampOn.material.color.setHex(Math.sin(t*3)>0?0x8a2a0a:0x3a0a0a);}
+     ph+=run?dt*5:0;const M=PJ[1];for(const r of M.reels)r.rotation.x=-ph;M.glow.material.color.setHex(run?0xff9a3a:0x221810);M.lglass.material.color.setHex(run?0xfff2d8:0x111418);bm.material.opacity=run?.06+Math.random()*.015:0;});}
   box(3,.9,.7,-5.6,6.4,17,WOOD);for(const dx of [-.9,.9]){cyl(.03,.5,-5.6+dx,7.3,17,IRON);put('c',.6,.03,.6,-5.6+dx,7.7,17,0x8a8a8a,0,Math.PI/2);}SO(-7.1,-4.1,16.6,17.4,7.4,6.3);for(let k=0;k<7;k++)put('c',.36,.055,.36,-6.6+(k%2)*.5,6.43+((k/2)|0)*.06,18.3,0x8fa4b8,k);
   box(.9,1.9,.1,-6.9,6.4,18.92,0x3a3a3a);box(.5,.7,.1,4.6,7.2,13.26,0x5a2a22);
   /* ================= below ================= */
@@ -2700,6 +2715,15 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
   prob('screen',0,-.8,-13.4,'THE SCREEN. Torn corner to corner, one half hanging.',3);
   lab(5.4,-.8,-17.6,'Backstage. The stage door is in the back wall, daylight through the gap in its boards: walk into it to go out. The stage is the other way, past what is left of the screen.',1.5);lab(0,0,10,'The back of the house. Seventeen rows down to the stage, tan velvet under an inch of plaster dust.',2);
   lab(0,0,21.5,'The lobby. Checkerboard tile, a stair up each side, and the street doors boarded from outside.',2.4);lab(1,0,15,'The concession stand. Candy case, soda fountain, a hot dog roller, the menu board with half its letters gone.',1.8);lab(-4.6,0,17.9,'A door under the stairs, CELLAR on the lintel. Steps go down under the house to the crawlspace.',1.3);lab(-6.7,-4.3,10.2,'The foot of the cellar stair. Through the foundation wall is the crawlspace, under the whole house.',1.2);lab(0,3.6,23,'The mezzanine lounge. Tall windows on the street. The balcony is ahead, down its steps toward the screen.',2.4);lab(-4.4,0,23.3,'The balcony stair. Up here for the mezzanine and the balcony.',1);lab(5.5,0,14.4,'A narrow stair marked PROJECTION BOOTH, STAFF ONLY. It doubles back on itself, up to the booth.',.8);lab(6.8,6.4,15.4,'The top of the booth stair. The projection booth.',1.2);lab(0,4.1,10.5,'The balcony. Six steps of seats down to the rail.',1.6);lab(0,3.3,5,'The balcony. From up here the hole in the ceiling is almost close enough to touch.',2.5);lab(3,-4.3,-16,'The trap room, under the stage. Props nobody came back for.',2.4);lab(2,-7.8,-19,'The boiler room. The boiler is the size of a locomotive and about as likely to move.',2.4);lab(4,-4.3,3,'The crawlspace. Earth underfoot, the floor of the house overhead on its brick piers.',2.6);
+  /* (Dec 22) THE GENERATOR ROOM: through a low iron doorway in the boiler room's east wall. Tiled walls gone green, a vaulted look, the generator in the middle */
+  {const GX0=7.9,GX1=17.5,GZ0=-21,GZ1=-11,GY=-7.8,GT=-1.9,TILE=0x5a7a6a;FL(GX0,GX1,GZ0,GZ1,GY,0x4a4844,.4,.7);cl(GX0,GX1,GZ0,GZ1,GT,0x3a4a44,.3);
+   wz(GX0,GX1,GZ0,GY,GT,1,TILE,.4,.7);wz(GX0,GX1,GZ1,GY,GT,-1,TILE,.4,.7);wx(GX1,GZ0,GZ1,GY,GT,-1,TILE,.4,.7);wx(GX0,GZ0,-15.6,GY,GT,1,TILE,.4,.7);wx(GX0,-14.2,GZ1,GY,GT,1,TILE,.4,.7);wx(GX0,-15.6,-14.2,-5.4,GT,1,TILE,.4,.7);
+   wz(7.5,GX0,-15.6,GY,-5.4,1,CONC,.3);wz(7.5,GX0,-14.2,GY,-5.4,-1,CONC,.3);cl(7.5,GX0,-15.6,-14.2,-5.4,CONC,.3);
+   SO(GX0,GX1,GZ0-.4,GZ0,GT,GY-1);SO(GX0,GX1,GZ1,GZ1+.4,GT,GY-1);SO(GX1,GX1+.4,GZ0,GZ1,GT,GY-1);SO(GX0,GX1,GZ0,GZ1,GT+.3,GT);
+   box(.18,2.4,.12,7.62,GY,-15.66,RUST);box(.18,2.4,.12,7.62,GY,-14.14,RUST);box(.18,.16,1.6,7.62,-5.5,-14.9,RUST);/* the iron door frame */
+   genBuild(K,13.6,-15.9,GY);SO(12.2,15,-19,-12.8,GY+5.2,GY);SO(11.6,12.8,-13,-12.2,GY+1.2,GY);/* the wheel and its stand; the gauge */
+   lab(9.5,GY,-14.9,'The generator room. A fat iron wheel with twenty empty sockets round its face, a rotor in the middle, and thick cables going up through the ceiling. Walk up to it and click: a crystal from your box goes in a socket.',2.2);
+   lab(6.6,GY,-14.9,'A low iron doorway in the east wall of the boiler room. Something hums behind it, or used to.',1.1);}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));
   const shell=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,shininess:3,specular:0x0a0a0a,side:THREE.DoubleSide}));shell.frustumCulled=false;K.G.add(shell);
   /* the way back out */
@@ -2709,6 +2733,68 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
     if(!b)for(const q of L){const d=Math.hypot(lx-q[0],lz-q[2]);if(d<q[4]&&Math.abs(ly-q[1])<2.2&&d<bd){bd=d;b=q;}}
     if(b&&b!==BIJ.near){BIJ.near=b;if(b.length===6){const nw=!st.found.includes(b[0]);if(nw){st.found.push(b[0]);bijSave();try{sfxBell();}catch(e){}}rideSay(b[4]+(nw?'  ·  noted: '+st.found.length+' of 9 things wrong with the place':''));if(nw&&st.found.length===9)setTimeout(()=>toast('The whole survey: nine things wrong, and you have seen every one'),4600);}else rideSay(b[3]);}
     else if(!b)BIJ.near=null;});}
+/* ===== (Dec 22) THE CRYSTAL GENERATOR, in a room of its own off the Bijou's boiler room: a fat iron wheel with twenty slots round its face.
+   Each crystal from your crystal box goes in a slot (walk up and click, one at a time). The slots light; with all twenty in, they light in sequence,
+   the rotor in the middle spins up, and the power goes up the cables through the ceiling to the projection booth. ===== */
+const GEN={st:null,near:false,m:null};
+function genSt(){if(!GEN.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_gen')||'null');}catch(e){}GEN.st={slots:(d&&Array.isArray(d.slots)?d.slots:[]).slice(0,20)};}return GEN.st;}
+function genSave(){try{if(!window.__wiped)localStorage.setItem('wf_gen',JSON.stringify(GEN.st));}catch(e){}}
+function genPower(){return genSt().slots.length/20;}
+function genOn(){return genSt().slots.length>=20;}
+function genInsert(){const st=genSt();if(st.slots.length>=20){rideSay('All twenty slots are full. The generator hums. The booth has power.');return;}
+  const box=crySt().box,keys=Object.keys(box).filter(k=>box[k]>0);if(!keys.length){rideSay('The slot is empty, and so is your crystal box. Crystals sparkle out in the woods: '+st.slots.length+' of 20 in.');return;}
+  /* the commonest first: keep the rare ones in the box for as long as possible */const order=CRY.T.map(t=>t[0]);keys.sort((a,b)=>order.indexOf(a)-order.indexOf(b));const k=keys[0];box[k]--;if(!box[k])delete box[k];crySave();st.slots.push(k);genSave();
+  try{ufoBeep(880+st.slots.length*40,.2,'sine',.05,1760,0);fxNoise(.2,.03,4000,2000);}catch(e){}const M=GEN.m;if(M)M.fill(st.slots.length-1,k,true);
+  if(st.slots.length>=20){setTimeout(()=>{try{sfxBell();toast('THE CRYSTAL GENERATOR IS RUNNING · power to the projection booth');}catch(e){}rideSay('The twentieth crystal clicks home. The slots light one after another, faster and faster, the rotor spins up with a rising whine, and the cables to the ceiling begin to hum. Up in the booth, the lights come on.');},400);}
+  else toast(k+' in · '+st.slots.length+' / 20 · '+(20-st.slots.length)+' to go');}
+function genBuild(K,X,Z,Y){const st=genSt(),G=new THREE.Group();G.position.set(X,Y,Z);G.rotation.y=-Math.PI/2;/* its face looks west, at the door */K.G.add(G);
+  const MP=c=>new THREE.MeshPhongMaterial({color:c,shininess:60}),ML=c=>new THREE.MeshLambertMaterial({color:c}),add=(geo,m,x,y,z,p=G)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);p.add(o);return o;};
+  const HC=2.75,R=2.2,T=1.3;
+  /* the stand: a base plate, two cast A-frames, an axle */
+  add(new THREE.BoxGeometry(5.6,.3,2.8),MP(0x2a2c30),0,.15,0);for(const z of [-.95,.95]){const a=add(new THREE.BoxGeometry(.25,2.8,.3),MP(0x3a3e46),-.9,1.4,z);a.rotation.z=.32;const b=add(new THREE.BoxGeometry(.25,2.8,.3),MP(0x3a3e46),.9,1.4,z);b.rotation.z=-.32;add(new THREE.BoxGeometry(.6,.5,.5),MP(0x5a4a2a),0,HC,z);}
+  /* the wheel: a fat iron disc, brass rims, twenty slots round its face */
+  const W=new THREE.Group();W.position.set(0,HC,0);G.add(W);add(new THREE.CylinderGeometry(R,R,T,48).rotateX(Math.PI/2),MP(0x2e3036),0,0,0,W);for(const z of [-T/2,T/2]){const r=add(new THREE.TorusGeometry(R,.08,8,48),MP(0xc9a348),0,0,z,W);}
+  const rim=add(new THREE.TorusGeometry(R*.62,.05,6,40),MP(0xc9a348),0,0,T/2+.01,W);
+  const SL=[];for(let k=0;k<20;k++){const a=k/20*6.283+Math.PI/2,x=Math.cos(a)*R*.8,y=Math.sin(a)*R*.8;const sock=add(new THREE.CylinderGeometry(.17,.17,.14,12).rotateX(Math.PI/2),MP(0x0e0f12),x,y,T/2+.02,W);
+    const ring=add(new THREE.TorusGeometry(.2,.035,6,16),new THREE.MeshBasicMaterial({color:0x2a2a2e}),x,y,T/2+.07,W);const holder=new THREE.Group();holder.position.set(x,y,T/2+.06);holder.rotation.x=Math.PI/2;W.add(holder);SL.push({ring,holder,a,crys:null,mat:null});}
+  /* the rotor in the middle: a brass hub, six vanes, a glass dome; it spins when the slots are full */
+  const ROT=new THREE.Group();ROT.position.set(0,HC,T/2+.15);G.add(ROT);add(new THREE.CylinderGeometry(.55,.6,.3,24).rotateX(Math.PI/2),MP(0xc9a348),0,0,0,ROT);for(let k=0;k<6;k++){const v=add(new THREE.BoxGeometry(.12,.9,.06),MP(0xd8b868),0,0,.12,ROT);v.rotation.z=k/6*6.283;v.position.set(Math.sin(k/6*6.283)*.45,Math.cos(k/6*6.283)*.45,.12);}
+  const core=add(new THREE.SphereGeometry(.28,16,12),new THREE.MeshBasicMaterial({color:0x223344}),0,0,.2,ROT);const dome=add(new THREE.SphereGeometry(.62,20,10,0,6.283,0,Math.PI/2),new THREE.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.18,shininess:120,depthWrite:false}),0,HC,T/2+.15);dome.rotation.x=Math.PI/2;
+  /* the cables: three thick ones out of the back of the hub, over the top, and up through the ceiling */
+  const CAB=[];for(let k=0;k<3;k++){const off=(k-1)*.35,pts=[new THREE.Vector3(off,HC,-T/2-.1),new THREE.Vector3(off,HC+.2,-T/2-.9),new THREE.Vector3(off*1.5,HC+2.2,-T/2-1),new THREE.Vector3(off*2,5.85,-T/2-.8),new THREE.Vector3(off*2,6.3,-T/2-.8)];
+    const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.07,8,false),new THREE.MeshPhongMaterial({color:0x1a1a1a,emissive:0x000000,shininess:30}));G.add(tb);CAB.push(tb);}
+  add(new THREE.BoxGeometry(1.6,.12,.6),MP(0x5a4a2a),0,5.82,-T/2-.8);for(let k=0;k<3;k++)add(new THREE.CylinderGeometry(.12,.1,.2,10),ML(0xd8d0c0),(k-1)*.7,5.68,-T/2-.8);
+  /* the output gauge on a pedestal beside it, and the maker's plate */
+  const gc=document.createElement('canvas');gc.width=gc.height=256;const gt=new THREE.CanvasTexture(gc);add(new THREE.CylinderGeometry(.08,.12,1.2,10),MP(0x3a3e46),3.1,.6,.6);const gm=add(new THREE.CircleGeometry(.42,32),new THREE.MeshBasicMaterial({map:gt}),3.1,1.45,.62);
+  add(new THREE.TorusGeometry(.43,.04,6,32),MP(0xc9a348),3.1,1.45,.6);
+  const drawG=(p,t)=>{const g=gc.getContext('2d');if(!g||!g.fillRect)return;g.fillStyle='#f2ecd8';g.beginPath();g.arc(128,128,124,0,7);g.fill();g.strokeStyle='#2a1a10';g.lineWidth=3;for(let k=0;k<=10;k++){const a=Math.PI*.8+k/10*Math.PI*1.4;g.beginPath();g.moveTo(128+Math.cos(a)*92,128+Math.sin(a)*92);g.lineTo(128+Math.cos(a)*112,128+Math.sin(a)*112);g.stroke();}
+    g.fillStyle='#c8102e';g.fillRect(128+Math.cos(Math.PI*2.05)*0,0,0,0);g.fillStyle='#2a1a10';g.font='bold 22px Georgia';g.textAlign='center';g.fillText('OUTPUT',128,180);g.font='16px Georgia';g.fillText((Math.round(p*100))+'%',128,206);
+    const a=Math.PI*.8+Math.min(1,p+(p>=1?Math.sin(t*20)*.01:0))*Math.PI*1.4;g.strokeStyle='#c8102e';g.lineWidth=5;g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.cos(a)*100,128+Math.sin(a)*100);g.stroke();g.fillStyle='#2a1a10';g.beginPath();g.arc(128,128,10,0,7);g.fill();gt.needsUpdate=true;};
+  {const m=K.sign(['THE CRYSTAL GENERATOR','ARCLIGHT & DAUGHTERS · BATH ROW · 1931','TWENTY CRYSTALS · ONE SHOW'],3.4,.9,0,0,0,0,'#1d1626','#ffd77a');K.G.remove(m);m.position.set(0,.55,1.45);G.add(m);}
+  /* filling a slot: a small crystal of that kind, seated in it */
+  const fill=(i,name,anim)=>{const s=SL[i];if(!s||s.crys)return;const ti=Math.max(0,CRY.T.findIndex(t=>t[0]===name)),c=cryModel(ti);c.scale.setScalar(.55);s.holder.add(c);s.crys=c;s.mat=c.userData.mat;s.ti=ti;if(anim){c.position.y=.6;s.drop=1;}};
+  st.slots.forEach((n,i)=>fill(i,n,false));
+  GEN.m={fill};drawG(genPower(),0);
+  let spin=0,sp=0,gtk=0;K.anim((t,dt,lx,lz)=>{dt=Math.min(dt,.1);const on=genOn(),n=st.slots.length;
+    GEN.near=Math.abs(lx-(X-1.9))<1.6&&Math.abs(lz-Z)<2.8&&Math.abs(P.y-PKT.PK.Y-Y)<2;
+    for(let k=0;k<20;k++){const s=SL[k];if(s.drop){s.crys.position.y=Math.max(0,s.crys.position.y-dt*1.6);if(s.crys.position.y<=0)s.drop=0;}
+      let lit=0;if(s.crys){lit=on?Math.pow(Math.max(0,Math.cos((k/20-t*.8)*6.283)),6):.35+.15*Math.sin(t*2+k);}s.ring.material.color.setHSL(s.crys?.55:0,.6,s.crys?.15+lit*.55:.08);if(s.mat)s.mat.emissive.setHex(CRY.T[s.ti][1]).multiplyScalar(.15+lit*.9);}
+    sp+=((on?9:n?.15:0)-sp)*Math.min(1,dt*.6);spin+=sp*dt;ROT.rotation.z=-spin;W.rotation.z=on?Math.sin(t*30)*.003:0;core.material.color.setHSL(.55,.8,on?.45+.15*Math.sin(t*12):.1+n*.01);
+    for(const c of CAB)c.material.emissive.setHex(on?0x1a3a5a:0x000000).multiplyScalar(on?.5+.5*Math.sin(t*6):1);
+    if((gtk-=dt)<=0){gtk=.25;drawG(genPower(),t);}
+    if(on&&!GEN.hum){GEN.hum=1;}
+  });}
+/* the projectors in the booth, built properly: pedestal, head, upper and lower magazines, lamphouse with its chimney, lens to the port */
+function bijProjector(K,x,y,z){const G=new THREE.Group();G.position.set(x,y,z);K.G.add(G);const MP=c=>new THREE.MeshPhongMaterial({color:c,shininess:40}),add=(geo,m,px,py,pz,p=G)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);p.add(o);return o;};
+  add(new THREE.CylinderGeometry(.22,.38,1.05,14),MP(0x2a2d33),0,.52,.2);add(new THREE.BoxGeometry(.9,.1,1.2),MP(0x1e2024),0,.05,.2);
+  add(new THREE.BoxGeometry(.42,.62,.55),MP(0x3a3e46),0,1.35,-.05);add(new THREE.BoxGeometry(.02,.5,.42),MP(0x4a4e56),.22,1.35,-.05);
+  const reels=[];for(const [py,pz] of [[2.05,.02],[.82+.0,.05]]){const mg=add(new THREE.CylinderGeometry(.48,.48,.24,28).rotateZ(Math.PI/2),MP(0x2a2c30),0,py,pz);add(new THREE.TorusGeometry(.48,.03,6,28),MP(0x8a8e96),.125,py,pz).rotation.y=Math.PI/2;
+    const hub=new THREE.Group();hub.position.set(.13,py,pz);G.add(hub);for(let k=0;k<3;k++){const sp=add(new THREE.BoxGeometry(.01,.7,.05),MP(0xb8bcc4),0,0,0,hub);sp.rotation.x=k/3*Math.PI;}add(new THREE.CylinderGeometry(.06,.06,.03,10).rotateZ(Math.PI/2),MP(0xc9a348),0,0,0,hub);reels.push(hub);}
+  add(new THREE.BoxGeometry(.36,.5,.32),MP(0x34373e),0,1.08,.36);/* sound head */
+  const lh=add(new THREE.BoxGeometry(.5,.62,.8),MP(0x23262c),0,1.4,.72);add(new THREE.CylinderGeometry(.09,.09,.6,10),MP(0x1a1c20),0,1.95,.85);const glow=add(new THREE.PlaneGeometry(.18,.12),new THREE.MeshBasicMaterial({color:0x221810}),.26,1.5,.72);glow.rotation.y=Math.PI/2;
+  const lens=add(new THREE.CylinderGeometry(.07,.08,.42,14).rotateX(Math.PI/2),MP(0x111111),0,1.42,-.52);const lglass=add(new THREE.CircleGeometry(.065,14),new THREE.MeshBasicMaterial({color:0x111418}),0,1.42,-.735);lglass.rotation.y=Math.PI;
+  return {G,reels,glow,lglass};}
+
 /* the ways in: the antique store's door on Bath Row, and the gap in the boards behind the theater */
 function bathDoors(){const B=BATH.B;if(!B||PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool)return false;const F=B.F,[lx,lz]=ffL(F,P.x,P.z);
   if(B.shack&&Math.abs(lx-(RAT.SX-.6))<1.1&&Math.abs(lz-RAT.SZ)<1.2&&Math.abs(P.y-(F.g+B.shack.gy))<2.5){ratIn('shack','Down the stone steps under the shack. It goes a long way, and it goes toward town.');return true;}/* Rat Alley, by the shack */
@@ -24608,6 +24694,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(!PKT.on&&rpNear())return 'E';}catch(e){}
   try{if(!PKT.on&&sttBoardable())return 'E';}catch(e){}
   try{if(!PKT.on&&CRY.near)return 'E';}catch(e){}
+  try{if(PKT.on==='bijou'&&GEN.near)return 'E';}catch(e){}
   try{if(PKT.on==='wgn'&&WGN.near&&!WGN.ride)return 'E';}catch(e){}
   try{if(UFO.canSit&&!UFO.ride)return 'E';}catch(e){}
   try{if(SH72.lev&&!SH72.ride)return 'E';}catch(e){}
@@ -26681,6 +26768,7 @@ function cryClick(){const k=CRY.near,c=k&&CRY.live.get(k);if(!c)return false;
   if(!CRY.open){CRY.open={k};cryPop(c);try{ufoBeep(1560,.25,'sine',.04,2400,0);fxNoise(.3,.03,5000,3000);}catch(e){}return true;}
   const st=crySt(),T=CRY.T[c.ti];st.taken[c.key]=1;st.box[T[0]]=(st.box[T[0]]|0)+1;crySave();scene.remove(c.G);CRY.live.delete(k);cryClose();try{sfxBell();}catch(e){}
   const n=cryCount();toast(T[0]+' · into the crystal box · '+n+' / 20'+(n>=20?' · enough for a crystal generator':''));return true;}
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||PKT.on!=='bijou'||!GEN.near)return;e.preventDefault();e.stopImmediatePropagation();try{genInsert();}catch(err){console.warn('generator',err);}},true);
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||!CRY.near)return;if(cryClick()){e.preventDefault();e.stopImmediatePropagation();}},true);
 setInterval(()=>{try{cryTick();}catch(e){if(!CRY.err){CRY.err=1;console.warn('crystals',e);}}},33);
 const Bg={vset:28,v:0,vy:0,steer:0,pitch:0,roll:0,air:false,cam:null,spin:0,fly:false,landing:false,flyK:0,boatK:0,climb:0};

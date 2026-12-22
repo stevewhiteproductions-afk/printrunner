@@ -2468,3 +2468,12 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Gern Blanston comes out in favor of the Rare Print Restoration Act, to fund even bigger rewards for rare print recovery. During the Digital Cinema Wars, cinephiles saved thousands of prints from the Cine-E Corp. and hid them all over the land, in caves, mines and under country churches. Many are still out there: bring them to the Archive and land on the roof.
   - The Act passes its first reading (Blanston stamps it twice). The hidden prints are still out there, and every one brought in to the Archive is a picture nobody has seen in fifty years.
 - Syntax checked only; not heard by ear.
+
+## 2026-12-22 — The crystal generator and the projection booth (Bijou)
+- New generator room off the boiler room, through a low iron doorway in the east wall (x 7.9–17.5, z −21–−11, floor −7.8). Green tiled walls.
+- THE CRYSTAL GENERATOR (`GEN`, `genBuild`, save `wf_gen`): a fat iron wheel (r 2.2, 1.3 thick) on cast A-frames, with brass rims and 20 sockets round its face. In the middle is a brass rotor with six vanes under a glass dome. An OUTPUT gauge stands on a pedestal, beside a maker's plate (ARCLIGHT & DAUGHTERS, 1931). Three cables run over the top and up through the ceiling.
+- Walk up and click (hand cursor): one crystal from the crystal box drops into the next socket, commonest kind first. Filled sockets glow softly.
+- At 20 crystals the sockets light in a running sequence, the rotor spins up, the cables pulse and a toast and line announce it. Partway through, the rotor turns slowly and the gauge reads the percentage.
+- Booth: the two stripped machines were rebuilt (`bijProjector`): pedestal, head, upper and lower magazines with spoked reels, sound head, lamphouse with chimney, lens. Conduit comes up through the floor in the west corner to a BOOTH POWER panel (lamps and a knife switch), then on to each machine. Three booth lights hang from the ceiling.
+- With the generator running, the booth lights and panel come on. If Sprocketron's repair is also done, the right-hand machine runs: reels turn, the lamphouse glows and a beam goes out through the port to the screen.
+- Checked in the rig: 24 clicks with 21 crystals filled 20 sockets and left 1 in the box; the generator came on; the booth lit; no errors. Not checked: play by hand, sound by ear.
