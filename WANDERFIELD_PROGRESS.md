@@ -2352,3 +2352,25 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - No errors.
 - **Not checked:** by hand, or the cats' nudge in actual play.
 - Note: small things in pockets are distance-culled (off beyond ~60 m), which is why the paper didn't show from the tunnel mouth in the first test.
+
+## 2026-12-22 — Small for 30 s with a stopwatch; Littleton gets an arch, a tunnel and St. Tiny's (with a rare print); fewer runner's marks
+- **30 seconds small** (`SHR.DUR=30`), with a warning at 25 s. The booth sign now says 30 SECONDS.
+- **The stopwatch** (`SWT`, `swDraw`, `swTick`): while you're small, a hand-made brass stopwatch sits where the magic compass does, in the same style:
+  - Beaten case with rivets and solder, bow and knurled crown, two pushers.
+  - Enamel dial marked 30/5/10/15/20/25, a red sweep hand on the time left, a drum counter, and a paper tag reading 1/10.
+  - A tick every second; in the last five, quick high beeps, shaking, and a red glow under the crystal.
+  - It comes apart when you grow back.
+- **Littleton additions:**
+  - A WELCOME TO LITTLETON arch over the main avenue at the front of the board. It is 0.6 m tall so the cats walk under it, has solid piers and a row of bulbs.
+  - The MT. LITTLE TUNNEL at the back end of the other avenue: a 0.5 m by 0.3 m bore with stone portals, side walls and a roof solid. It is too low for full-size you or the cats (they no longer route that way), and you walk straight through when small. A grassed hill on top with rocks and a pine. A parked car moved out of its mouth.
+  - **ST. TINY'S**, a white church with a pitched roof, a steeple with a spire and a cross, stained-glass windows (three a side, a rose over the door, one behind the altar), a sign, and a doorway 0.14 m wide. Inside are four rows of pews, an altar with a cloth and two lit candles. On the altar, glowing, is a film can the size of a shirt button: the rare print "THE SMALLEST PICTURE SHOW" (1909). Walk up to it while small to take it (`rareSt().carry`, `have.littleton`, so it is never there again). Carry it out of the bunker and the Archive pays as for cave prints. If you're already carrying one, it says your hands are full. A roof solid keeps full-size players out and the camera inside.
+- **Small-size ground fix:** `groundAt`'s edge allowance (10 cm) now scales with you. At one-tenth size it was lifting you onto any wall within a scaled metre, which made doorways impassable. The step rule is unchanged, so floors stay safe.
+- **Runner's marks in the mines, fewer:** they now go only where you could go wrong (a fork in a passage, or the way out of a cavern), only half of those, and never two within 14 m. Over 12 mine plans that averages 4 marks per mine.
+- **Checked in the rig:**
+  - Walked in through St. Tiny's door when small: feet on the floor, camera under the roof, pews and windows in view.
+  - At the altar, the print was taken and saved.
+  - Walked through the tunnel and out the far side.
+  - Arch seen from the street.
+  - Stopwatch counting, then red near the end.
+  - No errors.
+- **Not checked:** by hand, sound by ear, and being paid for the print on leaving the bunker in play (it uses the existing rare print payment).

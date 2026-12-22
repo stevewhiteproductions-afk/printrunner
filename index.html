@@ -4961,7 +4961,7 @@ function groundAt(x,z,feet){
     // floors, stairs and roofs can belong to a neighbouring chunk (a theater across a chunk border)
     const ci=Math.floor(x/CS),cj=Math.floor(z/CS);
     for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const c2=dx||dz?chunks.get(key(ci+dx,cj+dz)):ch;if(!c2)continue;
-      for(const b of c2.cols.b)if(!b.curb&&x>b.x0-.1&&x<b.x1+.1&&z>b.z0-.1&&z<b.z1+.1&&feet>=b.top-.6&&b.top>g)g=b.top;}
+      {const pd=.1*SHR.s;/* (Dec 22) the edge allowance shrinks with you (a full-size 10 cm is a metre to you), the step rule doesn't */for(const b of c2.cols.b)if(!b.curb&&x>b.x0-pd&&x<b.x1+pd&&z>b.z0-pd&&z<b.z1+pd&&feet>=b.top-.6&&b.top>g)g=b.top;}}
   }
   GA_ug=0;
   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const c2=chunks.get(key(cx+dx,cz+dz));if(!c2||!c2.ug.length)continue;
@@ -20366,13 +20366,42 @@ PKT_DEF.swp={off:[0,0],spawn:[0,72,0,-1],tint:['#1a1208',.12],hello:'A tunnel. S
 
 /* ---- (Dec 21) THE SHRINK-O-MATIC, in the makers' bunker: a booth. Step in, the doors slide shut, the lights strobe, the coil on the roof zaps, and you come
    out one-tenth the size. Twenty seconds to walk round a world of giant table legs and cables, then a zap and you are back. ---- */
-const SHR={s:1,st:'idle',t:0,small:0,at:null,lock:false,cool:false};
+const SHR={DUR:30,s:1,st:'idle',t:0,small:0,at:null,lock:false,cool:false};
 function shrScale(){return SHR.s;}
 function shrZap(v){try{fxNoise(.18+Math.random()*.2,.09*v,3200+Math.random()*3000,1800);}catch(e){}const A=(typeof AC!=='undefined'&&AC)?AC:null;if(!A||A.state!=='running')return;const t0=A.currentTime,o=A.createOscillator(),g=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(180+Math.random()*600,t0);o.frequency.exponentialRampToValueAtTime(2400+Math.random()*2000,t0+.12);g.gain.setValueAtTime(.06*v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.2);o.connect(g).connect(A.destination);o.start(t0);o.stop(t0+.22);}
 function shrSweep(up){const A=(typeof AC!=='undefined'&&AC)?AC:null;if(!A||A.state!=='running')return;const t0=A.currentTime,o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.setValueAtTime(up?120:1800,t0);o.frequency.exponentialRampToValueAtTime(up?1800:120,t0+1.3);g.gain.setValueAtTime(.05,t0);g.gain.linearRampToValueAtTime(0,t0+1.4);o.connect(g).connect(A.destination);o.start(t0);o.stop(t0+1.45);}
 function shrSet(v){SHR.s=v;try{MAN.scale.set(1.04*v,MAN_SC*v,1.04*v);}catch(e){}try{const n=v<1?Math.max(.012,.1*v):.1;if(camera.near!==n){camera.near=n;camera.updateProjectionMatrix();}}catch(e){}}
 /* leave the bunker, or get in the car, and you are full size again at once */
 setInterval(()=>{if(SHR.s!==1||SHR.lock){if(!started||PKT.on!=='swp'||mode!=='walk'){shrSet(1);SHR.st='idle';SHR.lock=false;SHR.t=0;}}},250);
+
+/* (Dec 22) THE STOPWATCH: while you are small, a hand-made brass stopwatch hangs in the corner of the screen (where the magic compass does), counting
+   your thirty seconds down: a red sweep hand, a little drum counter, a tick a second, faster at the end. When time is up it shakes and comes apart. */
+const SWT={el:null,die:0,last:-1};
+function swDraw(g,S,rem,die){const cx=S/2,cy=S*.62,R=S*.36;g.clearRect(0,0,S,S*1.16);g.save();if(die>0){g.globalAlpha=Math.max(0,1-die);g.translate((Math.random()-.5)*die*26,(Math.random()-.5)*die*26+die*die*60);}
+  const hot=rem<=5&&rem>0;if(hot){const sh=(5-rem)*.6;g.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);}
+  /* the bow and crown on top, two pushers */g.strokeStyle='#8a6a2a';g.lineWidth=R*.09;g.beginPath();g.arc(cx,cy-R*1.42,R*.2,0,7);g.stroke();g.fillStyle='#b8943e';g.fillRect(cx-R*.12,cy-R*1.3,R*.24,R*.22);g.fillStyle='#7a5a22';for(let i=0;i<4;i++)g.fillRect(cx-R*.12+i*R*.07,cy-R*1.3,R*.025,R*.22);
+  for(const sd of [-1,1]){g.save();g.translate(cx+sd*R*.78,cy-R*.88);g.rotate(sd*.75);g.fillStyle='#a8843a';g.fillRect(-R*.07,-R*.16,R*.14,R*.18);g.restore();}
+  /* the case: not quite round, riveted, a blob of solder */g.fillStyle='#3a2a18';g.beginPath();for(let i=0;i<=40;i++){const t=i/40*6.283,q=R*1.16*(1+Math.sin(t*5+2)*.018);g.lineTo(cx+Math.cos(t)*q,cy+Math.sin(t)*q);}g.fill();
+  const br=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);br.addColorStop(0,'#e2c070');br.addColorStop(.5,'#a8843a');br.addColorStop(1,'#6a4e1e');g.fillStyle=br;g.beginPath();for(let i=0;i<=40;i++){const t=i/40*6.283,q=R*1.09*(1+Math.sin(t*4+.3)*.016);g.lineTo(cx+Math.cos(t)*q,cy+Math.sin(t)*q);}g.fill();
+  for(let i=0;i<8;i++){const t=i*.785+.4;g.fillStyle='#5a4018';g.beginPath();g.arc(cx+Math.cos(t)*R*1.02,cy+Math.sin(t)*R*1.02,R*.035,0,7);g.fill();g.fillStyle='#f2d890';g.beginPath();g.arc(cx+Math.cos(t)*R*1.02-1,cy+Math.sin(t)*R*1.02-1,R*.014,0,7);g.fill();}
+  g.fillStyle='#c0c4c8';g.beginPath();g.ellipse(cx-R*.82,cy+R*.74,R*.1,R*.06,-.6,0,7);g.fill();
+  /* the dial: enamel, thirty seconds round, a number every five */const dl=g.createRadialGradient(cx,cy,R*.1,cx,cy,R*.92);dl.addColorStop(0,'#fbf6e8');dl.addColorStop(1,hot?'#f6c8b8':'#e8dcc0');g.fillStyle=dl;g.beginPath();g.arc(cx,cy,R*.92,0,7);g.fill();
+  g.strokeStyle='#2a1a10';for(let i=0;i<60;i++){const a=-Math.PI/2+i/60*6.283,big=i%10===0,mid=i%2===0;g.lineWidth=big?2.4:1;const r0=R*(big?.7:mid?.78:.82);g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);g.lineTo(cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88);g.stroke();}
+  g.fillStyle='#2a1a10';g.font='700 '+Math.round(R*.17)+'px Georgia,serif';g.textAlign='center';g.textBaseline='middle';for(let n=0;n<6;n++){const a=-Math.PI/2+n/6*6.283;g.fillText(String(n?n*5:30),cx+Math.cos(a)*R*.56,cy+Math.sin(a)*R*.56);}
+  g.font='italic '+Math.round(R*.1)+'px Georgia,serif';g.fillText('Shrink-o-Matic',cx,cy-R*.28);
+  /* the counter drum */const cv=Math.max(0,Math.ceil(rem));g.fillStyle='#1a120a';g.fillRect(cx-R*.25,cy+R*.2,R*.5,R*.24);g.fillStyle=hot?'#ff6a4a':'#f2e8c8';g.font='700 '+Math.round(R*.2)+'px "Courier New",monospace';g.fillText(String(cv).padStart(2,'0'),cx,cy+R*.33);
+  /* the red sweep hand: where the time left points */const a=-Math.PI/2+(Math.max(0,rem)/30)*6.283;g.strokeStyle='#c8102e';g.lineWidth=R*.04;g.lineCap='round';g.beginPath();g.moveTo(cx-Math.cos(a)*R*.16,cy-Math.sin(a)*R*.16);g.lineTo(cx+Math.cos(a)*R*.84,cy+Math.sin(a)*R*.84);g.stroke();
+  g.fillStyle='#c8102e';g.beginPath();g.arc(cx,cy,R*.07,0,7);g.fill();g.fillStyle='#f2d890';g.beginPath();g.arc(cx,cy,R*.025,0,7);g.fill();
+  /* the crystal: a glint, and a red glow when time is nearly up */g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.ellipse(cx-R*.35,cy-R*.45,R*.3,R*.12,-.6,0,7);g.fill();if(hot){g.fillStyle='rgba(255,60,30,'+(.12+.1*Math.sin(performance.now()/90))+')';g.beginPath();g.arc(cx,cy,R*.92,0,7);g.fill();}
+  /* a paper tag on a string */g.strokeStyle='#5a4a3a';g.lineWidth=1.5;g.beginPath();g.moveTo(cx+R*.2,cy-R*1.42);g.quadraticCurveTo(cx+R*.9,cy-R*1.5,cx+R*1.05,cy-R*1.2);g.stroke();g.save();g.translate(cx+R*1.08,cy-R*1.08);g.rotate(.3);g.fillStyle='#e8dcc0';g.fillRect(-R*.2,-R*.1,R*.42,R*.22);g.fillStyle='#3a2a18';g.font='italic '+Math.round(R*.1)+'px Georgia,serif';g.fillText('1/10',0,R*.01);g.restore();
+  g.restore();}
+function swTick(){const on=started&&(SHR.st==='small'||SHR.st==='open'||(SHR.st==='grow'&&SWT.die===0)),rem=SHR.st==='small'?SHR.DUR-SHR.t:SHR.st==='open'?SHR.DUR:0;let el=SWT.el;
+  if(!on&&!(SWT.die>0)){if(el)el.hidden=true;SWT.last=-1;return;}
+  if(!el){el=SWT.el=document.createElement('canvas');el.width=230;el.height=268;el.style.cssText='position:fixed;left:18px;bottom:86px;z-index:20;pointer-events:none;width:min(230px,26vw);filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))';document.body.appendChild(el);}el.hidden=false;const g=el.getContext('2d');
+  if(SHR.st==='grow'&&SWT.die===0){SWT.die=.01;try{fxNoise(.9,.08,2400,300);}catch(e){}}
+  if(SWT.die>0){SWT.die+=.05;swDraw(g,230,0,SWT.die);if(SWT.die>=1){SWT.die=0;el.hidden=true;}return;}
+  const sec=Math.ceil(rem);if(SHR.st==='small'&&sec!==SWT.last){SWT.last=sec;try{if(sec<=5)ufoBeep(1320,.06,'square',.03,0,0);else sfxTick();}catch(e){}}swDraw(g,230,rem,0);}
+setInterval(()=>{try{swTick();}catch(e){}},66);
 function shrBuild(K,OCC){const big=(OCC||[]).filter(o=>o[4]>=.25&&!(o[5]!=null&&o[5]>2.6)),clear=(x0,x1,z0,z1)=>{for(const o of big)if(o[1]>x0&&o[0]<x1&&o[3]>z0&&o[2]<z1)return false;if(OFU.spot){const [cx,cz]=OFU.spot;if(cx+5.5>x0&&cx-5.5<x1&&cz+14>z0&&cz-5.5<z1)return false;}return true;};
   /* the spot: a 3.6 m booth with 3 m clear in front of its door, inside the hall, nearest the OFU SRAW deck */
   let best=null,bd=1e9;const [ox,oz]=OFU.spot||[1,-73];for(let x=-19;x<=20;x+=1)for(let z=-96;z<=-50;z+=1){if(!clear(x-2,x+2,z-2,z+5))continue;const d=Math.abs(Math.hypot(x-ox,z-oz)-11);if(d<bd){bd=d;best=[x,z];}}if(!best)return;const [BX,BZ]=best;SHR.spot=best;
@@ -20383,7 +20412,7 @@ function shrBuild(K,OCC){const big=(OCC||[]).filter(o=>o[4]>=.25&&!(o[5]!=null&&
   for(const sd of [-1,1])K.box(.08,H,.18,BX+sd*DW/2,0,BZ+D/2+.04,YEL);/* yellow door frame */
   K.solid(BX-W/2-.1,BX+W/2+.1,BZ-D/2-.1,BZ-D/2+.1,H,-1);K.solid(BX-W/2-.1,BX-W/2+.1,BZ-D/2,BZ+D/2,H,-1);K.solid(BX+W/2-.1,BX+W/2+.1,BZ-D/2,BZ+D/2,H,-1);K.solid(BX-W/2,BX-DW/2,BZ+D/2-.1,BZ+D/2+.1,H,-1);K.solid(BX+DW/2,BX+W/2,BZ+D/2-.1,BZ+D/2+.1,H,-1);
   /* the coil on the roof */K.cyl(.18,1.1,BX,H+.2,BZ,CHR);const ring=K.mesh(new THREE.TorusGeometry(.42,.14,10,24),new THREE.MeshLambertMaterial({color:CHR}),BX,H+1.4,BZ);ring.rotation.x=Math.PI/2;
-  /* the sign over the door */{const m=K.mesh(new THREE.PlaneGeometry(2.4,.6),prqSign(['SHRINK-O-MATIC','ONE-TENTH SCALE · 20 SECONDS · STEP INSIDE'],768,192,'#15171b','#5fe6ff',{sub:.36,edge:'#5fe6ff'}),BX,H-.18,BZ+D/2+.09);}
+  /* the sign over the door */{const m=K.mesh(new THREE.PlaneGeometry(2.4,.6),prqSign(['SHRINK-O-MATIC','ONE-TENTH SCALE · 30 SECONDS · STEP INSIDE'],768,192,'#15171b','#5fe6ff',{sub:.36,edge:'#5fe6ff'}),BX,H-.18,BZ+D/2+.09);}
   /* the doors: two panels that slide out from behind the frame; strip lights inside; the sparks */
   const DM=new THREE.MeshLambertMaterial({color:0x7a9ab8}),doors=[-1,1].map(sd=>{const m=K.mesh(new THREE.BoxGeometry(DW/2+.04,2.5,.06),DM,BX,1.25,BZ+D/2+.1);m.userData.sd=sd;return m;});
   const LM=new THREE.MeshBasicMaterial({color:0x5fe6ff,fog:false}),strips=[];for(const [x,z,ry] of [[-W/2+.1,0,Math.PI/2],[W/2-.1,0,-Math.PI/2],[0,-D/2+.1,0]]){const m=K.mesh(new THREE.PlaneGeometry(D*.8,.12),LM,BX+x,2.4,BZ+z);m.rotation.y=ry;strips.push(m);}
@@ -20397,8 +20426,8 @@ function shrBuild(K,OCC){const big=(OCC||[]).filter(o=>o[4]>=.25&&!(o[5]!=null&&
     else SHR.t+=dt;
     if(SHR.st==='close'){door=Math.min(1,SHR.t/.8);P.x+=(cen[0]-P.x)*Math.min(1,dt*4);P.z+=(cen[1]-P.z)*Math.min(1,dt*4);if(SHR.t>=.9){SHR.st='zap';SHR.t=0;shrSweep(false);}}
     else if(SHR.st==='zap'){door=1;P.x=cen[0];P.z=cen[1];lit=Math.random()<.5?1:.1;zap=1;const k=Math.max(0,(SHR.t-1.4)/1.6);shrSet(1-Math.min(1,k)*.9);if(SHR.t>2.9&&SHR.t<3.1)flash.material.opacity=.8;if(SHR.t>=3.4){shrSet(.1);SHR.st='open';SHR.t=0;try{sfxBell();}catch(e){}}}
-    else if(SHR.st==='open'){door=1-Math.min(1,SHR.t/.8);if(SHR.t>=.8){SHR.st='small';SHR.t=0;SHR.lock=false;SHR.cool=true;rideSay('ONE-TENTH SIZE · twenty seconds · go and look at things');}}
-    else if(SHR.st==='small'){if(SHR.t>15&&!SHR.warn){SHR.warn=1;toast('Back to full size in 5 seconds');}if(SHR.t>=20){SHR.st='grow';SHR.t=0;shrSweep(true);SHR.warn=0;}}
+    else if(SHR.st==='open'){door=1-Math.min(1,SHR.t/.8);if(SHR.t>=.8){SHR.st='small';SHR.t=0;SHR.lock=false;SHR.cool=true;rideSay('ONE-TENTH SIZE · thirty seconds · the stopwatch is counting');}}
+    else if(SHR.st==='small'){if(SHR.t>25&&!SHR.warn){SHR.warn=1;toast('Back to full size in 5 seconds');}if(SHR.t>=SHR.DUR){SHR.st='grow';SHR.t=0;shrSweep(true);SHR.warn=0;}}
     else if(SHR.st==='grow'){zap=.6;shrSet(.1+Math.min(1,SHR.t/1.2)*.9);if(SHR.t>=1.2){shrSet(1);SHR.st='idle';rideSay('Back to full size. Everything is the right size again. Probably.');}}
     flash.material.opacity=Math.max(0,flash.material.opacity-dt*3);
     for(const m of doors){const sd=m.userData.sd,open=(1-door);m.position.x=BX+sd*(DW/4+open*(DW/2+.1));}
@@ -20432,7 +20461,33 @@ function cityBuild(K,OCC){const big=(OCC||[]).filter(o=>o[4]>=.12&&!(o[5]!=null&
   const COL=[0xb05a3a,0xd8c8a8,0x8a8f98,0xc8a878,0x9a4a3a,0xe8dcc0,0x6a7a8a,0xb89878];
   const bld=(x,z,w,d,h,c)=>{const m=K.mesh(new THREE.BoxGeometry(w*S,h,d*S),mat(c),CX+x*S,h/2+.05,CZ+z*S);box(w+.04,.04,d+.04,x,h+.05,z,0x3a3a3a);sol(x-w/2,x+w/2,z-d/2,z+d/2,h+.09);return m;};
   const blocks=[[-2.27,-2.27],[0,-2.27],[2.27,-2.27],[-2.27,0],[2.27,0],[-2.27,2.27],[0,2.27],[2.27,2.27]];
-  blocks.forEach(([bx,bz],n)=>{const half=n===1||n===6?.8:.72,half2=n===3||n===4?.8:.72;if(n===6){/* the Bijou: a deco front, a marquee, a vertical sign */bld(bx,bz+.1,1.3,1.2,.55,0xc8b48a);box(1.2,.06,.3,bx,.42,bz-.62,0x2a2a2a);
+  blocks.forEach(([bx,bz],n)=>{const half=n===1||n===6?.8:.72,half2=n===3||n===4?.8:.72;
+    if(n===1){/* (Dec 22) ST. TINY'S: a little white church you can walk into when you are small. Pews, an altar, coloured windows, two candles, and on the
+       altar a rare print no bigger than a thumbnail. Too low inside for anyone full size. */
+      const W2=.275,ZF=-1.85,ZB=-2.75,WH=.32,TH=.03,DW=.14,DH=.2,WHITE=0xe8e4d8;
+      box(W2*2+.06,.012,ZF-ZB+.06,0,.04,(ZF+ZB)/2,0x6a4a2e);/* the floor, boards */box(.16,.008,.3,0,.045,ZF+.15,0xc8b898);/* the path to the door */
+      for(const sd of [-1,1]){box(TH,WH,ZF-ZB,sd*W2,.05,(ZF+ZB)/2,WHITE);sol(sd*W2-TH/2,sd*W2+TH/2,ZB,ZF,WH+.05);}box(W2*2,WH,TH,0,.05,ZB,WHITE);sol(-W2,W2,ZB-TH/2,ZB+TH/2,WH+.05);
+      for(const sd of [-1,1]){const w=W2-DW/2;box(w,WH,TH,sd*(DW/2+w/2),.05,ZF,WHITE);sol(sd*DW/2,sd*W2,ZF-TH/2,ZF+TH/2,WH+.05);}box(DW,WH-DH,TH,0,.05+DH,ZF,WHITE);
+      box(DW+.04,.02,TH+.01,0,.05+DH,ZF,0x8a6a3a);/* the door frame's head */for(const sd of [-1,1])box(.015,DH,TH+.01,sd*(DW/2+.007),.05,ZF,0x8a6a3a);
+      /* the roof: two pitched slabs and a ridge, and a solid lid that keeps the camera inside and full-size feet out */
+      const RW=W2+.05,RP=.42;for(const sd of [-1,1]){const r=K.mesh(new THREE.BoxGeometry(Math.hypot(RW,.18)*S,.02,(ZF-ZB+.08)*S),new THREE.MeshLambertMaterial({color:0x3a3a42}),CX+sd*RW/2*S,.05+WH+.09,CZ+(ZF+ZB)/2*S);r.rotation.z=-sd*Math.atan2(.18,RW*S);}
+      K.solid(CX-(W2+.02)*S,CX+(W2+.02)*S,CZ+ZB*S,CZ+ZF*S,2.4,.05+WH);
+      for(const zz of [ZF,ZB]){const tri=new THREE.Shape();tri.moveTo(-W2*S,0);tri.lineTo(W2*S,0);tri.lineTo(0,.18);tri.closePath();const m=K.mesh(new THREE.ShapeGeometry(tri),new THREE.MeshLambertMaterial({color:WHITE,side:THREE.DoubleSide}),CX,.05+WH,CZ+zz*S);}
+      /* the steeple at the back, a spire, a cross; a round window over the door */
+      box(.16,.5,.16,0,.05+WH,ZB+.06,WHITE);box(.18,.03,.18,0,.05+WH+.5,ZB+.06,0x8a8478);K.mesh(new THREE.ConeGeometry(.1*S,.3,4),new THREE.MeshLambertMaterial({color:0x3a3a42}),CX,.05+WH+.68,CZ+(ZB+.06)*S).rotation.y=Math.PI/4;
+      box(.008,.08,.008,0,.05+WH+.83,ZB+.06,0xc9a348);box(.05,.008,.008,0,.05+WH+.885,ZB+.06,0xc9a348);
+      const glass=(w,h)=>{const c=document.createElement('canvas');c.width=32;c.height=48;const g=c.getContext('2d');if(g&&g.fillRect){const C2=['#c8102e','#2a5ad0','#f2c21b','#2f8a4a','#8a3a8a'];for(let i=0;i<4;i++)for(let j=0;j<6;j++){g.fillStyle=C2[(i*3+j*2)%5];g.fillRect(i*8,j*8,8,8);}g.strokeStyle='#111';g.lineWidth=1.5;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*8,0);g.lineTo(i*8,48);g.stroke();}for(let j=0;j<=6;j++){g.beginPath();g.moveTo(0,j*8);g.lineTo(32,j*8);g.stroke();}}
+        return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide});};
+      const GM=glass();for(const sd of [-1,1])for(const zz of [-2.05,-2.3,-2.55]){const m=K.mesh(new THREE.PlaneGeometry(.07,.14),GM,CX+sd*(W2+.017)*S,.05+.15,CZ+zz*S);m.rotation.y=Math.PI/2;}
+      {const m=K.mesh(new THREE.CircleGeometry(.04,16),GM,CX,.05+WH+.07,CZ+(ZF+.017)*S);}{const m=K.mesh(new THREE.PlaneGeometry(.12,.18),GM,CX,.05+.14,CZ+(ZB+.017)*S);}
+      {const m=K.mesh(new THREE.PlaneGeometry(.3*S,.045),prqSign(["ST. TINY'S"],256,40,'#f2ecd8','#3a2a18',{edge:0}),CX,.05+DH+.05,CZ+(ZF+.018)*S);}
+      /* inside: four rows of pews, an altar with a cloth, two candles */for(let r=0;r<4;r++)for(const sd of [-1,1]){const zz=-2.05-r*.13;box(.17,.035,.04,sd*.12,.05,zz,0x5a3a22);box(.17,.06,.01,sd*.12,.05,zz-.022,0x5a3a22);}
+      box(.18,.07,.07,0,.05,ZB+.1,0xc8b898);box(.19,.005,.075,0,.12,ZB+.1,0xf2ecd8);const CNM=new THREE.MeshBasicMaterial({color:0xffe08a});for(const sd of [-1,1]){box(.008,.03,.008,sd*.07,.125,ZB+.1,0xf2ecd8);K.mesh(new THREE.SphereGeometry(.004,6,4),CNM,CX+sd*.07*S,.16,CZ+(ZB+.1)*S);}
+      /* the print: a film can the size of a shirt button, glowing on the altar */
+      const RS=rareSt();if(!RS.have.littleton){const can=K.mesh(new THREE.CylinderGeometry(.012,.012,.005,16),new THREE.MeshLambertMaterial({color:0xc9a348,emissive:0x6a4a10}),CX,.128,CZ+(ZB+.1)*S);
+        const glow=K.mesh(new THREE.SphereGeometry(.03,12,8),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.35,depthWrite:false}),CX,.135,CZ+(ZB+.1)*S);SHR.tiny={can,glow,x:CX,z:CZ+(ZB+.1)*S};}
+      return;}
+    if(n===6){/* the Bijou: a deco front, a marquee, a vertical sign */bld(bx,bz+.1,1.3,1.2,.55,0xc8b48a);box(1.2,.06,.3,bx,.42,bz-.62,0x2a2a2a);
       {const m=K.mesh(new THREE.PlaneGeometry(1.1*S,.14),prqSign(['BIJOU'],512,64,'#15171b','#ffd23a',{edge:'#ffd23a'}),CX+bx*S,.36,CZ+(bz-.66)*S);m.rotation.y=Math.PI;}box(.12,.5,.06,bx+.5,.55,bz-.58,0x7a1f14);return;}
     if(n===4){/* the water tower and the depot */for(const [dx,dz] of [[-.15,-.15],[.15,-.15],[-.15,.15],[.15,.15]])box(.04,.9,.04,bx+dx,.04,bz+dz,0x5a4a3a);K.cyl(.32*S,.35,CX+bx*S,.94,CZ+bz*S,0x6a4a2e);K.cyl(.36*S,.05,CX+bx*S,1.29,CZ+bz*S,0x3a2a1a);sol(bx-.2,bx+.2,bz-.2,bz+.2,1.3);bld(bx,bz+.55,1.2,.4,.3,0x9a4a3a);return;}
     const k=2+((rnd()*2)|0);for(let q=0;q<k;q++){const w=(half*2-.12*(k-1))/k,x=bx-half+w/2+q*(w+.12),hh=.25+rnd()*(n===0||n===2?1.3:.8);bld(x,bz-.15,w,half2*1.4,hh,COL[(rnd()*COL.length)|0]);}});
@@ -20442,7 +20497,23 @@ function cityBuild(K,OCC){const big=(OCC||[]).filter(o=>o[4]>=.12&&!(o[5]!=null&
   for(const [x,z] of [[-.55,-.55],[.55,-.55],[-.55,.55],[.55,.55],[-.6,0],[.6,.1]]){box(.03,.18,.03,x,.04,z,0x5a3a2a);const tr=K.mesh(new THREE.SphereGeometry(.12*S+.04,8,6),new THREE.MeshLambertMaterial({color:0x3a7a3a}),CX+x*S,.3,CZ+z*S);sol(x-.03,x+.03,z-.03,z+.03,.4);}
   /* lamps along the streets, lit; cars parked at the kerb */
   const LMP=new THREE.MeshBasicMaterial({color:0xffe8a0});for(const r of [-1.2,1.2])for(const q of [-2.4,-.6,.6,2.4]){for(const [x,z] of [[r+.45,q],[q,r+.45]]){box(.02,.28,.02,x,.04,z,0x2a2a2a);K.mesh(new THREE.SphereGeometry(.025,6,4),LMP,CX+x*S,.33,CZ+z*S);}}
-  const CAR=[0xc8302a,0x2a5ad0,0xf2c21b,0x2f8a4a,0xe8e4d8];[[-1.45,-2],[.95,.6],[-1.45,1.9],[1.45,-.4],[-.4,-1.45],[.7,1.45]].forEach(([x,z],q)=>{const along=Math.abs(x)>Math.abs(z)?'z':'x',w=along==='z'?.16:.34,d=along==='z'?.34:.16;box(w,.08,d,x,.05,z,CAR[q%5]);box(w*.8,.06,d*.55,x,.13,z,0x1a2a3a);sol(x-w/2,x+w/2,z-d/2,z+d/2,.2);});
+  const CAR=[0xc8302a,0x2a5ad0,0xf2c21b,0x2f8a4a,0xe8e4d8];[[-1.45,-.45],[.95,.6],[-1.45,1.9],[1.45,-.4],[-.4,-1.45],[.7,1.45]].forEach(([x,z],q)=>{const along=Math.abs(x)>Math.abs(z)?'z':'x',w=along==='z'?.16:.34,d=along==='z'?.34:.16;box(w,.08,d,x,.05,z,CAR[q%5]);box(w*.8,.06,d*.55,x,.13,z,0x1a2a3a);sol(x-w/2,x+w/2,z-d/2,z+d/2,.2);});
+  /* (Dec 22) things to walk through when you are small. A WELCOME TO LITTLETON arch over the main avenue where it meets the front of the board,
+     tall enough for the cats; and a tunnel through Mount Little at the far end of the other avenue, too low for a cat, just right for you. */
+  {const ax=1.2,az=2.78;for(const sd of [-1,1]){box(.09,.6,.09,ax+sd*.46,.05,az,0xd8c8a8);box(.13,.04,.13,ax+sd*.46,.65,az,0x9a4a3a);sol(ax+sd*.46-.045,ax+sd*.46+.045,az-.045,az+.045,.7);}
+    box(1.05,.09,.1,ax,.6,az,0x9a4a3a);for(const f of [0,1]){const m=K.mesh(new THREE.PlaneGeometry(.9*S,.07),prqSign(['WELCOME TO LITTLETON'],512,48,'#15171b','#ffd23a',{edge:'#ffd23a'}),CX+ax*S,.645,CZ+(az+(f?-.055:.055))*S);m.rotation.y=f?Math.PI:0;}
+    for(let q=0;q<9;q++){const u=(q/8-.5)*.9;K.mesh(new THREE.SphereGeometry(.012,6,4),LMP,CX+(ax+u)*S,.705,CZ+az*S);}}
+  {const tx=-1.2,z0=-2.72,z1=-2.02,iw=.5,ih=.3,wt=.12,hx0=tx-iw/2-wt,hx1=tx+iw/2+wt;
+    /* the bore: two side walls, a roof slab; roof solid starts above your head when you're small and blocks the cats and full-size you */
+    for(const sd of [-1,1]){const wx=tx+sd*(iw/2+wt/2);box(wt,ih,z1-z0,wx,.05,(z0+z1)/2,0x6a645a);sol(wx-wt/2,wx+wt/2,z0,z1,ih+.05);}
+    box(iw+wt*2,.08,z1-z0,tx,ih+.05,(z0+z1)/2,0x5a544a);K.solid(CX+hx0*S,CX+hx1*S,CZ+z0*S,CZ+z1*S,2.4,ih+.05);
+    box(iw,.006,z1-z0,tx,.046,(z0+z1)/2,0x24262a);/* the road goes on through, darker */
+    /* Mount Little on top, grassed, a few rocks and a pine */const hill=K.mesh(new THREE.SphereGeometry(1,16,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0x5a8a4a}),CX+tx*S,ih+.1,CZ+(z0+z1)/2*S);hill.scale.set((iw/2+wt+.12)*S,.34,(z1-z0)/2*S+.06);
+    for(const [dx,dz] of [[-.12,.05],[.1,-.1]]){K.mesh(new THREE.DodecahedronGeometry(.035,0),new THREE.MeshLambertMaterial({color:0x8a8478}),CX+(tx+dx)*S,ih+.32,CZ+((z0+z1)/2+dz)*S);}
+    box(.02,.12,.02,tx+.05,ih+.38,(z0+z1)/2,0x4a3a2a);K.mesh(new THREE.ConeGeometry(.05,.16,8),new THREE.MeshLambertMaterial({color:0x2f6a3a}),CX+(tx+.05)*S,ih+.55,CZ+(z0+z1)/2*S);
+    /* stone portals, both ends: piers, a keystone arch, a name on the front */for(const pz of [z0,z1]){for(const sd of [-1,1])box(.06,ih+.06,.04,tx+sd*(iw/2+.03),.05,pz,0x8a8478);box(iw+.18,.07,.04,tx,ih+.04,pz,0x8a8478);box(.07,.06,.045,tx,ih+.07,pz,0x6a645a);}
+    {const m=K.mesh(new THREE.PlaneGeometry(.42*S,.05),prqSign(['MT. LITTLE TUNNEL'],512,60,'#2a241c','#f2e8c8',{edge:0}),CX+tx*S,ih+.14,CZ+(z1+.025)*S);}
+    SHR.tun=[CX+tx*S,CZ+(z0+z1)/2*S];}
   /* the board's own sign, at full size, facing the way in */{const m=K.mesh(new THREE.PlaneGeometry(1.8,.5),prqSign(['LITTLETON · POP. NOBODY YET','A TOWN AT 1:10 · BEST SEEN SMALL · SHRINK-O-MATIC NEARBY'],768,212,'#15171b','#f2e8c8',{sub:.34,edge:'#5fe6ff'}),CX,.95,CZ+HS+.25);m.rotation.y=0;box(.06,.95,.06,-.8/S,0,HS/S+.08,0x2a2c30);box(.06,.95,.06,.8/S,0,HS/S+.08,0x2a2c30);}
   /* leaning against the baseboard: a scrap of lined paper, a sketch of the town crossed out, and two words scribbled across it */
   {const pc=document.createElement('canvas');pc.width=256;pc.height=320;const g=pc.getContext('2d');if(g&&g.fillRect){g.fillStyle='#f2ecd8';g.beginPath();g.moveTo(6,10);g.lineTo(250,4);g.lineTo(246,300);g.lineTo(200,316);g.lineTo(150,304);g.lineTo(90,318);g.lineTo(10,306);g.closePath();g.fill();
@@ -20454,9 +20525,13 @@ function cityBuild(K,OCC){const big=(OCC||[]).filter(o=>o[4]>=.12&&!(o[5]!=null&
   /* the cats: three of the bunker's, full size, out for a stroll down the main streets of a town a tenth their size */
   const M=c=>new THREE.MeshLambertMaterial({color:c}),cat=(fur,dark)=>{const g=new THREE.Group(),Q=prqMerger(),P2=Q.put;P2('b',.2,.18,.42,0,.24,0,fur);P2('b',.17,.16,.16,0,.36,.26,fur);P2('k',.06,.08,.04,-.05,.48,.27,dark);P2('k',.06,.08,.04,.05,.48,.27,dark);P2('b',.03,.03,.01,-.04,.38,.345,0x1a3a1a);P2('b',.03,.03,.01,.04,.38,.345,0x1a3a1a);
     for(const [x,z] of [[-.07,.14],[.07,.14],[-.07,-.14],[.07,-.14]])P2('b',.06,.16,.06,x,.08,z,dark);g.add(Q.mesh());const tl=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.32),M(dark));tl.geometry.translate(0,0,-.16);tl.position.set(0,.3,-.2);tl.rotation.x=-.6;g.add(tl);g.userData.tail=tl;return g;};
-  const NODES=[];for(const a of [-1.2,1.2])for(const b of [-2.7,-1.2,0,1.2,2.7]){NODES.push([a,b],[b,a]);}const nd=NODES.map(([a,b])=>[CX+a*S,CZ+b*S]);
+  const NODES=[];for(const a of [-1.2,1.2])for(const b of [-2.7,-1.2,0,1.2,2.7]){if(!(a===-1.2&&b===-2.7))NODES.push([a,b]);NODES.push([b,a]);}/* no node inside Mount Little: the cats don't fit */const nd=NODES.map(([a,b])=>[CX+a*S,CZ+b*S]);
   const C=[[0xe08a3a,0xa8581a],[0x8a8a8a,0x5a5a5a],[0x1a1a1a,0x0a0a0a]].map(([f,d],q)=>{const g=cat(f,d);const p=nd[(q*7)%nd.length];g.position.set(p[0],.04,p[1]);K.G.add(g);return {g,tgt:null,wait:q*2,ph:q*2.1,v:.35+q*.08};});
   K.anim((t,dt,lx,lz)=>{dt=Math.min(dt,.1);jet.scale.y=.8+Math.sin(t*9)*.2;
+    if(SHR.tiny&&SHR.tiny.can.visible){const T2=SHR.tiny;T2.glow.scale.setScalar(1+Math.sin(t*4)*.25);T2.glow.material.opacity=.25+Math.sin(t*4)*.12;
+      if(SHR.s<.5&&Math.hypot(lx-T2.x,lz-T2.z)<.09){const st=rareSt();if(st.carry){if(!T2.full||t-T2.full>5){T2.full=t;toast('Your hands are full: carry the other rare print out first');}}
+        else{st.carry=['THE SMALLEST PICTURE SHOW',1909];st.have.littleton=1;rareSave();T2.can.visible=false;T2.glow.visible=false;try{sfxBell();sfxTill&&0;}catch(e){}
+          rideSay('A RARE PRINT · "The Smallest Picture Show" (1909) · a 9.5 mm one-reeler, smaller than a shirt button. Somebody hid it in a church a tenth the size of a church. Carry it out of the bunker and the Archive pays.');}}}
     for(const c of C){const g=c.g;if(c.wait>0){c.wait-=dt;g.userData.tail.rotation.y=Math.sin(t*3+c.ph)*.5;continue;}
       if(!c.tgt){/* along a street: to a node that shares a row or a column */const here=[(g.position.x-CX)/S,(g.position.z-CZ)/S],opts=NODES.filter(([a,b])=>(Math.abs(a-here[0])<.05)!==(Math.abs(b-here[1])<.05)&&(Math.abs(a-here[0])<.05||Math.abs(b-here[1])<.05));const o=opts.length?opts[(Math.random()*opts.length)|0]:NODES[(Math.random()*NODES.length)|0];c.tgt=[CX+o[0]*S,CZ+o[1]*S];}
       const dx=c.tgt[0]-g.position.x,dz=c.tgt[1]-g.position.z,d=Math.hypot(dx,dz);if(d<.03){g.position.x=c.tgt[0];g.position.z=c.tgt[1];c.tgt=null;c.wait=Math.random()<.35?3+Math.random()*5:.3;continue;}
@@ -20956,9 +21031,9 @@ function uwMarkMat(left){UW.mk=UW.mk||{};const key=left?'l':'r';if(UW.mk[key])re
 function uwMarks(K,D,X,Z,U,tgt){const {N,open,fl,cl,wat,cav,ix}=D,nb=[[1,0],[-1,0],[0,1],[0,-1]],isO=(i,j)=>i>=0&&j>=0&&i<N&&j<N&&open[ix(i,j)],dist=new Int32Array(N*N).fill(1e9),Q=[],out=[];if(!tgt||!isO(tgt[0],tgt[1]))return out;
   dist[ix(tgt[0],tgt[1])]=0;Q.push([tgt[0],tgt[1]]);for(let h=0;h<Q.length;h++){const [i,j]=Q[h],d=dist[ix(i,j)];for(const [di,dj] of nb){if(!isO(i+di,j+dj))continue;const n=ix(i+di,j+dj);if(dist[n]>d+1){dist[n]=d+1;Q.push([i+di,j+dj]);}}}
   for(let j=2;j<N-2;j++)for(let i=2;i<N-2;i++){const q=ix(i,j);if(!open[q]||wat[q]||dist[q]>=1e9||dist[q]<3)continue;let g=null,gd=dist[q],no=0,cavN=false;for(const [di,dj] of nb){if(!isO(i+di,j+dj))continue;no++;const n=ix(i+di,j+dj);if(cav[n])cavN=true;if(dist[n]<gd){gd=dist[n];g=[di,dj];}}if(!g)continue;
-    const tun=!cav[q],gT=!cav[ix(i+g[0],j+g[1])],want=tun?(no>=3||cavN||dist[q]%14===7):gT;/* a fork, a passage mouth, now and then along a run; in a cavern, beside the passage to take */if(!want)continue;
+    const tun=!cav[q],gT=!cav[ix(i+g[0],j+g[1])],want=tun?no>=3:gT;/* (Dec 22, fewer) only where you could go wrong: a fork in a passage, or the way out of a cavern; and only some of those */if(!want)continue;if(uwHash(i,j,34)>.5)continue;
     const sides=nb.filter(([di,dj])=>!isO(i+di,j+dj)&&di*g[0]+dj*g[1]===0&&cl[q]-fl[q]>=2.4);if(!sides.length)continue;const [di,dj]=sides[(uwHash(i,j,31)*sides.length)|0],n=[-di,-dj],right=[n[1],-n[0]],left=g[0]*right[0]+g[1]*right[1]<0;
-    const x=X(i)+U/2+di*(U/2-.035),z=Z(j)+U/2+dj*(U/2-.035),y=fl[q]+1.4+(uwHash(i,j,32)-.5)*.3,m=K.mesh(new THREE.PlaneGeometry(.72,.72),uwMarkMat(left),x,y,z);m.rotation.y=Math.atan2(n[0],n[1]);m.rotation.z=(uwHash(i,j,33)-.5)*.16;m.renderOrder=4;out.push({x,z,left,d:dist[q]});}
+    const x=X(i)+U/2+di*(U/2-.035),z=Z(j)+U/2+dj*(U/2-.035),y=fl[q]+1.4+(uwHash(i,j,32)-.5)*.3;if(out.some(o=>Math.hypot(o.x-x,o.z-z)<14))continue;/* never two within 14 m */const m=K.mesh(new THREE.PlaneGeometry(.72,.72),uwMarkMat(left),x,y,z);m.rotation.y=Math.atan2(n[0],n[1]);m.rotation.z=(uwHash(i,j,33)-.5)*.16;m.renderOrder=4;out.push({x,z,left,d:dist[q]});}
   return out;}
 function uwPlan(seed){const R=uwRng(seed),N=60,open=new Uint8Array(N*N),fl=new Float32Array(N*N),cl=new Float32Array(N*N),wat=new Uint8Array(N*N),cav=new Uint8Array(N*N),ix=(i,j)=>i+j*N,inb=(i,j)=>i>1&&j>1&&i<N-2&&j<N-2;
   const cut=(i,j,y,h,c)=>{if(!inb(i,j))return y;const q=ix(i,j);if(open[q])return fl[q];open[q]=1;fl[q]=y;cl[q]=y+h;if(c)cav[q]=c;return y;};
