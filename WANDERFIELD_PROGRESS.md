@@ -2302,3 +2302,24 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 ## 2026-12-21 — ENTER HERE archway over the skyway ramp on the HQ apron
 - In `skbBuild`, over the foot of the skyway up to the Bearing Works (path 0, 1.2 m in), there is now an archway. Two stone piers with red caps stand just outside the parapets; they are solid. A dark lintel 5.8 m up carries ENTER HERE in gold on navy, facing the drive in, and THE BEARING WORKS on the back. A row of chaser bulbs runs along the top on both faces, animated in `skbTick`. There is 5.8 m of clearance, wider than the deck.
 - Checked in the rig: rendered from the apron looking up the ramp; the sign reads clearly and the piers clear the deck and rails. No errors. Not checked: driving through it by hand.
+
+## 2026-12-21 — The SHRINK-O-MATIC booth in the makers' bunker (lair)
+- New `SHR`, `shrBuild(K,OCC)` (called after `bunkerLife`), `shrSet`, `shrZap`, `shrSweep`.
+- **The booth:** a blue steel booth, 2.6 m square and 3 m tall, on a plinth, with a yellow door frame. The cyan sign reads SHRINK-O-MATIC · ONE-TENTH SCALE · 20 SECONDS · STEP INSIDE, with a coil and ring on the roof. It is placed automatically on clear floor about 11 m from the OFU SRAW deck, clear of its ramp; in the home world that is bunker-local (1,-60). The walls are solid; the doorway is open.
+- **The sequence:**
+  - Walk in, and you're drawn to the centre and held. Two doors slide shut (0.9 s).
+  - Zap phase (3.4 s): strip lights strobe white and cyan, sparks crackle from the coil, zaps sound, a falling sweep plays, and you shrink from full size to 1/10 over the last 1.6 s, with a white flash.
+  - The doors open. You have 20 s at one-tenth size, with a warning at 15 s. Then a rising sweep and zaps, and you grow back over 1.2 s wherever you are.
+  - You must step out of the booth before it will run again.
+- **While small:**
+  - The camera eye height, third-person distance, offsets and the ground clamp all scale; the eye is 0.14 m up.
+  - The body model scales. The camera's near plane scales down to 0.012 so nothing clips at that size.
+  - Walking speed is about 0.21× (a long way for small legs, but still usable), and jumps are 0.4×.
+- **Safety:** leaving the bunker or switching out of walking restores full size at once (`setInterval` guard).
+- **Checked in the rig** (the rig runs slower than real time):
+  - Booth placed and rendered.
+  - The cycle ran close → zap → open → small (20 s) → grow → idle. During it: locked, then free; scale 1 → 0.10 → 1; near plane 0.1 → 0.012 → 0.1; eye height 0.14 m when small.
+  - Looked at the booth as a giant from floor level.
+  - Shrinking a second time, then leaving walk mode, restored full size.
+  - The page errors seen were confirmed to come from the rig faking drive mode inside the bunker without a way out; they happen with no shrinking at all.
+- **Not checked:** sound by ear, or doing it by hand.

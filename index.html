@@ -20361,7 +20361,48 @@ PKT_DEF.swp={off:[0,0],spawn:[0,72,0,-1],tint:['#1a1208',.12],hello:'A tunnel. S
     let a=null;const dC=Math.hypot(lx-0,lz-(DZ+.95));if(C&&C.st==='type'&&t>C.w&&dC<2.9)a={t:'TAP THE CREATOR',f:()=>{C.st='turn';try{sfxTick&&sfxTick();}catch(e){}}};
     else if(Math.hypot(lx-SWP.tube[0],lz-SWP.tube[1])<1.05)a={t:'RIDE THE EARTH EXPRESS',f:swpExpress};
     else if(lz>73.6&&Math.abs(lx)<2)a={t:'CLIMB BACK UP',f:()=>pktBack('Back up top. Nobody saw you.')};
-    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}try{jetHangar(K);}catch(e){console.warn('hangar',e);}try{ofuBuild(K,OCC);}catch(e){console.warn('ofu sraw',e);}try{bunkerLife(K,OCC);}catch(e){console.warn('bunker life',e);}}};
+    else if(lx<-55.5&&lz<-67.2&&lz>-70.8)a={t:'CLIMB OUT · EXIT ONLY',f:swpExitOut};SWP.bact=a;});try{protoBuild(K);}catch(e){console.warn('proto coaster',e);}try{jetHangar(K);}catch(e){console.warn('hangar',e);}try{ofuBuild(K,OCC);}catch(e){console.warn('ofu sraw',e);}try{bunkerLife(K,OCC);}catch(e){console.warn('bunker life',e);}try{shrBuild(K,OCC);}catch(e){console.warn('shrink booth',e);}}};
+
+/* ---- (Dec 21) THE SHRINK-O-MATIC, in the makers' bunker: a booth. Step in, the doors slide shut, the lights strobe, the coil on the roof zaps, and you come
+   out one-tenth the size. Twenty seconds to walk round a world of giant table legs and cables, then a zap and you are back. ---- */
+const SHR={s:1,st:'idle',t:0,small:0,at:null,lock:false,cool:false};
+function shrScale(){return SHR.s;}
+function shrZap(v){try{fxNoise(.18+Math.random()*.2,.09*v,3200+Math.random()*3000,1800);}catch(e){}const A=(typeof AC!=='undefined'&&AC)?AC:null;if(!A||A.state!=='running')return;const t0=A.currentTime,o=A.createOscillator(),g=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(180+Math.random()*600,t0);o.frequency.exponentialRampToValueAtTime(2400+Math.random()*2000,t0+.12);g.gain.setValueAtTime(.06*v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.2);o.connect(g).connect(A.destination);o.start(t0);o.stop(t0+.22);}
+function shrSweep(up){const A=(typeof AC!=='undefined'&&AC)?AC:null;if(!A||A.state!=='running')return;const t0=A.currentTime,o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.setValueAtTime(up?120:1800,t0);o.frequency.exponentialRampToValueAtTime(up?1800:120,t0+1.3);g.gain.setValueAtTime(.05,t0);g.gain.linearRampToValueAtTime(0,t0+1.4);o.connect(g).connect(A.destination);o.start(t0);o.stop(t0+1.45);}
+function shrSet(v){SHR.s=v;try{MAN.scale.set(1.04*v,MAN_SC*v,1.04*v);}catch(e){}try{const n=v<1?Math.max(.012,.1*v):.1;if(camera.near!==n){camera.near=n;camera.updateProjectionMatrix();}}catch(e){}}
+/* leave the bunker, or get in the car, and you are full size again at once */
+setInterval(()=>{if(SHR.s!==1||SHR.lock){if(!started||PKT.on!=='swp'||mode!=='walk'){shrSet(1);SHR.st='idle';SHR.lock=false;SHR.t=0;}}},250);
+function shrBuild(K,OCC){const big=(OCC||[]).filter(o=>o[4]>=.25&&!(o[5]!=null&&o[5]>2.6)),clear=(x0,x1,z0,z1)=>{for(const o of big)if(o[1]>x0&&o[0]<x1&&o[3]>z0&&o[2]<z1)return false;if(OFU.spot){const [cx,cz]=OFU.spot;if(cx+5.5>x0&&cx-5.5<x1&&cz+14>z0&&cz-5.5<z1)return false;}return true;};
+  /* the spot: a 3.6 m booth with 3 m clear in front of its door, inside the hall, nearest the OFU SRAW deck */
+  let best=null,bd=1e9;const [ox,oz]=OFU.spot||[1,-73];for(let x=-19;x<=20;x+=1)for(let z=-96;z<=-50;z+=1){if(!clear(x-2,x+2,z-2,z+5))continue;const d=Math.abs(Math.hypot(x-ox,z-oz)-11);if(d<bd){bd=d;best=[x,z];}}if(!best)return;const [BX,BZ]=best;SHR.spot=best;
+  const MET=0x3a5a7a,MET2=0x22384e,CHR=0xc8ccd4,YEL=0xf2c21b,W=2.6,D=2.6,H=3,DW=1.3;
+  K.box(W+.3,.15,D+.3,BX,0,BZ,0x2a2c30);/* plinth */
+  K.box(W,H,.14,BX,0,BZ-D/2,MET);K.box(.14,H,D,BX-W/2,0,BZ,MET);K.box(.14,H,D,BX+W/2,0,BZ,MET);
+  const fp=(W-DW)/2;K.box(fp,H,.14,BX-W/2+fp/2,0,BZ+D/2,MET);K.box(fp,H,.14,BX+W/2-fp/2,0,BZ+D/2,MET);K.box(DW,H-2.5,.14,BX,2.5,BZ+D/2,MET);K.box(W+.2,.2,D+.2,BX,H,BZ,MET2);
+  for(const sd of [-1,1])K.box(.08,H,.18,BX+sd*DW/2,0,BZ+D/2+.04,YEL);/* yellow door frame */
+  K.solid(BX-W/2-.1,BX+W/2+.1,BZ-D/2-.1,BZ-D/2+.1,H,-1);K.solid(BX-W/2-.1,BX-W/2+.1,BZ-D/2,BZ+D/2,H,-1);K.solid(BX+W/2-.1,BX+W/2+.1,BZ-D/2,BZ+D/2,H,-1);K.solid(BX-W/2,BX-DW/2,BZ+D/2-.1,BZ+D/2+.1,H,-1);K.solid(BX+DW/2,BX+W/2,BZ+D/2-.1,BZ+D/2+.1,H,-1);
+  /* the coil on the roof */K.cyl(.18,1.1,BX,H+.2,BZ,CHR);const ring=K.mesh(new THREE.TorusGeometry(.42,.14,10,24),new THREE.MeshLambertMaterial({color:CHR}),BX,H+1.4,BZ);ring.rotation.x=Math.PI/2;
+  /* the sign over the door */{const m=K.mesh(new THREE.PlaneGeometry(2.4,.6),prqSign(['SHRINK-O-MATIC','ONE-TENTH SCALE · 20 SECONDS · STEP INSIDE'],768,192,'#15171b','#5fe6ff',{sub:.36,edge:'#5fe6ff'}),BX,H-.18,BZ+D/2+.09);}
+  /* the doors: two panels that slide out from behind the frame; strip lights inside; the sparks */
+  const DM=new THREE.MeshLambertMaterial({color:0x7a9ab8}),doors=[-1,1].map(sd=>{const m=K.mesh(new THREE.BoxGeometry(DW/2+.04,2.5,.06),DM,BX,1.25,BZ+D/2+.1);m.userData.sd=sd;return m;});
+  const LM=new THREE.MeshBasicMaterial({color:0x5fe6ff,fog:false}),strips=[];for(const [x,z,ry] of [[-W/2+.1,0,Math.PI/2],[W/2-.1,0,-Math.PI/2],[0,-D/2+.1,0]]){const m=K.mesh(new THREE.PlaneGeometry(D*.8,.12),LM,BX+x,2.4,BZ+z);m.rotation.y=ry;strips.push(m);}
+  const SPM=new THREE.LineBasicMaterial({color:0xdff8ff,fog:false}),spk=new THREE.LineSegments(new THREE.BufferGeometry(),SPM);spk.frustumCulled=false;const sw=ffW(PKT.PK,BX,BZ);spk.position.set(0,0,0);
+  const sp=K.mesh(new THREE.BoxGeometry(.01,.01,.01),new THREE.MeshBasicMaterial({visible:false}),BX,H+1.4,BZ);sp.add(spk);
+  const flash=K.mesh(new THREE.BoxGeometry(W-.3,H-.3,D-.3),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,fog:false}),BX,H/2,BZ);
+  const cen=ffW(PKT.PK,BX,BZ);SHR.at=cen;let zapT=0;
+  const sparks=n=>{const p=[];for(let k=0;k<n;k++){let x=0,y=0,z=0;const a=Math.random()*6.283;for(let q=0;q<5;q++){const nx=x+Math.cos(a)*.25+(Math.random()-.5)*.3,ny=y+(Math.random()-.2)*.25,nz=z+Math.sin(a)*.25+(Math.random()-.5)*.3;p.push(x,y,z,nx,ny,nz);x=nx;y=ny;z=nz;}}spk.geometry.setAttribute('position',new THREE.Float32BufferAttribute(p,3));spk.geometry.attributes.position.needsUpdate=true;};
+  K.anim((t,dt,lx,lz)=>{dt=Math.min(dt,.1);const inside=Math.abs(lx-BX)<W/2-.25&&lz>BZ-D/2+.2&&lz<BZ+D/2-.05&&P.y<PKT.PK.Y+1.5;let door=0,lit=.25+.15*Math.sin(t*2),zap=0;
+    if(SHR.st==='idle'){if(!inside)SHR.cool=false;if(inside&&!SHR.cool&&SHR.s===1&&mode==='walk'){SHR.st='close';SHR.t=0;SHR.lock=true;rideSay('SHRINK-O-MATIC · stand still · the doors are closing');try{sfxThunk();}catch(e){}}}
+    else SHR.t+=dt;
+    if(SHR.st==='close'){door=Math.min(1,SHR.t/.8);P.x+=(cen[0]-P.x)*Math.min(1,dt*4);P.z+=(cen[1]-P.z)*Math.min(1,dt*4);if(SHR.t>=.9){SHR.st='zap';SHR.t=0;shrSweep(false);}}
+    else if(SHR.st==='zap'){door=1;P.x=cen[0];P.z=cen[1];lit=Math.random()<.5?1:.1;zap=1;const k=Math.max(0,(SHR.t-1.4)/1.6);shrSet(1-Math.min(1,k)*.9);if(SHR.t>2.9&&SHR.t<3.1)flash.material.opacity=.8;if(SHR.t>=3.4){shrSet(.1);SHR.st='open';SHR.t=0;try{sfxBell();}catch(e){}}}
+    else if(SHR.st==='open'){door=1-Math.min(1,SHR.t/.8);if(SHR.t>=.8){SHR.st='small';SHR.t=0;SHR.lock=false;SHR.cool=true;rideSay('ONE-TENTH SIZE · twenty seconds · go and look at things');}}
+    else if(SHR.st==='small'){if(SHR.t>15&&!SHR.warn){SHR.warn=1;toast('Back to full size in 5 seconds');}if(SHR.t>=20){SHR.st='grow';SHR.t=0;shrSweep(true);SHR.warn=0;}}
+    else if(SHR.st==='grow'){zap=.6;shrSet(.1+Math.min(1,SHR.t/1.2)*.9);if(SHR.t>=1.2){shrSet(1);SHR.st='idle';rideSay('Back to full size. Everything is the right size again. Probably.');}}
+    flash.material.opacity=Math.max(0,flash.material.opacity-dt*3);
+    for(const m of doors){const sd=m.userData.sd,open=(1-door);m.position.x=BX+sd*(DW/4+open*(DW/2+.1));}
+    LM.color.setHex(lit>.5?0xffffff:0x5fe6ff);for(const m of strips)m.visible=lit>.15;
+    if(zap&&(zapT-=dt)<=0){zapT=.06+Math.random()*.12;sparks(3+((Math.random()*4)|0));spk.visible=true;shrZap(SHR.st==='grow'?.6:1);}else if(!zap)spk.visible=false;});}
 /* ---- OFU SRAW (Dec 15): in the middle of the makers' bunker, on a scaffold deck with a ramp up to it, stands the first prototype of UFO WARS:
    a full-size saucer in plywood, cardboard and foil, six odd chairs inside and a bed sheet for a screen. Same idea: you launch, you pass
    planets, an alien asks you something, there is a battle, you escape. None of it works. The planets are cubes and words, the asteroids fall
@@ -32574,14 +32615,14 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
   towAfter(dt);if(started&&mode==='drive'){MINE_NOW=null;if(TOW.on)towTick(dt);else if(CWR.on)cwRide(dt);else if(BWR.on)bwRide(dt);else if(SKB.on)skbRide(dt);else{swoopTick(dt);driveUpdate(dt);}if((Bg.mineT=(Bg.mineT||0)-dt)<=0){Bg.mineT=.5;if(GTC.size&&!Bg.fly)for(const v of gtNear(P.x,P.z)){const c=Math.cos(v.ry),s2=Math.sin(v.ry),po=v.portal||{x:-54.6,z:10},px=v.x+(po.x-po.dir*.6)*c+po.z*s2,pz=v.z-(po.x-po.dir*.6)*s2+po.z*c;
     if(Math.hypot(P.x-px,P.z-pz)<12&&(!Bg.mineHint||performance.now()-Bg.mineHint>20000)){Bg.mineHint=performance.now();toast((v.kind==='pyr'?'The pyramid':'The mine')+' is on foot only · press C to get out and walk in');}}}}
   else if(started){
-    let f=(keys.KeyW||keys.ArrowUp||(MWALK.down&&performance.now()-MWALK.t0>140)?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;if(GOLF.on||SKD.ride||BOOTH.on||MM.ride||POOL.on||FTR.on||THR.on||ATR.on||PKT.ride||HAY.ride||UFO.ride){f=0;s=0;}if(GOLF.ret&&!GOLF.on){f=gfRetStep(dt)?1:0;s=0;}
+    let f=(keys.KeyW||keys.ArrowUp||(MWALK.down&&performance.now()-MWALK.t0>140)?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;if(GOLF.on||SKD.ride||BOOTH.on||MM.ride||POOL.on||FTR.on||THR.on||ATR.on||PKT.ride||HAY.ride||UFO.ride||SHR.lock){f=0;s=0;}if(GOLF.ret&&!GOLF.on){f=gfRetStep(dt)?1:0;s=0;}
     const l=Math.hypot(f,s);if(l>1){f/=l;s/=l;}
     MINE_NOW=mineQ(P.x,P.z,P.y,0,true);const inM=MINE_NOW;
     const LD=mineLadder();let climbV=0,climbing=false;
     if(LD){const fw=f>.3,bk=f<-.3,mid=P.y>LD.bot+.05&&P.y<LD.top-.05;
       if(mid){climbing=true;climbV=(fw?1:0)-(bk?1:0);}else if(P.y<=LD.bot+.05&&fw&&LD.face>.2){climbing=true;climbV=1;}else if(P.y>=LD.top-.05&&bk){climbing=true;climbV=-1;}
       if(climbing){f=0;s=0;if(!P.climbHint){P.climbHint=1;toast('On the ladder · W up, S down');}}}
-    const inWater=P.y<WATER-.2&&!inM,sneak=keys.ShiftLeft||keys.ShiftRight,sprint=!sneak&&f>.3&&(WSPR.on||keys.KeyR||(MWALK.down&&MWALK.run)||l>.95&&joy.x*joy.x+joy.y*joy.y>.9),sp=(sneak?1.8:sprint?17:6.2)*(inWater?.55:1)*(GAME.foodOn&&GAME.food<=0?.5:1);if(!(f>.3))WSPR.on=false;
+    const inWater=P.y<WATER-.2&&!inM,sneak=keys.ShiftLeft||keys.ShiftRight,sprint=!sneak&&f>.3&&(WSPR.on||keys.KeyR||(MWALK.down&&MWALK.run)||l>.95&&joy.x*joy.x+joy.y*joy.y>.9),sp=(sneak?1.8:sprint?17:6.2)*(inWater?.55:1)*(GAME.foodOn&&GAME.food<=0?.5:1)*(SHR.s<1?.12+SHR.s*.9:1);if(!(f>.3))WSPR.on=false;
     const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);
     const mx=(-sy*f+cy*s)*sp*dt,mz=(-cy*f-sy*s)*sp*dt;
     const ox=P.x,oz=P.z,nSub=Math.min(12,Math.max(1,Math.ceil(Math.max(Math.abs(mx),Math.abs(mz))/.16)));for(let sb=0;sb<nSub;sb++){
@@ -32603,7 +32644,7 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     else if(climbing){P.y=clamp(P.y+climbV*3.2*dt,LD.bot,LD.top);P.vy=0;P.ground=true;P.bob+=Math.abs(climbV)*dt*2;groundAt(P.x,P.z,P.y);}
     else{
     P.vy-=26*dt;
-    if((keys.Space||(lT&&false))&&P.ground&&!GOLF.on){P.vy=8.5;P.ground=false;}
+    if((keys.Space||(lT&&false))&&P.ground&&!GOLF.on&&!SHR.lock){P.vy=8.5*(SHR.s<1?.4:1);P.ground=false;}
     P.y+=P.vy*dt;
     let g=groundAt(P.x,P.z,P.y);if(GA_ug!==3)g=Math.max(g,WATER-1.1);
     if(P.y<=g||(arcBuilt.size&&ndlList().some(N=>N.ride))){P.y=g;P.vy=0;P.ground=true;}else P.ground=P.y-g<.05;
@@ -32634,11 +32675,11 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
     if(third){const U=MAN.userData,sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),fx=-sy,fz=-cy,rx=cy,rz=-sy,cp=Math.cos(P.pitch),spp=Math.sin(P.pitch);
       const vel=(P.bob-(MAN.userData.lb??P.bob))/1.25/Math.max(dt,1e-3);MAN.userData.lb=P.bob;MAN.userData.v=(MAN.userData.v||0)+(vel-(MAN.userData.v||0))*Math.min(1,dt*10);
       manPose(MAN.userData.v,dt,carryShow()||(GAME.job&&GAME.job.stage===1&&(GAME.job.hand?GAME.job.hand==='hands'&&!GAME.job.xfIn:true)));MAN.position.set(P.x,P.y,P.z);MAN.rotation.set(0,P.yaw,0);if(SKD.ride)skySeat(SKD.ride);
-      const CD=DASH.pov===1?1.45:4.2,CSD=DASH.pov===1?.4:.55;/* medium: in close over the shoulder */let cx=P.x-fx*cp*CD+rx*CSD,cz=P.z-fz*cp*CD+rz*CSD,cyy=P.y+(DASH.pov===1?1.74:1.65)-spp*CD;
-      {const hx=P.x,hy=P.y+1.45,hz=P.z;let k=1;for(let i=1;i<=12;i++){const f2=i/12;if(camBlocked(hx+(cx-hx)*f2,hy+(cyy-hy)*f2,hz+(cz-hz)*f2)){k=Math.max(.08,(i-1.6)/12);break;}}if(!MINE_NOW){const ts=camSeg(hx,hy,hz,cx,cyy,cz);if(ts<1)k=Math.min(k,Math.max(.06,ts-.04));}if(HAY.ride){const tr=hayCamRay(hx,hy,hz,cx,cyy,cz);if(tr<1)k=Math.min(k,Math.max(.06,tr));}
-       Bg.camK=(Bg.camK??1)+(k-(Bg.camK??1))*(k<(Bg.camK??1)?1:Math.min(1,dt*3));cx=hx+(cx-hx)*Bg.camK;cyy=hy+(cyy-hy)*Bg.camK;cz=hz+(cz-hz)*Bg.camK;}try{const gg=groundAt(cx,cz,cyy+.3);if(cyy<gg+.5)cyy=gg+.5;}catch(e){}
+      const SS=SHR.s,CD=(DASH.pov===1?1.45:4.2)*SS,CSD=(DASH.pov===1?.4:.55)*SS;/* medium: in close over the shoulder (all of it scaled when shrunk) */let cx=P.x-fx*cp*CD+rx*CSD,cz=P.z-fz*cp*CD+rz*CSD,cyy=P.y+(DASH.pov===1?1.74:1.65)*SS-spp*CD;
+      {const hx=P.x,hy=P.y+1.45*SS,hz=P.z;let k=1;for(let i=1;i<=12;i++){const f2=i/12;if(camBlocked(hx+(cx-hx)*f2,hy+(cyy-hy)*f2,hz+(cz-hz)*f2)){k=Math.max(.08,(i-1.6)/12);break;}}if(!MINE_NOW){const ts=camSeg(hx,hy,hz,cx,cyy,cz);if(ts<1)k=Math.min(k,Math.max(.06,ts-.04));}if(HAY.ride){const tr=hayCamRay(hx,hy,hz,cx,cyy,cz);if(tr<1)k=Math.min(k,Math.max(.06,tr));}
+       Bg.camK=(Bg.camK??1)+(k-(Bg.camK??1))*(k<(Bg.camK??1)?1:Math.min(1,dt*3));cx=hx+(cx-hx)*Bg.camK;cyy=hy+(cyy-hy)*Bg.camK;cz=hz+(cz-hz)*Bg.camK;}try{const gg=groundAt(cx,cz,cyy+.3*SS);if(cyy<gg+.5*SS)cyy=gg+.5*SS;}catch(e){}
       if(SKD.ride){cyy=Math.min(cyy,P.y+1.05);}camera.position.set(cx,cyy,cz);camera.rotation.set(P.pitch,P.yaw,0);if(Bg.camK<.22)MAN.visible=false;/* pressed right up to you: look over your own shoulder, not through your head */}
-    else{camera.position.set(P.x,P.y+(keys.ShiftLeft||keys.ShiftRight?1.25:1.5)+Math.sin(P.bob*2)*.05*(P.ground?1:0),P.z);camera.rotation.set(P.pitch,P.yaw,0);}
+    else{camera.position.set(P.x,P.y+((keys.ShiftLeft||keys.ShiftRight?1.25:1.5)+Math.sin(P.bob*2)*.05*(P.ground?1:0))*SHR.s,P.z);camera.rotation.set(P.pitch,P.yaw,0);}
     if(SG.active)galCam();if(BOOTH.on)boothCam();if(POOL.on)poolCam();if(THR.on)thrCam();if(MM.ride)mmCam();try{if(UFO.ride)ufoCam();}catch(e){}try{if(OFU.play)ofuCam();}catch(e){}try{if(WGN.ride)wgnCam();}catch(e){}try{if(FLF.ride)flfCam();}catch(e){}try{if(MMC.ride)mmcCam();}catch(e){}try{if(PLZ.on)plzCam();}catch(e){}try{if(PRJ.on||PRJ.pov)prjCam();}catch(e){}}
   try{if(UND.on)undCam();}catch(e){}gfCamera();try{gufCamera();}catch(e){}try{if(HOME.slotView)slotCam();}catch(e){}
   sky.position.copy(camera.position);stars.position.copy(camera.position);water.position.x=Math.round(P.x/50)*50;water.position.z=Math.round(P.z/50)*50;
