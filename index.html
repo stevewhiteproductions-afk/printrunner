@@ -24695,6 +24695,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(!PKT.on&&sttBoardable())return 'E';}catch(e){}
   try{if(!PKT.on&&CRY.near)return 'E';}catch(e){}
   try{if(PKT.on==='bijou'&&GEN.near)return 'E';}catch(e){}
+  try{if(!PKT.on&&RAFT.near&&!RAFT.live.get(RAFT.near).done)return 'E';}catch(e){}
   try{if(PKT.on==='wgn'&&WGN.near&&!WGN.ride)return 'E';}catch(e){}
   try{if(UFO.canSit&&!UFO.ride)return 'E';}catch(e){}
   try{if(SH72.lev&&!SH72.ride)return 'E';}catch(e){}
@@ -26771,6 +26772,57 @@ function cryClick(){const k=CRY.near,c=k&&CRY.live.get(k);if(!c)return false;
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||PKT.on!=='bijou'||!GEN.near)return;e.preventDefault();e.stopImmediatePropagation();try{genInsert();}catch(err){console.warn('generator',err);}},true);
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||!CRY.near)return;if(cryClick()){e.preventDefault();e.stopImmediatePropagation();}},true);
 setInterval(()=>{try{cryTick();}catch(e){if(!CRY.err){CRY.err=1;console.warn('crystals',e);}}},33);
+/* ===== (Dec 22) RAFTS ON THE LAKE: now and then a little log raft drifts out on open water with something lashed under a tarp: a rare part for
+   the theater, a rare poster in a tube, an uncommon crystal in a tin, or a bag of hot dog tokens. Pull alongside slowly in the car (it floats),
+   or reach it on foot and click. The haul is kept in wf_raft so a raft you have emptied stays empty. ===== */
+const RAFT={st:null,live:new Map(),chk:0,near:null,hold:0};
+function raftSt(){if(!RAFT.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_raft')||'null');}catch(e){}RAFT.st={taken:(d&&d.taken)||{}};}return RAFT.st;}
+function raftSave(){try{if(!window.__wiped)localStorage.setItem('wf_raft',JSON.stringify(RAFT.st));}catch(e){}}
+function raftItem(i,j){const h=hash2(i*41+9,j*29-3);
+  if(h<.4)return {kind:'part',t:INV.PARTS[Math.floor(hash2(i+5,j*7+1)*INV.PARTS.length)]};
+  if(h<.65){const T=PST.T[Math.floor(hash2(i*3-2,j+19)*PST.T.length)];return {kind:'poster',t:T[0],y:T[1],val:300+Math.round(hash2(i+77,j-31)*12)*50};}
+  if(h<.9){const pool=[4,5,6,7,8,9,10,2,3];return {kind:'crystal',ti:pool[Math.floor(hash2(i-13,j*5+2)*pool.length)]};}
+  return {kind:'tokens',n:3+Math.floor(hash2(i+3,j+3)*4)};}
+function raftOpen(x,z){for(const [dx,dz] of [[0,0],[9,0],[-9,0],[0,9],[0,-9],[6,6],[-6,6],[6,-6],[-6,-6]]){sample(x+dx,z+dz);if(S_h>WATER-1.4)return false;}return true;}
+function raftModel(it){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c});
+  for(let k=0;k<6;k++){const lg=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,2.6,8).rotateZ(Math.PI/2),L(k%2?0x6a4a2c:0x7a5634));lg.position.set(0,.05,(k-2.5)*.34);G.add(lg);}
+  for(const x of [-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,2.2),L(0x4a3420));b.position.set(x,.24,0);G.add(b);}
+  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,2,6),L(0x5a4028));mast.position.set(-.9,1.2,-.7);G.add(mast);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(.7,.42,6,1),new THREE.MeshLambertMaterial({color:0xd04a2a,side:THREE.DoubleSide}));fl.position.set(-.55,1.95,-.7);G.add(fl);
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xffd070}));lamp.position.set(-.9,2.25,-.7);G.add(lamp);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:crySparkTex(),color:0xffc060,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));halo.position.copy(lamp.position);halo.scale.setScalar(1.4);G.add(halo);
+  /* the cargo: a crate under an oilskin tarp, tied down with rope */
+  const C=new THREE.Group();C.position.set(.35,.22,.15);G.add(C);const cr=new THREE.Mesh(new THREE.BoxGeometry(.9,.55,.7),L(0x9a7a48));cr.position.y=.3;C.add(cr);
+  const tp=new THREE.Mesh(new THREE.BoxGeometry(1,.12,.8),L(it.kind==='poster'?0x3a5a4a:0x2f4a5a));tp.position.y=.62;tp.rotation.z=.06;C.add(tp);
+  for(const x of [-.25,.25]){const r=new THREE.Mesh(new THREE.BoxGeometry(.04,.7,.84),L(0xd8c89a));r.position.set(x,.32,0);C.add(r);}
+  if(it.kind==='poster'){const tb=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.1,10).rotateZ(Math.PI/2),L(0xb08a4a));tb.position.set(0,.76,0);C.add(tb);}
+  if(it.kind==='crystal'){const cm=cryModel(it.ti);cm.scale.setScalar(.9);cm.position.set(0,.66,0);C.add(cm);}
+  if(it.kind==='tokens'){const bag=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),L(0xc8a060));bag.scale.y=.8;bag.position.set(0,.8,0);C.add(bag);}
+  G.userData={fl,lamp,halo,C};G.traverse(o=>{o.frustumCulled=false;});return G;}
+function raftSpawn(k,ch,i,j){const h=hash2(i*19-7+SEED%53,j*23+11);if(h>.22)return;const key=SEED+':'+k;if(raftSt().taken[key])return;
+  let at=null;for(let q=0;q<7&&!at;q++){const x=(i+.15+hash2(i+q*5,j-q)*.7)*CS,z=(j+.15+hash2(i-q*3,j+q*7)*.7)*CS;if(raftOpen(x,z))at=[x,z];}if(!at)return;
+  const it=raftItem(i,j),G=raftModel(it);G.position.set(at[0],WATER+.05,at[1]);scene.add(G);RAFT.live.set(k,{G,it,x:at[0],z:at[1],x0:at[0],z0:at[1],key,ph:h*80,ry:h*40});}
+function raftTake(k){const r=RAFT.live.get(k);if(!r||r.done)return;r.done=1;const it=r.it,st=raftSt();st.taken[r.key]=1;raftSave();r.G.userData.C.visible=false;let msg='';
+  if(it.kind==='part'){const v=invSt();v.parts.push(it.t);invSave();msg='Under the tarp, wrapped in oilcloth: a '+it.t.toLowerCase()+'. A RARE PART for your theater.';}
+  else if(it.kind==='poster'){const v=invSt();v.posters.push([it.t,it.y,it.val]);invSave();msg='Under the tarp, in a sealed tube: the one-sheet for "'+it.t+'" ('+it.y+'). Dry as the day it was printed. A RARE POSTER, worth about '+money(it.val)+'.';}
+  else if(it.kind==='crystal'){const c=crySt(),T=CRY.T[it.ti];c.box[T[0]]=(c.box[T[0]]|0)+1;crySave();msg='Under the tarp, in a biscuit tin packed with straw: '+(/^[AEIOU]/.test(T[0])?'an ':'a ')+T[0]+'. Into the crystal box · '+cryCount()+' / 20.';}
+  else {tokAdd(it.n);try{tokClink(it.n);}catch(e){}msg='Under the tarp, a canvas bag that clinks: '+tokTxt(it.n)+'. Somebody was saving up.';}
+  try{sfxBell();ufoBeep(660,.4,'sine',.05,1320,0);}catch(e){}rideSay(msg);toast(it.kind==='part'?'RARE PART · '+it.t:it.kind==='poster'?'RARE POSTER · '+it.t:it.kind==='crystal'?CRY.T[it.ti][0]+' · '+cryCount()+' / 20':'+'+tokTxt(it.n));}
+function raftTick(){const now=performance.now();if(!started)return;
+  if(now>RAFT.chk){RAFT.chk=now+700;const ci=Math.floor(P.x/CS),cj=Math.floor(P.z/CS),R=Math.ceil(260/CS);
+    for(const [k,r] of RAFT.live){const ch=chunks.get(k);if(!ch||!ch.group||Math.hypot(r.x-P.x,r.z-P.z)>340||PKT.on){scene.remove(r.G);RAFT.live.delete(k);}}
+    if(!PKT.on)for(let i=ci-R;i<=ci+R;i++)for(let j=cj-R;j<=cj+R;j++){const k=key(i,j);if(RAFT.live.has(k))continue;const ch=chunks.get(k);if(ch&&ch.group)try{raftSpawn(k,ch,i,j);}catch(e){}}}
+  const t=now/1000,night=(()=>{const hr=(tod*24+12)%24;return hr<6.5||hr>19;})();RAFT.near=null;let bd=3.4,boat=null,bb=5;
+  for(const [k,r] of RAFT.live){/* a slow drift round its spot, bobbing and turning */const a=t*.025+r.ph;r.x=r.x0+Math.cos(a)*3;r.z=r.z0+Math.sin(a*1.3)*3;
+    const U=r.G.userData;r.G.position.set(r.x,WATER+.02+Math.sin(t*1.1+r.ph)*.06,r.z);r.G.rotation.set(Math.sin(t*.9+r.ph)*.04,r.ry+t*.03,Math.sin(t*1.3+r.ph)*.05);
+    U.fl.rotation.y=Math.sin(t*3+r.ph)*.35;U.lamp.material.color.setHex(night?0xffd070:0x8a7a5a);U.halo.material.opacity=night?.55+.25*Math.sin(t*5+r.ph):0;
+    if(r.done)continue;const d=Math.hypot(r.x-P.x,r.z-P.z);
+    if(d<70&&!r.said&&(mode==='walk'||mode==='drive')){r.said=1;rideSay('A raft is drifting out on the lake. Something is lashed under a tarp on it.');}
+    if(mode==='walk'&&d<bd){bd=d;RAFT.near=k;}if(mode==='drive'&&!Bg.fly&&Bg.boatK>.5&&d<bb){bb=d;boat=k;}}
+  /* alongside in the car: ease up next to it and the crew hauls the cargo aboard */
+  const dt=Math.min(.25,(now-(RAFT.last||now))/1000);RAFT.last=now;if(boat&&Math.abs(Bg.v)<7){RAFT.hold+=dt;if(RAFT.hold>.8){RAFT.hold=0;raftTake(boat);}}else RAFT.hold=0;}
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||!RAFT.near||PKT.on||(RAFT.live.get(RAFT.near)||{}).done)return;e.preventDefault();e.stopImmediatePropagation();try{raftTake(RAFT.near);}catch(err){console.warn('raft',err);}},true);
+setInterval(()=>{try{raftTick();}catch(e){if(!RAFT.err){RAFT.err=1;console.warn('rafts',e);}}},33);
 const Bg={vset:28,v:0,vy:0,steer:0,pitch:0,roll:0,air:false,cam:null,spin:0,fly:false,landing:false,flyK:0,boatK:0,climb:0};
 const camT=new THREE.Vector3(),lookT=new THREE.Vector3();
 function unstick(){Bg.hinted=false;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg.vy=0;Bg.v=0;Bg.thr=0;Bg.yr=0;Bg.yawV=0;Bg.road=null;mouseSteer=0;

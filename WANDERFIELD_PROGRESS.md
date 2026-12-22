@@ -2477,3 +2477,10 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - Booth: the two stripped machines were rebuilt (`bijProjector`): pedestal, head, upper and lower magazines with spoked reels, sound head, lamphouse with chimney, lens. Conduit comes up through the floor in the west corner to a BOOTH POWER panel (lamps and a knife switch), then on to each machine. Three booth lights hang from the ceiling.
 - With the generator running, the booth lights and panel come on. If Sprocketron's repair is also done, the right-hand machine runs: reels turn, the lamphouse glows and a beam goes out through the port to the screen.
 - Checked in the rig: 24 clicks with 21 crystals filled 20 sockets and left 1 in the box; the generator came on; the booth lit; no errors. Not checked: play by hand, sound by ear.
+
+## 2026-12-22 — Rafts on the lake
+- `RAFT` (`raftSpawn`, `raftTick`, `raftTake`, save `wf_raft`): about 1 in 5 chunks that hold open water (deep for 9 m all round) get a small log raft. It has a mast, a red rag flag, a lantern that glows at night, and a crate under a tarp.
+- Cargo is fixed per spot: a rare theater part (40%), a rare poster in a tube (25%), an uncommon-to-very-rare crystal in a tin (25%), or a bag of 3–6 hot dog tokens (10%). The poster tube, crystal or bag shows on top of the crate.
+- Rafts drift slowly round their spot, bob and turn. Within 70 m you get "A raft is drifting out on the lake…".
+- Taking it: ease up alongside in the floating car (under 7 m/s, within 5 m, for 0.8 s) and the cargo is hauled aboard. Or reach it on foot and click (hand cursor). An emptied raft keeps drifting with no cargo and stays empty.
+- Checked in the rig: the home world has 244 raft spots within 40 chunks, the nearest about 350 m from HQ. A crystal was taken on foot by click; a part was hauled by boat; the save was kept; no errors. A first boat test failed because the haul timer counted ticks; it now counts real seconds.
