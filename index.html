@@ -4990,20 +4990,20 @@ let thinHit=false;
 /* solids of buildings bigger than a chunk (the 10th Wonder is 220 m across): each box is also put in every chunk it crosses, built now or later,
    so the walls and roof hold wherever you are, not only near the chunk that built them */
 const BIGSOL=[];function bigSolid(b){BIGSOL.push(b);for(let i=Math.floor(b.x0/CS);i<=Math.floor(b.x1/CS);i++)for(let j=Math.floor(b.z0/CS);j<=Math.floor(b.z1/CS);j++){const ch=chunks.get(key(i,j));if(ch&&ch.cols&&!ch.cols.b.includes(b))ch.cols.b.push(b);}}
-function camSeg(ax,ay,az,bx,by,bz){const dx=bx-ax,dy=by-ay,dz=bz-az,PD=.28;let tm=1;const cx=Math.floor(ax/CS),cz=Math.floor(az/CS);
+function camSeg(ax,ay,az,bx,by,bz){const dx=bx-ax,dy=by-ay,dz=bz-az,PD=.28*SHR.s;/* (Dec 21) paddings shrink with you */let tm=1;const cx=Math.floor(ax/CS),cz=Math.floor(az/CS);
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const ch=chunks.get(key(cx+i,cz+j));if(!ch)continue;for(const b of ch.cols.b){if(b.curb)continue;
     const lo=[b.x0-PD,(b.bot!==undefined?b.bot:-1e4)-PD,b.z0-PD],hi=[b.x1+PD,b.top+PD,b.z1+PD],o=[ax,ay,az],d=[dx,dy,dz];
     if(ax>lo[0]&&ax<hi[0]&&ay>lo[1]&&ay<hi[1]&&az>lo[2]&&az<hi[2])continue;/* a box your head is already in (the floor you stand on, a doorway's pad) can't block */
     let t0=0,t1=tm,ok=true;for(let k=0;k<3&&ok;k++){if(Math.abs(d[k])<1e-9){if(o[k]<lo[k]||o[k]>hi[k])ok=false;continue;}let u=(lo[k]-o[k])/d[k],v=(hi[k]-o[k])/d[k];if(u>v){const w=u;u=v;v=w;}if(u>t0)t0=u;if(v<t1)t1=v;if(t0>t1)ok=false;}
     if(ok&&t0<tm)tm=t0;}}
   /* under a roof (in a room): the walls there are often chains of solid posts, so test those too */
-  let roofed=false;for(let i=-1;i<=1&&!roofed;i++)for(let j=-1;j<=1&&!roofed;j++){const ch=chunks.get(key(cx+i,cz+j));if(!ch)continue;for(const b of ch.cols.b)if(b.bot!==undefined&&b.bot>ay-.2&&b.bot<ay+12&&ax>b.x0&&ax<b.x1&&az>b.z0&&az<b.z1){roofed=true;break;}}
+  let roofed=false;for(let i=-1;i<=1&&!roofed;i++)for(let j=-1;j<=1&&!roofed;j++){const ch=chunks.get(key(cx+i,cz+j));if(!ch)continue;for(const b of ch.cols.b)if(b.bot!==undefined&&b.bot>ay-.2*SHR.s&&b.bot<ay+12&&ax>b.x0&&ax<b.x1&&az>b.z0&&az<b.z1){roofed=true;break;}}
   if(roofed){const A=dx*dx+dz*dz;if(A>1e-6)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const ch=chunks.get(key(cx+i,cz+j));if(!ch)continue;const t=ch.cols.t;
     for(let n=0;n<t.length;n+=5){if(t[n+4])continue;const ex=ax-t[n],ez=az-t[n+1],R=t[n+2]+PD,c=ex*ex+ez*ez-R*R;if(c<=0)continue;const bq=ex*dx+ez*dz,disc=bq*bq-A*c;if(disc<0)continue;
       const u=(-bq-Math.sqrt(disc))/A;if(u<0||u>=tm)continue;const yy=ay+dy*u;if(yy<t[n+3]-.5||yy>t[n+3]+8.5)continue;tm=u;}}}
   return tm;}
 function camBlocked(x,y,z){if(MINE_NOW){return !mineQ(x,z,y-1.2,.12);}
-  const cx=Math.floor(x/CS),cz=Math.floor(z/CS);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const ch=chunks.get(key(cx+dx,cz+dz));if(!ch)continue;for(const b of ch.cols.b){if(b.curb||y>b.top+.2||(b.bot!==undefined&&y<b.bot))continue;if(x>b.x0-.15&&x<b.x1+.15&&z>b.z0-.15&&z<b.z1+.15)return true;}}return false;}
+  const cx=Math.floor(x/CS),cz=Math.floor(z/CS);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const ch=chunks.get(key(cx+dx,cz+dz));if(!ch)continue;const sp=SHR.s;for(const b of ch.cols.b){if(b.curb||y>b.top+.2*sp||(b.bot!==undefined&&y<b.bot))continue;if(x>b.x0-.15*sp&&x<b.x1+.15*sp&&z>b.z0-.15*sp&&z<b.z1+.15*sp)return true;}}return false;}
 function collide(p,feet,PR=.4,soft=false){softHits=0;rockHits=0;thinHit=false;if(ASH.data)ashCollide(p,feet,PR);
   if(MINE_NOW&&p===P){const M=MINE_NOW[2].mine;if(M&&M.sol)for(const b of M.sol){if(feet>=b.top-.6||feet+1.8<b.bot)continue;const qx=clamp(p.x,b.x0,b.x1),qz=clamp(p.z,b.z0,b.z1),ex=p.x-qx,ez=p.z-qz,d2=ex*ex+ez*ez;
       if(d2<PR*PR){if(d2>1e-8){const d=Math.sqrt(d2);p.x=qx+ex/d*PR;p.z=qz+ez/d*PR;}else{const l=p.x-b.x0,r=b.x1-p.x,f=p.z-b.z0,k=b.z1-p.z,m=Math.min(l,r,f,k);if(m===l)p.x=b.x0-PR;else if(m===r)p.x=b.x1+PR;else if(m===f)p.z=b.z0-PR;else p.z=b.z1+PR;}}}}
@@ -32670,12 +32670,12 @@ function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flic
       const U=MAN.userData;if(U.legs){U.hips.position.y=.9;U.hips.rotation.set(0,0,0);U.waist.rotation.set(.06,0,0);U.cans.visible=false;U.head.rotation.set(-.05,-(Bg.steer||0)*.3,0);
         U.legs.forEach((L,k)=>{L.th.rotation.set(1.45,0,(k?-1:1)*.08);L.kn.rotation.x=-1.35;L.an.rotation.x=.1;});
         U.arms.forEach((A2,k)=>{A2.sh.rotation.set(1.15,0,(k?-1:1)*.1);A2.el.rotation.set(.45,0,0);A2.wr.rotation.set(0,0,0);});}}}
-  else{const third=DASH.pov!==2&&!(typeof ACTN!=='undefined'&&ACTN.on)&&!MINE_NOW&&GA_ceil===Infinity&&GA_ug===0&&!indoors()&&!(typeof MALL!=='undefined'&&MALL.slide&&MALL.slide.on);MAN.visible=third;// down the mine you see through your own eyes, always (the chase camera would sit in the rock)
+  else{const third=(DASH.pov!==2&&!(typeof ACTN!=='undefined'&&ACTN.on)&&!MINE_NOW&&GA_ceil===Infinity&&GA_ug===0&&!indoors()&&!(typeof MALL!=='undefined'&&MALL.slide&&MALL.slide.on))||(SHR.s<1&&!SHR.lock)/* (Dec 21) shrunk: always the view from behind, so you see how small you are */;MAN.visible=third;// down the mine you see through your own eyes, always (the chase camera would sit in the rock)
     if(Bg.park){buggy.position.set(Bg.park.x,Bg.park.y,Bg.park.z);buggy.rotation.set(0,Bg.park.yaw,0);}
     if(third){const U=MAN.userData,sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),fx=-sy,fz=-cy,rx=cy,rz=-sy,cp=Math.cos(P.pitch),spp=Math.sin(P.pitch);
       const vel=(P.bob-(MAN.userData.lb??P.bob))/1.25/Math.max(dt,1e-3);MAN.userData.lb=P.bob;MAN.userData.v=(MAN.userData.v||0)+(vel-(MAN.userData.v||0))*Math.min(1,dt*10);
       manPose(MAN.userData.v,dt,carryShow()||(GAME.job&&GAME.job.stage===1&&(GAME.job.hand?GAME.job.hand==='hands'&&!GAME.job.xfIn:true)));MAN.position.set(P.x,P.y,P.z);MAN.rotation.set(0,P.yaw,0);if(SKD.ride)skySeat(SKD.ride);
-      const SS=SHR.s,CD=(DASH.pov===1?1.45:4.2)*SS,CSD=(DASH.pov===1?.4:.55)*SS;/* medium: in close over the shoulder (all of it scaled when shrunk) */let cx=P.x-fx*cp*CD+rx*CSD,cz=P.z-fz*cp*CD+rz*CSD,cyy=P.y+(DASH.pov===1?1.74:1.65)*SS-spp*CD;
+      const SS=SHR.s,CD=(SS<1?2.6:DASH.pov===1?1.45:4.2)*SS,CSD=(DASH.pov===1?.4:.55)*SS;/* medium: in close over the shoulder (all of it scaled when shrunk) */let cx=P.x-fx*cp*CD+rx*CSD,cz=P.z-fz*cp*CD+rz*CSD,cyy=P.y+(DASH.pov===1?1.74:1.65)*SS-spp*CD;
       {const hx=P.x,hy=P.y+1.45*SS,hz=P.z;let k=1;for(let i=1;i<=12;i++){const f2=i/12;if(camBlocked(hx+(cx-hx)*f2,hy+(cyy-hy)*f2,hz+(cz-hz)*f2)){k=Math.max(.08,(i-1.6)/12);break;}}if(!MINE_NOW){const ts=camSeg(hx,hy,hz,cx,cyy,cz);if(ts<1)k=Math.min(k,Math.max(.06,ts-.04));}if(HAY.ride){const tr=hayCamRay(hx,hy,hz,cx,cyy,cz);if(tr<1)k=Math.min(k,Math.max(.06,tr));}
        Bg.camK=(Bg.camK??1)+(k-(Bg.camK??1))*(k<(Bg.camK??1)?1:Math.min(1,dt*3));cx=hx+(cx-hx)*Bg.camK;cyy=hy+(cyy-hy)*Bg.camK;cz=hz+(cz-hz)*Bg.camK;}try{const gg=groundAt(cx,cz,cyy+.3*SS);if(cyy<gg+.5*SS)cyy=gg+.5*SS;}catch(e){}
       if(SKD.ride){cyy=Math.min(cyy,P.y+1.05);}camera.position.set(cx,cyy,cz);camera.rotation.set(P.pitch,P.yaw,0);if(Bg.camK<.22)MAN.visible=false;/* pressed right up to you: look over your own shoulder, not through your head */}

@@ -2323,3 +2323,8 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Shrinking a second time, then leaving walk mode, restored full size.
   - The page errors seen were confirmed to come from the rig faking drive mode inside the bunker without a way out; they happen with no shrinking at all.
 - **Not checked:** sound by ear, or doing it by hand.
+
+## 2026-12-21 — Shrunk: the view from behind
+- While you're one-tenth size (and not held in the booth), the camera always follows from behind, even indoors where it is normally first person. You see the little runner walking among giant things. The camera sits 2.6 body-scales back (0.26 m) and about 0.18 m up.
+- The camera's collision paddings now scale with you (`camBlocked`, and `camSeg`'s PD and roof test). Before this, at one-tenth size the floor's own padding counted as an obstacle and pulled the camera into your head, hiding the body.
+- Checked in the rig, in the bunker at one-tenth size: walking forward, the body shows with the camera 0.25 m behind. Turning through four headings kept the camera behind (camK 0.99–1.0) with the body visible. Growing back returns to the bunker's normal first-person view. No errors. Not checked by hand.
