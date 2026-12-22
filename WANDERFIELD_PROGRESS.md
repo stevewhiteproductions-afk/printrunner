@@ -2298,3 +2298,7 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - Shared helpers: `mFig` (stick player with hats, moustache, walking, sitting, kicking), `mGround`, `mSplash`, `mStars`, `mPh`.
 - Walking within 3.2 m of the machine picks a subject different from the last one. The prompt label and the brass card on the cabinet show the current title. The 3D drum's card cache is keyed by subject. The cabinet's sign now reads MOVING PICTURES · A NEW SUBJECT EVERY VISIT.
 - Checked in the rig: 50 cards drawn (title plus four picture cards from each subject) with no draw errors, and looked at. Six approaches in a row gave six subjects, never the same twice running. One page error showed up in that test; it is likely from the rig faking the penny arcade's state, but this is not confirmed. Not checked: cranking it by hand in the real arcade, or the 3D view.
+
+## 2026-12-21 — ENTER HERE archway over the skyway ramp on the HQ apron
+- In `skbBuild`, over the foot of the skyway up to the Bearing Works (path 0, 1.2 m in), there is now an archway. Two stone piers with red caps stand just outside the parapets; they are solid. A dark lintel 5.8 m up carries ENTER HERE in gold on navy, facing the drive in, and THE BEARING WORKS on the back. A row of chaser bulbs runs along the top on both faces, animated in `skbTick`. There is 5.8 m of clearance, wider than the deck.
+- Checked in the rig: rendered from the apron looking up the ramp; the sign reads clearly and the piers clear the deck and rails. No errors. Not checked: driving through it by hand.
