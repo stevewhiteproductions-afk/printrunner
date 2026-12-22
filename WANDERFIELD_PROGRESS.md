@@ -2428,3 +2428,21 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Looked at the rotunda, a gallery running "Moon over Miró Springs", an empty gallery's leader, the mechanism at two moments, the crane, the dolly, the three sets, and visitors in the rotunda.
   - 1742 meshes in the interior. No errors.
 - **Not checked:** by hand, flying in and landing for real, sounds by ear, and frame rate inside on real hardware (the interior is large).
+
+## 2026-12-22 — Parachute out of the flying buggy; the Archive's grounds and the reel sundial
+- **Parachute** (`PARA`, `paraOpen`/`paraLand`/`paraTick`): get out of the buggy (C) while flying, or more than 7 m above the ground, and a chute opens over you with a FWUMP.
+  - Eight red, cream, blue and gold panels on lines to your harness; it sways a little.
+  - You sink at 3.4 m/s at most, and steer as you walk.
+  - On touchdown it folds down and in toward your back and is gone in about a second ("the chute folds itself up and tucks back into your pack").
+  - The buggy parks on the ground below where you left it, as before.
+  - Leaving walking or entering a pocket cancels it.
+  - Checked in the rig: jumped at 60 m and 25 m near HQ, fell at 3.4 m/s, landed, packed, gone. No errors.
+- **The Archive's grounds**, in the palace style (stone, coursing, film-strip frieze, arched windows, copper roofs), all solid:
+  - THE NITRATE VAULT (KEEP COOL · KEEP DRY · KEEP CALM), with a corner tower.
+  - THE FILM LIBRARY, with a dome and a turning gold reel.
+  - THE KEEPER'S LODGE.
+  - THE RESTORATION SHOP (CLEANED · MENDED · COPIED · NEVER CUT), domed.
+  - Two eight-column pavilions with spires at the corners of the forecourt.
+  - A gatehouse at the front of the plot: two spired towers and an arch over the drive, THE ARCHIVE on both faces.
+- **The reel sundial:** a giant gold film reel laid flat on a plinth as the dial, Roman hours round the rim, TEMPUS FUGIT · 24 FRAMES A SECOND, and a standing strip of film as the gnomon. Its shadow turns with the game's time of day (noon along the gnomon, faint at night). Plaque: IT KEEPS THE WORLD'S TIME, NOT YOURS.
+- Checked in the rig: rendered from the air, the gate, beside the vault, beside the library, and the dial at about 3 pm. Ground at every outbuilding is level grass at the campus height. No errors.
