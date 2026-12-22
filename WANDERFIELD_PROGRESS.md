@@ -2462,3 +2462,9 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Inventory:** a Crystal box tile with a box-of-crystals icon, "n / 20 · Amethyst ×2, Ruby, …", and a note: about twenty will power a crystal generator for your theater.
 - Checked in the rig: walked the woods round HQ until one appeared (a Fluorite), walked up (hand showed), clicked (window, turning, text), clicked again (into the box: 1 / 20, gone from the woods, inventory tile shown). No errors.
 - **Not yet:** the crystal generator itself (for later, with the theater).
+
+## 2026-12-22 — Radio: Gern Blanston and the Rare Print Restoration Act
+- Two new stories in the radio news rotation (next to the raccoon union one):
+  - Gern Blanston comes out in favor of the Rare Print Restoration Act, to fund even bigger rewards for rare print recovery. During the Digital Cinema Wars, cinephiles saved thousands of prints from the Cine-E Corp. and hid them all over the land, in caves, mines and under country churches. Many are still out there: bring them to the Archive and land on the roof.
+  - The Act passes its first reading (Blanston stamps it twice). The hidden prints are still out there, and every one brought in to the Archive is a picture nobody has seen in fifty years.
+- Syntax checked only; not heard by ear.
