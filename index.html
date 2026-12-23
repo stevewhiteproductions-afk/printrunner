@@ -9526,7 +9526,7 @@ function pktMake(id,back,spawn){const def=PKT_DEF[id],PK=PKT.PK,site=PKT.site,G=
     solid:(x0,x1,z0,z1,top,bot)=>{const a=ffW(PK,x0,z0),b=ffW(PK,x1,z1);bigSolid({x0:Math.min(a[0],b[0]),x1:Math.max(a[0],b[0]),z0:Math.min(a[1],b[1]),z1:Math.max(a[1],b[1]),top:PK.Y+top,bot:PK.Y+bot,src:'pkt'});},
     floor:(x0,x1,z0,z1,y,col)=>{Mg.box(x1-x0,.2,z1-z0,(x0+x1)/2,y-.2,(z0+z1)/2,col);K.solid(x0,x1,z0,z1,y,y-1.2);},
     ceil:(x0,x1,z0,z1,y,col)=>{Mg.box(x1-x0,.2,z1-z0,(x0+x1)/2,y,(z0+z1)/2,col);},
-    wall:(x0,x1,z0,z1,y,h,col)=>{Mg.box(x1-x0,h,z1-z0,(x0+x1)/2,y,(z0+z1)/2,col);K.solid(x0,x1,z0,z1,y+h,y-1.2);},
+    wall:(x0,x1,z0,z1,y,h,col)=>{Mg.box(x1-x0,h,z1-z0,(x0+x1)/2,y,(z0+z1)/2,col);K.solid(x0,x1,z0,z1,y+h,y>1.5?y-.05:y-1.2);},/* (Dec 23) a wall that starts overhead (a lintel, the wall above a door) is solid only from its own bottom edge, so you can walk under it */
     mesh:(geo,mat,x,y,z,par=G)=>{const m=new THREE.Mesh(geo,typeof mat==='number'?new THREE.MeshLambertMaterial({color:mat}):mat);m.position.set(x,y,z);m.frustumCulled=false;par.add(m);return m;},
     sign:(lines,w,h,x,y,z,ry=0,bg='#15171b',fg='#ffd23a')=>{const cw=Math.min(2048,Math.max(512,Math.round(160*w/h))),m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),prqSign(lines,cw,Math.max(40,Math.round(cw*h/w)),bg,fg,{edge:0}));m.position.set(x,y,z);m.rotation.y=ry;G.add(m);return m;},
     lamp:(x,y,z,col=0xffe2a0)=>K.mesh(new THREE.SphereGeometry(.14,8,6),new THREE.MeshBasicMaterial({color:col}),x,y,z),
@@ -22874,7 +22874,7 @@ function gusTalk(){const st=gusSt();if(!gusIn()||GUS.talking)return;const M=GUS_
 function gusBuild(K){const box=K.box,put=K.put,cyl=K.cyl,st=gusSt(),here=gusIn();
   const DIRT=0x4a3a2c,DK=0x2e241a,TIM=0x6a4a2a,CR=0x9a7a48,TIN=0xa8acb0,RUST=0x8a4a24,BOT=0x2e6a3a;
   const room=(x0,x1,z0,z1,y,h,col)=>{K.floor(x0,x1,z0,z1,y,DK);K.ceil(x0,x1,z0,z1,y+h,col||DIRT);};
-  const walls=(x0,x1,z0,z1,y,h,gaps)=>{/* gaps: [side, a, b] openings on 'n'(z0) 's'(z1) 'w'(x0) 'e'(x1) */const seg=(side,a,b,yy=y,hh=h)=>{if(side==='n'||side==='s'){const z=side==='n'?z0:z1;K.wall(a,b,z-.3,z+.3,yy,hh,DIRT);}else{const x=side==='w'?x0:x1;K.wall(x-.3,x+.3,a,b,yy,hh,DIRT);}};
+  const walls=(x0,x1,z0,z1,y,h,gaps)=>{/* gaps: [side, a, b] openings on 'n'(z0) 's'(z1) 'w'(x0) 'e'(x1) */const seg=(side,a,b,yy=y,hh=h)=>{/* a lintel over a doorway is drawn but not solid: a wall's solid reaches 1.2 m below it, which shut every doorway at head height */const W2=yy>y?(x0_,x1_,z0_,z1_,y_,h_,c_)=>box(x1_-x0_,h_,z1_-z0_,(x0_+x1_)/2,y_,(z0_+z1_)/2,c_):K.wall;if(side==='n'||side==='s'){const z=side==='n'?z0:z1;W2(a,b,z-.3,z+.3,yy,hh,DIRT);}else{const x=side==='w'?x0:x1;W2(x-.3,x+.3,a,b,yy,hh,DIRT);}};
     for(const side of ['n','s','w','e']){const lo=side==='n'||side==='s'?x0:z0,hi=side==='n'||side==='s'?x1:z1;let cur=lo;const G2=(gaps||[]).filter(g=>g[0]===side).sort((a,b)=>a[1]-b[1]);for(const g of G2){if(g[1]>cur)seg(side,cur,g[1]);const gh=g[3]||3.4;if(gh<h)seg(side,g[1],g[2],y+gh,h-gh);cur=g[2];}if(cur<hi)seg(side,cur,hi);}};
   const capLamp=(x,y,z)=>{put('c',.06,1.2,.06,x,y-.6,z,TIM);K.mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0xffc870}),x,y,z);put('c',.3,.04,.3,x,y+.14,z,0xc8282a);};
   const pile=(x,z,y,R,n,seed)=>{let s=seed;const rn=()=>{s=(s*9301+49297)%233280;return s/233280;};for(let k=0;k<n;k++){const a=rn()*6.283,r=Math.sqrt(rn())*R,hgt=(1-r/R)*R*.7;const t=rn()<.6;

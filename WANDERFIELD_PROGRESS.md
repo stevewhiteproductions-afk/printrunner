@@ -2693,3 +2693,8 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 ## Dec 23 — Search: the stump and the other new places
 - New map-search entries: **The raccoon stump** (lands you 3.5 m beside it), **Binsbury**, **Gus Whiskerton's office** (all three jump to the stump behind the 10th Wonder); **Water main** (Springs Hotel cellar, in through the Rat Alley shack); **Playland · BRUIN rifle range**; **Sunspring · the park**; **Sunspring Drive** (the road in from the highway).
 - Checked in the rig: 12 queries (stump, binsbury, gus whiskerton, raccoon tunnels, water main, valve, bruin, rifle range, sunspring park, sunspring drive, googie, crystal generator) each find the right place; no errors.
+
+## Dec 23 — Fix: blocked doorways under lintels (raccoon tunnels, Sunspring houses, any pocket)
+- **Cause:** a pocket wall's collision box reaches 1.2 m below the wall (to seal stepped floors). The lintels added over the raccoon-tunnel doorways (Dec 22) start at 3.2 m, so their solids came down to 2.0 m and shut every doorway at head height; the shaft into tunnel A stopped you 2.3 m from the ladder. The walls above the Sunspring doors (from 2.15 m) did the same. My earlier checks teleported room to room, which hid it.
+- **Fix:** in `pktMake`'s `K.wall`, a wall that starts above 1.5 m is solid only from its own bottom edge; the raccoon-tunnel lintels are drawn only, not solid.
+- **Checked in the rig by walking (W held, no teleports):** stump → shaft → tunnel A → cavern 1 (round the heap) → tunnel B steps → cavern 2 → tunnel C → Binsbury; and a Sunspring bedroom doorway. No errors.
