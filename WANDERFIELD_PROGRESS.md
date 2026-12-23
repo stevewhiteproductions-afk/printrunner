@@ -2507,3 +2507,21 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **HQ interior** (`HQIN`): the bar, pool room, screens and the people inside (about 420 meshes) are not drawn when the camera is more than 30 m from the building. Lights are left alone, since switching them would recompile shaders.
 - **Result at the HQ start:** 1,926 draw calls dropped to 1,553 (−19%), and the view looks the same. Inside HQ everything shows (1,438). The rest of what's in view at the start is the Bearing Works (about 680 meshes, all genuinely on screen).
 - **Background timers:** on a closer look they already stop when paused (pausing sets `started=false`, and the crystal, raft, stopwatch and compass ticks all check it). Browsers also slow timers in a hidden tab. No change needed; my earlier recommendation overstated this.
+
+## 2026-12-22 — No E on foot, progress panel, music library cut, small fixes
+- **Click only on foot:**
+  - The E key no longer uses anything while you walk; a new keydown blocker at the top of the script drops real E presses.
+  - Clicks still work everywhere: a click becomes an internal (untrusted) E, which passes the blocker.
+  - E keeps its other jobs: climbing when flying (drive mode, untouched), the bowling hook, the pinball nudge, and in-ride keys.
+  - Signs and prompts that said E now say CLICK: Wagons West, UFO Wars seat, specimen vault ×2, lead boxes, the lost-level cage bell, the Shaft 72 lever toast, Mrs Vane's "click to sell the next", the pyramid action prompt. The arcade close button now says ESC.
+  - The secret cinema's poster wall now shows the hand and takes a click.
+  - Checked in the rig: a real E press next to the generator did nothing; the click path put a crystal in.
+- **Progress panel** (`invProgress`) at the top of the inventory (I): crystal generator x/20 (with crystals still in the box), Bijou problems x/9, Sprocketron's parts x/5 (or repaired), rare theater parts x/10, rare prints to the Archive x/16 (or "one aboard"), lost films premiered x/8, sign puzzles x/5, rare posters found. Each has a bar and a one-line pointer.
+- **Music library:** `CP_LIB` cut from 110 pieces to 25.
+  - Kept: 6 Beethoven quartet movements (Op. 59 Nos. 1–3, Op. 18 No. 1), 4 Mozart (K. 458, K. 545, K. 155, K. 80), 2 Haydn, Maple Leaf Rag, Der Lindenbaum, Aus meinen Tränen, Schumann Op. 41, Clara Schumann Polonaise and Trio, Lascia ch'io pianga, Corelli, C. P. E. Bach, Weber Concertino, Chopin Mazurka, 2 Bach chorales (140.7, 244.62). The 5 hand-written pieces (Satie, Für Elise, Pachelbel…) stay, so 30 in all.
+  - Dropped the five full quartets (the largest), the Grosse Fuge and the other 43 chorales.
+  - The file shrank by 0.7 MB to 7.39 MB.
+- **Search:**
+  - Churches outside a named town get a saint's name, fixed per church (e.g. "St. Jude · church") instead of "small town".
+  - The steam railroad points to the station side of the loop (worked out from the ground) before the line is laid, not to the town centre. It is an estimate until the station is built.
+- **Key list (on foot):** added O Places, B Radio, Z Compass, H Hint (in a mine). These all worked already but weren't listed. The driving list matched what the keys do.
