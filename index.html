@@ -2556,6 +2556,7 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
    for(const y of [1.6,2.02]){box(3.8,.04,.2,0,y,11.45,DKW);for(let k=0;k<9;k++)if((k*5+(y>1.8?2:0))%4)cyl(.05,.14,-1.7+k*.42,y+.04,11.45,[0xd8d2c0,0x7a2a22,0x2a5a6a][k%3]);}
    box(4.6,.5,.05,0,2.55,11.36,0x1a1a1a);for(let r=0;r<3;r++)for(const cx of [-1.15,1.15])if((r*3+(cx>0?1:0))%5)box(1.3+((r*7)%3)*.2,.045,.02,cx,2.62+r*.14,11.4,0xd8d2c0);
    sg(['REFRESHMENTS'],3.4,.3,0,3.2,11.36,0,'#3a2a20','#d8c9a0');
+   /* (Dec 22) with the town water on, the first tap of the soda fountain runs */{const fw=K.mesh(new THREE.CylinderGeometry(.01,.014,.25,6),new THREE.MeshBasicMaterial({color:0xbfd6e6,transparent:true,opacity:.65,depthWrite:false}),.95,1.075,11.76);K.anim(t=>{fw.visible=watOn();if(fw.visible)fw.scale.y=.9+.1*Math.sin(t*23);});}
    /* the popper, on the west end of the counter */
    {const x=-2.05,z=13.6;box(.7,.7,.6,x,T,z,0x7a2a22);for(const dx of [-.33,.33])for(const dz of [-.28,.28])box(.04,.7,.04,x+dx,T,z+dz,0x6a5a2a);box(.74,.1,.64,x,T+.7,z,0x7a2a22);put('c',.26,.18,.26,x,T+.39,z,0x1a1a1a,0,0,.5);put('b',.3,.02,.3,x,T+.02,z,0x2a2018);}
    /* the soda fountain and the hot dog roller on the back bar, the till and the cups on the counter */
@@ -2664,7 +2665,7 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
    cyl(.22,3.4,4.2,-7.8,-17.8,IRON);put('c',.3,3,.3,3,-4.9,-17.8,IRON,0,0,Math.PI/2);put('c',.14,6,.14,1.5,-4.8,-14.6,RUST,0,0,Math.PI/2);put('c',.14,2.6,.14,-1.4,-6.1,-14.6,RUST);put('s',.3,.3,.3,-1.4,-4.8,-14.6,RUST);
    SO(-1.8,4.6,-17.8,-15.2,-4.9,-9);box(3,1.2,2.4,5.6,-7.8,-19.6,0x2a2622);for(let k=0;k<24;k++)put('s',.3,.22,.3,4.5+((k*37)%22)/10,-7.1+((k*13)%5)/10,-20.4+((k*53)%16)/10,0x0c0c0e);SO(4.1,7.1,-20.8,-18.4,-6.6,-9);
    const pud=K.mesh(new THREE.PlaneGeometry(9,5.4),new THREE.MeshBasicMaterial({color:0x2a3a44,transparent:true,opacity:.6,depthWrite:false}),0,-7.78,-15.4);pud.rotation.x=-Math.PI/2;
-   const jet=K.mesh(new THREE.CylinderGeometry(.02,.05,1.1,6),new THREE.MeshBasicMaterial({color:0xbfd6e6,transparent:true,opacity:.7}),-1.2,-5.9,-14.2);jet.rotation.x=.9;K.anim(t=>{jet.scale.y=.8+.3*Math.sin(t*9);jet.material.opacity=.5+.2*Math.sin(t*13);});
+   const jet=K.mesh(new THREE.CylinderGeometry(.02,.05,1.1,6),new THREE.MeshBasicMaterial({color:0xbfd6e6,transparent:true,opacity:.7}),-1.2,-5.9,-14.2);jet.rotation.x=.9;/* (Dec 22) water from the Bath Row main: the split pipe only sprays, and the floor only floods, when the main is open; the sight glass and gauge on the boiler follow it */const sg2=K.mesh(new THREE.CylinderGeometry(.05,.05,.6,10),new THREE.MeshBasicMaterial({color:0xcfe8f0,transparent:true,opacity:.35,depthWrite:false}),-.2,-5.5,-15.25);const sw=K.mesh(new THREE.CylinderGeometry(.04,.04,.56,10),new THREE.MeshBasicMaterial({color:0x5a9ac8}),-.2,-5.5,-15.25);put('c',.14,.06,.14,-.2,-5.18,-15.25,IRON);put('c',.14,.06,.14,-.2,-5.82,-15.25,IRON);let wp=watOn()?1:0;K.anim((t,dt)=>{const on=watOn();wp+=((on?1:0)-wp)*Math.min(1,dt*.6);jet.visible=wp>.05;jet.scale.y=(.8+.3*Math.sin(t*9))*wp;jet.material.opacity=(.5+.2*Math.sin(t*13))*wp;pud.material.opacity=.15+.45*wp;sw.scale.y=Math.max(.01,wp*.75);sw.position.y=-5.78+.28*wp*.75;});
    box(.9,1.5,.2,-3.4,-7.6,-12.1,0x3a3a3a);for(let k=0;k<3;k++)put('c',.24,.03,.24,-3.7+k*.3,-6.5,-12.24,0xd8d2c0,0,Math.PI/2);}
   /* ================= the coal tunnel: out of the boiler room's west wall, under the side street, to the foot of a shaft. An iron ladder
      goes up the shaft to a hatch in the ground across the street. This is how the coal came in, and it is a second way in and out. ================= */
@@ -2708,6 +2709,7 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
      /* two basins on the west wall under their mirrors; the second has come off its bracket */
      for(const [d,bad] of [[1.4,0],[2.6,1]]){const z=Z(d);if(!bad){box(.46,.16,.52,9.76,.74,z,PORC);cyl(.07,.74,9.72,0,z,PORC);}else{put('b',.46,.16,.52,9.84,.52,z,PORC,0,0,-.55);box(.05,.5,.05,9.56,.3,z,RUST);}
        box(.04,.1,.04,9.6,.92,z,CHR);box(.03,.7,.5,9.53,1.25,z,bad?0x1e2224:0x56646a);for(const dz of [-.27,.27])box(.04,.78,.04,9.54,1.21,z+dz,DKW);}
+     {const wm=new THREE.MeshBasicMaterial({color:0xbfd6e6,transparent:true,opacity:.6,depthWrite:false}),st1=K.mesh(new THREE.CylinderGeometry(.012,.016,.18,6),wm,9.66,.83,Z(1.4)),st2=K.mesh(new THREE.CylinderGeometry(.02,.05,.5,6),wm,9.75,.32,Z(2.6)),bw=[];st2.rotation.z=-1.1;for(const x of [11.83,13.28]){const d=K.mesh(new THREE.CircleGeometry(.15,14),new THREE.MeshBasicMaterial({color:0x6a9ab0,transparent:true,opacity:.75}),x,.43,Z(3.5));d.rotation.x=-Math.PI/2;bw.push(d);}K.anim(t=>{const on=watOn();st1.visible=st2.visible=on;for(const d of bw)d.visible=on;if(on){st1.scale.y=.9+.1*Math.sin(t*20);st2.scale.y=.85+.25*Math.sin(t*11+s);}});}
      for(let k=0;k<4;k++)put('b',.12+k*.04,.015,.1,9.85+((k*7)%4)*.12,.02,Z(2.5+((k*3)%4)*.12),0x56646a,k*1.3);SO(9.5,10.04,lo(Z(1.1),Z(2.9)),hi(Z(1.1),Z(2.9)),.92,-.3);put('b',.3,.36,.12,9.58,1.3,Z(.55),CHR,Math.PI/2,0,.3);
      if(s>0){box(.3,.75,.4,13.83,.45,Z(1.2),PORC);box(.04,.5,.04,13.92,1.2,Z(1.2),CHR);SO(13.6,14,Z(1.2)-.25,Z(1.2)+.25,1.2,-.3);}else{box(.42,.45,.42,13.6,0,Z(1.1),0x6a3a34);box(.04,.8,.6,13.96,1,Z(1.1),0x56646a);}
      /* the damp: a puddle, ceiling tile and paper on the floor */
@@ -21280,6 +21282,7 @@ function invItems(){const st=invSt(),L=[],add=(ic,name,sub,n)=>{const it={ic,nam
 function invProgress(){const R=[],row=(name,have,need,note)=>{const p=need?Math.max(0,Math.min(1,have/need)):0;R.push('<div class="pr"><b>'+rmEsc(name)+'</b><span class="bar"><i style="width:'+Math.round(p*100)+'%"></i></span><em>'+(need?have+' / '+need:have)+(need&&have>=need?' ✓':'')+'</em>'+(note?'<small>'+rmEsc(note)+'</small>':'')+'</div>');};
   try{const g=genSt().slots.length,c=cryCount();row('Crystal generator',g,20,g>=20?'running · the booth has power':c?c+' more in your crystal box':'crystals sparkle in the woods');}catch(e){}
   try{row('Bijou problems found',bijSt().found.length,9,'walk the old theater and look closely');}catch(e){}
+  try{const on=watOn();row('Water main',on?1:0,1,on?'on · the Bijou has water':'shut · the valve is in the Springs Hotel & Baths cellar, off Rat Alley');}catch(e){}
   try{const st=sprkSt(),h=Math.min(sprkHave().length,SPRK.NEED);row("Sprocketron's parts",st.fixed?SPRK.NEED:h,SPRK.NEED,st.fixed?'projector repaired':'bring rare parts to Sprocketron under Bath Row');}catch(e){}
   try{row('Rare theater parts',new Set(invSt().parts).size,INV.PARTS.length,'churches, shut shops, rafts');}catch(e){}
   try{const r=rareSt();row('Rare prints to the Archive',r.given.length,RARE.T.length,r.carry?'one aboard · land on the Archive roof':'hidden in the old gem mines');}catch(e){}
@@ -22594,8 +22597,8 @@ PKT_DEF.bshop={off:[0,0],spawn:[4.8,-4.2,0,1],tint:['#d9c9a0',.05],hello:()=>{co
    dealership's showroom where those can be walked into, into the Bijou's boiler room for the theater, and for the rest through the shop and out by
    its street door. Ways down: the shack, a cellar hatch in the penny arcade, a cellar door at the back of the showroom, an iron door in the boiler room. */
 const RAT={SX:-128,SZ:30,X0:-136,X1:132,
- JUNK:{hotel:'Laundry carts and a mangle. THE SPRINGS HOTEL is stencilled on everything.',arcW:'Shop dummies, stacked like cordwood, and a crate of left hands.',arcE:'Hat boxes to the ceiling. Every one is empty. You checked three.',theater:'',camera:'An enlarger under a cloth, trays, brown bottles with the labels eaten off.',records:'Crates of shellac records, most of them in more than one piece.',neon:'Glass tubing in racks and a row of transformers, humming though nothing is plugged in.',appliance:'Washers that came back. Honest Al keeps them for parts and has never needed a part.',flatiron:'Sacks, tins, and a coffee roaster the size of a stove.',antq:'Furniture under sheets. Mrs Vane calls this "the reserve".',supply:'Theater seats in rows of four, bolted to nothing, and a workbench somebody still uses.',cafeteria:'Stock pots you could bath a child in, and a dumb waiter with its rope gone.',penny:'Legs, coin slides and backglasses from machines that did not make it.',motors:'Tyres, oil drums and a hoist chain. PELLHAM MOTORS on a tin sign, face down.'}};
-function ratLots(){const L=BATH_LOTS.map(l=>({k:l.k,n:l.k==='theater'?'BIJOU · BOILER ROOM':l.n,cx:(l.x0+l.x1)/2,s:l.s?1:-1,door:[(l.x0+l.x1)/2,l.s?l.z0-1.6:l.z1+1.6]}));L.push({k:'motors',n:'PELLHAM MOTORS',cx:99,s:-1,door:[92.2,-4.4]});return L;}
+ JUNK:{hotel:'Laundry carts and a mangle. THE SPRINGS HOTEL is stencilled on everything. On the left wall the town water comes in: a red wheel on the Bath Row main.',arcW:'Shop dummies, stacked like cordwood, and a crate of left hands.',arcE:'Hat boxes to the ceiling. Every one is empty. You checked three.',theater:'',camera:'An enlarger under a cloth, trays, brown bottles with the labels eaten off.',records:'Crates of shellac records, most of them in more than one piece.',neon:'Glass tubing in racks and a row of transformers, humming though nothing is plugged in.',appliance:'Washers that came back. Honest Al keeps them for parts and has never needed a part.',flatiron:'Sacks, tins, and a coffee roaster the size of a stove.',antq:'Furniture under sheets. Mrs Vane calls this "the reserve".',supply:'Theater seats in rows of four, bolted to nothing, and a workbench somebody still uses.',cafeteria:'Stock pots you could bath a child in, and a dumb waiter with its rope gone.',penny:'Legs, coin slides and backglasses from machines that did not make it.',motors:'Tyres, oil drums and a hoist chain. PELLHAM MOTORS on a tin sign, face down.'}};
+function ratLots(){const L=BATH_LOTS.map(l=>({k:l.k,n:l.k==='theater'?'BIJOU · BOILER ROOM':l.k==='hotel'?'THE SPRINGS HOTEL & BATHS':l.n,cx:(l.x0+l.x1)/2,s:l.s?1:-1,door:[(l.x0+l.x1)/2,l.s?l.z0-1.6:l.z1+1.6]}));L.push({k:'motors',n:'PELLHAM MOTORS',cx:99,s:-1,door:[92.2,-4.4]});return L;}
 function ratSite(){const F=bathSite();return F?{x:F.x,z:F.z,ry:0,g:F.g}:null;}
 /* go down into the alley, arriving in cellar k (or at the shack end) */
 function ratIn(k,say){const F=bathSite();if(!F)return;const L=ratLots().find(l=>l.k===k),back=k==='shack'?ffW(F,RAT.SX+5,RAT.SZ):ffW(F,L.door[0],L.door[1]);if(PKT.on)pktLeave(back[0],back[1],null,F.g+.3);pktEnter('rat',ratSite(),[back[0],back[1],F.g+.3]);if(PKT.on!=='rat')return;
@@ -22633,11 +22636,42 @@ function ratBuild(K){const box=K.box,put=K.put,BRK=0x6b4638,BRD=0x4e3228,FLR=0x4
     /* what is kept down here */{const jx=cx-1.9;for(let k=0;k<5;k++)put('b',.6+R()*.7,.4+R()*.9,.5+R()*.6,jx+(R()-.5)*2.4,.2+R()*.3,s*(6.3+R()*1.6),[0x8a6a44,0x5a6268,0xcfc8b4,0x6a4a2e,0x7a1f14][(k+cx|0)%5&4?k%5:(k+2)%5],R()*3);K.solid(jx-1.6,jx+1.6,Math.min(s*6,s*8.3),Math.max(s*6,s*8.3),1.4,-1);
       const say={v:0};K.trig(cx-1,s*5,1.6,()=>{if(!say.v){say.v=1;rideSay('The cellar of '+L.n+'. '+(RAT.JUNK[L.k]||'')+' A stair goes up on the right.');}});}}
   {const L=LOTS.find(l=>l.k==='supply');if(L){try{sprkBuild(K,L);}catch(e){console.warn('sprocketron',e);}}}
+  {const L=LOTS.find(l=>l.k==='hotel');if(L){try{watBuild(K,L);}catch(e){console.warn('water main',e);}}}
   /* the west end: stone steps up into the shack */
   K.wall(X0-.3,X0,-1.9,1.9,0,H,BRD);for(let k=0;k<6;k++)box(.4,.25*(k+1),2.2,X0+.2+(5-k)*.4,0,0,0x5a544a);K.mesh(new THREE.PlaneGeometry(2.2,1.2),new THREE.MeshBasicMaterial({color:0xc8d8c0,transparent:true,opacity:.5}),X0+.02,2.05,0).rotation.y=Math.PI/2;K.solid(X0,X0+1.3,-1.6,1.6,H,-1);
   K.zone(X0+1.3,X0+2.2,-1.5,1.5,()=>{if(performance.now()>PKT.cool){const F=bathSite(),w=ffW(F,RAT.SX+4.6,RAT.SZ);let gy=F.g;try{gy=groundAt(w[0],w[1],F.g+12);}catch(e){}pktLeave(w[0],w[1],'Up the stone steps, out through the shack, and into the trees.',gy+.3);}});
   /* rats */const rats=[];for(let k=0;k<9;k++){const g=new THREE.Group(),b2=new THREE.Mesh(new THREE.BoxGeometry(.26,.1,.1),new THREE.MeshLambertMaterial({color:0x2a2622}));b2.position.y=.06;g.add(b2);const tl=new THREE.Mesh(new THREE.BoxGeometry(.2,.02,.02),new THREE.MeshLambertMaterial({color:0x8a6a6a}));tl.position.set(-.22,.05,0);g.add(tl);g.traverse(o=>{o.frustumCulled=false;});K.G.add(g);rats.push({g,x:X0+10+R()*(X1-X0-20),z:(R()<.5?-1:1)*1.3,v:0,w:R()*4,d:R()<.5?-1:1});}
   K.anim((t,dt,lx,lz)=>{for(const r of rats){r.w-=dt;const near=Math.hypot(lx-r.x,lz-r.z)<5;if(near&&r.v<4){r.v=6;r.d=lx<r.x?1:-1;r.w=1.5;try{ufoBeep(3200,.05,'square',.012,2600,0);}catch(e){}}else if(r.w<=0){r.w=1+Math.random()*4;r.v=r.v?0:1.6+Math.random();if(Math.random()<.4)r.d=-r.d;}r.x=clamp(r.x+r.d*r.v*dt,X0+3,X1-3);if(r.x<=X0+3||r.x>=X1-3)r.d=-r.d;r.g.position.set(r.x,0,r.z);r.g.rotation.y=r.d>0?0:Math.PI;}});}
+/* ===== (Dec 22) THE WATER MAIN: Bath Row's water comes in under the Springs Hotel & Baths. In its cellar (off Rat Alley) is the main valve, a big red
+   handwheel on a gate valve, shut since the street emptied. Click it and it turns, with a groan and a rush in the pipes. With the water on, the Bijou
+   has water: the good basins run, the broken one spouts from its bare pipe, the toilets fill, the soda fountain runs, the boiler's sight glass fills
+   and its gauge comes up, and the split feed pipe in the boiler room sprays (that is the plumbing problem, and now you can see it). Click again to shut it. ===== */
+const WAT={st:null,near:false,turn:0,dir:0};
+function watSt(){if(!WAT.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_water')||'null');}catch(e){}WAT.st={on:!!(d&&d.on)};}return WAT.st;}
+function watSave(){try{if(!window.__wiped)localStorage.setItem('wf_water',JSON.stringify(WAT.st));}catch(e){}}
+function watOn(){return watSt().on;}
+function watTurn(){if(WAT.dir)return;const st=watSt();WAT.dir=st.on?-1:1;WAT.turn=0;
+  try{ufoBeep(70,1.6,'sawtooth',.035,55,0);ufoBeep(140,.25,'square',.02,90,.3);ufoBeep(120,.25,'square',.02,80,1.1);}catch(e){}
+  setTimeout(()=>{st.on=WAT.dir>0;watSave();WAT.dir=0;try{if(st.on){fxNoise(2.4,.05,900,300);sfxBell();}else fxNoise(.8,.03,600,200);}catch(e){}
+    rideSay(st.on?'The wheel gives, a turn at a time. Something knocks all down the street, then the pipes over your head start to hiss and the gauge needle climbs. Water is on for Bath Row: the Bijou has water in its rest rooms, at the concession stand and in the boiler.':'The wheel comes round the other way and the hiss in the pipes dies off. Water is off for Bath Row.');
+    toast(st.on?'WATER ON · Bath Row':'Water off · Bath Row');},2600);}
+function watBuild(K,L){const cx=L.cx,s=L.s,box=K.box,put=K.put,X=cx-3.15,Z=s*3.9,RD=0xb8281a,PIPE=0x4a5a5a,BR=0xc9a348;
+  /* the main comes up out of the floor, through the valve, and away along the ceiling toward the street */
+  K.cyl(.2,.9,X,0,Z,PIPE);box(.62,.5,.5,X,.9,Z,0x3a4040);K.cyl(.2,1.3,X,1.4,Z,PIPE);put('c',.24,.1,.24,X,.9,Z,BR);put('c',.24,.1,.24,X,1.42,Z,BR);
+  put('c',.4,.4,.4,X,2.62,Z,PIPE);put('c',.38,3.4,.38,X+1.7,2.62,Z,PIPE,0,0,Math.PI/2);put('c',.38,1.6,.38,X+3.4,2.62,Z+s*-.8,PIPE,Math.PI/2,Math.PI/2);
+  put('c',.08,.7,.08,X+.42,1.15,Z,0xb8bcc4,0,0,Math.PI/2);/* the stem */
+  const W=new THREE.Group();W.position.set(X+.8,1.15,Z);W.rotation.z=Math.PI/2;K.G.add(W);/* the handwheel, facing you as you come in */
+  {const M=new THREE.MeshLambertMaterial({color:RD});const rim=new THREE.Mesh(new THREE.TorusGeometry(.5,.05,8,28),M);rim.rotation.x=Math.PI/2;W.add(rim);
+   for(let k=0;k<5;k++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.98),M);sp.rotation.y=k/5*Math.PI;W.add(sp);}const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.12,12),new THREE.MeshLambertMaterial({color:BR}));W.add(hub);W.traverse(o=>{o.frustumCulled=false;});}
+  /* the pressure gauge */
+  const gc=document.createElement('canvas');gc.width=gc.height=128;const gt=new THREE.CanvasTexture(gc);put('c',.04,.3,.04,X,1.75,Z+s*-.12,0xb8bcc4,Math.PI/2);
+  const gm=K.mesh(new THREE.CircleGeometry(.17,24),new THREE.MeshBasicMaterial({map:gt}),X+.06,1.95,Z+s*-.3);gm.rotation.y=Math.PI/2;
+  const gd=(p)=>{const g=gc.getContext('2d');if(!g||!g.fillRect)return;g.fillStyle='#efe6cc';g.beginPath();g.arc(64,64,62,0,7);g.fill();g.strokeStyle='#2a1a10';g.lineWidth=2;for(let k=0;k<=8;k++){const a=Math.PI*.75+k/8*Math.PI*1.5;g.beginPath();g.moveTo(64+Math.cos(a)*44,64+Math.sin(a)*44);g.lineTo(64+Math.cos(a)*56,64+Math.sin(a)*56);g.stroke();}
+    g.fillStyle='#2a1a10';g.font='bold 14px Georgia';g.textAlign='center';g.fillText('PSI',64,96);const a=Math.PI*.75+p*Math.PI*1.5;g.strokeStyle='#b8281a';g.lineWidth=3;g.beginPath();g.moveTo(64,64);g.lineTo(64+Math.cos(a)*48,64+Math.sin(a)*48);g.stroke();gt.needsUpdate=true;};
+  K.sign(['MIRÓ SPRINGS MUNICIPAL WATER','BATH ROW MAIN · 1924','TURN TO OPEN ↺'],1.5,.55,cx-3.47,2.05,Z+s*1.4,Math.PI/2,'#1d3b36','#f2efe2');
+  K.solid(X-.35,X+1.35,Math.min(Z-.7,Z+.7),Math.max(Z-.7,Z+.7),1.8,-1);
+  let p=watOn()?1:0,ang=0,gk=0;gd(p);K.anim((t,dt,lx,lz)=>{dt=Math.min(dt,.1);WAT.near=Math.abs(lx-(X+1.7))<1.3&&Math.abs(lz-Z)<1.6;
+    if(WAT.dir){ang+=WAT.dir*dt*5;W.rotation.x=ang;}const tgt=WAT.dir?(WAT.dir>0?.6:.2):(watOn()?.62+.02*Math.sin(t*3):0);p+=(tgt-p)*Math.min(1,dt*1.5);if((gk-=dt)<=0){gk=.15;gd(p);}});}
 PKT_DEF.rat={off:[0,0],spawn:[RAT.X0+3,0,1,0],tint:['#ffd89a',.04],hello:'Rat Alley. Brick, low, and running the whole length of Bath Row under the street. Every door is somebody\'s cellar.',build:K=>ratBuild(K)};
 /* the shack in the woods: built with Bath Row, 44 m west of the last building */
 function ratShack(F,G,mesh,Bx,Cy,Mg,sol){const SX=RAT.SX,SZ=RAT.SZ,w0=ffW(F,SX,SZ);let gy=0;try{sample(w0[0],w0[1]);gy=S_h-F.g;}catch(e){}const WD=0x6a5a48,WD2=0x574a3a,TIN=0x7a8088;
@@ -24718,6 +24752,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(!PKT.on&&sttBoardable())return 'E';}catch(e){}
   try{if(!PKT.on&&CRY.near)return 'E';}catch(e){}
   try{if(PKT.on==='bijou'&&GEN.near)return 'E';}catch(e){}
+  try{if(PKT.on==='rat'&&WAT.near&&!WAT.dir)return 'E';}catch(e){}
   try{if(PKT.on==='cine'&&(CLIB.hov||clibAim()))return 'E';}catch(e){}
   try{if(!PKT.on&&RAFT.near&&!RAFT.live.get(RAFT.near).done)return 'E';}catch(e){}
   try{if(PKT.on==='wgn'&&WGN.near&&!WGN.ride)return 'E';}catch(e){}
@@ -26793,6 +26828,7 @@ function cryClick(){const k=CRY.near,c=k&&CRY.live.get(k);if(!c)return false;
   if(!CRY.open){CRY.open={k};cryPop(c);try{ufoBeep(1560,.25,'sine',.04,2400,0);fxNoise(.3,.03,5000,3000);}catch(e){}return true;}
   const st=crySt(),T=CRY.T[c.ti];st.taken[c.key]=1;st.box[T[0]]=(st.box[T[0]]|0)+1;crySave();scene.remove(c.G);CRY.live.delete(k);cryClose();try{sfxBell();}catch(e){}
   const n=cryCount();toast(T[0]+' · into the crystal box · '+n+' / 20'+(n>=20?' · enough for a crystal generator':''));return true;}
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||PKT.on!=='rat'||!WAT.near||WAT.dir)return;e.preventDefault();e.stopImmediatePropagation();try{watTurn();}catch(err){console.warn('water main',err);}},true);
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||PKT.on!=='bijou'||!GEN.near)return;e.preventDefault();e.stopImmediatePropagation();try{genInsert();}catch(err){console.warn('generator',err);}},true);
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||!CRY.near)return;if(cryClick()){e.preventDefault();e.stopImmediatePropagation();}},true);
 setInterval(()=>{try{cryTick();}catch(e){if(!CRY.err){CRY.err=1;console.warn('crystals',e);}}},33);

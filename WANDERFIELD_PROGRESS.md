@@ -2525,3 +2525,16 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Churches outside a named town get a saint's name, fixed per church (e.g. "St. Jude · church") instead of "small town".
   - The steam railroad points to the station side of the loop (worked out from the ground) before the line is laid, not to the town centre. It is an estimate until the station is built.
 - **Key list (on foot):** added O Places, B Radio, Z Compass, H Hint (in a mine). These all worked already but weren't listed. The driving list matched what the keys do.
+
+## 2026-12-22 — Bath Row water main (Springs Hotel & Baths cellar)
+- The hotel's cellar off Rat Alley is now signed THE SPRINGS HOTEL & BATHS. On its left wall is the Bath Row water main (`WAT`, `watBuild`, save `wf_water`):
+  - the pipe comes up through the floor into a gate valve with a big red five-spoke handwheel;
+  - a PSI gauge sits on the riser, and the main runs away along the ceiling toward the street;
+  - a sign reads MIRÓ SPRINGS MUNICIPAL WATER · BATH ROW MAIN · 1924 · TURN TO OPEN ↺.
+- Click it (hand cursor) and the wheel turns for about 2.6 s with a groan and knocks. Then the pipes hiss, the gauge comes up, and a line and toast confirm "WATER ON · Bath Row". Click again to shut it off.
+- In the Bijou, with the water on:
+  - **Rest rooms:** the good basin's tap runs, the broken basin spouts from its bare pipe, and both toilet bowls in each room have water.
+  - **Concession stand:** the first tap on the existing soda fountain runs.
+  - **Boiler room:** a new sight glass on the boiler fills. The split feed pipe sprays and the floor floods; these used to show all the time and now show only with the water on, which is the plumbing problem made visible. With the water off, the floor puddle is only a faint stain.
+- Progress panel: new "Water main" row (on/off, with where the valve is).
+- Checked in the rig: valve shows and takes the click; the state saves; the soda tap runs and the boiler glass and jet show with water on. The rest-room shots were too dark to judge well. Not checked by hand or by ear.
