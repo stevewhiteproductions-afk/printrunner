@@ -2605,3 +2605,12 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   3. The sight and the target brackets glide to their screen positions (dt×20) instead of snapping each frame with the chase camera's bob.
 - **Lead marker:** not added, on purpose. The guns hit the instant you fire (the tracers are only for show), so aiming straight at a drone is already right; a lead ring would have taught you to miss.
 - Checked in the rig: a wave spawned, the lock came up in under a second, a missile homed and killed its drone, the rack and HUD updated, no errors. Not played by hand; feel and sound need your judgment.
+
+## 2026-12-23 — The Ledger trimmed; raccoon union "More Trash" story
+- **The Ledger** (Dorothy Vance and Frenge Maplethorp) is now three exchanges instead of four, every answer about "the hot dog based economy":
+  - the open;
+  - "how would you describe our economy?" → "A hot dog based economy…";
+  - the cats' I can has cheeseburger → "In a hot dog based economy, a cheeseburger isn't a sandwich. It's a policy.";
+  - a one-line close.
+- **News:** "At its annual conference in <town>, the raccoon union passed its More Trash agenda by a vote of ninety-nine to one." The lone no vote came from a delegate who said it didn't go far enough, since seen in the dumpster behind the convention hall, making his point. The town is drawn from the nearby cities, cat towns, ghost towns and robot towns (e.g. Frankfurt, Whiskerton, Sprocket Falls).
+- Checked: generated The Ledger and the story with three towns; no errors.

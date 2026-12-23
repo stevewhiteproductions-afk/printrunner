@@ -25393,19 +25393,14 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
   /* ---------- THE LEDGER: an occasional, earnest programme on economics. Dorothy Vance and Frenge Maplethorp of the Institute for
      Frankfurter Studies on the hot dog economy, and why the cat-led hamburger movement must be resisted. Short, and played straight. ---------- */
   const HOST='a2',FM='g2';
-  const qOpen=["This is The Ledger, on W N D R. I'm Dorothy Vance. My guest is the economist Frenge Maplethorp, of the Institute for Frankfurter Studies.",
-    "Good evening. This is The Ledger. I'm Dorothy Vance, with the economist Frenge Maplethorp."];
-  const q1=["How dependent is this region on the hot dog?","Why does the hot dog matter so much here?"];
-  const a1=["Entirely. The farms, the bakeries, the stands, the drive-in concessions. They were all built around one product. Remove it and very little else holds.",
-    "Every part of our supply chain assumes it. The ovens make one shape of bun. The grills, the trays, the paper sleeves. None of it converts."];
-  const q2=["And the hamburger movement? The cats behind I can has cheeseburger?","What do you make of the slogan, I can has cheeseburger?"];
-  const a2=["It is a serious political movement. It started in the cat towns and it is well organised. The slogan sounds harmless. That is why it works.",
-    "It is effective because it asks rather than demands. People agree to a small thing, and find they have agreed to a very large one."];
-  const q3=["You've said it could mean total economic collapse.","Is collapse really the risk?"];
-  const a3=["I have. Bun production stops, the drive-ins lose their margins, the prints stop running. It happens in that order, and quickly.",
-    "Yes. Nothing replaces the hot dog in our economy. If it goes, it does not go alone."];
-  const qClose=["Frenge Maplethorp, thank you. This has been The Ledger.","We'll leave it there. Frenge Maplethorp, thank you. This was The Ledger, on W N D R."];
-  const Qc=[];for(let i=0;i<4;i++)Qc.push(()=>[{t:R(qOpen),r:HOST},{t:R(q1),r:HOST},{t:R(a1),r:FM},{t:R(q2),r:HOST},{t:R(a2),r:FM},{t:R(q3),r:HOST},{t:R(a3),r:FM},{t:R(qClose),r:HOST}]);
+  /* (Dec 23) shorter and to the point: three exchanges, all about the hot dog based economy */
+  const qOpen=["This is The Ledger. I'm Dorothy Vance, with Frenge Maplethorp of the Institute for Frankfurter Studies.","The Ledger, on W N D R. Dorothy Vance, with the economist Frenge Maplethorp."];
+  const q1=["Frenge, how would you describe our economy?","What kind of economy is this?"];
+  const a1=["A hot dog based economy. The farms, the buns, the stands, the drive-ins. Take the hot dog out and nothing holds.","A hot dog based economy, pure and simple. Every oven, grill and paper sleeve is built for one shape."];
+  const q2=["And the cats' slogan, I can has cheeseburger?","Is the hamburger movement a threat?"];
+  const a2=["A real one. It asks for a small thing. Grant it, and the hot dog based economy goes with it.","Yes. In a hot dog based economy, a cheeseburger isn't a sandwich. It's a policy."];
+  const qClose=["Frenge Maplethorp, thank you. This was The Ledger.","We'll leave it there. The Ledger, on W N D R."];
+  const Qc=[];for(let i=0;i<4;i++)Qc.push(()=>[{t:R(qOpen),r:HOST},{t:R(q1),r:HOST},{t:R(a1),r:FM},{t:R(q2),r:HOST},{t:R(a2),r:FM},{t:R(qClose),r:HOST}]);
   return {n:N2,a:A2,s:S2,t:T2,w:W2,m:M2_,f:F2,c:Cc,x:Sx,e:Ec,q:Qc};}
 
 /* ---- SPACESHIP WANDERFIELD, Fullerton: a silver geodesic sphere on three legs at the west edge of town, a railed queue line,
@@ -34009,6 +34004,7 @@ function radioCopy(){const C=radioCtx(),R=a=>a[(Math.random()*a.length)|0],ri=(a
    ()=>["The Mummy's Curse, a new five-dimensional ride, has opened inside a sphinx at "+pyr()+".","Asked what the fifth dimension is, the park said riders will know it when it touches them on the shoulder."],
    ()=>["Riders of The Mummy's Curse report that the graphics are from 1984.","The park says so is the mummy."],
    ()=>["The raccoon union voted today to reaffirm trash as its primary policy priority.","Also in the running were rubbish, scraps and left-overs."],
+   ()=>{const t=R([city(),cat(),gh(),rob()]);return ["At its annual conference in "+t+", the raccoon union passed its More Trash agenda by a vote of ninety-nine to one.","The lone vote against was cast by a delegate who said the agenda did not go far enough. He has since been seen in the dumpster behind the convention hall, making his point."];},
    ()=>["Gern Blanston came out today in favor of the Rare Print Restoration Act, which would fund even bigger rewards for every rare film print recovered.","During the Digital Cinema Wars, brave cinephiles saved thousands of prints from the Cine-E Corp. and hid them all over the land, in caves, in mines, and under country churches. Many are still out there. Bring them to the Archive, he said, and land on the roof."],
    ()=>["The Rare Print Restoration Act passed its first reading today, with Gern Blanston stamping it twice to be sure.","He reminded listeners that the prints hidden during the Digital Cinema Wars are still out there, and that every one brought in to the Archive is a picture nobody has seen in fifty years."],
    ()=>["Cine-E Corp. said again today that no film prints survive anywhere, and that anyone who has seen one is mistaken.","Asked about the old gem mines out in the woods, a spokesman said there are no woods."],
