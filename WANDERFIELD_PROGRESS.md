@@ -2484,3 +2484,16 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - Rafts drift slowly round their spot, bob and turn. Within 70 m you get "A raft is drifting out on the lake…".
 - Taking it: ease up alongside in the floating car (under 7 m/s, within 5 m, for 0.8 s) and the cargo is hauled aboard. Or reach it on foot and click (hand cursor). An emptied raft keeps drifting with no cargo and stays empty.
 - Checked in the rig: the home world has 244 raft spots within 40 chunks, the nearest about 350 m from HQ. A crystal was taken on foot by click; a part was hauled by boat; the save was kept; no errors. A first boat test failed because the haul timer counted ticks; it now counts real seconds.
+
+## 2026-12-22 — Map search catches up with everything new
+- I ran 55 searches for recent places and features. 33 found nothing: archive, bijou, old theater, generator, boiler, rat alley, antique, zoltar, car dealership, railroad, steam train, littleton, shrink, lair, makers, ofu sraw, plotz, electric sheep, sphinx, shooting gallery, ore train, prospector, treasure map, mutoscope, newsreel, sundial, lodge, vault, gem mine, church, sprocketron, enter here, skyway.
+- Added to `msBuild`, all with Route and Jump:
+  - **The Archive:** front door, roof landing pad, reel sundial; keywords for the galleries, camera mechanism, crane, dolly, vault, library, lodge.
+  - **Bath Row:** the Bijou way in (keywords: boiler room, crawlspace, booth, crystal generator), plus separate entries for the generator and the booth; the coal hatch; Second Reel Antiques; Playland Penny Arcade (Zoltar, mutoscope, pinball); Pellham Motors; Zephyr Gasoline; Meridian Theater Supply (Sprocketron); Rat Alley shack; every other shop on the row by name.
+  - **Each of the 3 nearest ghost towns:** steam railroad (the station platform once it is built, else the town), Runaway Ore Train, shooting gallery, Treasure Maps.
+  - **Makers' lair** (home entrance and nearest): the way in, Littleton, Shrink-O-Matic, OFU SRAW. Found from the sites directly, so they show before the lair has been built.
+  - **HQ:** the back way to the secret cinema; the newsreels, pool table and mutoscope; ENTER HERE and the Bearing Works ramp.
+  - **Elsewhere:** the 3 nearest churches; the 3 nearest old gem-mine tunnels.
+  - **Keywords on existing kinds:** Dreamland (Plotz, electric sheep, bar, bartender), The Mummy's Curse and Pyramid (sphinx), Amusement park (shooting gallery), HQ (enter here, skyway, newsreels).
+- Checked in the rig: all 55 searches find their place; jumps to the Bijou, Archive, penny arcade, map store, railroad, church and Littleton land outside them. The map store point was too close to its door (a jump went straight inside); moved back 4 m.
+- Not searchable on purpose: the Speede drone HQ (kept secret), rafts and crystals (they move or are scattered).

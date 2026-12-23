@@ -29757,9 +29757,9 @@ for(const id of ['lyGas','lyDi','lyEx','lyRd','lyRl'])document.getElementById(id
    Nearest few of each, with distance. Click (or Enter) to route there; JUMP (or Shift+Enter) to go straight there ---- */
 const MS={idx:null,at:null,sel:0,res:[],el:null};
 const MS_KW={'WNDR Broadcast House':'wndr radio station broadcast house tower studio studios art deco music hall mast transmitter antenna 30 rock rockefeller lobby on air tape reel to reel vu meters callers phone line microphone','Soda Falls':'soda falls waterfall niagara lake bottling plant works refinery wonder tour cola pop','Fullerton':'fullerton bucky buckminster fuller geodesic dome dymaxion tensegrity 4d tower fuller brush airship blimp city town','Cat tree':'cat tree tower climb lift lifts elevator glass tube sardine prize tall skyscraper','Movie palace':'cinema theater theatre movies film palace marquee picture show','Drive-in':'drive in movies outdoor screen','Film exchange':'prints reels film depot',
- 'Frankfurt · Bun Voyage HQ':'frankfurt hot dog headquarters hq','The Grand Bun Voyage':'frankfurt hot dog flagship restaurant food','Print Runners HQ':'print runners headquarters base home',
+ 'Frankfurt · Bun Voyage HQ':'frankfurt hot dog headquarters hq','The Grand Bun Voyage':'frankfurt hot dog flagship restaurant food','Print Runners HQ':'print runners headquarters base home enter here archway skyway newsreels pool mutoscope recruiting',
  'Frank Farms':'hot dog farm museum','The Hot-Dog Hologram':'frankfurt hologram hot dog','Float-in':'drive-in boat lake movies','Bun Voyage':'hot dog stand food eat restaurant',
- 'Gas station':'fuel gas petrol filling','Amusement park':'arcade rides funfair fair','Pyramid':'egypt splash d-nile ride','Ghost town & gold mine':'western mine gold cowboy',
+ 'Gas station':'fuel gas petrol filling','Amusement park':'arcade rides funfair fair shooting gallery skee ball','Pyramid':'egypt splash d-nile ride sphinx sand sled','The Mummy\'s Curse':'sphinx mummy egypt ride 5d 4d pharaoh arcade','Dreamland':'dreamland club electric sheep chorus line plotz freakout generator bar bartender eight arms robots oils techno','Ghost town & gold mine':'western mine gold cowboy',
  'Cat town':'cats kittens','Catravaganza':'cats circus big top monorail','Robot town':'robots','Bot Bash':'robots arena fight','Moonbase':'space moon rocket atomic','Starhome 72 (space colony)':'space colony starhome tubes hamster future 1972 moonbase','UFO Wars (ride)':'ufo saucer flying saucer crash ride simulator aliens 1981 moonbase',
  "The Projectionist's Maze":'maze projectionist','Comedy club':'guffaws comedy stand-up standup jokes comics laughs club','Fountainhead':'mall shops shopping underground wheel fountain',
  'The Bearing Works':'factory ball bearings','Roller coaster':'coaster rides funland thrill','Bumper cars':'dodgems funland','Go-kart track':'karts racing funland','Lake kart raceway':'karts racing slot car big table lake','Bowling alley':'bowling lanes funland',
@@ -29793,6 +29793,45 @@ function msBuild(){const E=[],add=o=>{o.t=(o.n+' '+o.k+' '+(o.kw||'')).toLowerCa
   try{const SK={tvwall:'gadgets gadget robot synthesizer synth organ beethoven plasma globe shortwave radio rc car remote control mechanical cat theremin jacobs ladder cymbal monkey lava lamp toys tv television',books:'books bookshop potus bigfoot paperbacks',arcade:'arcade pinball games',fountain:'soda fountain milkshake phosphate',music:'records music piano',clocks:'clocks watches',camera:'camera film photos',antique:'antiques curiosities'},seen={},L=[];
     for(const G of HOME.grid.values())for(const q of G)if(q.kind==='shop')L.push(q);L.sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z));
     for(const q of L){const T=SHOP_T[(hash2(q.seed,91)*SHOP_T.length)|0];if(!T||(seen[T.n]=(seen[T.n]||0)+1)>2)continue;add({n:T.n.replace(/\b([A-Z])([A-Z']+)/g,(m,a,b)=>m.length<=2?m:a+b.toLowerCase())+(T.c==='tvwall'?' · gadget shelves':''),k:'Shop',kw:'shop store shops pins pin badges souvenir mugs bobbleheads snow globes '+(SK[T.c]||T.c),x:q.x+Math.sin(q.ry)*2.6,z:q.z+Math.cos(q.ry)*2.6,ic:T.c==='tvwall'?'🤖':'🛒',fn:()=>{try{PKT.cool=0;shopGo(q);}catch(e){}}});}}catch(e){}
+  /* (Dec 22) everything new, searchable: the Archive, Bath Row building by building (the Bijou and what is under it, Rat Alley, the arcade, the dealer),
+     the steam railroad, the ore train, the gallery and the map store at each ghost town, the makers' lair and what is in it, the back way to the
+     secret cinema, the churches, the old gem-mine tunnels */
+  try{const F=arxSite();if(F){const [x,z]=ffW(F,0,44),[lx,lz]=ffW(F,0,0);add({n:'The Archive · palace of saved film',k:'The Archive',kw:'archive museum palace castle rare print prints deliver delivery roof landing pad galleries camera mechanism crane dolly sets sundial vault library lodge restoration pavilions gatehouse rotunda honour roll',x,z,yaw:Math.atan2(lx-x,lz-z),ic:'🏰'});
+      const [rx,rz]=ffW(F,0,0);add({n:'The Archive · roof landing pad',k:'The Archive',kw:'roof landing pad land deliver rare print drop',x:rx,z:rz,ic:'🛬'});
+      const [sx,sz]=ffW(F,0,62);add({n:'The Archive · reel sundial',k:'The Archive',kw:'sundial reel clock grounds',x:sx,z:sz,ic:'🕰️'});}}catch(e){}
+  try{const F=bathSite();if(F){const W=(lx,lz)=>ffW(F,lx,lz),A=(n,lx,lz,kw,ic,k)=>{const [x,z]=W(lx,lz);add({n,k:k||'Bath Row',kw,x,z,ic});};
+      A('The Bijou · the old theater (way in at the back)',20.9,-52,'bijou old theater theatre cinema derelict ruin repair restore lobby balcony mezzanine projection booth projectors crawlspace cellar basement boiler room crystal generator crystals power restrooms','🎭');
+      A('The Bijou · crystal generator (cellar)',20.9,-52,'crystal generator crystals wheel twenty slots power booth cellar boiler room','💎');
+      A('The Bijou · projection booth',20.9,-52,'projection booth projector projectors power lamp reels','🎞️');
+      A('Coal hatch · tunnel to the Bijou cellar',-4.4,-46,'coal hatch tunnel ladder cellar boiler room bijou','🕳️');
+      A('Second Reel Antiques',-40,10,'antique antiques store shop trinkets figurines dishware signs','🏺');
+      A('Playland Penny Arcade',96,10,'penny arcade zoltar fortune teller mutoscope baseball pinball mechanical games','🕹️');
+      A('Pellham Motors · car dealership',92,-1,'car dealership dealer showroom cars motors 1950 neon','🚗');
+      A('Zephyr Gasoline · old pumps',22,46,'gas station pumps old zephyr gasoline 1964','⛽');
+      A('Meridian Theater Supply · Sprocketron',-18,10,'meridian theater supply sprocketron robot projector repair parts cellar','🤖');
+      try{A('Rat Alley · the shack in the woods',RAT.SX+4,RAT.SZ,'rat alley tunnel smuggling prohibition shack woods basements cellars','🐀');}catch(e){}
+      for(const L of BATH_LOTS){if(['antq','penny','supply','theater'].includes(L.k))continue;const lx=(L.x0+L.x1)/2,lz=L.s?L.z0-3:L.z1+3;A(L.n.replace(/\b([A-Z])([A-Z']+)/g,(m,a,b)=>a+b.toLowerCase()),lx,lz,'bath row shop store building '+L.k,'🏬');}}}catch(e){}
+  try{const L=gtList(P.x,P.z,6000).filter(v=>v.kind!=='pyr').sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,3);
+    for(const v of L){const c=Math.cos(v.ry),s=Math.sin(v.ry),W=(lx,lz)=>[v.x+lx*c+lz*s,v.z-lx*s+lz*c],nm=v.name||'Ghost town';
+      let st=null;try{const T=STT.T.get(v.key);if(T&&T.plat&&T.plat[0])st=[T.plat[0].x,T.plat[0].z];}catch(e){}
+      const [gx,gz]=st||W(-44,10);add({n:'Steam railroad · '+nm+(st?' station':''),k:nm,kw:'steam train railroad railway locomotive station platform all aboard ride tunnel trestle lake gunfight cowboys outlaws',x:gx,z:gz,ic:'🚂'});
+      {const [x,z]=W(0,-22);add({n:'Runaway Ore Train · '+nm,k:nm,kw:'ore train mine train coaster ride cave underground river cavern cave-in',x,z,ic:'⛏️'});}
+      {const [x,z]=W(SG2.x,SG2.z+5);add({n:'Shooting gallery · '+nm,k:nm,kw:'shooting gallery rifle targets dynamite saloon western shoot',x,z,ic:'🎯'});}
+      {const [x,z]=W(0,13);add({n:'Treasure Maps · '+nm,k:nm,kw:'treasure maps map store shop prospectors',x,z,ic:'🗺️'});}}}catch(e){}
+  try{/* the ways into the makers' lair: the home one by HQ, and the nearest on the 2.2 km grid; built ones give their exact door */const SS=[],C=2200,ci=Math.floor(P.x/C),cj=Math.floor(P.z/C);try{const h=swpHomeSite();if(h)SS.push(h);}catch(e){}
+    for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++){try{const S=swpSite(i,j);if(S)SS.push(S);}catch(e){}}
+    const L=SS.map(S=>({S,d:Math.hypot(S.x-P.x,S.z-P.z)})).sort((a,b)=>a.d-b.d).slice(0,2);
+    for(const {S} of L){const B=swpAll().find(q=>q.S&&Math.abs(q.S.x-S.x)<1&&Math.abs(q.S.z-S.z)<1),[x,z]=B?B.W(0,B.k==='mill'?-6:5):[S.x+Math.sin(S.ry)*6,S.z+Math.cos(S.ry)*6];
+      add({n:"The makers' lair · way in",k:"Makers' lair",kw:'makers lair bunker secret underground windmill hatch hydrant prototype',x,z,ic:'🔩'});
+      add({n:"Littleton · in the makers' lair",k:"Makers' lair",kw:'littleton tiny city dollhouse shrink small cats st tiny church rare print',x,z,ic:'🏘️'});
+      add({n:"Shrink-O-Matic · in the makers' lair",k:"Makers' lair",kw:'shrink shrinking booth small tiny shrink-o-matic stopwatch',x,z,ic:'🔬'});
+      add({n:"OFU SRAW · in the makers' lair",k:"Makers' lair",kw:'ofu sraw prototype ufo wars surreal game',x,z,ic:'🛸'});}}catch(e){}
+  try{const H=prqSite();if(H){const W=(lx,lz)=>ffW(H,lx,lz);
+      {const [x,z]=W(-9.95,-47);add({n:'The back way · to the secret cinema',k:'Print Runners HQ',kw:'secret cinema underground hidden back way maintenance tunnels backrooms milk bar lounge organ projectionist',x,z,ic:'🎬'});}
+      {const [x,z]=W(0,10);add({n:'HQ · newsreels, pool table & mutoscope',k:'Print Runners HQ',kw:'newsreels newsreel memorials heroes digital cinema wars bun hill pool table billiards mutoscope moving pictures pr network',x,z,ic:'🎱'});}}}catch(e){}
+  try{const F=bwSite();if(F){const [x,z]=ffW(F,-12,36),[lx,lz]=ffW(F,-12,20);add({n:'ENTER HERE · the Bearing Works ramp',k:'Print Runners HQ',kw:'enter here archway arch bulbs bearing works ramp skyway skyways bridge apron',x,z,yaw:Math.atan2(lx-x,lz-z),ic:'⚙️'});}}catch(e){}
+  try{for(const C of chNear(P.x,P.z,3000).slice(0,3)){const [x,z]=chDoorW(C);add({n:'Church · '+(chTown(C)||'small town'),k:'Church',kw:'church chapel trapdoor ladder rare poster part steeple',x,z,ic:'⛪'});}}catch(e){}
+  try{for(const S of uwNear(P.x,P.z,2500).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,3))add({n:'Old gem-mine tunnel',k:'Woods',kw:'gem mine mines tunnel tunnels cave caves cavern caverns underground rare prints glowing stones waterfall',x:S.x,z:S.z,ic:'🕳️'});}catch(e){}
   MS.idx=E;MS.at=[P.x,P.z];}
 function msFind(q){q=(q||'').trim().toLowerCase();const I=MS.idx||[];const d=e=>Math.hypot(e.x-P.x,e.z-P.z);
   if(!q){const seen=new Set(),o=[];for(const e of I.slice().sort((a,b)=>d(a)-d(b))){if(seen.has(e.k))continue;seen.add(e.k);o.push(e);}return o.slice(0,10);}
