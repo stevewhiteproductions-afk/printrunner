@@ -26782,9 +26782,9 @@ const buggy=new THREE.Group(),bBody=new THREE.Group();buggy.add(bBody);tailGlow.
    to a little ball tip above the roll bar; radio off (or out of the car) and it winds back down into its collar. */
 const ANT={k:0,G:null,seg:[],tip:null,snd:0};
 {const ch=new THREE.MeshPhongMaterial({color:0xd8dde2,shininess:90,specular:0x888888}),G=new THREE.Group();G.position.set(.8,.93,1.72);G.rotation.x=.12;bBody.add(G);
- const col=new THREE.Mesh(new THREE.CylinderGeometry(.05,.065,.08,10),new THREE.MeshLambertMaterial({color:0x1a1a1a}));col.position.y=.04;G.add(col);
- const R=[.024,.019,.015,.011,.008];for(let i=0;i<R.length;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(R[i],R[i],.42,8),ch);m.position.y=.04;G.add(m);ANT.seg.push(m);}
- const tip=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),ch);G.add(tip);ANT.tip=tip;ANT.G=G;}
+ const col=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.1,10),new THREE.MeshLambertMaterial({color:0x1a1a1a}));col.position.y=.05;G.add(col);
+ const R=[.05,.042,.035,.028,.022];/* (Dec 23) about twice as thick, so it reads from the chase camera */for(let i=0;i<R.length;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(R[i],R[i],.42,8),ch);m.position.y=.04;G.add(m);ANT.seg.push(m);}
+ const tip=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),ch);G.add(tip);ANT.tip=tip;ANT.G=G;}
 function antTick(){const now=performance.now(),dt=Math.min(.25,(now-(ANT.t||now))/1000);ANT.t=now;const want=RADIO.on&&mode==='drive'&&started?1:0;const k0=ANT.k;ANT.k+=Math.sign(want-ANT.k)*Math.min(Math.abs(want-ANT.k),dt/1.3);
   if((ANT.k>k0&&k0===0)||(ANT.k<k0&&k0===1)){try{ufoBeep(want?320:260,1.2,'sawtooth',.012,want?520:150,0);}catch(e){}}
   /* the sections slide out one after another from the collar, each riding on the one below */let y=.04;for(let i=0;i<ANT.seg.length;i++){const e=Math.max(0,Math.min(1,ANT.k*ANT.seg.length-i)),m=ANT.seg[i];m.visible=ANT.k>.002;m.position.y=y+(.42*e)/2-.17;y+=.42*e*.92;}

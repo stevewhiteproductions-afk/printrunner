@@ -2581,3 +2581,6 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Twelve voice imitations, e.g. "Wubba-wubba-wubba-wubba, ka-CHUNK!", "Gronk. Gronk. Gronk. Skreeeeeeee!", "Putt-putt-putt, POOT."
   - The imitations are spoken loud: `it.loud` raises the rate ×1.3 and the pitch ×1.35 at full volume.
 - Checked: generated three segments and read them through; no errors. Not heard here.
+
+## 2026-12-23 — Thicker antenna
+- Antenna sections are about twice as thick (radius 0.05 at the base down to 0.022 at the top, was 0.024 to 0.008); the collar and ball tip are scaled to match. It reads clearly from the chase camera now. Checked in the rig.
