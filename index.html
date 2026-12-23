@@ -1117,7 +1117,7 @@ function sample(x,z){
   if(!sample.edge&&aw===0){const F=moonNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(Math.min(Math.hypot(lx,lz)-47,Math.max(Math.abs(lx)-18,lz+40,-74-lz)),0),w2=sm(24,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// the moonbase pad
   if(!sample.edge&&aw===0){const F=gufNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(Math.abs(lx)-27,lz-24,-42-lz,0),w2=sm(16,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// the comedy club's lot
   if(!sample.edge&&aw===0){const F=bathNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(lx-134,-lx-86,Math.abs(lz)-58,0)/* Dec 20: runs 48 m further east */,w2=sm(40,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// Bath Row's ground
-  if(!sample.edge&&aw===0){o=fhTerrain(o,x,z);o=fulTerrain(o,x,z);o=aptTerrain(o,x,z);o=bkyTerrain(o,x,z);o=sfTerrain(o,x,z);o=rhqTerrain(o,x,z);o=bwTerrain(o,x,z);o=shqTerrain(o,x,z);o=arxTerrain(o,x,z);o=brdTerrain(o,x,z);}// fountainhead, the bearing works
+  if(!sample.edge&&aw===0){o=fhTerrain(o,x,z);o=fulTerrain(o,x,z);o=aptTerrain(o,x,z);o=bkyTerrain(o,x,z);o=sfTerrain(o,x,z);o=rhqTerrain(o,x,z);o=bwTerrain(o,x,z);o=shqTerrain(o,x,z);o=arxTerrain(o,x,z);o=brdTerrain(o,x,z);o=gusTerrain(o,x,z);}// fountainhead, the bearing works
   let hdw=0;{const hs=aw<1&&!sample.edge?hdNear(x,z):null;if(hs){const dx=x-hs.x,dz=z-hs.z,f=dx*hs.rx+dz*hs.rz,a=Math.abs(-dx*hs.rz+dz*hs.rx);// the stand's lot and its apron out to the road
     hdw=sm(3,0,Math.max(a-9,Math.abs(f)-6));if(!hs.sky&&!hs.pyr){const as=-dx*hs.rz+dz*hs.rx;hdw=Math.max(hdw,sm(3,0,Math.max(-13.2-as,as-11.5,-6-f,f-Math.min(7.5,hs.off-4.5))));}if(f>0&&f<hs.off)hdw=Math.max(hdw,sm(7.5,5,a)*sm(hs.off-2.5,hs.off-6,f));/* the apron blends out before the street, never leaving a step in it */if(hdw>0)o+=(hs.g-.04-o)*hdw;}}
   let skw=0;{const ss=mm>.3?skyNear(x,z):null;if(ss){const d=Math.hypot(x-ss.x,z-ss.z);skw=sm(40,35,d);const w=o>ss.g?sm(64,35,d):skw;if(w>0)o+=(ss.g-o)*w;}}// a summit plot: flat inside 35 m; higher ground is cut back, lower ground meets the rim in a short bank
@@ -4980,7 +4980,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     for(let i=0;i<ASH.T.length;i+=2){const x=ASH.T[i],z=ASH.T[i+1];if(x>=X0&&x<X0+CS&&z>=Z0&&z<Z0+CS&&!ashNearRail(x,z,4))trees.push([x,ashGround(x,z),z,1,.7+hash2(i,7)*.4,hash2(7,i)]);}}
   /* no tree stands on a road, street, railway or junction: one last check over every tree this chunk placed */
   {const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw,T_he,T_ce,T_tok,T_fr,T_cdk],keep=[],SKS=trees.length?skyStations(X0+CS/2,Z0+CS/2):[],FVN=trees.length?bvfNear(X0+CS/2,Z0+CS/2):null,FFN=trees.length?ffNear(X0+CS/2,Z0+CS/2):null,PQN=trees.length?prqNear(X0+CS/2,Z0+CS/2):null,CTVL=trees.length?ctvNear(X0+CS/2,Z0+CS/2):[];for(const tr of trees){const x=tr[0],z=tr[2];TREE_AUDIT.n++;
-     if(ashW(x,z)>.5){keep.push(tr);continue;}tunnel(x,z);const bad=T_d<6.5||(railNear(x,z)&&R_d<5)||(isRoad(x,z)&&beltOn(x,z))||inJunction(x,z,4)||(SKS.length&&skyNoTree(x,z,SKS))||(FVN&&(()=>{const [lx,lz]=bvfL(FVN,x,z);return Math.abs(lx)<136&&lz>-141&&lz<86;})())||(FFN&&(()=>{const [lx,lz]=ffL(FFN,x,z);return lx>-172&&lx<178&&lz>-124&&lz<104;})())||(PQN&&(()=>{const [lx,lz]=ffL(PQN,x,z);return Math.abs(lx)<80&&Math.abs(lz)<68;})())||(()=>{const Fr=rhqNear(x,z);return Fr&&rhqIn(Fr,x,z,6);})()||(CTVL.length&&CTVL.some(cv=>Math.hypot(x-cv.x,z-cv.z)<46))||arxIn(x,z,6)||brdIn(x,z,4);
+     if(ashW(x,z)>.5){keep.push(tr);continue;}tunnel(x,z);const bad=T_d<6.5||(railNear(x,z)&&R_d<5)||(isRoad(x,z)&&beltOn(x,z))||inJunction(x,z,4)||(SKS.length&&skyNoTree(x,z,SKS))||(FVN&&(()=>{const [lx,lz]=bvfL(FVN,x,z);return Math.abs(lx)<136&&lz>-141&&lz<86;})())||(FFN&&(()=>{const [lx,lz]=ffL(FFN,x,z);return lx>-172&&lx<178&&lz>-124&&lz<104;})())||(PQN&&(()=>{const [lx,lz]=ffL(PQN,x,z);return Math.abs(lx)<80&&Math.abs(lz)<68;})())||(()=>{const Fr=rhqNear(x,z);return Fr&&rhqIn(Fr,x,z,6);})()||(CTVL.length&&CTVL.some(cv=>Math.hypot(x-cv.x,z-cv.z)<46))||arxIn(x,z,6)||brdIn(x,z,4)||gusNearTree(x,z);
      if(bad){TREE_AUDIT.drop++;continue;}keep.push(tr);}
    trees.length=0;trees.push(...keep);[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw,T_he,T_ce,T_tok,T_fr,T_cdk]=sv;}
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),cl=new THREE.Color(),ax=new THREE.Vector3(0,1,0);
@@ -21282,7 +21282,7 @@ function invSt(){if(!INV.st){let d=null;try{d=JSON.parse(localStorage.getItem('w
 function invSave(){try{if(!window.__wiped)localStorage.setItem('wf_inv',JSON.stringify(INV.st));}catch(e){}}
 /* Dec 19, later: Steve wants a grid of ITEMS, not a list that includes places found. One tile per thing you are holding or have kept, with a small
    drawn icon, its name, and a count where there is more than one; empty slots fill out the grid. Places, endings and Guild records are not in it. */
-const INV_IC={map:'<path d="M8 10l10-4 12 4 10-4v32l-10 4-12-4-10 4z" fill="#e9dfc2" stroke="#3a2a18" stroke-width="2"/><path d="M14 30l6-6 5 4 6-8" fill="none" stroke="#2a2622" stroke-width="2" stroke-dasharray="3 3"/><path d="M30 16l6 6M36 16l-6 6" stroke="#b8321f" stroke-width="3"/>',compass:'<circle cx="24" cy="26" r="17" fill="#a8843a" stroke="#3a2a18" stroke-width="2"/><circle cx="24" cy="26" r="12" fill="#f2ead0"/><path d="M24 15l3 11h-6z" fill="#1f3a5a"/><path d="M24 35l2-9h-4z" fill="#8a2a1a"/><rect x="15" y="3" width="18" height="8" fill="#14110c" stroke="#a8843a" stroke-width="2"/>',can:'<circle cx="24" cy="24" r="17" fill="#8d8f8c" stroke="#3a3632" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#3a3632"/><g fill="#3a3632"><circle cx="24" cy="13" r="3.4"/><circle cx="24" cy="35" r="3.4"/><circle cx="13" cy="24" r="3.4"/><circle cx="35" cy="24" r="3.4"/></g>',
+const INV_IC={note:'<path d="M12 6h20l6 6v30H12z" fill="#efe6cc" stroke="#3a2a18" stroke-width="2"/><path d="M16 16h16M16 22h16M16 28h12" stroke="#3a2a18" stroke-width="2"/><circle cx="30" cy="36" r="4" fill="#8a1a1a"/>',map:'<path d="M8 10l10-4 12 4 10-4v32l-10 4-12-4-10 4z" fill="#e9dfc2" stroke="#3a2a18" stroke-width="2"/><path d="M14 30l6-6 5 4 6-8" fill="none" stroke="#2a2622" stroke-width="2" stroke-dasharray="3 3"/><path d="M30 16l6 6M36 16l-6 6" stroke="#b8321f" stroke-width="3"/>',compass:'<circle cx="24" cy="26" r="17" fill="#a8843a" stroke="#3a2a18" stroke-width="2"/><circle cx="24" cy="26" r="12" fill="#f2ead0"/><path d="M24 15l3 11h-6z" fill="#1f3a5a"/><path d="M24 35l2-9h-4z" fill="#8a2a1a"/><rect x="15" y="3" width="18" height="8" fill="#14110c" stroke="#a8843a" stroke-width="2"/>',can:'<circle cx="24" cy="24" r="17" fill="#8d8f8c" stroke="#3a3632" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#3a3632"/><g fill="#3a3632"><circle cx="24" cy="13" r="3.4"/><circle cx="24" cy="35" r="3.4"/><circle cx="13" cy="24" r="3.4"/><circle cx="35" cy="24" r="3.4"/></g>',
   rare:'<circle cx="24" cy="24" r="17" fill="#ffd465" stroke="#a8742a" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#a8742a"/><g fill="#a8742a"><circle cx="24" cy="13" r="3.4"/><circle cx="24" cy="35" r="3.4"/><circle cx="13" cy="24" r="3.4"/><circle cx="35" cy="24" r="3.4"/></g>',
   poster:'<rect x="11" y="6" width="26" height="36" rx="2" fill="#f1e8cf" stroke="#3a3632" stroke-width="2"/><rect x="15" y="10" width="18" height="14" fill="#b8321f"/><rect x="15" y="28" width="18" height="3" fill="#3a3632"/><rect x="15" y="34" width="12" height="3" fill="#3a3632"/>',
   part:'<g fill="#c9a348" stroke="#6a5220" stroke-width="2"><path d="M24 6l4 5 6-2 1 6 6 1-2 6 5 4-5 4 2 6-6 1-1 6-6-2-4 5-4-5-6 2-1-6-6-1 2-6-5-4 5-4-2-6 6-1 1-6 6 2z"/><circle cx="24" cy="24" r="6" fill="#17140f"/></g>',
@@ -21312,6 +21312,7 @@ function invItems(){const st=invSt(),L=[],add=(ic,name,sub,n)=>{const it={ic,nam
   try{const n=Object.keys(GAME.idols||{}).length;if(n>0)add('idol','Pyramid idol','',n);}catch(e){}
   try{const b=moonSt().b||{};for(const k of Object.keys(b))if(b[k])add('key',MOON_PNAME[k]||k,'Moonbase');}catch(e){}
   try{if(PUNCH.gold>0)add('card','Gold punch card','',PUNCH.gold);}catch(e){}
+  try{for(const id of gusSt().notes){const M=GUS_M.find(q=>q.id===id);if(M){const it=add('note','Gus\u2019s word',id==='permit'?'the Bijou permit':id);it.noteTx=M.note;}}}catch(e){}
   return L;}
 /* (Dec 22) PROGRESS: every goal in one place, at the top of the inventory */
 function invProgress(){const R=[],row=(name,have,need,note)=>{const p=need?Math.max(0,Math.min(1,have/need)):0;R.push('<div class="pr"><b>'+rmEsc(name)+'</b><span class="bar"><i style="width:'+Math.round(p*100)+'%"></i></span><em>'+(need?have+' / '+need:have)+(need&&have>=need?' ✓':'')+'</em>'+(note?'<small>'+rmEsc(note)+'</small>':'')+'</div>');};
@@ -21337,6 +21338,7 @@ function invInspect(it){INV.cur=it;const el=INV.el;let pic='';if(it.ic==='poster
   else if(it.map){try{pic='<img src="'+racScrap(null,{x:it.map.x,z:it.map.z},it.map.warn,true).toDataURL('image/png')+'">';}catch(e){}}else if(it.img)pic='<img src="'+it.img+'">';if(!pic)pic='<svg viewBox="0 0 48 48">'+(INV_IC[it.ic]||INV_IC.box)+'</svg>';
   let note=INV_NOTE[it.ic]||'',use='';if(it.map){note=it.map.warn?'He said stay away from here, and drew a black arrowhead over the X. Whatever it is, he did not want to be near it.':note;use=it.map.warn?'GO ANYWAY':'FOLLOW IT';}
   if(it.ic==='compass'){use=cmpSt().show?'PUT IT AWAY':'TAKE IT OUT';}
+  if(it.noteTx)note=it.noteTx;
   const ov=document.createElement('div');ov.className='ix';ov.innerHTML='<div class="pic">'+pic+'</div><div class="tx"><h4>'+rmEsc(it.name)+'</h4><div style="color:#b9a77c">'+rmEsc(it.sub)+(it.n>1?' · '+it.n+' of them':'')+'</div><div>'+rmEsc(note)+'</div><div class="bt">'+(use?'<button class="u">'+use+'</button>':'')+'<button class="bk">BACK</button><button class="bk2">RETURN TO GAME</button></div></div>';
   el.querySelector('.ix')&&el.querySelector('.ix').remove();el.appendChild(ov);try{sfxTick();}catch(e){}}
 function invUse(it){if(it.map){try{setDestination(it.map.x,it.map.z,it.map.warn?'RACCOON MAP · STAY AWAY':'RACCOON MAP');}catch(e){}invClose();toast(it.map.warn?'Route set. He did say stay away':'Route set to the X on the raccoon\u2019s map');return;}
@@ -22459,7 +22461,7 @@ function cmpTick(){const st=cmpSt(),A=st.list[0];let el=CMP.el;const on=A&&st.sh
   if(CMP.die>0){CMP.die+=.05;cmpDraw(g,230,CMP.ang,0,CMP.die);if(CMP.die>=1){CMP.die=0;el.hidden=true;}return;}
   const dx=A.x-P.x,dz=A.z-P.z,d=Math.hypot(dx,dz),f=[-Math.sin(P.yaw),-Math.cos(P.yaw)],r=[Math.cos(P.yaw),-Math.sin(P.yaw)],want=Math.atan2(dx*r[0]+dz*r[1],dx*f[0]+dz*f[1]);let da=want-CMP.ang;while(da>Math.PI)da-=6.283;while(da<-Math.PI)da+=6.283;CMP.ang+=da*.25+Math.sin(performance.now()/130)*.012;CMP.num+=(d-CMP.num)*(Math.abs(d-CMP.num)>400?1:.3);
   cmpDraw(g,230,CMP.ang,CMP.num,0);
-  if(d<14){st.list.shift();st.done++;cmpSave();CMP.die=.01;try{fxNoise(.9,.08,2400,300);ufoBeep(660,.5,'triangle',.05,110,0);}catch(e){}rideSay('The compass stops, shudders, and comes apart in your hand: springs, rivets, brass dust. It got where it was going. '+(A.k==='church'?'A country church.':'An old mine mouth.')+(st.list.length?' The next one swings round at once.':''));}}
+  if(d<14){st.list.shift();st.done++;cmpSave();CMP.die=.01;try{fxNoise(.9,.08,2400,300);ufoBeep(660,.5,'triangle',.05,110,0);}catch(e){}rideSay('The compass stops, shudders, and comes apart in your hand: springs, rivets, brass dust. It got where it was going. '+(A.k==='church'?'A country church.':A.k==='gus'?'A hollow stump, with a ladder going down. Gus.':'An old mine mouth.')+(st.list.length?' The next one swings round at once.':''));}}
 setInterval(()=>{try{cmpTick();}catch(e){}},66);
 addEventListener('keydown',e=>{if(e.code!=='KeyZ'||e.repeat||!started||mode!=='walk')return;const st=cmpSt();if(!st.list.length)return;st.show=!st.show;cmpSave();toast(st.show?'Compass out':'Compass put away · Z takes it out');});
 /* ================= THE LETTERBOARD (Dec 21): a picture-house "now showing" sign in the old manner: a red board with a gold script name, a black
@@ -22707,6 +22709,111 @@ function watBuild(K,L){const cx=L.cx,s=L.s,box=K.box,put=K.put,X=cx-3.15,Z=s*3.9
   K.solid(X-.35,X+1.35,Math.min(Z-.7,Z+.7),Math.max(Z-.7,Z+.7),1.8,-1);
   let p=watOn()?1:0,ang=0,gk=0;gd(p);K.anim((t,dt,lx,lz)=>{dt=Math.min(dt,.1);WAT.near=Math.abs(lx-(X+1.7))<1.3&&Math.abs(lz-Z)<1.6;
     if(WAT.dir){ang+=WAT.dir*dt*5;W.rotation.x=ang;}const tgt=WAT.dir?(WAT.dir>0?.6:.2):(watOn()?.62+.02*Math.sin(t*3):0);p+=(tgt-p)*Math.min(1,dt*1.5);if((gk-=dt)<=0){gk=.15;gd(p);}});}
+/* ===== (Dec 23) BINSBURY AND GUS WHISKERTON. Behind the 10th Wonder, in the woods, a hollow stump with a ladder down. Below: the raccoons' tunnels,
+   running under the Bun Voyage works, where grates in the cavern roofs sit under the assembly line and bread crumbs and hot dogs fall through
+   onto great heaps; then down, deep, to BINSBURY, a whole little town made from trash, nicely. At the back is the office of Gus Whiskerton,
+   president of the raccoon union. He is not there. He is only there when he has sent for you, through a raccoon with a compass, at the rare
+   moments when you need the most important thing nobody will tell you. He does not take bribes. ===== */
+const GUS={st:null,near:false,stump:null,G:null,inv:false,talkI:-1,said:0,sendT:0};
+const GUS_M=[{id:'permit',ok:()=>{try{return bijSt().found.length>=5||watOn()||genOn();}catch(e){return false;}},
+  note:'The Bijou permit is in a drawer at City Hall: the clerk, Pettibone, sits on it. Bring a rare print to the Archive roof and say it is in Gern Blanston\u2019s name. Gern loves a rare print. Then go see Gern.',
+  lines:["Come in. Sit down. You came on the right day.",
+   "You been good to my members. Tokens. Hot dogs. A soda on a hot night. You never once kicked a can at one of us. I don't forget a thing like that.",
+   "So now I owe you. And a favor, with me, that is a serious thing.",
+   "Your theater. The Bijou. You want the permit to fix her up. You been waiting on City Hall.",
+   "It ain't Gern holding you up. It's his clerk. Little fella named Pettibone. Your permit's been in his bottom drawer six weeks, under a sandwich.",
+   "Pettibone stamps nothing for nobody. Unless Gern is happy. And Gern is happy one way: a rare print, brought to the Archive roof, in Gern's name.",
+   "You do that, you go see Gern, and that permit comes out of the drawer. Sandwich and all.",
+   "Now go. And this conversation? We never had it."]}];
+function gusSt(){if(!GUS.st){let d=null;try{d=JSON.parse(localStorage.getItem('wf_gus')||'null');}catch(e){}GUS.st={n:(d&&d.n)|0,m:(d&&d.m)|0,notes:(d&&d.notes)||[]};}return GUS.st;}
+function gusSave(){try{if(!window.__wiped)localStorage.setItem('wf_gus',JSON.stringify(GUS.st));}catch(e){}}
+function gusIn(){const st=gusSt();return st.n>st.m;}/* sent for, and not yet seen */
+function gusSite(){if(SEED!==HOME_SEED)return null;if(GUS.site)return GUS.site;const F=bvfSite();if(!F)return null;const [x,z]=bvfW(F,-55,-262);sample(x,z);return GUS.site={x,z,ry:F.ry,g:S_h,F};}
+/* a little flat ring round the stump, and no tree on it */
+function gusTerrain(o,x,z){const S=GUS.site;if(!S)return o;const d=Math.hypot(x-S.x,z-S.z);if(d>9)return o;const w=sm(9,3.5,d);return o+(S.g-o)*w;}
+function gusNearTree(x,z){const S=GUS.site;return !!S&&Math.hypot(x-S.x,z-S.z)<4;}
+function gusStumpMesh(){const G=new THREE.Group(),L=c=>new THREE.MeshLambertMaterial({color:c}),m=(geo,c,x,y,z)=>{const o=new THREE.Mesh(geo,typeof c==='number'?L(c):c);o.position.set(x,y,z);G.add(o);return o;};
+  m(new THREE.CylinderGeometry(1.05,1.35,1.3,14,1,true),0x4a3624,0,.65,0).material.side=THREE.DoubleSide;m(new THREE.CylinderGeometry(.92,.92,.08,14),0x111008,0,.55,0);
+  const rim=m(new THREE.TorusGeometry(1.0,.08,6,16),0x7a6040,0,1.3,0);rim.rotation.x=Math.PI/2;for(let k=0;k<6;k++){const r=m(new THREE.BoxGeometry(.5,.25,.35),0x3e2c1c,Math.cos(k)*1.3,.1,Math.sin(k)*1.3);r.rotation.y=k;}
+  for(const x of [-.22,.22])m(new THREE.BoxGeometry(.06,1.1,.06),0x8a6a40,x,1.0,.2);for(let k=0;k<3;k++)m(new THREE.BoxGeometry(.5,.05,.05),0x8a6a40,0,.75+k*.25,.2);
+  for(let k=0;k<5;k++)m(new THREE.CylinderGeometry(.04,.05,.02,6),0x2a2018,1.6+k*.35,.02,-.3+(k%2)*.25);/* little footprints */
+  G.traverse(o=>{o.frustumCulled=false;});return G;}
+function gusTick(){const S=gusSite(),st=gusSt();if(!S)return;
+  if(!PKT.on&&started&&Math.hypot(P.x-S.x,P.z-S.z)<260){if(!GUS.G){GUS.G=gusStumpMesh();GUS.G.position.set(S.x,S.g,S.z);scene.add(GUS.G);}}else if(GUS.G&&(!started||Math.hypot(P.x-S.x,P.z-S.z)>320)){scene.remove(GUS.G);GUS.G=null;}
+  GUS.near=!PKT.on&&mode==='walk'&&started&&Math.hypot(P.x-S.x,P.z-S.z)<2.6&&Math.abs(P.y-S.g)<2.5;
+  /* the call: the moment comes, and the next raccoon who stops to talk carries the word */
+  const M=GUS_M[st.n];if(M&&st.n===st.m&&M.ok()&&performance.now()>GUS.sendT){let r=null;try{r=racTalking();}catch(e){}if(r){GUS.sendT=performance.now()+8000;st.n++;gusSave();try{racSay(r,"Psst. Buddy. Not here. Go see Gus.");}catch(e){}
+      setTimeout(()=>{try{cmpGive({x:S.x,z:S.z,k:'gus'});rideSay('The raccoon presses something into your hand: a compass, beaten out of a tin lid, the needle already swinging. Then it is gone into the trees. Go see Gus.');}catch(e){}},1800);}}}
+setInterval(()=>{try{gusTick();}catch(e){if(!GUS.err){GUS.err=1;console.warn('gus',e);}}},200);
+function gusDoors(){if(!GUS.near||PKT.on)return false;return false;}/* the stump is entered with a click, not by walking into it */
+function gusEnter(){const S=GUS.site;if(!S)return;try{ufoBeep(220,.3,'triangle',.03,140,0);}catch(e){}pktEnter('gus',{x:S.x,z:S.z,ry:0,g:S.g},[S.x+2.6,S.z,S.g+.3]);}
+function gusVoice(){if(GUS.voice!==undefined)return GUS.voice;try{const V=speechSynthesis.getVoices();if(!V.length)return null;const us=V.filter(v=>/^en/i.test(v.lang));GUS.voice=us.find(v=>/david|guy|fred|ralph|mark|tom|daniel|male/i.test(v.name))||us[0]||null;}catch(e){GUS.voice=null;}return GUS.voice;}
+function gusSay(tx,done){try{rideSay('GUS WHISKERTON · \u201c'+tx+'\u201d');}catch(e){}try{if(!window.speechSynthesis){if(done)setTimeout(done,tx.length*70+800);return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx),v=gusVoice();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.rate=.78;u.pitch=.42;u.volume=1;let fin=false;const f=()=>{if(fin)return;fin=true;if(done)done();};u.onend=f;u.onerror=f;speechSynthesis.speak(u);setTimeout(f,tx.length*110+3000);}catch(e){if(done)setTimeout(done,tx.length*70+800);}}
+function gusTalk(){const st=gusSt();if(!gusIn()||GUS.talking)return;const M=GUS_M[st.n-1];if(!M)return;GUS.talking=true;let i=0;const next=()=>{if(PKT.on!=='gus'){GUS.talking=false;return;}if(i>=M.lines.length){GUS.talking=false;st.m=st.n;if(!st.notes.includes(M.id))st.notes.push(M.id);gusSave();try{sfxBell();toast('GUS\u2019S WORD · in your inventory');}catch(e){}return;}
+    const tx=M.lines[i++];gusSay(tx,()=>setTimeout(next,450));};next();}
+function gusBuild(K){const box=K.box,put=K.put,cyl=K.cyl,st=gusSt(),here=gusIn();
+  const DIRT=0x4a3a2c,DK=0x2e241a,TIM=0x6a4a2a,CR=0x9a7a48,TIN=0xa8acb0,RUST=0x8a4a24,BOT=0x2e6a3a;
+  const room=(x0,x1,z0,z1,y,h,col)=>{K.floor(x0,x1,z0,z1,y,DK);K.ceil(x0,x1,z0,z1,y+h,col||DIRT);};
+  const walls=(x0,x1,z0,z1,y,h,gaps)=>{/* gaps: [side, a, b] openings on 'n'(z0) 's'(z1) 'w'(x0) 'e'(x1) */const seg=(side,a,b,yy=y,hh=h)=>{if(side==='n'||side==='s'){const z=side==='n'?z0:z1;K.wall(a,b,z-.3,z+.3,yy,hh,DIRT);}else{const x=side==='w'?x0:x1;K.wall(x-.3,x+.3,a,b,yy,hh,DIRT);}};
+    for(const side of ['n','s','w','e']){const lo=side==='n'||side==='s'?x0:z0,hi=side==='n'||side==='s'?x1:z1;let cur=lo;const G2=(gaps||[]).filter(g=>g[0]===side).sort((a,b)=>a[1]-b[1]);for(const g of G2){if(g[1]>cur)seg(side,cur,g[1]);const gh=g[3]||3.4;if(gh<h)seg(side,g[1],g[2],y+gh,h-gh);cur=g[2];}if(cur<hi)seg(side,cur,hi);}};
+  const capLamp=(x,y,z)=>{put('c',.06,1.2,.06,x,y-.6,z,TIM);K.mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0xffc870}),x,y,z);put('c',.3,.04,.3,x,y+.14,z,0xc8282a);};
+  const pile=(x,z,y,R,n,seed)=>{let s=seed;const rn=()=>{s=(s*9301+49297)%233280;return s/233280;};for(let k=0;k<n;k++){const a=rn()*6.283,r=Math.sqrt(rn())*R,hgt=(1-r/R)*R*.7;const t=rn()<.6;
+      const yy=y+(1-r/R)*R*.75+.08;if(t){put('c',.16,.8,.16,x+Math.cos(a)*r,yy,z+Math.sin(a)*r,rn()<.5?0xc8502a:0xb0442a,rn()*3,Math.PI/2,rn()*3);}else put('b',.4,.22,.3,x+Math.cos(a)*r,yy,z+Math.sin(a)*r,0xd8a860,rn()*3,0,0);}
+    K.mesh(new THREE.ConeGeometry(R,R*.75,18),0xc89a58,x,y+R*.375,z);K.solid(x-R*.5,x+R*.5,z-R*.5,z+R*.5,y+R*.5,y-1);/* the crumb heap underneath */};
+  /* the grate in the roof, and the line above it: rollers, a belt, and hot dogs riding past in the light; now and then one falls */
+  const grate=(x,z,y,w,d)=>{for(let k=0;k<=Math.round(w/.4);k++)put('b',.05,.06,d,x-w/2+k*.4,y,z,0x2a2a2a);for(let k=0;k<=Math.round(d/.4);k++)put('b',w,.06,.05,x,y,z-d/2+k*.4,0x2a2a2a);
+    const beam=K.mesh(new THREE.BoxGeometry(w*.9,y,d*.9),new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending}),x,y/2,z);
+    K.mesh(new THREE.PlaneGeometry(w*1.4,d*1.4),new THREE.MeshBasicMaterial({color:0xfff2d0}),x,y+1.6,z).rotation.x=Math.PI/2;for(let k=0;k<8;k++)put('c',.18,d*1.2,.18,x-w/2+k*(w/7),y+.75,z,0x6a6e74,0,Math.PI/2,0);
+    const dogs=[];for(let k=0;k<6;k++){const h=K.mesh(new THREE.CylinderGeometry(.09,.09,.5,8),0xc8502a,x,y+.95,z);h.rotation.z=Math.PI/2;dogs.push(h);}
+    const fall=[];for(let k=0;k<3;k++){const h=K.mesh(new THREE.CylinderGeometry(.09,.09,.5,8),0xc8502a,x,-9,z);h.visible=false;fall.push({h,t:-1});}
+    K.anim((t,dt)=>{dt=Math.min(dt,.1);dogs.forEach((h,k)=>{h.position.x=x-w/2+(((t*1.2+k*w/6)%w)+w)%w;});for(const f of fall){if(f.t<0){if(Math.random()<dt*.35){f.t=0;f.h.visible=true;f.h.position.set(x+(Math.random()-.5)*w*.6,y+.6,z+(Math.random()-.5)*d*.6);}}else{f.t+=dt;f.h.position.y=y+.6-4.9*f.t*f.t;f.h.rotation.x+=dt*6;if(f.h.position.y<1.2){f.t=-1;f.h.visible=false;try{if(Math.random()<.5)ufoBeep(180,.05,'triangle',.02,120,0);}catch(e){}}}}});};
+  /* raccoons: sorting the heaps, or going about town */
+  const racs=[];const rac=(x,y,z,ry,walk)=>{const r=racMesh();r.position.set(x,y,z);r.rotation.y=ry;K.G.add(r);racs.push({r,x,z,y,ry,walk,ph:Math.random()*6});return r;};
+  K.anim(t=>{for(const q of racs){const U=q.r.userData;if(q.walk){const s=Math.sin(t*.35+q.ph);q.r.position.x=q.x+q.walk[0]*s;q.r.position.z=q.z+q.walk[1]*s;q.r.rotation.y=Math.atan2(-q.walk[0]*Math.cos(t*.35+q.ph),-q.walk[1]*Math.cos(t*.35+q.ph));}else if(U&&U.hd){U.hd.rotation.x=Math.sin(t*2+q.ph)*.25;}q.r.position.y=q.y+Math.abs(Math.sin(t*6+q.ph))*.03;}});
+  /* --- the ladder shaft */room(-3,3,-3,3,0,6);walls(-3,3,-3,3,0,6,[['n',-2,2,3.2]]);for(const x of [-.3,.3])box(.08,6.2,.08,x,0,2.5,TIM);for(let k=0;k<14;k++)box(.7,.06,.06,0,.35+k*.42,2.5,TIM);
+  K.mesh(new THREE.CircleGeometry(.9,16),new THREE.MeshBasicMaterial({color:0x8ab870}),0,5.95,2.4).rotation.x=Math.PI/2;capLamp(-2.4,2.4,-2.4);
+  K.sign(['UP THE LADDER · CLICK'],1.6,.28,0,1.7,2.32,Math.PI,'#2a2018','#e8d8b0');
+  /* --- tunnel A, timbered, to the first cavern */room(-2,2,-40,-3,0,3.2);walls(-2,2,-40,-3,0,3.2,[['n',-2,2],['s',-2,2]]);for(let z=-6;z>-40;z-=5){box(.25,3.2,.25,-1.85,0,z,TIM);box(.25,3.2,.25,1.85,0,z,TIM);box(4,.25,.3,0,2.95,z,TIM);}for(let z=-8;z>-40;z-=10)capLamp(1.5,2.2,z);
+  K.sign(['UNDER THE WORKS →','BINSBURY ↓','MEMBERS ONLY'],1.8,.8,-1.68,1.8,-10,Math.PI/2,'#3a2a18','#f2e8c8');
+  /* --- cavern 1: the big grate, under the line; the heap */room(-13,13,-66,-40,0,9);walls(-13,13,-66,-40,0,9,[['s',-2,2,3.2],['n',-2,2,3.2]]);grate(0,-53,9,8,3);pile(0,-53,0,4.2,150,11);
+  rac(-3,0,-49,.5);rac(3.4,0,-55,-1.2);rac(1,0,-48.5,2.6,[2.2,0]);rac(-4.5,0,-57,0,[0,2.5]);for(const [x,z] of [[-11,-43],[11,-43],[-11,-63],[11,-63]])capLamp(x,3,z);
+  K.sign(['GRATE NO. 1 · LINE A','HOT DOGS FALL HERE · STAND CLEAR'],3,.7,0,3.2,-40.4,Math.PI,'#2a2018','#ffd23a');
+  /* --- tunnel B, down: steps */room(-2,2,-100,-66,0,3.2);walls(-2,2,-100,-66,-3,6.2,[['n',-2,2,6.2],['s',-2,2,6.2]]);for(let k=0;k<12;k++){const z=-68-k*2.5,y=-(k+1)*.25;K.floor(-2,2,z-2.5,z,y,k%2?DK:0x3a2e22);}for(let z=-70;z>-100;z-=8)capLamp(-1.5,2.2-((-70-z)/2.5)*.25,z);
+  /* --- cavern 2: crumbs */room(-11,11,-122,-100,-3,9);walls(-11,11,-122,-100,-3,9,[['s',-2,2,6.4],['n',-2,2,3.4]]);grate(-2,-110,6,6,3);pile(-2,-110,-3,3.6,110,37);
+  rac(4,-3,-106,1.8);rac(-5,-3,-114,0,[0,3]);rac(6,-3,-115,3);for(const [x,z] of [[-9,-103],[9,-103],[-9,-119],[9,-119]])capLamp(x,0,z);
+  K.sign(['GRATE NO. 2 · BUN LINE','CRUMBS'],2.6,.6,0,.4,-100.4,Math.PI,'#2a2018','#ffd23a');
+  /* --- tunnel C, down to the town */room(-2,2,-142,-122,-3,3.2);walls(-2,2,-142,-122,-6,6.2,[['n',-2,2,6.2],['s',-2,2,6.2]]);for(let k=0;k<12;k++){const z=-122-k*(20/12),y=-3-(k+1)*.25;K.floor(-2,2,z-20/12,z,y,k%2?DK:0x3a2e22);}
+  /* --- BINSBURY */const VY=-6;room(-32,32,-206,-142,VY,14,0x3a2e24);walls(-32,32,-206,-142,VY,14,[['s',-2,2,6.2],['n',-1.2,1.2,3]]);
+  K.sign(['WELCOME TO','BINSBURY','RACCOON UNION TOWN · EST. WHEN NOBODY WAS LOOKING'],7,2,0,VY+6.5,-147,0,'#2a3a2a','#f2e8c8');
+  /* crate houses with bottle-cap roofs and tin-can chimneys */const HC=[0xb8504a,0x4a7a9a,0xd8b040,0x6a9a5a,0xa86a9a,0xd88a3a];let hk=0;
+  for(const [x,z,ry] of [[-24,-152,0],[-24,-166,0],[-24,-180,0],[-24,-194,0],[24,-152,Math.PI],[24,-166,Math.PI],[24,-180,Math.PI],[24,-194,Math.PI]]){const c=HC[hk++%HC.length];box(6,4,6,x,VY,z,CR);for(let k=0;k<4;k++)box(6.05,.12,.1,x,VY+.6+k*1,z+(ry?-3:3),0x7a5a30);box(1.2,2,.1,x+(ry?-3.02:3.02),VY,z,0x2a2018);
+    put('b',7,.3,7,x,VY+4.2,z,c,0,0,ry?-.12:.12);put('c',.5,1.4,.5,x+(ry?1.5:-1.5),VY+5,z-1.5,TIN);K.mesh(new THREE.PlaneGeometry(1,.8),new THREE.MeshBasicMaterial({color:0xffd890}),x+(ry?-3.06:3.06),VY+2.4,z+1.6).rotation.y=ry?-Math.PI/2:Math.PI/2;K.solid(x-3,x+3,z-3,z+3,VY+4.4,VY-1);}
+  /* the hubcap fountain */put('c',6,.5,6,0,VY+.25,-174,0x8a8e94);put('c',5.2,.52,5.2,0,VY+.28,-174,0x3a6a8a);put('c',.4,2.4,.4,0,VY+1.2,-174,TIN);put('c',2.2,.12,2.2,0,VY+2.4,-174,0xc8ccd4);put('c',1.2,.12,1.2,0,VY+3.1,-174,0xc8ccd4);K.solid(-3,3,-177,-171,VY+.5,VY-1);
+  {const jet=K.mesh(new THREE.CylinderGeometry(.05,.3,1.4,8),new THREE.MeshBasicMaterial({color:0xbfd6e6,transparent:true,opacity:.55,depthWrite:false}),0,VY+3.8,-174);K.anim(t=>{jet.scale.y=.8+.2*Math.sin(t*7);});}
+  /* the tin-can market */for(let k=0;k<4;k++){const x=-12+k*8,z=-158;box(4,1,1.6,x,VY,z,CR);for(let q=0;q<6;q++)put('c',.3,.42,.3,x-1.5+q*.6,VY+1.21,z,[TIN,RUST,0xc8282a,BOT][q%4]);for(const sx of [-1.9,1.9])box(.1,2.6,.1,x+sx,VY,z,TIM);put('b',4.4,.1,2.2,x,VY+2.6,z,[0xc8502a,0x3a7a9a,0xd8b040,0x6a9a5a][k],0,0,.15);K.solid(x-2,x+2,z-.8,z+.8,VY+1,VY-1);}
+  K.sign(['TIN CAN MARKET','FRESH · ISH'],4,1,0,VY+4.6,-157,0,'#3a2a18','#ffd23a');
+  /* bottle-cap street lamps */for(const z of [-150,-162,-174,-186,-198])for(const x of [-12,12])capLamp(x,VY+3.2,z);
+  /* townsfolk */rac(-8,VY,-165,0,[0,6]);rac(8,VY,-181,0,[0,5]);rac(-4,VY,-190,1.5,[5,0]);rac(5,VY,-160,0,[3,0]);rac(-14,VY,-170,.7);rac(14,VY,-188,-1);rac(2,VY,-171,2);
+  /* --- Gus's office, at the back */const OZ=-206,OY=VY;room(-8,8,OZ-14,OZ,OY,5,0x2a2018);walls(-8,8,OZ-14,OZ,OY,5,[['s',-1.2,1.2,3]]);
+  K.sign(['RACCOON UNION','LOCAL NO. 1','G. WHISKERTON, PRES.'],3.4,1.3,0,OY+3.7,OZ+.35,0,'#2a2018','#e8c868');
+  /* the desk: crates for legs, a door for a top, a hubcap blotter, a tin-can lamp, a stack of paper held down with a bottle */box(1,1,1,-1.6,OY,OZ-9,CR);box(1,1,1,1.6,OY,OZ-9,CR);box(4.4,.1,1.6,0,OY+1,OZ-9,0x5a3a22);put('c',.9,.03,.9,-.6,OY+1.12,OZ-9.1,0xc8ccd4);put('c',.25,.5,.25,1.5,OY+1.35,OZ-9.3,TIN);
+  K.mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0xffd080}),1.5,OY+1.75,OZ-9.3);box(.5,.2,.35,.6,OY+1.1,OZ-8.9,0xf2ead8);put('c',.12,.4,.12,.6,OY+1.5,OZ-8.9,BOT);K.solid(-2.2,2.2,OZ-9.8,OZ-8.2,OY+1.1,OY-1);
+  /* his chair: a car seat on milk crates; the banner; filing cabinets of milk crates; a framed hubcap */box(1.2,.6,1,0,OY,OZ-11,0x2a2a2a);put('b',1.1,.5,1,0,OY+.85,OZ-11,0x7a2a22);put('b',1.1,1.3,.25,0,OY+1.6,OZ-11.55,0x7a2a22);
+  for(const x of [-6.5,6.5])for(let k=0;k<3;k++)box(1.2,.9,1.2,x,OY+k*.92,OZ-12,[0x2a6a9a,0xc8282a,0xd8b040][k]);
+  K.sign(['MORE TRASH','RACCOON UNION · 99 TO 1'],4.4,1.1,0,OY+3.4,OZ-13.6,0,'#7a1f14','#f2efe2');{const hb=K.mesh(new THREE.CylinderGeometry(.6,.6,.06,20),0xc8ccd4,4,OY+2.6,OZ-13.55);hb.rotation.x=Math.PI/2;}
+  K.mesh(new THREE.PlaneGeometry(16,5),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0}),0,OY,OZ-14);
+  /* the bodyguard at the door; Gus himself only when he sent for you */const bg=rac(-1.8,OY,OZ+1.2,0);bg.scale.setScalar(1.35);try{bg.userData.B.rotation.x=1.15;}catch(e){}
+  if(here){const g=racMesh();g.scale.setScalar(1.9);g.position.set(0,OY+.95,OZ-10.9);g.rotation.y=Math.PI;K.G.add(g);try{g.userData.B.rotation.x=1.25;}catch(e){}
+    /* the hat and the bow tie */const hd=g.userData.hd;if(hd){const hm=new THREE.MeshLambertMaterial({color:0x2a2a30});const br=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.02,16),hm);br.position.set(0,.15,0);hd.add(br);const cr=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,.14,14),hm);cr.position.set(0,.23,0);hd.add(cr);const bd=new THREE.Mesh(new THREE.CylinderGeometry(.165,.165,.03,14),new THREE.MeshLambertMaterial({color:0x8a1a1a}));bd.position.set(0,.18,0);hd.add(bd);
+      const bt=new THREE.Mesh(new THREE.BoxGeometry(.16,.06,.03),new THREE.MeshLambertMaterial({color:0x8a1a1a}));bt.position.set(0,-.14,-.1);hd.add(bt);}
+    GUS.gm=g;K.anim(t=>{try{const U=g.userData;if(U.hd)U.hd.rotation.y=Math.sin(t*.4)*.12+(GUS.talking?Math.sin(t*9)*.04:0);}catch(e){}});}else GUS.gm=null;
+  K.zone(-3,3,OZ-1,OZ+3,()=>{if(PKT.flags.door)return;PKT.flags.door=1;try{racSay({x:P.x,z:P.z,pitch:1.2,rate:.95},here?"He'll see you. Go on in.":"Gus ain't here. Gus is never here. Unless he sent for you.");}catch(e){}});
+  K.anim((t,dt,lx,lz)=>{GUS.inLadder=Math.hypot(lx,lz-2.2)<1.8&&P.y<PKT.PK.Y+2;GUS.inDesk=here&&Math.abs(lx)<3&&lz<OZ-6&&lz>OZ-8.6&&P.y<PKT.PK.Y+OY+3;});}
+PKT_DEF.gus={off:[0,0],spawn:[0,1,0,-1],tint:['#000',0],hello:()=>'Down the ladder, into the dark and the smell of bread. Raccoon tunnels, running off under the Bun Voyage works.',build:K=>gusBuild(K)};
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk')return;
+  if(!PKT.on&&GUS.near){e.preventDefault();e.stopImmediatePropagation();gusEnter();return;}
+  if(PKT.on==='gus'&&GUS.inLadder){e.preventDefault();e.stopImmediatePropagation();pktBack('Up the ladder and out of the stump, into the trees. Bread on your boots.');return;}
+  if(PKT.on==='gus'&&GUS.inDesk&&!GUS.talking){e.preventDefault();e.stopImmediatePropagation();gusTalk();return;}},true);
 PKT_DEF.rat={off:[0,0],spawn:[RAT.X0+3,0,1,0],tint:['#ffd89a',.04],hello:'Rat Alley. Brick, low, and running the whole length of Bath Row under the street. Every door is somebody\'s cellar.',build:K=>ratBuild(K)};
 /* the shack in the woods: built with Bath Row, 44 m west of the last building */
 function ratShack(F,G,mesh,Bx,Cy,Mg,sol){const SX=RAT.SX,SZ=RAT.SZ,w0=ffW(F,SX,SZ);let gy=0;try{sample(w0[0],w0[1]);gy=S_h-F.g;}catch(e){}const WD=0x6a5a48,WD2=0x574a3a,TIN=0x7a8088;
@@ -24788,6 +24895,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(!PKT.on&&CRY.near)return 'E';}catch(e){}
   try{if(PKT.on==='bijou'&&GEN.near)return 'E';}catch(e){}
   try{if(PKT.on==='rat'&&WAT.near&&!WAT.dir)return 'E';}catch(e){}
+  try{if(!PKT.on&&GUS.near)return 'E';if(PKT.on==='gus'&&(GUS.inLadder||(GUS.inDesk&&!GUS.talking)))return 'E';}catch(e){}
   try{if(PKT.on==='cine'&&(CLIB.hov||clibAim()))return 'E';}catch(e){}
   try{if(!PKT.on&&RAFT.near&&!RAFT.live.get(RAFT.near).done)return 'E';}catch(e){}
   try{if(PKT.on==='wgn'&&WGN.near&&!WGN.ride)return 'E';}catch(e){}

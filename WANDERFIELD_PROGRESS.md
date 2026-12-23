@@ -2626,3 +2626,36 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Conglomo recalls its recall notice, which was leaking.
   - Factor-E won't say what glob is or why the river in <city> tastes of it; glob prices close higher.
 - Checked: all five generate; no errors.
+
+## 2026-12-23 — Binsbury, the raccoon tunnels, and Gus Whiskerton
+- **The way in:** a hollow stump with a ladder, in the woods behind the 10th Wonder (Bun Voyage works local -55,-262; about 260 m behind the building). Raccoon footprints lead off it; the ground is levelled 3.5 m round and kept clear of trees. Click it (hand cursor) to climb down. It is not on the map or in search.
+- **Below** (pocket `gus`, `gusBuild`):
+  - The ladder shaft, with daylight at the top; click the ladder to climb out.
+  - Tunnel A, timbered, with bottle-cap lamps and a MEMBERS ONLY sign.
+  - **Cavern 1, Grate No. 1 · Line A:** a grate in the roof under the assembly line, light coming down through it, hot dogs riding past above on the rollers, and now and then one falling through onto a great cone of crumbs and hot dogs. Four raccoons work the heap.
+  - Tunnel B steps down 3 m to **Cavern 2, Grate No. 2 · Bun Line**, crumbs.
+  - Tunnel C steps down to **BINSBURY** (6 m down, 64 × 64 m):
+    - eight crate houses with bottle-cap roofs, lit windows and tin-can chimneys;
+    - the hubcap fountain;
+    - the Tin Can Market (four stalls);
+    - bottle-cap street lamps and seven townsfolk raccoons;
+    - a WELCOME TO BINSBURY sign.
+  - **The office at the back:** RACCOON UNION LOCAL NO. 1 · G. WHISKERTON, PRES. Inside are a desk made of a door on milk crates with a hubcap blotter, a tin-can lamp and papers under a bottle; a car-seat chair; milk-crate filing cabinets; a MORE TRASH · 99 TO 1 banner; and a framed hubcap. A bodyguard raccoon stands at the door.
+- **Gus is only there when he has sent for you** (save `wf_gus`: `n` calls sent, `m` met). Otherwise the bodyguard says "Gus ain't here. Gus is never here. Unless he sent for you."
+- **The call** (`GUS_M`, first moment `permit`): once you are working on the Bijou (five problems found, or the water on, or the generator running), the next raccoon that stops to talk says "Psst. Buddy. Not here. Go see Gus." and leaves you a magic compass to the stump. It comes apart there: "A hollow stump, with a ladder going down. Gus."
+- **Gus:** larger, in a black fedora with a red band and a red bow tie, in the car-seat chair. Click at the desk. In a slow, low, Godfather-ish voice (rate 0.78, pitch 0.42) he:
+  - says you have been good to his members and he owes you;
+  - then gives the inside word: the Bijou permit is under a sandwich in the bottom drawer of Gern's clerk, Pettibone. Pettibone stamps nothing unless Gern is happy, and Gern is happy one way: a rare print brought to the Archive roof in Gern's name.
+  - closes with "this conversation? We never had it."
+  - Afterwards "Gus's word · the Bijou permit" is a note in the inventory with that advice.
+- **No-bribe rule:** there is nothing to pay him with; the call is how he works.
+- **Fixes during the build:** pockets send you home below 8 m down, so the levels were lifted (town at -6, the second cavern at -3). Door openings now carry lintels, so tall rooms are no longer open to the dark above a low tunnel. The heaps are cones with the hot dogs on their slopes.
+- **Checked in the rig:**
+  - the stump shows and enters;
+  - all rooms render;
+  - first visit has no Gus;
+  - a talking raccoon sends you and hands the compass;
+  - the second visit has Gus at his desk;
+  - the talk runs to the end and the note lands in the inventory;
+  - no errors.
+- **Not checked:** by hand, by ear.
