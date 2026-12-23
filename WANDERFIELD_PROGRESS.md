@@ -2689,3 +2689,7 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - Marquee: ten counter lamps, a HITS counter and a seconds clock that flashes red at the end. Tickets = hits; best score saved (`wf_par_bear`). V switches to a flat drawing that plays the same (aim is worked out on the bear's track plane).
   - Search: "rifle", "bear", "bruin" find Playland.
 - **Checked in the rig:** the machine in the room, walking up to it, playing it (aimed and hit the bear twice; he reared and turned), 3D and flat views, keycap styles on a cabinet, the pinball panel, the penny arcade and a ride HUD; no errors. **Not checked:** play by hand, the growl and shot sounds by ear.
+
+## Dec 23 — Search: the stump and the other new places
+- New map-search entries: **The raccoon stump** (lands you 3.5 m beside it), **Binsbury**, **Gus Whiskerton's office** (all three jump to the stump behind the 10th Wonder); **Water main** (Springs Hotel cellar, in through the Rat Alley shack); **Playland · BRUIN rifle range**; **Sunspring · the park**; **Sunspring Drive** (the road in from the highway).
+- Checked in the rig: 12 queries (stump, binsbury, gus whiskerton, raccoon tunnels, water main, valve, bruin, rifle range, sunspring park, sunspring drive, googie, crystal generator) each find the right place; no errors.

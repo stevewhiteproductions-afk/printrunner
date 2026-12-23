@@ -30558,9 +30558,14 @@ function msBuild(){const E=[],add=o=>{o.t=(o.n+' '+o.k+' '+(o.kw||'')).toLowerCa
   try{const F=arxSite();if(F){const [x,z]=ffW(F,0,44),[lx,lz]=ffW(F,0,0);add({n:'The Archive · palace of saved film',k:'The Archive',kw:'archive museum palace castle rare print prints deliver delivery roof landing pad galleries camera mechanism crane dolly sets sundial vault library lodge restoration pavilions gatehouse rotunda honour roll',x,z,yaw:Math.atan2(lx-x,lz-z),ic:'🏰'});
       const [rx,rz]=ffW(F,0,0);add({n:'The Archive · roof landing pad',k:'The Archive',kw:'roof landing pad land deliver rare print drop',x:rx,z:rz,ic:'🛬'});
       const [sx,sz]=ffW(F,0,62);add({n:'The Archive · reel sundial',k:'The Archive',kw:'sundial reel clock grounds',x:sx,z:sz,ic:'🕰️'});}}catch(e){}
+  /* (Dec 23) Gus Whiskerton's stump and Binsbury, the raccoon town under the 10th Wonder */
+  try{const G=gusSite();if(G){const x=G.x+3.2,z=G.z+1.5;add({n:'The raccoon stump · way down to Binsbury',k:'Binsbury',kw:'stump hollow stump raccoon raccoons tunnel tunnels ladder woods behind 10th wonder bun voyage',x,z,ic:'🪵'});
+      add({n:'Binsbury · raccoon town under the 10th Wonder',k:'Binsbury',kw:'binsbury raccoon town village city underground caverns hot dog heaps grate tin can market hubcap fountain',x,z,ic:'🦝'});
+      add({n:'Gus Whiskerton · raccoon union office',k:'Binsbury',kw:'gus whiskerton raccoon union president office desk godfather favor bijou permit',x,z,ic:'🎩'});}}catch(e){}
   /* (Dec 23) Sunspring Estates and its Welcome Center */
   try{const F=estSite();if(F){add({n:'Sunspring Estates · 50 solar homes, Miró Springs',k:'Sunspring Estates',kw:'sunspring estates houses homes house housing complex neighborhood neighbourhood subdivision development solar panels cottages miro miró springs new homes butterfly roof driveway yards model home',x:F.x-36,z:F.z+89.5,yaw:Math.PI/2,ic:'🏡'});
       add({n:'Sunspring Welcome Center · the Googie building',k:'Sunspring Estates',kw:'googie welcome center centre wing roof sales office space age mid century modern palm',x:F.x,z:F.z+100,yaw:0,ic:'🛸'});
+      add({n:'Sunspring · the park',k:'Sunspring Estates',kw:'park playground swings swing set slide benches palms sunspring',x:F.x-16,z:F.z-12.5,ic:'🌴'});add({n:'Sunspring Drive · the road in from the highway',k:'Sunspring Estates',kw:'sunspring drive road highway access entrance gate pylon',x:F.x-120,z:F.z+89.5,yaw:Math.PI/2,ic:'🛣️'});
       const L=estLots()[0];if(L){const [x,z]=L.w(L.m,8.6);add({n:'Sunspring · '+L.no+' '+L.st+' (go inside)',k:'Sunspring Estates',kw:'house inside interior furnished garage bedroom kitchen breakfast bar living room porch',x,z,ic:'🚪'});}}}catch(e){}
   try{const F=bathSite();if(F){const W=(lx,lz)=>ffW(F,lx,lz),A=(n,lx,lz,kw,ic,k)=>{const [x,z]=W(lx,lz);add({n,k:k||'Bath Row',kw,x,z,ic});};
       A('The Bijou · the old theater (way in at the back)',20.9,-52,'bijou old theater theatre cinema derelict ruin repair restore lobby balcony mezzanine projection booth projectors crawlspace cellar basement boiler room crystal generator crystals power restrooms','🎭');
@@ -30569,6 +30574,8 @@ function msBuild(){const E=[],add=o=>{o.t=(o.n+' '+o.k+' '+(o.kw||'')).toLowerCa
       A('Coal hatch · tunnel to the Bijou cellar',-4.4,-46,'coal hatch tunnel ladder cellar boiler room bijou','🕳️');
       A('Second Reel Antiques',-40,10,'antique antiques store shop trinkets figurines dishware signs','🏺');
       A('Playland Penny Arcade',96,10,'penny arcade zoltar fortune teller mutoscope baseball pinball mechanical games rifle range shooting bear bruin light ray gun','🕹️');
+      A('Playland · BRUIN light-ray rifle range',96,10,'bruin rifle range light ray gun shooting bear target 1948 seabright','🐻');
+      try{A('Water main · Springs Hotel cellar (in through Rat Alley)',RAT.SX+4,RAT.SZ,'water main valve wheel pipes plumbing springs hotel baths cellar turn on water','🚰');}catch(e){}
       A('Pellham Motors · car dealership',92,-1,'car dealership dealer showroom cars motors 1950 neon','🚗');
       A('Zephyr Gasoline · old pumps',22,46,'gas station pumps old zephyr gasoline 1964','⛽');
       A('Meridian Theater Supply · Sprocketron',-18,10,'meridian theater supply sprocketron robot projector repair parts cellar','🤖');
