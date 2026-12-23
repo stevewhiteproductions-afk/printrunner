@@ -2614,3 +2614,6 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - a one-line close.
 - **News:** "At its annual conference in <town>, the raccoon union passed its More Trash agenda by a vote of ninety-nine to one." The lone no vote came from a delegate who said it didn't go far enough, since seen in the dumpster behind the convention hall, making his point. The town is drawn from the nearby cities, cat towns, ghost towns and robot towns (e.g. Frankfurt, Whiskerton, Sprocket Falls).
 - Checked: generated The Ledger and the story with three towns; no errors.
+
+## 2026-12-23 — "Wound" rhymes with pound
+- The recruiting film's narrator read "Wound onto reels, sealed in cans…" as wound the injury (woond). The speech respelling wrapper now also turns `wound` into "wownd" for every voice; on screen it still reads "wound". Every "wound" in the game is the wind-up kind (reels, a hose, a train, a clockwork butler), so none is caught wrongly. Checked that the respelling applies; not heard here.

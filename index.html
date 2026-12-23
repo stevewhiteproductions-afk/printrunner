@@ -398,7 +398,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 (()=>{
 /* (Dec 23) SAYING "ENCABULATOR": the speech voices stumble on it. Every voice in the game now gets it spelled the way it's said,
    en-cab-you-later, as one word so it runs straight through with no pauses (Merle says it a lot). */
-try{if(typeof SpeechSynthesisUtterance!=='undefined'&&!window.__encab){window.__encab=1;const U0=SpeechSynthesisUtterance,fix=t=>typeof t==='string'?t.replace(/encabulat(or|ors|ion)\b/gi,(m,e)=>(m[0]==='E'?'E':'e')+'ncabyoulat'+(e==='or'?'er':e==='ors'?'ers':'ion')):t;
+try{if(typeof SpeechSynthesisUtterance!=='undefined'&&!window.__encab){window.__encab=1;const U0=SpeechSynthesisUtterance,fix=t=>typeof t==='string'?t.replace(/encabulat(or|ors|ion)\b/gi,(m,e)=>(m[0]==='E'?'E':'e')+'ncabyoulat'+(e==='or'?'er':e==='ors'?'ers':'ion')).replace(/\b([Ww])ound\b/g,'$1ownd'):t;/* every 'wound' in the game is wound up, on a reel: it rhymes with pound, not with spooned */
   const U=function(t){return new U0(fix(t));};U.prototype=U0.prototype;window.SpeechSynthesisUtterance=U;
   const d=Object.getOwnPropertyDescriptor(U0.prototype,'text');if(d&&d.set)Object.defineProperty(U0.prototype,'text',{get:d.get,set(v){d.set.call(this,fix(v));},configurable:true});}}catch(e){}
 /* (Dec 22) NO E ON FOOT: everything you can use is used with a click now, so the E key itself does nothing while you walk. A click is still turned into an
