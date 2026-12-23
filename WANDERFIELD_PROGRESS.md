@@ -2617,3 +2617,12 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 
 ## 2026-12-23 — "Wound" rhymes with pound
 - The recruiting film's narrator read "Wound onto reels, sealed in cans…" as wound the injury (woond). The speech respelling wrapper now also turns `wound` into "wownd" for every voice; on screen it still reads "wound". Every "wound" in the game is the wind-up kind (reels, a hose, a train, a clockwork butler), so none is caught wrongly. Checked that the respelling applies; not heard here.
+
+## 2026-12-23 — Factory-disaster news
+- Five new news items, read straight, mixed into the regular news rotation:
+  - Conglomo Corp triples its toxic leak at its <city> plant "to bring it up to the national average".
+  - Cancer Products Inc. redoubles R&D on new cancer-causing compounds; stock doubles on the news.
+  - Factor-E ships record glob; the last remaining healthy employee calls it a triumph for the glob market, then asks to be excused.
+  - Conglomo recalls its recall notice, which was leaking.
+  - Factor-E won't say what glob is or why the river in <city> tastes of it; glob prices close higher.
+- Checked: all five generate; no errors.
