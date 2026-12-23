@@ -2538,3 +2538,12 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - **Boiler room:** a new sight glass on the boiler fills. The split feed pipe sprays and the floor floods; these used to show all the time and now show only with the water on, which is the plumbing problem made visible. With the water off, the floor puddle is only a faint stain.
 - Progress panel: new "Water main" row (on/off, with where the valve is).
 - Checked in the rig: valve shows and takes the click; the state saves; the soda tap runs and the boiler glass and jet show with water on. The rest-room shots were too dark to judge well. Not checked by hand or by ear.
+
+## 2026-12-22 — Roads out of both ends of Bath Row
+- Bath Row's brick street used to stop at x = ±84 with nothing beyond. Each end now carries on as a two-lane asphalt road (`BRD`): 7 m wide, broken yellow centre line, white edge lines.
+  - **East (≈170 m):** straight on past Pellham Motors, then out to the nearest paved ring street of Miró Springs, a cluster of built blocks east-north-east (local 234,-24).
+  - **West (≈700 m):** out past the Rat Alley shack woods, north round them, west, then south down the lake shore on a low embankment, and into the highway south-west of town (local -384,528) at a T.
+- **How the routes were made:** a search on a 6 m grid from each end, avoiding water, built blocks, industry, other sites' plots and any step steeper than 22%. The target was a road that is really paved (`beltOn` or a highway within 3 m). The first east route ended on an unpaved grid line in open grass, so it was re-run with that test. Routes were then simplified, smoothed, resampled every 4 m, and graded from the ungraded ground to at most 7%. The largest fill is 5 m on the west road and the largest cut 0.5 m; nothing is under water.
+- **Terrain:** `brdTerrain` (in the sample chain after `arxTerrain`) sets the road bed, blending out to 13 m; segments are indexed on a 16 m grid with a bounding-box reject. Trees are kept off with `brdIn(x,z,4)` in the tree filter.
+- **Mesh:** one group, added while you are within 900 m of the routes. **Big map:** drawn like town roads.
+- **Checked in the rig:** both roads fly over cleanly from Bath Row to their junctions; no solids sit on the road; road and ground match at the ends. Not driven by hand.
