@@ -2563,3 +2563,7 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - The logo's slow push-in and the ribbon drift were shortened to match.
 - **Kept:** letterbox, vignette, slate, skip on click or any key.
 - Checked in the rig: the menu appears after the splash with no errors. Real-machine smoothness was not measured (the rig draws in software at a few frames a second).
+
+## 2026-12-23 — "Encabulator" said in one breath
+- The speech voices stumbled on "encabulator" (Merle on the radio says it constantly). A wrapper round `SpeechSynthesisUtterance`, installed once at the top of the script, respells it for speech only as one word: encabyoulater (en-cab-you-later), with no hyphens or spaces so it runs straight through. "Encabulators" becomes encabyoulaters and "encabulation" encabyoulation. It covers the constructor and `.text`, so every voice in the game (radio, Earl and Merle, the robots, all of them) gets it. On-screen text is unchanged.
+- Checked: the respelling applies and the wrapper still produces real utterances. How it sounds depends on the browser's voices; not heard here.

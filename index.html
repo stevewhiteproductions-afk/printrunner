@@ -396,6 +396,11 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
+/* (Dec 23) SAYING "ENCABULATOR": the speech voices stumble on it. Every voice in the game now gets it spelled the way it's said,
+   en-cab-you-later, as one word so it runs straight through with no pauses (Merle says it a lot). */
+try{if(typeof SpeechSynthesisUtterance!=='undefined'&&!window.__encab){window.__encab=1;const U0=SpeechSynthesisUtterance,fix=t=>typeof t==='string'?t.replace(/encabulat(or|ors|ion)\b/gi,(m,e)=>(m[0]==='E'?'E':'e')+'ncabyoulat'+(e==='or'?'er':e==='ors'?'ers':'ion')):t;
+  const U=function(t){return new U0(fix(t));};U.prototype=U0.prototype;window.SpeechSynthesisUtterance=U;
+  const d=Object.getOwnPropertyDescriptor(U0.prototype,'text');if(d&&d.set)Object.defineProperty(U0.prototype,'text',{get:d.get,set(v){d.set.call(this,fix(v));},configurable:true});}}catch(e){}
 /* (Dec 22) NO E ON FOOT: everything you can use is used with a click now, so the E key itself does nothing while you walk. A click is still turned into an
    E inside the game (that is how the older handlers hear it), and those events are not from the keyboard, so they go through. E keeps its other jobs:
    climbing when you fly, the hook in bowling, the nudge on the pinball machines, and anything in a ride or game that reads it as a key. */
