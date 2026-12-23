@@ -5445,7 +5445,7 @@ function tutStart(){let seen=false;try{seen=localStorage.getItem('wf_tut_v1')===
 function tutShow(){const S=TUT_STEPS[TUT.step];if(!S){tutEnd();return;}$('tut').hidden=false;$('tut').classList.toggle('done',TUT.step===TUT_STEPS.length-1);$('tutN').textContent='STEP '+(TUT.step+1)+' / '+TUT_STEPS.length;
   if(S.start){try{S.start();}catch(e){}}const el=$('tutTx');el.textContent='';TUT.type=S.tx;TUT.tch=0;}
 function tutEnd(){TUT.step=-1;$('tut').hidden=true;try{localStorage.setItem('wf_tut_v1','1');}catch(e){}}
-function tutTick(dt){if(TUT.step<0||!started)return;const S=TUT_STEPS[TUT.step];if(!S){tutEnd();return;}
+function tutTick(dt){if(TUT.step<0||!started)return;/* (Dec 23) inside a place or a game the lesson can't be done (no flying in the raccoon tunnels): the card steps aside and waits */let away=false;try{away=!!PKT.on||!!PIN.open||!!PAR.open||!$('arcade').hidden||!!POOL.on||!!GOLF.on;}catch(e){}if(away){if(!$('tut').hidden){$('tut').hidden=true;TUT.away=1;}return;}if(TUT.away){TUT.away=0;$('tut').hidden=false;}const S=TUT_STEPS[TUT.step];if(!S){tutEnd();return;}
   if(TUT.tch<TUT.type.length){TUT.tacc=(TUT.tacc||0)+dt;while(TUT.tacc>.022&&TUT.tch<TUT.type.length){TUT.tacc-=.022;TUT.tch++;if(TUT.tch%2&&TUT.type[TUT.tch-1]!==' ')ttyTick(false);}$('tutTx').textContent=TUT.type.slice(0,TUT.tch);return;}
   TUT.t+=dt;if(Bg.fly)TUT.fly+=dt;
   if(S.ok()||(S.skip&&TUT.t>S.skip)){ttyBell(false);TUT.step++;TUT.t=0;if(TUT.step>=TUT_STEPS.length){tutEnd();return;}tutShow();}}
