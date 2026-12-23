@@ -2711,3 +2711,11 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Stories (`newsStories`, `newsHead`):** from the radio's news desk (`radioCopy().n`), so the papers carry what the station is saying; the opening "In <town>," becomes a dateline; fresh front pages every hour.
 - **Click (`newsOpen`):** the whole front page opens: masthead, date, FIVE CENTS, the banner headline, the lead story in three columns, weather, three more stories, a Bun Voyage ad. Click, Esc, X, E or Space folds it up.
 - **Checked in the rig:** 54 boxes for 54 vending machines in a city; walk up, hint shows, click opens the page, Esc closes it (no pause menu); the window headline is readable. No errors. **Not checked:** play by hand.
+
+## Dec 23 — Newspapers: the cartoon, and pages every 15 minutes
+- **INKWELL (`TOONS`, `toonKit`, `toonDraw`, `newsToon`):** a one-panel ink cartoon in a box at the bottom right of every front page, in the weird-funnies manner, with our own cast. Drawn in code with a wobbly pen and hatching; ten so far:
+  raccoon boardroom ("More trash."), robot on the couch with a toaster analyst, two hot dogs watching a grill on TV, the cat and the director's cut, two projectors going round in circles, the mummy at the box office ("don't make the face, Earl"), raccoons in a trench coat at the Bun Voyage machine, "Someday, son, all of this will be in the dumpster", the robot comic's tough room, a robot counting electric sheep. Signed "INKWELL · by Doc Sprocket".
+- **Layout:** lead story and two side stories in two columns at left; a right-hand column with the fourth story and the cartoon pinned to its foot.
+- **Rotation (`NEWS_SLOT`):** stories, weather and cartoon all change every 15 minutes (was hourly); each box carries its own mix.
+- **Headlines:** kept whole; a long one is cut only at a comma or clause break, and never left ending on a word like "on", "of" or "been". "Has announced" now reads "says".
+- **Checked in the rig:** all ten cartoons drawn on one sheet; a front page opened in the city with the cartoon in place and full headlines. No errors.
