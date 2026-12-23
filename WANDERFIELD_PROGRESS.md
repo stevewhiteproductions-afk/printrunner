@@ -2703,3 +2703,11 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Cause:** the new-runner training card ("Press SPACE to take off. E climbs, Q drops…") waits for you to fly; inside a place you can't, so it sat at the bottom of the screen the whole visit.
 - **Fix (`tutTick`):** while you're inside any place (pocket) or a game (pinball/skee, penny arcade, video cabinet, pool, mini golf), the card hides and the lesson pauses; step back out and it returns on the same step.
 - **Checked in the rig:** card showing outside → into the stump (hidden) → back out (shown again, still step 4). No errors.
+
+## Dec 23 — Newspaper boxes
+- **Where (`newsReg`):** one coin-op newspaper box beside every Bun Voyage vending machine, 1.2 m to its side and facing the same way (so they turn up exactly as often); skipped where it would block a door. Drawn from a pool of 4 models moved to the nearest boxes, like the vending machines (`newsTick`, in `homeLight`).
+- **The box (`newsModel`):** a painted steel rack on a stand, chrome-framed window, coin box on top, nameplate below. The front page shows behind the glass: masthead, then the headline set as large as it fits, readable from the pavement (`newsFront`).
+- **Papers (invented):** The Daily Reel (blue), PrintRunner Post (red), The Hot Dog Herald (yellow), Bath Row Bugle (green).
+- **Stories (`newsStories`, `newsHead`):** from the radio's news desk (`radioCopy().n`), so the papers carry what the station is saying; the opening "In <town>," becomes a dateline; fresh front pages every hour.
+- **Click (`newsOpen`):** the whole front page opens: masthead, date, FIVE CENTS, the banner headline, the lead story in three columns, weather, three more stories, a Bun Voyage ad. Click, Esc, X, E or Space folds it up.
+- **Checked in the rig:** 54 boxes for 54 vending machines in a city; walk up, hint shows, click opens the page, Esc closes it (no pause menu); the window headline is readable. No errors. **Not checked:** play by hand.

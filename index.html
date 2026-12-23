@@ -24649,7 +24649,7 @@ PKT_DEF.home={off:[0,0],spawn:[0,-1.3,0,-1],tint:['#120c06',.06],hello:()=>{cons
   try{homeCat(K,SOL,W,D,sd);}catch(e){console.warn('home cat',e);}
   homePlay(tv,sd);}};
 /* the room's own light, day or night, and only the room drawn while you are in it */
-function homeLight(){try{actTick();}catch(e){if(!ACTN.err){ACTN.err=1;console.warn('act',e);}}try{doorGlow();}catch(e){}try{vendTick();}catch(e){if(!VEND.err){VEND.err=1;console.warn('vend',e);}}const inn=PKT.on==='home'||PKT.on==='shop';
+function homeLight(){try{actTick();}catch(e){if(!ACTN.err){ACTN.err=1;console.warn('act',e);}}try{doorGlow();}catch(e){}try{vendTick();}catch(e){if(!VEND.err){VEND.err=1;console.warn('vend',e);}}try{newsTick();}catch(e){if(!NEWS.err){NEWS.err=1;console.warn('news',e);}}const inn=PKT.on==='home'||PKT.on==='shop';
   if(PKT.on!=='shop'&&HOME.slot){HOME.slot=null;HOME.slotView=false;try{slotCursor(false);slotHint(false);if(HOME.slotUI)HOME.slotUI.style.display='none';}catch(e){}}
   if(!inn){if(HOME.v||HOME.S)homeStop();if(HOME.seal){camera.layers.mask=HOME.seal;HOME.seal=null;}return;}
   if(PKT.on==='shop'&&(HOME.v||HOME.S))homeStop();
@@ -25202,8 +25202,66 @@ function dcSound(dt){const F=(()=>{try{return ffSite();}catch(e){return null;}})
 
 /* ---- BUN VOYAGE vending machines, by the people who make the Hot Dog Bell: the same rounded red cabinet and chrome, a 1940s script logo
    across the top, a hot dog and a soda in the window. Press a button: a clank, and it drops into the compartment in the middle. ---- */
+/* ===== (Dec 23) NEWSPAPER BOXES: a coin-op rack beside every Bun Voyage machine, so they turn up just as often. The front page shows through the
+   window, the headline big enough to read from the pavement; click the box and the whole front page opens. The stories are the radio news desk's
+   own, so the papers carry what Merle's station is saying. Four papers, all invented: The Daily Reel, the PrintRunner Post, the Hot Dog Herald and the
+   Bath Row Bugle. The front pages change every hour. ===== */
+const NEWS={pool:[],t:0,near:null,open:null,P:[['THE DAILY REEL',0x2f5fa8,'#2f5fa8'],['PRINTRUNNER POST',0xd8261c,'#b01e16'],['THE HOT DOG HERALD',0xf2c21b,'#6a4a10'],['BATH ROW BUGLE',0x2f7a4a,'#1f5a34']]};
+function newsReg(x,z,g,ry){const c=Math.cos(ry),sn=Math.sin(ry),lx=1.2,lz=.05,nx=x+lx*c+lz*sn,nz=z-lx*sn+lz*c;try{if(doorBuried(nx,nz,g,ry))return;}catch(e){}const k=Math.floor(nx/64)+','+Math.floor(nz/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);for(const q of L)if(q.kind==='news'&&Math.abs(q.x-nx)<.5&&Math.abs(q.z-nz)<.5)return;L.push({x:nx,z:nz,g,ry,kind:'news',seed:(Math.floor(nx*7.3)*31+Math.floor(nz*3.1)*17)>>>0});}
+/* the stories: the radio's news desk, turned into headlines with a dateline */
+function newsStories(seed){const hr=Math.floor(Date.now()/3600000);let h=(seed*2654435761+hr*40503)>>>0;const R=()=>{h=Math.imul(h^(h>>>15),2246822519)>>>0;h=Math.imul(h^(h>>>13),3266489917)>>>0;return ((h^=h>>>16)>>>0)/4294967296;};
+  let N=[];try{N=radioCopy().n||[];}catch(e){}const out=[],used=new Set();for(let k=0;k<12&&out.length<4&&N.length;k++){const i=(R()*N.length)|0;if(used.has(i))continue;used.add(i);let r;try{r=N[i]();}catch(e){continue;}
+    const L=(Array.isArray(r)?r:[r]).map(q=>typeof q==='string'?q:q&&(q.t||q.tx)||'').filter(Boolean);if(!L.length)continue;out.push(newsHead(L));}
+  if(!out.length)out.push({hd:'PRINTS STILL BEING DELIVERED',dl:'',body:['Runners report the film gets through. More at eleven.']});return out;}
+function newsHead(L){let a=L[0].trim(),dl='';const m=a.match(/^(?:In|At|Over in|Down in|Up in|Out in)\s+([^,]{2,40}),\s*(.*)$/i);if(m){dl=m[1].trim();a=m[2];L=[a.charAt(0).toUpperCase()+a.slice(1)].concat(L.slice(1));}
+  a=a.replace(/\s+(today|this morning|this afternoon|tonight|yesterday|this week)\b/gi,'').replace(/^(the |a |an )/i,'').replace(/\s+announced\s+(that\s+)?/i,' says ').replace(/[.!?]+$/,'');
+  let hd=a;if(hd.length>62){const c=hd.indexOf(',');hd=c>18&&c<62?hd.slice(0,c):hd.slice(0,62).replace(/\s+\S*$/,'');}
+  return {hd:hd.toUpperCase().replace(/[,;:]$/,''),dl:dl.toUpperCase(),body:L};}
+/* the window texture: masthead, a rule, the headline as big as it will go, a column of grey type beneath */
+function newsFront(c,paper,st){const g=c.getContext('2d');if(!g||!g.fillRect)return;const w=c.width,h=c.height;g.fillStyle='#f2eee2';g.fillRect(0,0,w,h);g.fillStyle='#15151a';g.textAlign='center';g.textBaseline='alphabetic';
+  g.font='900 46px Georgia,"Times New Roman",serif';let fs=46;while(g.measureText(paper[0]).width>w-30&&fs>20){fs-=2;g.font='900 '+fs+'px Georgia,"Times New Roman",serif';}g.fillText(paper[0],w/2,58);
+  g.fillRect(14,72,w-28,4);g.fillRect(14,80,w-28,1.5);g.font='600 14px Georgia,serif';g.fillStyle='#3a3a3a';g.fillText('FIVE CENTS · '+(st.dl?st.dl+' EDITION':'FINAL EDITION'),w/2,98);
+  const words=st.hd.split(/\s+/);let size=78,lines;const fit=sz=>{g.font='900 '+sz+'px "Barlow Condensed","Arial Narrow",sans-serif';const out=[];let cur='';for(const wd of words){const t=cur?cur+' '+wd:wd;if(g.measureText(t).width>w-34&&cur){out.push(cur);cur=wd;}else cur=t;}if(cur)out.push(cur);return out;};
+  for(;size>30;size-=4){lines=fit(size);if(lines.length*size*.98<h*.52&&lines.every(l=>g.measureText(l).width<=w-30))break;}g.fillStyle='#111';let y=108+size;for(const l of lines){g.fillText(l,w/2,y);y+=size*.96;}
+  g.fillStyle='#8a8a84';for(let col=0;col<3;col++)for(let r=0;y+18+r*11<h-10;r++){const x0=18+col*(w-36)/3,len=(w-36)/3-14-((r*7+col*3)%5)*6;g.fillRect(x0,y+12+r*11,len,4);}}
+function newsModel(){const G=new THREE.Group(),P=new THREE.MeshPhongMaterial({color:0x2f5fa8,shininess:45}),ST=new THREE.MeshPhongMaterial({color:0x2a2c30,shininess:30}),CH=new THREE.MeshPhongMaterial({color:0xd8dce2,shininess:120});
+  const B=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);G.add(o);return o;};
+  /* on its stand, the box: a sloped lid, the window with the paper behind it, a chrome pull, the coin box on top, a nameplate below */
+  for(const x of [-.2,.2])B(.05,.36,.05,x,.18,0,ST);B(.5,.04,.4,0,.37,0,ST);B(.52,.74,.42,0,.76,0,P);const lid=B(.54,.06,.46,0,1.14,-.01,P);lid.rotation.x=-.08;
+  B(.46,.4,.005,0,.85,.224,new THREE.MeshPhongMaterial({color:0x223040,transparent:true,opacity:.14,shininess:200,depthWrite:false}));
+  const c=document.createElement('canvas');c.width=384;c.height=336;const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;const pg=new THREE.Mesh(new THREE.PlaneGeometry(.44,.385),new THREE.MeshBasicMaterial({map:tex}));pg.position.set(0,.85,.216);G.add(pg);
+  B(.48,.03,.03,0,1.07,.226,CH);B(.48,.03,.03,0,.64,.226,CH);B(.03,.43,.03,-.235,.855,.226,CH);B(.03,.43,.03,.235,.855,.226,CH);B(.22,.035,.06,0,.6,.24,CH);
+  B(.12,.16,.1,.17,1.25,.05,CH);B(.03,.008,.01,.17,1.3,.105,ST);
+  const nc=document.createElement('canvas');nc.width=256;nc.height=48;const nt=new THREE.CanvasTexture(nc);const np=new THREE.Mesh(new THREE.PlaneGeometry(.46,.085),new THREE.MeshBasicMaterial({map:nt}));np.position.set(0,.5,.216);G.add(np);
+  return {G,P,c,tex,nc,nt};}
+function newsTick(){NEWS.t++;const cp=camera.position;if(NEWS.t%6===0){const L=PKT.on?[]:homeNear(cp.x,cp.z,60).filter(h=>h.kind==='news');L.sort((a,b)=>Math.hypot(a.x-cp.x,a.z-cp.z)-Math.hypot(b.x-cp.x,b.z-cp.z));
+    for(let i=0;i<4;i++){let s=NEWS.pool[i];const h=L[i];if(!h){if(s){s.M.G.visible=false;s.h=null;}continue;}if(!s){s=NEWS.pool[i]={M:newsModel(),h:null,key:''};scene.add(s.M.G);}
+      const hr=Math.floor(Date.now()/3600000),key=h.seed+':'+hr;if(s.h!==h||s.key!==key){s.h=h;s.key=key;s.M.G.position.set(h.x,h.g,h.z);s.M.G.rotation.y=h.ry;const paper=NEWS.P[h.seed%NEWS.P.length];s.paper=paper;s.M.P.color.setHex(paper[1]);
+        s.st=newsStories(h.seed);newsFront(s.M.c,paper,s.st[0]);s.M.tex.needsUpdate=true;const g=s.M.nc.getContext('2d');if(g&&g.fillRect){g.fillStyle='#f4f0e6';g.fillRect(0,0,256,48);g.fillStyle=paper[2];g.font='900 26px Georgia,serif';g.textAlign='center';g.textBaseline='middle';let f=26;while(g.measureText(paper[0]).width>244&&f>12){f-=2;g.font='900 '+f+'px Georgia,serif';}g.fillText(paper[0],128,25);s.M.nt.needsUpdate=true;}}
+      s.M.G.visible=true;}}
+  NEWS.near=null;if(mode==='walk'&&!PKT.on&&!NEWS.open)for(const s of NEWS.pool){if(!s||!s.h||!s.M.G.visible)continue;const h=s.h,c=Math.cos(h.ry),sn=Math.sin(h.ry),dx=P.x-h.x,dz=P.z-h.z;let lx=dx*c-dz*sn,lz=dx*sn+dz*c;
+    if(Math.abs(lx)<.26+.35&&lz>-.21-.35&&lz<.21+.35&&Math.abs(P.y-h.g)<2){const px=.61-Math.abs(lx),pz=lz>0?.56-lz:lz+.56;if(px<Math.abs(pz))lx=Math.sign(lx||1)*.61;else lz=lz>0?.56:-.56;P.x=h.x+lx*c+lz*sn;P.z=h.z-lx*sn+lz*c;}
+    if(Math.abs(lx)<.7&&lz>.45&&lz<1.8&&Math.abs(P.y-h.g)<2)NEWS.near=s;}
+  newsHint(!!NEWS.near);}
+function newsHint(on){let el=NEWS.el;if(!el){if(!on)return;el=NEWS.el=document.createElement('div');el.className='newsHintK';el.style.cssText='position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(242,238,226,.94);color:#15151a;font:600 15px Georgia,serif;padding:8px 14px;border-radius:4px;border:1px solid #15151a;pointer-events:none;z-index:50';el.innerHTML=ctlCaps('CLICK the box to read the front page');document.body.appendChild(el);}el.style.display=on?'block':'none';}
+/* the front page */
+function newsOpen(s){if(!s||!s.st)return;NEWS.open=s;try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}try{ufoBeep(900,.05,'triangle',.02,600,0);fxNoise(.18,.03,3000,1200);}catch(e){}
+  let d=document.getElementById('newsPage');if(!d){const st=document.createElement('style');st.textContent='#newsPage{position:fixed;inset:0;z-index:70;background:rgba(10,8,6,.72);display:flex;align-items:center;justify-content:center}#newsPage[hidden]{display:none}#newsPage .np{width:min(860px,94vw);max-height:92vh;overflow:auto;background:#f2eee2;color:#15151a;padding:22px 30px 26px;box-shadow:0 20px 60px rgba(0,0,0,.6);font:16px/1.4 Georgia,"Times New Roman",serif;transform:rotate(-.6deg)}'+
+    '#newsPage .mh{text-align:center;font:900 58px/1 Georgia,serif;letter-spacing:.02em}#newsPage .ln{border-top:4px solid #15151a;border-bottom:1.5px solid #15151a;margin:8px 0 4px;padding:3px 0;display:flex;justify-content:space-between;font:600 13px Georgia,serif;letter-spacing:.08em}#newsPage .hd{font:900 54px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-align:center;margin:12px 0 10px;text-transform:uppercase}'+
+    '#newsPage .cols{columns:3;column-gap:22px;column-rule:1px solid #b8b2a2;text-align:justify}#newsPage .cols p{margin:0 0 8px}#newsPage .dl{font-weight:700;font-variant:small-caps}#newsPage .side{break-inside:avoid;border-top:2px solid #15151a;padding-top:4px;margin:6px 0 10px}#newsPage .side b{display:block;font:800 21px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin-bottom:3px}'+
+    '#newsPage .ad{break-inside:avoid;border:3px double #15151a;text-align:center;padding:8px;margin:8px 0;font:700 15px Georgia,serif}#newsPage .ad big{display:block;font:900 26px "Barlow Condensed",sans-serif;color:#b01e16}#newsPage .wx{break-inside:avoid;border:1px solid #15151a;padding:6px;margin:8px 0;font-size:13px}#newsPage .foot{text-align:center;margin-top:12px;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.08em}#newsPage .foot .cs kbd{color:#f2eee2;background:#15151a}';
+    document.head.appendChild(st);d=document.createElement('div');d.id='newsPage';d.hidden=true;d.addEventListener('mousedown',e=>{e.stopPropagation();});d.addEventListener('click',e=>{e.stopPropagation();newsClose();});document.body.appendChild(d);}
+  const P=s.paper,S=s.st,L=S[0],esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),dt=new Date(),day=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+  const filler=['Witnesses declined to comment, then commented at length.','A spokesman said the matter was "under review, or under something."','Officials urged calm, and then, to be safe, urged hot dogs.','The story is developing. So is the film.','Runners on the late shift report nothing unusual, which was itself unusual.'];
+  const body=L.body.map((p,i)=>'<p>'+(i===0&&L.dl?'<span class="dl">'+esc(L.dl.toLowerCase())+' —</span> ':'')+esc(p)+'</p>').join('')+'<p>'+esc(filler[s.h.seed%filler.length])+'</p><p>'+esc(filler[(s.h.seed+2)%filler.length])+'</p>';
+  const sides=S.slice(1).map(q=>'<div class="side"><b>'+esc(q.hd)+'</b>'+(q.dl?'<span class="dl">'+esc(q.dl.toLowerCase())+' —</span> ':'')+esc(q.body[0])+'</div>').join('');
+  const ad='<div class="ad"><big>BUN VOYAGE</big>A HOT DOG IN EVERY HAND · $3<br><small>or one hot dog token · at the red machine</small></div>',wx='<div class="wx"><b>WEATHER.</b> '+esc(['Fair. Good flying.','Clouds over the hills; runners keep low.','Rain later. Wrap the reels.','Fog by the lake. Mind the antenna.'][(s.h.seed+Math.floor(Date.now()/3600000))%4])+'</div>';
+  d.innerHTML='<div class="np"><div class="mh" style="color:'+P[2]+'">'+esc(P[0])+'</div><div class="ln"><span>'+day+'</span><span>FIVE CENTS</span><span>FINAL EDITION</span></div><div class="hd">'+esc(L.hd)+'</div><div class="cols">'+body+wx+sides+ad+'</div><div class="foot">'+ctlCaps('CLICK or ESC to fold it up')+'</div></div>';d.hidden=false;}
+function newsClose(){const d=document.getElementById('newsPage');if(d)d.hidden=true;NEWS.open=null;try{fxNoise(.12,.025,2600,1000);}catch(e){}try{if(!('ontouchstart' in window))canvas.requestPointerLock();}catch(e){}}
+addEventListener('keydown',e=>{if(NEWS.open){if(e.code==='Escape'||e.code==='KeyX'||e.code==='KeyE'||e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)newsClose();}return;}
+  if(e.code==='KeyE'&&!e.repeat&&NEWS.near&&mode==='walk'&&!PKT.on){e.preventDefault();e.stopImmediatePropagation();newsOpen(NEWS.near);}},true);
 const VEND={pool:[],t:0,near:null};
-function vendReg(x,z,g,ry){if(doorBuried(x,z,g,ry))return;const k=Math.floor(x/64)+','+Math.floor(z/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);for(const q of L)if(Math.abs(q.x-x)<.5&&Math.abs(q.z-z)<.5)return;L.push({x,z,g,ry,seed:0,kind:'vend'});}
+function vendReg(x,z,g,ry){if(doorBuried(x,z,g,ry))return;const k=Math.floor(x/64)+','+Math.floor(z/64);let L=HOME.grid.get(k);if(!L)HOME.grid.set(k,L=[]);for(const q of L)if(Math.abs(q.x-x)<.5&&Math.abs(q.z-z)<.5)return;L.push({x,z,g,ry,seed:0,kind:'vend'});try{newsReg(x,z,g,ry);}catch(e){}}
 function vendModel(){const G=new THREE.Group();
   /* a 1950s floor-standing cabinet: red enamel body, white domed cap, chrome everywhere a hand touches */
   const BODY=new THREE.MeshPhongMaterial({color:0xd8261c,shininess:55,specular:0x3a1a18}),CAP=new THREE.MeshPhongMaterial({color:0xf4f0e6,shininess:50,specular:0x2a2a2a}),CHR=new THREE.MeshPhongMaterial({color:0xd6dadf,shininess:70,specular:0x6a6e74}),BLK=new THREE.MeshLambertMaterial({color:0x121212}),DEEP=new THREE.MeshPhongMaterial({color:0xa8180f,shininess:40,specular:0x2a1210});
@@ -25314,6 +25372,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(!PKT.on&&CRY.near)return 'E';}catch(e){}
   try{if(PKT.on==='bijou'&&GEN.near)return 'E';}catch(e){}
   try{if(PKT.on==='rat'&&WAT.near&&!WAT.dir)return 'E';}catch(e){}
+  try{if(!PKT.on&&NEWS.near&&!NEWS.open)return 'E';}catch(e){}
   try{if(!PKT.on&&(EST.near>=0||EST.nearG))return 'E';if(PKT.on==='est'&&EST.inDoor)return 'E';}catch(e){}
     try{if(!PKT.on&&GUS.near)return 'E';if(PKT.on==='gus'&&(GUS.inLadder||(GUS.inDesk&&!GUS.talking)))return 'E';}catch(e){}
   try{if(PKT.on==='cine'&&(CLIB.hov||clibAim()))return 'E';}catch(e){}
