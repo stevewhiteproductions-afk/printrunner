@@ -2553,3 +2553,13 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - With the radio on while driving (B), it whirs up over about 1.3 s. The sections slide out one after another to just above the roll bar, with a rising motor buzz. Radio off, or getting out of the car, winds it back down into the collar. At speed the fully raised mast sways a little.
 - Timed by real seconds: a first version counted ticks and ran at a third of the speed in the rig.
 - Checked in the rig: up fully with the radio on, down fully with it off; no errors.
+
+## 2026-12-23 — Shorter, lighter splash
+- **Shots:** 3 cut to 2. The low run along the ground (2.6 s), then the crane up into the sky (2.6 s); the orbit in the middle is gone. The splash ends at 5.2 s instead of 9.
+- **Hold:** the wait for the ground to finish building before the camera moves is capped at 2 s (was 3.5). Worst case is about 7 s instead of 12.5, plus the 1 s fade.
+- **Cheaper to draw:**
+  - The full-screen CSS filter on the game canvas lost its 2.5 px blur and saturation step and keeps only the darkening; a blur over the whole 3D view every frame was the costliest effect.
+  - The logo's own little 3D renderer now draws at 1× pixel ratio (was up to 2×).
+  - The logo's slow push-in and the ribbon drift were shortened to match.
+- **Kept:** letterbox, vignette, slate, skip on click or any key.
+- Checked in the rig: the menu appears after the splash with no errors. Real-machine smoothness was not measured (the rig draws in software at a few frames a second).
