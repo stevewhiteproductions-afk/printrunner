@@ -2547,3 +2547,9 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Terrain:** `brdTerrain` (in the sample chain after `arxTerrain`) sets the road bed, blending out to 13 m; segments are indexed on a 16 m grid with a bounding-box reject. Trees are kept off with `brdIn(x,z,4)` in the tree filter.
 - **Mesh:** one group, added while you are within 900 m of the routes. **Big map:** drawn like town roads.
 - **Checked in the rig:** both roads fly over cleanly from Bath Row to their junctions; no solids sit on the road; road and ground match at the ends. Not driven by hand.
+
+## 2026-12-23 — Power antenna on the car
+- `ANT`, `antTick`: a chrome telescoping mast in a black collar at the back right corner of the body (bBody 0.8, 0.93, 1.72), leaning back a touch. It has five sections and a ball tip.
+- With the radio on while driving (B), it whirs up over about 1.3 s. The sections slide out one after another to just above the roll bar, with a rising motor buzz. Radio off, or getting out of the car, winds it back down into the collar. At speed the fully raised mast sways a little.
+- Timed by real seconds: a first version counted ticks and ran at a third of the speed in the rig.
+- Checked in the rig: up fully with the radio on, down fully with it off; no errors.
