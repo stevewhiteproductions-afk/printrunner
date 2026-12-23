@@ -2676,3 +2676,16 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Video cabinets (Zorgon, Rock Storm, Brick Blaster, the vector games):** a picture tube (`arcCRT`): phosphor bloom, scanlines on raster games only (vector monitors have none), curved-glass vignette, a faint reflection; the screen sits in a dark rounded bezel.
 - **Looked at and left as they are:** bowling (already has the oil pattern, the back-end hook, pin scatter), the penny arcade (Big Top, Pennant, the mutoscope: already proper 3D).
 - **Checked in the rig:** both pinball tables in the new view; pool physics stepped directly (stun, follow, draw all behave); five cabinets with the tube; no errors. **Not checked:** play by hand, mini golf and skee-ball (not yet looked at), sound.
+
+## Dec 23 — Controls in each game's own style; BRUIN, a light-ray rifle range in Playland
+- **Controls (`ctlCaps`, `ctlSet`, `ctlCanvas`):** one parser turns each hint line into keycaps, and each game dresses them its own way:
+  - video cabinets: glowing round arcade buttons in the cabinet's colour, on a control-panel plate under the screen;
+  - pinball: a CONTROLS box in the side panel, with chrome caps (or a chrome strip at the bottom when the screen is too short);
+  - penny arcade: a printed card strip, cream caps with serif type;
+  - rides and bowling: enamel yellow caps; pool: cream and brass; golf: white and green; shooting galleries: pale pine with serif type; slot machines: gold.
+- **BRUIN · LIGHT-RAY RIFLE RANGE (`PAR_M.bear`), Playland, against the left wall:** after the 1930s–40s light-ray ranges (the first came in 1936; the best known, with a bear, ran 1947–49). Invented maker: Seabright Electric Co., 1948.
+  - In the room: a wooden cabinet with a forest diorama and a lit BRUIN marquee; the rifle on a steel pedestal a few steps out, its cord running along the floor.
+  - Playing (5¢, 40 seconds): you look down the rifle (notch and blade) into the diorama: painted mountains, two rows of cut-out pines, a rocky bank hiding the track. The bear walks and turns at each end. Click throws the light ray (a spot shows where it lands). Hit the lens on his flank and he rears up, growls, and turns to walk the other way; he speeds up as the hits pile up.
+  - Marquee: ten counter lamps, a HITS counter and a seconds clock that flashes red at the end. Tickets = hits; best score saved (`wf_par_bear`). V switches to a flat drawing that plays the same (aim is worked out on the bear's track plane).
+  - Search: "rifle", "bear", "bruin" find Playland.
+- **Checked in the rig:** the machine in the room, walking up to it, playing it (aimed and hit the bear twice; he reared and turned), 3D and flat views, keycap styles on a cabinet, the pinball panel, the penny arcade and a ride HUD; no errors. **Not checked:** play by hand, the growl and shot sounds by ear.
