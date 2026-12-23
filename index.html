@@ -300,6 +300,9 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <div class="introBtns"><button id="filmAgain">▶ The recruiting film</button><button id="introAgain">▶ The story</button><button id="tutAgain">Tutorial on next start</button></div>
       <button id="newworld" hidden>New world</button>
       <button id="restartAll" title="Wipe all progress and start fresh">Restart all</button>
+      <button id="saveOut" title="Download all your progress as one file, to keep as a backup">Save progress file</button>
+      <button id="saveIn" title="Load a progress file back in (replaces what you have now)">Load progress file</button>
+      <input type="file" id="saveFile" accept=".json,application/json" hidden>
       <button id="digo" hidden>Go to a drive-in</button>
       <button id="loadmovie" hidden>Load a movie</button>
       <button id="bmovie" hidden>Random B-movie</button>
@@ -26593,7 +26596,7 @@ function buildFigure(ROOT,pal={}){pal=figMix(ROOT,pal);const MC=FIG_MC,M=c=>MC[c
   const arms=[];for(const sd of [-1,1]){const sh=joint(chest,sd*.27,.48,0);seg(sh,.13,.13,.13,JACK,0,0,0);seg(sh,.12,.3,.14,JACK,0,-.17,0);
     const el=joint(sh,0,-.32,0);seg(el,.11,.28,.13,JACK,0,-.14,0);const wr=joint(el,0,-.29,0);seg(wr,.1,.12,.1,SKIN,0,-.05,0);arms.push({sh,el,wr});}
   const hc=arms.map(A=>{const c=filmCase(false);c.rotation.y=Math.PI/2;c.position.set(0,-.53,0);c.visible=false;A.wr.add(c);return c;}),cans={set visible(v){hc[0].visible=hc[1].visible=v;},get visible(){return hc[0].visible;}};
-  ROOT.userData={hips,waist,chest,neck,head,legs,arms,cans,ph:0};ROOT.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});return ROOT;}
+  ROOT.userData={hips,waist,chest,neck,head,legs,arms,cans,ph:0};ROOT.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});try{if(window.__figOn)figLodReg(ROOT);else (window.__figPre=window.__figPre||[]).push(ROOT);}catch(e){}return ROOT;}
 // the courier's looks: the classic, and five others, each a palette plus a few pieces of kit dressed onto the same figure
 const LOOKS=[{n:'THE CLASSIC',pal:{}},
   {n:'FILM COURIER',pal:{jack:0x1d2f5a,jean:0x4a4e58,shirt:0xf2c21b,cap:0x1d2f5a,boot:0x1a1a1a},kit:'courier'},
@@ -26823,6 +26826,47 @@ function raftTick(){const now=performance.now();if(!started)return;
   const dt=Math.min(.25,(now-(RAFT.last||now))/1000);RAFT.last=now;if(boat&&Math.abs(Bg.v)<7){RAFT.hold+=dt;if(RAFT.hold>.8){RAFT.hold=0;raftTake(boat);}}else RAFT.hold=0;}
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat||!started||mode!=='walk'||!RAFT.near||PKT.on||(RAFT.live.get(RAFT.near)||{}).done)return;e.preventDefault();e.stopImmediatePropagation();try{raftTake(RAFT.near);}catch(err){console.warn('raft',err);}},true);
 setInterval(()=>{try{raftTick();}catch(e){if(!RAFT.err){RAFT.err=1;console.warn('rafts',e);}}},33);
+/* ===== (Dec 22) PROGRESS FILE: everything the game keeps in this browser, saved to one file you can keep, and loaded back. ===== */
+function saveOutFile(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)data[k]=localStorage.getItem(k);}
+  const d=new Date(),stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),blob=new Blob([JSON.stringify({game:'PRINTRUNNER',v:1,saved:d.toISOString(),n:Object.keys(data).length,data})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PRINTRUNNER progress '+stamp+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+  try{toast('Progress saved to a file · '+Object.keys(data).length+' items');}catch(e){}return Object.keys(data).length;}
+function saveInApply(txt){let o=null;try{o=JSON.parse(txt);}catch(e){}if(!o||o.game!=='PRINTRUNNER'||!o.data||typeof o.data!=='object'){try{toast('That is not a PRINTRUNNER progress file');}catch(e){}return 0;}
+  window.__wiped=true;/* nothing in this session may write over what comes in */const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)ks.push(k);}const keep={};for(const k of ['wf-lens','wf-steer','wf_look'])if(localStorage.getItem(k)!=null)keep[k]=localStorage.getItem(k);
+  ks.forEach(k=>localStorage.removeItem(k));let n=0;for(const k in o.data){try{localStorage.setItem(k,String(o.data[k]));n++;}catch(e){}}for(const k in keep)if(o.data[k]==null)localStorage.setItem(k,keep[k]);
+  try{sessionStorage.setItem('wf_menu_once','1');}catch(e){}setTimeout(()=>{try{location.reload();}catch(e){}},300);return n;}
+document.addEventListener('click',e=>{const t=e.target;if(!t)return;if(t.id==='saveOut'){saveOutFile();return;}
+  if(t.id==='saveIn'){/* two clicks, like Restart all: loading replaces everything you have now */if(!t._arm||performance.now()-t._arm>5000){t._arm=performance.now();t._tx=t._tx||t.textContent;t.textContent='Click again: this replaces your progress';setTimeout(()=>{if(t._arm&&performance.now()-t._arm>=4900){t._arm=0;t.textContent=t._tx;}},5000);return;}
+    t._arm=0;t.textContent=t._tx;document.getElementById('saveFile').click();}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='saveFile'||!t.files||!t.files[0])return;const f=t.files[0];t.value='';f.text().then(saveInApply).catch(()=>{try{toast('Could not read that file');}catch(e){}});});
+
+/* ===== (Dec 22) PEOPLE, DRAWN BY DISTANCE: every figure is ~47 little meshes, and every one costs a draw. Near you: all of it. Past 28 m: the small bits
+   (eyes, buttons, ears, cuffs, hair pieces) go; you could not see them anyway. Past 95 m, or well behind the camera: the whole figure goes.
+   Only figures out in the world (in a chunk), never ones in a building you have walked into or in a place with its own distance rules. ===== */
+const FIGL={L:[],t:0,fr:new THREE.Frustum(),m4:new THREE.Matrix4(),v:new THREE.Vector3(),sp:new THREE.Sphere()};
+function figLodReg(R){FIGL.L.push({R,lv:0,small:null,all:null,hid:[]});}
+function figLodSet(e,lv){if(lv===e.lv)return;/* bring back only what this put away, and only if nobody else has touched it since */for(const [o,m] of e.hid)if(o.layers.mask===0)o.layers.mask=m;e.hid=[];
+  if(lv>0)for(const o of (lv===1?e.small:e.all))if(o.layers.mask!==0){e.hid.push([o,o.layers.mask]);o.layers.mask=0;}e.lv=lv;}
+function figLodTick(){const now=performance.now();if(now<FIGL.t)return;FIGL.t=now+220;if(!started)return;const tops=new Set();for(const ch of chunks.values())if(ch&&ch.group)tops.add(ch.group);
+  let sfG=null;try{sfG=SF.B&&SF.B.G;}catch(e){}const IN=PRQ&&PRQ.IN;camera.updateMatrixWorld();FIGL.fr.setFromProjectionMatrix(FIGL.m4.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));const cp=camera.position,L=FIGL.L;
+  for(let i=L.length-1;i>=0;i--){const e=L[i],R=e.R;let top=R,ok=true;while(top.parent&&top.parent!==scene){top=top.parent;if(top===sfG||top===IN)ok=false;}
+    if(top.parent!==scene){if(!top.parent){figLodSet(e,0);L.splice(i,1);}continue;}/* not in the scene now (taken out, or not yet put in) */
+    if(!ok||!tops.has(top)){figLodSet(e,0);continue;}
+    if(!e.all){e.all=[];e.small=[];R.traverse(o=>{if(!(o.isMesh||o.isSprite))return;e.all.push(o);if(o.geometry){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const s=o.scale;if(o.geometry.boundingSphere.radius*Math.max(s.x,s.y,s.z)<.2)e.small.push(o);}});}
+    R.getWorldPosition(FIGL.v);const d=FIGL.v.distanceTo(cp);FIGL.sp.set(FIGL.v.setY(FIGL.v.y+.9),1.6);
+    figLodSet(e,d>95||(d>12&&!FIGL.fr.intersectsSphere(FIGL.sp))?2:d>28?1:0);}}
+/* ===== HQ's insides, drawn only when you could see them: the bar, the pool room, the screens and the people in there are 400-odd meshes
+   behind walls. More than 30 m outside the building they are put away; lights stay as they are (switching lights off would recompile every shader). ===== */
+const HQIN={box:null,hid:null,t:0};
+function hqInTick(){const now=performance.now();if(now<HQIN.t)return;HQIN.t=now+300;const Q=PRQ,IN=Q&&Q.IN;
+  if(!IN||!IN.parent||!started){if(HQIN.hid){for(const [o,m] of HQIN.hid)if(o.layers.mask===0)o.layers.mask=m;HQIN.hid=null;}if(!IN||!IN.parent)HQIN.box=null;return;}
+  if(!HQIN.box||HQIN.box.IN!==IN){IN.updateMatrixWorld(true);const b=new THREE.Box3();IN.traverse(o=>{if((o.isMesh||o.isSprite)&&o.geometry){o.geometry.computeBoundingBox&&o.geometry.computeBoundingBox();const g=o.geometry.boundingBox;if(g&&isFinite(g.min.x))b.union(g.clone().applyMatrix4(o.matrixWorld));}});HQIN.box={b,IN};}
+  const far=!PKT.on&&HQIN.box.b.distanceToPoint(camera.position)>30;
+  if(far&&!HQIN.hid){HQIN.hid=[];IN.traverse(o=>{if((o.isMesh||o.isSprite||o.isPoints||o.isLine)&&o.layers.mask!==0){HQIN.hid.push([o,o.layers.mask]);o.layers.mask=0;}});}
+  else if(!far&&HQIN.hid){for(const [o,m] of HQIN.hid)if(o.layers.mask===0)o.layers.mask=m;HQIN.hid=null;}}
+setInterval(()=>{try{figLodTick();}catch(e){if(!FIGL.err){FIGL.err=1;console.warn('figure lod',e);}}try{hqInTick();}catch(e){if(!HQIN.err){HQIN.err=1;console.warn('hq inside',e);}}},110);
+
+window.__figOn=true;try{for(const R of (window.__figPre||[]))figLodReg(R);window.__figPre=null;}catch(e){}
 const Bg={vset:28,v:0,vy:0,steer:0,pitch:0,roll:0,air:false,cam:null,spin:0,fly:false,landing:false,flyK:0,boatK:0,climb:0};
 const camT=new THREE.Vector3(),lookT=new THREE.Vector3();
 function unstick(){Bg.hinted=false;Bg.fly=false;Bg.landing=false;Bg.air=false;Bg.vy=0;Bg.v=0;Bg.thr=0;Bg.yr=0;Bg.yawV=0;Bg.road=null;mouseSteer=0;

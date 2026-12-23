@@ -2497,3 +2497,13 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
   - **Keywords on existing kinds:** Dreamland (Plotz, electric sheep, bar, bartender), The Mummy's Curse and Pyramid (sphinx), Amusement park (shooting gallery), HQ (enter here, skyway, newsreels).
 - Checked in the rig: all 55 searches find their place; jumps to the Bijou, Archive, penny arcade, map store, railroad, church and Littleton land outside them. The map store point was too close to its door (a jump went straight inside); moved back 4 m.
 - Not searchable on purpose: the Speede drone HQ (kept secret), rafts and crystals (they move or are scattered).
+
+## 2026-12-22 — Progress file, lighter HQ, background timers checked
+- **Progress file** (`saveOutFile`, `saveInApply`): two new buttons on the start/pause card.
+  - **Save progress file** downloads everything the game keeps in this browser as one file, `PRINTRUNNER progress YYYY-MM-DD.json`.
+  - **Load progress file** takes two clicks, like Restart all ("Click again: this replaces your progress"), then a file picker. It replaces the saved progress with the file's contents and reloads; the lens, steering and look settings are kept if the file lacks them. Anything that isn't a PRINTRUNNER file is refused.
+  - Checked in the rig: saved a file, changed the crystal box, loaded the file, and the crystal box came back. Not checked: the download inside the claude.ai artifact frame. The local file works.
+- **People drawn by distance** (`FIGL`, `figLodReg` from `buildFigure`). Each figure is 47 meshes. Past 28 m its small pieces (radius under 0.2: eyes, buttons, hair bits, cuffs) are not drawn; past 95 m, or more than 12 m away and out of view, the whole figure is not drawn. Uses the same save-mask/restore pattern as the other distance systems, and only for figures in world chunks, never in pockets, the Splash group or HQ's interior.
+- **HQ interior** (`HQIN`): the bar, pool room, screens and the people inside (about 420 meshes) are not drawn when the camera is more than 30 m from the building. Lights are left alone, since switching them would recompile shaders.
+- **Result at the HQ start:** 1,926 draw calls dropped to 1,553 (−19%), and the view looks the same. Inside HQ everything shows (1,438). The rest of what's in view at the start is the Bearing Works (about 680 meshes, all genuinely on screen).
+- **Background timers:** on a closer look they already stop when paused (pausing sets `started=false`, and the crystal, raft, stopwatch and compass ticks all check it). Browsers also slow timers in a hidden tab. No change needed; my earlier recommendation overstated this.
