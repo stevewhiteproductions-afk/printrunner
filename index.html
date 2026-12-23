@@ -25343,7 +25343,12 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
      noise and a quick run of sound effects), and Merle names the cause on the spot. It is nearly always the turbo encabulator. ---------- */
   const EARL='ea',MERLE='em',cars=["Packard","pickup","station wagon","Studebaker","two-door","buggy with a turbo on it","hearse","bubble car","bakery van","tow truck","convertible","school bus","ice cream truck","print runner rig"];
   const CL=['ec1','ec2','ec3','g2','g4','g5','rb'];
-  const ask=c=>R(["Merle, my "+c+" does this.","Hi Merle. My "+c+". Listen.","Merle, it's my "+c+". Here she goes.","Merle. "+c[0].toUpperCase()+c.slice(1)+". It's doin' this.","My "+c+" makes this noise, Merle."]);
+  /* (Dec 23) folksier callers: names, roads, how long it's been going on; and half the time the caller does the noise himself, loud */
+  const who=["Dale, out on Route Nine","Wanda, over in Pickett's Hollow","it's Junior","Lavern, by the feed store","Earline","Bud. Bud Tolliver","it's Hoyt again","Delbert, up the ridge","Mae, from the bakery","it's Cletus","Opal","Roscoe, at the switchback"];
+  const ask=c=>R(["Merle, my "+c+" is makin' a sound like this.","Hey Merle. My "+c+" keeps goin'...","Merle? "+R(who)+". My "+c+"'s been doin' this since Tuesday.","Well hey there Merle, "+R(who)+". My "+c+" makes a noise and I'll be darned if I can describe it. Here.",
+    "Merle, long-time listener. My "+c+" goes like this every time I turn left.","Mornin' Merle. "+R(who)+". The "+c+". She goes...","Merle, I got a "+c+", and when it gets warm it does this.","Merle, my "+c+". Wife says it's the muffler. I say listen.","Hi Merle, "+R(who)+". My "+c+" makes this racket, near as I can do it."]);
+  const IMI=["Wubba-wubba-wubba-wubba, ka-CHUNK!","Eeeeeeeeee, tick tick tick, pfffffft.","Brrrrap! Brap brap! Bweeeeoooooo.","Clunka-clunka-clunka, SPROING!","Whirrrrrrrr, then: dunk. Dunk. DUNK.","Ka-POW! Ka-pow. Ffffffft, ka-pow.","Weeeooo-weeeooo, chugga chugga, honk!","Rattle rattle rattle, thwap!","Gronk. Gronk. Gronk. Skreeeeeeee!","Putt-putt-putt, POOT. Putt putt, POOT.","Shhhhhh-KUNK, shhhhhh-KUNK.","Bloop. Bloop. Ba-dunka-dunka-dunka, ding!"];
+  const after=["Kinda like that. Only louder.","That's about it. Maybe more of a 'bloop'.","And then it does it again.","Near as I can do it, Merle.","Sorry. That's the best I got."];
   const lead=['slide','honk','boing','wahwah','kazoo','squeak','sputter','slide','honk','boing'],tail=['clank','pop','tick','ratchet','bonk','squeak','spring','hiss','pop','clank'];
   const noise=()=>{const s=[R(lead)];const n=3+((Math.random()*3)|0);for(let i=0;i<n;i++)s.push(R(tail));return s;};
   const TE=[
@@ -25375,7 +25380,12 @@ function radio2(H){const {R,ri,cat,rob,city,num,ord}=H,g=(r,t)=>({t,r}),cx=()=>{
    "Fan belt. Just kiddin'. Turbo encabulator. Sproggle valves."];
   const open=["Under the Hood. Merle's on the phones.","Under the Hood with Earl. Merle's takin' calls. Keep it short.","W N D R, Under the Hood. Merle, go."];
   const close=["That's Merle. He's never wrong. Under the Hood, on W N D R.","Every one of 'em, the encabulator. Under the Hood.","Merle's done. Bring 'em out past the feed store. Under the Hood.","That's the show. It was the encabulator. It's always the encabulator."];
-  const call=(pool,cp)=>[{t:ask(cp.pop()),r:R(CL)},{sfx:noise()},{t:pool.pop(),r:MERLE}];
+  const call=(pool,cp)=>{const r=R(CL),q=[{t:ask(cp.pop()),r}],m=Math.random();
+    if(m<.4)q.push({t:R(IMI),r,loud:1});/* he does it himself */
+    else if(m<.6)q.push({t:R(IMI),r,loud:1},{t:R(after),r});
+    else if(m<.75)q.push({t:R(IMI),r,loud:1},{t:"And then it does this.",r},{sfx:noise()});
+    else q.push({sfx:noise()});
+    q.push({t:pool.pop(),r:MERLE});return q;};
   /* the theme comes up, Earl introduces the show over it, the theme goes out; two calls; Earl signs off. That's all of it. */
   const intro=["It's Under the Hood with Earl, on W N D R. Me, and my brother Merle. Two calls. Let's go.","Under the Hood with Earl. Merle's on the phones. We got time for two.","Howdy, this is Under the Hood with Earl. Merle's here. Two callers, no waitin'."];
   const Ec=[];for(let i=0;i<6;i++)Ec.push(()=>{const pool=TE.slice().sort(()=>Math.random()-.5),cp=cars.slice().sort(()=>Math.random()-.5);return [{bed:3},{t:R(intro),r:EARL},{bedEnd:1},...call(pool,cp),...call(pool,cp),{t:R(close),r:EARL}];});
@@ -34224,7 +34234,7 @@ function radioFill(){const C=radioCopy(),first=RADIO.n===0;if(first||RADIO.n%8==
   let S=[];try{S=C[k][pk[1]]();}catch(e){S=["We seem to have lost that story. It was a good one."];}
   const role=k==='e'?'g6':k==='c'||k==='x'?'a2':k==='n'?((RADIO.an^=1)?'a1':'a2'):k==='a'?'ad'+(RADIO.adn++%7):k==='m'?'mk':k==='w'?'wx':k==='t'?'tr':k==='s'?'sp':'a1';
   const RK=S[0]&&S[0].rock;if(RK)S=S.slice(1);RADIO.q.push(k==='a'?{bed:RK?6:(Math.random()*6)|0}:k==='e'?{p:.3}:{j:k==='n'?'news':k==='f'||k==='c'||k==='x'||k==='e'?'feat':'seg'});
-  for(const s of S)RADIO.q.push(typeof s==='string'?{t:s,r:role}:s.sfx?{sfx:s.sfx}:s.bed!==undefined?{bed:s.bed}:s.bedEnd?{bedEnd:1}:{t:s.t,f:s.f,r:s.r||role});
+  for(const s of S)RADIO.q.push(typeof s==='string'?{t:s,r:role}:s.sfx?{sfx:s.sfx}:s.bed!==undefined?{bed:s.bed}:s.bedEnd?{bedEnd:1}:{t:s.t,f:s.f,loud:s.loud,r:s.r||role});
   if(k==='a')RADIO.q.push({bedEnd:1});RADIO.q.push({p:k==='a'?.5:k==='f'?.9:.7});}
 function R0(a){return a[(Math.random()*a.length)|0];}
 function radioSave(){const cur=RADIO.busy&&RADIO.cur?[RADIO.cur]:[];RADIO.saved=cur.concat(RADIO.q.filter(x=>!x.j&&x.bed===undefined));}
@@ -34233,7 +34243,7 @@ function radioTuneIn(){RADIO.saved=null;if(RADIO.n===0)RADIO.n=1+((Math.random()
 function radioResume(){const q=RADIO.saved||[];RADIO.saved=null;return q;}
 function radioSpeak(it){RADIO.cur=it;const el=radioEl();el.querySelector('.tx').textContent=it.t;RADIO.busy=true;clearTimeout(RADIO.tm);const done=()=>{clearTimeout(RADIO.tm);RADIO.busy=false;RADIO.gap=.28;RADIO.who=null;};RADIO.who=it.r||'a1';RADIO.whoT=it.t||'';
   const read=it.t.length*62+1300;let spoke=false;
-  if(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){if(!RADIO.cast)radioVoices();const c=RADIO.cast&&(RADIO.cast[it.r]||RADIO.cast.a1);if(c&&c.v){try{const u=new SpeechSynthesisUtterance(it.t.replace(/W N D R/g,'W, N, D, R').replace(/G[eu]rn\b/g,'Gurn').replace(/Blanston/g,'Blanstun').replace(/\bcomptroller\b/gi,'comp troller').replace(/encabulator/gi,'en cab you later').replace(/\bdurn\b/g,'dern'));u.voice=c.v;u.lang=c.v.lang;u.rate=it.f?Math.min(1.3,c.rate*1.15):c.rate;u.pitch=c.pitch*(it.f?.92:1);u.volume=it.f?.8:1;u.onend=done;u.onerror=done;speechSynthesis.speak(u);spoke=true;RADIO.spoke=true;}catch(e){}}}
+  if(typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){if(!RADIO.cast)radioVoices();const c=RADIO.cast&&(RADIO.cast[it.r]||RADIO.cast.a1);if(c&&c.v){try{const u=new SpeechSynthesisUtterance(it.t.replace(/W N D R/g,'W, N, D, R').replace(/G[eu]rn\b/g,'Gurn').replace(/Blanston/g,'Blanstun').replace(/\bcomptroller\b/gi,'comp troller').replace(/\bdurn\b/g,'dern'));u.voice=c.v;u.lang=c.v.lang;u.rate=it.loud?Math.min(1.5,c.rate*1.3):it.f?Math.min(1.3,c.rate*1.15):c.rate;u.pitch=Math.min(2,c.pitch*(it.loud?1.35:it.f?.92:1));u.volume=it.f?.8:1;u.onend=done;u.onerror=done;speechSynthesis.speak(u);spoke=true;RADIO.spoke=true;}catch(e){}}}
   RADIO.tm=setTimeout(done,spoke?read*2.2+4000:read);/* with no voice the line stays up long enough to read; with one, this is only a backstop */}
 function radioQuiet(){clearTimeout(RADIO.tm);RADIO.busy=false;radioBedKill();try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();}catch(e){}}
 /* the transistor: cream and teal, chrome grille, a dial and a telescopic aerial, in his left hand */

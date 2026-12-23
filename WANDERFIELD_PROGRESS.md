@@ -2567,3 +2567,17 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 ## 2026-12-23 — "Encabulator" said in one breath
 - The speech voices stumbled on "encabulator" (Merle on the radio says it constantly). A wrapper round `SpeechSynthesisUtterance`, installed once at the top of the script, respells it for speech only as one word: encabyoulater (en-cab-you-later), with no hyphens or spaces so it runs straight through. "Encabulators" becomes encabyoulaters and "encabulation" encabyoulation. It covers the constructor and `.text`, so every voice in the game (radio, Earl and Merle, the robots, all of them) gets it. On-screen text is unchanged.
 - Checked: the respelling applies and the wrapper still produces real utterances. How it sounds depends on the browser's voices; not heard here.
+
+## 2026-12-23 — Folksier callers for Merle, and the real cause of the pauses
+- **The pauses:** `radioSpeak` had its own respelling, `encabulator` → "en cab you later", with spaces, which made the voice stop between the bits. Removed; the radio now uses the one-word respelling every voice gets (encabyoulater).
+- **Callers on Under the Hood with Earl:**
+  - Nine new folksy openings, e.g. "Merle, my station wagon is makin' a sound like this.", "Hey Merle. My convertible keeps goin'...", "Merle? Opal. My tow truck's been doin' this since Tuesday.", "Well hey there Merle, Wanda… I'll be darned if I can describe it. Here.", "goes like this every time I turn left", "Wife says it's the muffler. I say listen."
+  - Twelve named callers: Dale out on Route Nine, Wanda in Pickett's Hollow, Bud Tolliver, Hoyt again, Mae from the bakery, Cletus, Opal, Roscoe at the switchback…
+- **The noise:**
+  - 40%: the caller does it with his own voice.
+  - 20%: he does it, then adds "Kinda like that. Only louder."
+  - 15%: he does it, then "And then it does this." and the sound effects play.
+  - 25%: the sound effects alone, as before.
+  - Twelve voice imitations, e.g. "Wubba-wubba-wubba-wubba, ka-CHUNK!", "Gronk. Gronk. Gronk. Skreeeeeeee!", "Putt-putt-putt, POOT."
+  - The imitations are spoken loud: `it.loud` raises the rate ×1.3 and the pitch ×1.35 at full volume.
+- Checked: generated three segments and read them through; no errors. Not heard here.
