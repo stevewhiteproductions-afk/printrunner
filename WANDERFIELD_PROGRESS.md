@@ -2584,3 +2584,24 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 
 ## 2026-12-23 — Thicker antenna
 - Antenna sections are about twice as thick (radius 0.05 at the base down to 0.022 at the top, was 0.024 to 0.008); the collar and ball tip are scaled to match. It reads clearly from the chase camera now. Checked in the rig.
+
+## 2026-12-23 — Dogfights: missiles, hits you can feel, a steadier sight
+- **Missiles** (`MSL`, `mslFire`, `mslTick`, `mslBoom`):
+  - Q fires one. The rack holds 4; one reloads every 45 s, and stopping at HQ (within 70 m, standing still) fills it.
+  - Lock: hold the sight on the same drone for 0.8 s. A rising tone turns to a steady high beep, the sight turns red and shrinks, and it reads MISSILE LOCK · Q (LOCKING… before that).
+  - A locked missile homes on where the drone is going (it leads by the drone's motion, turning gently for its first 0.3 s); an unlocked one flies straight down the sight and drops a touch.
+  - Missiles accelerate from 55 m/s (plus your speed) to 150 m/s, trail grey smoke and an exhaust flame, and burst within 5.5 m of a drone, on the ground, or after 7 s.
+  - A direct hit does 20 damage, which kills gnats (2 hp) and kamikazes (3) outright. Bruisers (30) and leaders (14 → 0 after one, so leaders die too) differ: a bruiser needs the guns as well. Anything within 16 m takes 4.
+  - Bruisers have a 60% chance to throw flares (seven bright sparks) once a missile is inside 140 m, breaking the lock: "FLARES!".
+  - HUD shows MISSILES ▮▮▮▯ Q; the key chip lists Q missile.
+- **Hit feel:**
+  - Each gun hit flashes the sight's dot white and ticks (at most every 70 ms).
+  - Drones smoke at half health, smoke harder and throw sparks below a quarter.
+  - Kills within 140 m and missile bursts within 160 m shake the view (camera-only, inside the render call, decaying fast).
+  - The existing combo bonuses (DOUBLE, TRIPLE…) and the smoking death spiral were already there.
+- **Less jitter:**
+  1. The aim assist used to set the gun's angle directly every frame while the mouse easing also pulled on it, so the two fought. Now the assist only nudges the target angle (`GUN.tY/tP`, gain dt×3) and the gun eases to it once.
+  2. Lock is sticky: the current drone stays locked while it is within about 14° of the sight unless another is clearly nearer. It used to flip between drones frame to frame.
+  3. The sight and the target brackets glide to their screen positions (dt×20) instead of snapping each frame with the chase camera's bob.
+- **Lead marker:** not added, on purpose. The guns hit the instant you fire (the tracers are only for show), so aiming straight at a drone is already right; a lead ring would have taught you to miss.
+- Checked in the rig: a wave spawned, the lock came up in under a second, a missile homed and killed its drone, the rack and HUD updated, no errors. Not played by hand; feel and sound need your judgment.
