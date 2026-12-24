@@ -15180,6 +15180,11 @@ function skbBuild(F,G,blds){const PS=skbPaths();if(!PS)return;for(let i=BIGSOL.l
      const lt=new THREE.Mesh(new THREE.BoxGeometry(off*2+1,1.5,.6),DK);lt.position.set(x,AH+.95,z);lt.rotation.y=ry;lt.frustumCulled=false;G.add(lt);
      for(const f of [0,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(off*2-.2,1.2),prqSign(f?['THE BEARING WORKS']:['ENTER HERE'],1024,190,'#14213d','#f2c21b',{edge:'#f2c21b'}));const fx=x+tx*(f?.31:-.31),fz=z+tz*(f?.31:-.31);m.position.set(fx,AH+.95,fz);m.rotation.y=ry+(f?0:Math.PI);m.frustumCulled=false;G.add(m);}
      const bl=[];for(let q=0;q<14;q++){const u=(q/13-.5)*(off*2+.6);for(const f of [-1,1]){const b=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xffe08a}));b.position.set(x+nx*u+tx*f*.32,AH+1.78,z+nz*u+tz*f*.32);G.add(b);bl.push(b);}}
+     /* (Dec 23) above the arch, on two short posts: GET YOUR BEARINGS! in its own bulb-lit board, facing the drive in (THE BEARING WORKS on the back) */
+     {const BW=off*2-.3,BY=AH+2.55;for(const sd of [-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.18,.75,.18),RAIL);p.position.set(x+nx*sd*BW*.32,AH+1.95,z+nz*sd*BW*.32);p.rotation.y=ry;G.add(p);}
+      const bd=new THREE.Mesh(new THREE.BoxGeometry(BW+.5,1.6,.5),DK);bd.position.set(x,BY,z);bd.rotation.y=ry;bd.frustumCulled=false;G.add(bd);
+      for(const f of [0,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,1.35),prqSign(f?['THE BEARING WORKS']:['GET YOUR BEARINGS!'],1024,200,'#8a1a14','#ffe08a',{edge:'#ffe08a'}));m.position.set(x+tx*(f?.26:-.26),BY,z+tz*(f?.26:-.26));m.rotation.y=ry+(f?0:Math.PI);m.frustumCulled=false;G.add(m);}
+      for(let q=0;q<16;q++){const u=(q/15-.5)*(BW+.3);for(const f of [-1,1]){const b=new THREE.Mesh(new THREE.SphereGeometry(.08,8,6),new THREE.MeshBasicMaterial({color:0xffe08a}));b.position.set(x+nx*u+tx*f*.27,BY+.88,z+nz*u+tz*f*.27);G.add(b);bl.push(b);}}}
      SKB.arch=bl;}
     /* the sign at the foot of each */
     {const s=k===0?3:P0.L-3,[x,z,hh,tx,tz]=skbAt(P0,s),sd=k===0?-1:1,px=x+(-tz)*sd*(W/2+1.2),pz=z+tx*sd*(W/2+1.2);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3.2,6),DK);pole.position.set(px,1.6,pz);G.add(pole);

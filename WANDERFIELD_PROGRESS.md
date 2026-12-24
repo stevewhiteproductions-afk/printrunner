@@ -2724,3 +2724,7 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Placement (`newsPlace`):** a rack no longer stands 1.2 m off the vending machine (which could put it past a building corner into the street, or on a door). For each vending machine, the nearest shop front within 35 m gets a rack: midway between two doors when the front has two, otherwise beside the door (0.95 or 1.8 m clear of its edge); 0.36 m out from the wall, facing out; never within reach of another door, machine or rack; skipped if the ground there isn't level with the shop. Placed lazily as machines come within 95 m.
 - **Full screen:** clicking a rack opens the front page filling the screen top to bottom (type sizes follow the screen height); click or Esc folds it up.
 - **Checked in the rig (city):** 19 racks placed so far around 54 machines, none within reach of a door; one checked exactly midway between its shop's two doors (3 m each side); the full-screen page opens and closes. No errors.
+
+## Dec 23 — GET YOUR BEARINGS! over the start arch
+- Above the ENTER HERE arch at the foot of the Bearing Works ramp (the one in view at the start): a board on two short posts reading GET YOUR BEARINGS! (deep red, cream lettering) facing the drive in, THE BEARING WORKS on the back, with its own row of bulbs that chase along with the arch's.
+- Checked in the rig: the start view shows it above ENTER HERE. No errors.
