@@ -2837,3 +2837,7 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - `#quitNow` "Quit for now" on the pause menu -> `wrapOpen()`: saves, "THAT'S A WRAP" card with prints delivered, money, the support line, Support on Ko-fi / Keep playing; Esc goes back to the menu. A browser allows no custom message when a tab is closed, so this is the exit.
 - One-time tip toast shortened; it ran off the screen.
 - Checked: start, pause, quit, Esc, keep playing; layouts at 1920, 1366, 1280, 1024, 960 and 390 px wide.
+
+### 2026-12-24 — Little red box on the menu while loading
+- It was `#dmgChip`, the car's DAMAGE badge, empty. It was created visible and hidden by a countdown (`SEFF.chT`) in `dmgTick`; if the first frame's timestamp came in earlier than the script's own clock, `dt` was negative, the countdown went positive, and the empty red-bordered box stayed up through the loading hitch. It is now created hidden.
+- Reproduced in the old build by making the first frame early; the new build shows nothing. The badge still appears when driving a damaged car.
