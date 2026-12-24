@@ -2854,3 +2854,9 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - In Frank Farms anything new inside the museum group must go in `keep`, or `bvgMerge` flattens it.
 - Trailer recut to 54.4 s: three projector shots after "Film won.", and "You run the prints" now cuts to the cans on the car, then pulls out over town.
 - Checked by stills in the rig: each of those booths. Not checked: the Bijou machine running after the repair, hand play, frame rate on real hardware, sound by ear.
+
+### 2026-12-24 — New address
+- The game now lives at https://playprintrunner.github.io (organization `playprintrunner`, repository `playprintrunner.github.io`, branch `main`). Push game changes THERE: `index.html` and `clips/`.
+- The old repository `stevewhiteproductions-afk/printrunner` keeps this progress file and a small forwarding page as its `index.html`. Do not put the game back in it. Its history still holds every earlier version.
+- Saved games belong to an address, so players start fresh at the new one.
+- The trailer's end card carries the new address.
