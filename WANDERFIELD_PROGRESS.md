@@ -2795,3 +2795,11 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - The single small line of control text on the golf HUD is replaced by a panel of keycap chips: AIM (MOUSE or A D), FINE AIM (hold SHIFT), POWER (hold CLICK or SPACE), VIEW (W S or MOUSE ↕), LEAVE (ESC). Bigger keys, high-contrast, same green-and-gold as the HUD.
 - It follows the moment: while aiming, POWER glows; while charging, "LET GO TO PUTT · watch the bar" and the aim keys dim; while rolling or riding a tube, "ROLLING…" / "IN THE TUBE…" with only VIEW and LEAVE lit.
 - Rig-checked on all three states (screenshots reviewed). All three courses share this HUD.
+
+## Dec 24 — Intro crawl reworked: 45 seconds, with the Bijou as its hook
+- `INTRO_LINES` rewritten (22 lines, was 37): wars over, back to film, you drive the prints, hot dogs are the law, SpeedEFilm's drones, "It's a big world. Take the long way.", Cine-E tried to destroy every print and missed a few, an old theater sits dark in Miró Springs. It teases the Bijou and doesn't promise buying it. Repair drone and "press G" lines cut: training and the briefing screens teach both.
+- Lines take an optional third value, extra seconds to hold. Typing slightly faster. 45.1 s measured in the rig (was about 88 s, estimated).
+- Monitor: slides recued (`MON_SLIDES`), two new pictures (a pile of old cans in a mine; the Bijou at night). Postcard reel (`MON_PC`) leads with Sunspring, VOLTZ, Gunnery range, Dreamland and Dudley's; a card every 0.9 s. The four new pictures are in `PLACE_SHOTS` for the reel only, not in the Places menu (O).
+- Seen-flag is now `wf_intro_v2`. New player: cartoon (86 s) > crawl > menu. Anyone who saw the old crawl: new crawl once, no cartoon. Saw the new one: straight to the menu. All three checked in the rig.
+- Search fix: the gunnery range was also listed as a second Dudley's.
+- Not checked: sound by ear, a real browser.
