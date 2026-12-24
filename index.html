@@ -23449,7 +23449,7 @@ function rngDrone(){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial
   const a=(geo,m,x,y,z,rx,ry,rz)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(ry)o.rotation.y=ry;if(rz)o.rotation.z=rz;g.add(o);return o;};
   a(new THREE.CylinderGeometry(.34,.26,3.8,10).rotateX(Math.PI/2),OR,0,0,0);a(new THREE.ConeGeometry(.34,.7,10).rotateX(Math.PI/2),WH,0,0,2.25);a(new THREE.BoxGeometry(6.2,.09,.95),OR,0,.05,.3);
   for(const s of [-1,1]){a(new THREE.BoxGeometry(.9,.1,.97),RD,s*2.7,.05,.3);}a(new THREE.BoxGeometry(2.2,.07,.6),OR,0,.05,-1.65);a(new THREE.BoxGeometry(.07,.8,.7),RD,0,.42,-1.7);a(new THREE.BoxGeometry(.5,.06,1.4),WH,0,.36,.6);
-  const pr=a(new THREE.BoxGeometry(1.5,.12,.04),DK,0,0,2.62);g.userData.prop=pr;g.scale.setScalar(1.5);return g;}
+  const pr=a(new THREE.BoxGeometry(1.5,.12,.04),DK,0,0,2.62);g.userData.prop=pr;g.scale.setScalar(2.3);return g;}
 function rngBuild(S,G,M,D,WL){G.updateMatrixWorld(true);const B=(w,h,d,x,y0,z,col,m=M,ry=0)=>m.put('b',w,h,d,x,y0+h/2,z,col,ry),Cy=(r,h,x,y0,z,col,m=M)=>m.put('c',r*2,h,r*2,x,y0+h/2,z,col);
   B(32,.14,22,0,-.1,0,0xa8a49a);B(32.6,.4,.3,0,-.3,11,0x8a867c);for(let k=0;k<9;k++)B(.3,.03,1.6,-12+k*3,.05,9.6,0xf2c21b);
   /* sandbag wall along the front, the range hut, a red flag (range live), a sign */for(let i=0;i<14;i++)for(let r=0;r<3;r++)M.put('b',1.1,.32,.5,-7.2+i*1.1+(r%2)*.5,.16+r*.32,7.6,r%2?0xb8a878:0xa89868,(i*7+r)%3*.04);
@@ -23483,12 +23483,12 @@ function rngBuild(S,G,M,D,WL){G.updateMatrixWorld(true);const B=(w,h,d,x,y0,z,co
     const top=new THREE.Vector3(lx,by+H+1.6,lz);RNG.tops.push(top);const rl=new THREE.Mesh(new THREE.BoxGeometry(.5,.25,4.5),L(0x8a8f98));rl.position.set(lx,by+H+1.2,lz);rl.lookAt(G.position.x,G.position.y+H,G.position.z);G.add(rl);
     const lt=new THREE.Mesh(new THREE.SphereGeometry(.35,8,6),new THREE.MeshBasicMaterial({color:0xff2a1a,fog:false}));lt.position.set(lx,by+H+2.6,lz);G.add(lt);
     const d=rngDrone();d.position.copy(top);d.lookAt(G.localToWorld(new THREE.Vector3(0,top.y+30,0)));G.add(d);RNG.cat.push(d);}
-  RNG.G=G;RNG.S=S;rngBoardSync();
-  return [[-13.5,-8.5,-7,-3,3.1],[-7.8,7.8,7.3,7.9,1],[RNG_PIV.x-.65,RNG_PIV.x+.65,RNG_PIV.z-.65,RNG_PIV.z+.65,.55]];}
+  RNG.G=G;RNG.S=S;rngBoardSync();try{aceBuild(G);}catch(e){console.warn('range film',e);}
+  return [[3.4,10.6,-12.9,-11.1,7.8],[-13.5,-8.5,-7,-3,3.1],[-7.8,7.8,7.3,7.9,1],[RNG_PIV.x-.65,RNG_PIV.x+.65,RNG_PIV.z-.65,RNG_PIV.z+.65,.55]];}
 function rngBoardSync(){for(let i=0;i<RNG_N;i++)rngSet('t'+i,RNG.hits[i]===undefined?'':String(RNG.hits[i]));rngSet('dn',RNG.down);rngSet('h',RNG.nh);rngSet('sh',Math.min(999,RNG.shots));rngSet('rd',RNG.rd);rngSet('best',RNG.best);rngSet('pct',RNG.shots?Math.round(100*RNG.nh/RNG.shots):0);}
 function rngStart(){RNG.ph='run';RNG.rd++;RNG.hits=[];RNG.down=0;RNG.nh=0;RNG.shots=0;RNG.launched=0;RNG.launchT=1.2;RNG.paid=0;for(const d of RNG.dr)RNG.G.remove(d.m);RNG.dr=[];rngBoardSync();try{ufoBeep(880,.25,'square',.04);setTimeout(()=>ufoBeep(1180,.35,'square',.04),280);}catch(e){}rideSay('Range is hot. Twelve targets. Lead them: the rings are your friends.');}
 function rngLaunch(){const n=RNG.tops.length,i=RNG.launched,a=Math.floor(Math.random()*n);let b=a;while(b===a||RNG.tops[a].distanceTo(RNG.tops[b])<60)b=Math.floor(Math.random()*n);
-  const A=RNG.tops[a].clone(),Bp=RNG.tops[b].clone(),m=A.clone().lerp(Bp,.5),f=.42+Math.random()*.34,C=new THREE.Vector3(m.x*(1-f),Math.max(A.y,Bp.y)+50+Math.random()*90+i*3,m.z*(1-f));
+  const A=RNG.tops[a].clone(),Bp=RNG.tops[b].clone(),m=A.clone().lerp(Bp,.5),f=.95+Math.random()*.55,C=new THREE.Vector3(m.x*(1-f),Math.max(A.y,Bp.y)+20+Math.random()*60+i*2,m.z*(1-f));
   const T=Math.max(4.2,(11-i*.45)*(.8+Math.random()*.4));const m2=rngDrone();m2.position.copy(A);RNG.G.add(m2);RNG.dr.push({m:m2,A,B:Bp,C,T,t:0,hp:3,i,hit:0,st:'fly',vy:0,v:new THREE.Vector3()});RNG.hits[i]=0;rngSet('t'+i,'0');RNG.launched++;
   const cd=RNG.cat[a];if(cd){cd.visible=false;setTimeout(()=>{cd.visible=true;},2500);}try{fxNoise(.3,.06,900);ufoBeep(240,.3,'sawtooth',.02,520);}catch(e){}}
 function rngBez(d,t,out){const u=1-t;return out.set(0,0,0).addScaledVector(d.A,u*u).addScaledVector(d.C,2*u*t).addScaledVector(d.B,t*t);}
@@ -23516,14 +23516,14 @@ function rngTick(dt){const S=rngSite();if(!S||!RNG.G||!RNG.G.parent){if(RNG.on)r
       tmp2.copy(d.m.position);G.localToWorld(tmp2);sample(tmp2.x,tmp2.z);if(tmp2.y<Math.max(S_h,WATER)+.5){rngPop(d.m.position,true);try{fxNoise(.6,.1,500);}catch(e){}G.remove(d.m);RNG.dr.splice(i,1);}}}
   /* the bullets: a short tracer each, falling a little, checked against the targets along the whole step */
   for(let i=RNG.bul.length-1;i>=0;i--){const b=RNG.bul[i];const p0=b.p.clone();b.v.y-=9.8*dt;b.p.addScaledVector(b.v,dt);b.t+=dt;b.m.position.copy(b.p);b.m.lookAt(G.localToWorld(tmp.copy(b.p).add(b.v)));let hit=null;
-    const seg=tmp2.copy(b.p).sub(p0),L2=seg.lengthSq();for(const d of RNG.dr){if(d.st!=='fly')continue;const w=d.m.position.clone().sub(p0),u=L2?Math.max(0,Math.min(1,w.dot(seg)/L2)):0;if(w.sub(seg.clone().multiplyScalar(u)).length()<4.2){hit=d;break;}}
+    const seg=tmp2.copy(b.p).sub(p0),L2=seg.lengthSq();for(const d of RNG.dr){if(d.st!=='fly')continue;const w=d.m.position.clone().sub(p0),u=L2?Math.max(0,Math.min(1,w.dot(seg)/L2)):0;if(w.sub(seg.clone().multiplyScalar(u)).length()<6.2){hit=d;break;}}
     if(hit){rngPop(hit.m.position.clone().add(b.v.clone().setLength(-1)),false);hit.hp--;RNG.nh++;RNG.hits[hit.i]=(RNG.hits[hit.i]||0)+1;rngSet('t'+hit.i,String(RNG.hits[hit.i]));rngSet('h',RNG.nh);rngSet('pct',Math.round(100*RNG.nh/RNG.shots));try{ufoBeep(1600,.05,'square',.03,600);}catch(e){}
       if(hit.hp<=0){hit.st='fall';hit.vy=hit.v.y*.3;RNG.down++;rngSet('dn',RNG.down);rngPop(hit.m.position,true);try{fxNoise(.5,.12,800);ufoBeep(90,.5,'sawtooth',.05,40);}catch(e){}}}
     if(hit||b.t>1.8){G.remove(b.m);(RNG.pool||(RNG.pool=[])).push(b.m);RNG.bul.splice(i,1);}}
   for(let i=RNG.fx.length-1;i>=0;i--){const f=RNG.fx[i];f.t+=dt;const k=f.t/f.life;if(f.smoke){f.m.scale.setScalar(1+k*3);f.m.material.opacity=.7*(1-k);f.m.position.y+=dt*1.5;}else{f.m.scale.setScalar(1+k*(f.big?2:1));f.m.material.opacity=1-k;}
     f.m.quaternion.copy(G.quaternion).invert().multiply(camera.quaternion);if(k>=1){G.remove(f.m);RNG.fx.splice(i,1);}}
   /* the board: flaps turn in about a fifth of a second */let fl=false;for(const k in RNG.cells){const C=RNG.cells[k];if(C.t<1){C.t=Math.min(1,C.t+dt*5);fl=true;}}if(fl||RNG.bt>0){RNG.bt=fl?.1:RNG.bt-dt;rngDraw(false);}
-  if(RNG.on)rngHud();}
+  try{aceTick(dt);}catch(e){}if(RNG.on)rngHud();}
 function rngOver(){if(RNG.ph!=='run')return;RNG.ph='over';RNG.overT=performance.now();const pay=RNG.down*40+RNG.nh*5,pct=RNG.shots?Math.round(100*RNG.nh/RNG.shots):0;
   if(RNG.down>RNG.best){RNG.best=RNG.down;try{localStorage.setItem('wf_rng_best',String(RNG.best));}catch(e){}}rngSet('best',RNG.best);rngDraw(false);
   if(pay>0){GAME.money+=pay;try{gameSave();}catch(e){}}const rank=RNG.down>=10?'ACE':RNG.down>=7?'DEAD EYE':RNG.down>=4?'GUNNER':RNG.down>=1?'RECRUIT':'WASHOUT';
@@ -23544,6 +23544,55 @@ addEventListener('keydown',e=>{if(!RNG.on){if(e.code==='KeyE'&&!e.repeat&&RNG.ne
 addEventListener('keyup',e=>{if(e.code==='ShiftLeft'||e.code==='ShiftRight')RNG.fire=false;},true);
 document.addEventListener('mouseup',e=>{if(e.button===0)RNG.clk=false;});
 function rngMap(g,X,Z,s){const S=rngSite();if(!S)return;g.fillStyle='#e8c860';g.beginPath();g.arc(X(S.x),Z(S.z),Math.max(3,5*s),0,7);g.fill();g.fillStyle='#d8241c';for(const [lx,lz] of RNG_POLES){const [x,z]=rdsW(S,lx,lz);g.fillRect(X(x)-1.5,Z(z)-1.5,3,3);}}
+
+/* (Dec 23) ACE TRAINING: a screen by the path up to the range runs a looping training film, the way the Army did it.
+   Drawn live on a canvas in the look of a 1940s training reel: countdown leader, title cards, a seat-and-guns diagram,
+   the controls, and the big lesson animated (aim where it is GOING), then the rules and the pay. About 46 seconds. */
+const ACE_SC=[['lead',4],['title',4],['seat',5],['aim',5],['fire',5],['lead2',10],['wrong',6],['down',5],['rules',5],['end',3]];const ACE_T=ACE_SC.reduce((a,s)=>a+s[1],0);
+function aceFilm(g,t,W,H){t%=ACE_T;let k=0,t0=0;while(t>t0+ACE_SC[k][1]){t0+=ACE_SC[k][1];k++;}const sc=ACE_SC[k][0],u=t-t0,d=ACE_SC[k][1],R=Math.random;
+  const C='#ece6d2',DK='#141210',MID='#7a756a';g.fillStyle=DK;g.fillRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';
+  const T=(s,y,f,c)=>{g.font=f;const tw=g.measureText(s).width,mx=W-90;if(tw>mx){const px=+(f.match(/(\d+)px/)||[0,20])[1];g.font=f.replace(/\d+px/,Math.floor(px*mx/tw)+'px');}g.fillStyle=c||C;g.fillText(s,W/2,y);},card=(a,b,c)=>{g.strokeStyle=C;g.lineWidth=4;g.strokeRect(24,22,W-48,H-44);g.lineWidth=1.5;g.strokeRect(34,32,W-68,H-64);if(a)T(a,H*.36,'900 54px "Barlow Condensed",Impact,sans-serif');if(b)T(b,H*.56,'700 26px Georgia,serif');if(c)T(c,H*.72,'700 22px "Barlow Condensed",sans-serif','#c8c0a8');};
+  const drone=(x,y,s,a)=>{g.save();g.translate(x,y);g.rotate(a||0);g.fillStyle=C;g.fillRect(-14*s,-2*s,28*s,4*s);g.fillRect(-4*s,-1.5*s,16*s,3*s);g.fillRect(-12*s,-5*s,2*s,10*s);g.beginPath();g.moveTo(12*s,-2*s);g.lineTo(17*s,0);g.lineTo(12*s,2*s);g.fill();g.restore();};
+  const ring=(x,y,r)=>{g.strokeStyle='#ffb040';g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.arc(x,y,r/2,0,7);g.stroke();for(let i=0;i<4;i++){const a=i*Math.PI/2;g.beginPath();g.moveTo(x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7);g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);g.stroke();}g.fillStyle='#ff4030';g.beginPath();g.arc(x,y,3,0,7);g.fill();};
+  const sky=()=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#3a3832');gr.addColorStop(.75,'#6a665a');gr.addColorStop(.76,'#2a2822');gr.addColorStop(1,'#1e1c18');g.fillStyle=gr;g.fillRect(0,0,W,H);for(const x of [90,250,420,560]){g.fillStyle='#d8d2be';g.fillRect(x,H*.5,4,H*.26);g.fillStyle='#9a3020';for(let j=0;j<4;j++)g.fillRect(x,H*.5+j*14,4,7);}};
+  const cap=s=>{g.textAlign='center';g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,H-46,W,46);T(s,H-23,'800 24px "Barlow Condensed",sans-serif','#ffe2a0');};
+  if(sc==='lead'){/* the countdown leader */const n=Math.max(1,4-Math.floor(u));g.fillStyle='#5a564c';g.fillRect(0,0,W,H);g.strokeStyle=C;g.lineWidth=3;g.beginPath();g.arc(W/2,H/2,120,0,7);g.stroke();g.beginPath();g.arc(W/2,H/2,100,0,7);g.stroke();g.beginPath();g.moveTo(W/2,0);g.lineTo(W/2,H);g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+    g.fillStyle='rgba(20,18,16,.55)';g.beginPath();g.moveTo(W/2,H/2);g.arc(W/2,H/2,140,-Math.PI/2,-Math.PI/2+(u%1)*Math.PI*2);g.closePath();g.fill();T(String(n),H/2+6,'900 150px "Barlow Condensed",Impact,sans-serif');}
+  else if(sc==='title'){card('ACE TRAINING','Print Runners Gunnery Range','TRAINING FILM No. 12 · RESTRICTED · THE OLD WAY STILL WORKS');}
+  else if(sc==='seat'){/* a side diagram: pedestal, seat, guns, a man sitting, labels */g.strokeStyle=C;g.fillStyle=C;g.lineWidth=3;const x=W*.42,y=H*.78;g.fillRect(x-40,y-6,80,6);g.fillRect(x-8,y-80,16,74);g.fillRect(x-70,y-96,70,10);g.fillRect(x-74,y-150,10,58);
+    g.fillRect(x-10,y-110,170,12);g.fillRect(x+150,y-112,90,6);g.beginPath();g.arc(x-40,y-160,14,0,7);g.fill();g.lineWidth=8;g.beginPath();g.moveTo(x-40,y-146);g.lineTo(x-44,y-100);g.lineTo(x+10,y-100);g.lineTo(x+10,y-60);g.moveTo(x-40,y-130);g.lineTo(x+10,y-108);g.stroke();
+    g.lineWidth=2;g.beginPath();g.arc(x+40,y-140,16,0,7);g.stroke();g.font='700 20px "Barlow Condensed",sans-serif';g.textAlign='left';g.fillText('RING SIGHT',x+62,y-148);g.fillText('TWIN GUNS',x+170,y-128);g.fillText('SWIVEL SEAT',x+40,y-60);
+    T('1 · TAKE A SEAT',50,'900 34px "Barlow Condensed",sans-serif');cap('Walk up behind the chair and CLICK to sit down.');}
+  else if(sc==='aim'){sky();const p=u/d,cx=W/2+Math.sin(p*Math.PI*2)*120,cy=H*.4+Math.sin(p*Math.PI*4)*40;ring(cx,cy,34);
+    g.strokeStyle=C;g.lineWidth=3;const mx=W*.82,my=H*.32;g.strokeRect(mx-22,my-34,44,68);g.beginPath();g.moveTo(mx,my-34);g.lineTo(mx,my-6);g.moveTo(mx-22,my-6);g.lineTo(mx+22,my-6);g.stroke();
+    g.beginPath();g.moveTo(mx-40,my+50);g.lineTo(mx+40,my+50);g.stroke();T('',0,'');T('2 · MOUSE TO AIM',40,'900 34px "Barlow Condensed",sans-serif');cap('The whole mount swings with you. The rings go where the guns go.');}
+  else if(sc==='fire'){sky();ring(W/2,H*.42,34);const on=(u%1.2)<.8;if(on){for(let i=0;i<6;i++){const q=((u*6+i/6)%1);g.strokeStyle='#ffd070';g.lineWidth=3;for(const s of [-1,1]){const x0=W/2+s*150,y0=H*.95,x1=W/2,y1=H*.42;g.beginPath();g.moveTo(x0+(x1-x0)*q,y0+(y1-y0)*q);g.lineTo(x0+(x1-x0)*(q+.05),y0+(y1-y0)*(q+.05));g.stroke();}}}
+    g.fillStyle=on?'#ffe2a0':C;g.strokeStyle=C;g.lineWidth=3;g.strokeRect(W*.08,H*.3,150,54);if(on)g.fillRect(W*.08+4,H*.3+4,142,46);g.fillStyle=on?DK:C;g.font='900 30px "Barlow Condensed",sans-serif';g.fillText('SHIFT',W*.08+75,H*.3+28);
+    T('3 · HOLD SHIFT TO FIRE',40,'900 34px "Barlow Condensed",sans-serif');cap('Short bursts. The tracers show you where the rounds are going.');}
+  else if(sc==='lead2'||sc==='wrong'){/* the big lesson: the drone crosses; tracers take time; aim ahead */sky();const right=sc==='lead2',p=(u/d),dx=60+p*(W-120),dy=H*.5+Math.sin(p*Math.PI)*-40,v=(W-120)/d;
+    const ph=(u%2.5)/2.5,ft=.8;/* a burst fired at ph 0, arriving after ft of a cycle */const aimX=right?dx+v*1.2:dx,aimY=right?dy-10:dy;g.setLineDash([6,8]);g.strokeStyle='#c8c0a8';g.lineWidth=2;g.beginPath();g.moveTo(dx,dy);g.lineTo(dx+v*1.2,dy-10);g.stroke();g.setLineDash([]);
+    drone(dx,dy,2,.05);ring(aimX,aimY,30);
+    if(ph<ft){const fx=W/2,fy=H*.98,tx=(right?dx+v*1.2*(1-ph/ft*0):dx)-v*1.2*(ph/ft)*0,ty=aimY;g.strokeStyle='#ffd070';g.lineWidth=3;for(let i=0;i<5;i++){const q=Math.max(0,ph/ft-i*.06);if(q<=0)continue;g.beginPath();g.moveTo(fx+(aimX-fx)*q,fy+(ty-fy)*q);g.lineTo(fx+(aimX-fx)*(q-.04),fy+(ty-fy)*(q-.04));g.stroke();}}
+    if(right&&ph>ft&&ph<ft+.12){g.fillStyle='#fff2b0';g.beginPath();g.arc(dx,dy,26,0,7);g.fill();T('HIT!',dy-50,'900 34px "Barlow Condensed",sans-serif','#ffe2a0');}
+    if(!right&&ph>ft&&ph<ft+.2){g.fillStyle='#c8c0a8';for(let i=0;i<5;i++)g.fillRect(dx-v*.9+R()*20,dy+R()*20,3,3);T('MISS',dy-50,'900 34px "Barlow Condensed",sans-serif','#ff8a70');}
+    T(right?'4 · LEAD YOUR TARGET':'WHERE IT IS ≠ WHERE IT WILL BE',40,'900 34px "Barlow Condensed",sans-serif');cap(right?'Rounds take time to get there. Put the rings AHEAD of the drone.':'Aim right at it, and by the time the rounds arrive it has gone.');}
+  else if(sc==='down'){sky();const p=u/d,x=W*.3+p*W*.3,y=H*.3+p*p*H*.4;drone(x,y,2,p*6);g.fillStyle='rgba(30,28,24,.8)';for(let i=0;i<14;i++){const q=i/14*p;g.beginPath();g.arc(W*.3+q*W*.3,H*.3+q*q*H*.4,6+i,0,7);g.fill();}
+    for(let i=0;i<3;i++){g.strokeStyle=i<Math.min(3,Math.floor(u*1.5)+1)?'#ffe2a0':MID;g.lineWidth=4;g.strokeRect(W*.66+i*56,H*.22,44,44);if(i<Math.floor(u*1.5)+1){g.fillStyle='#ffe2a0';g.fillRect(W*.66+i*56+8,H*.22+8,28,28);}}
+    g.fillStyle=C;g.font='700 20px "Barlow Condensed",sans-serif';g.fillText('HITS',W*.66+78,H*.22+66);T('5 · THREE HITS BRING ONE DOWN',40,'900 34px "Barlow Condensed",sans-serif');cap('Miss it and it flies home to the next pole. The board counts every plate.');}
+  else if(sc==='rules'){card('TWELVE TARGETS A ROUND','$40 for every target down · $5 for every hit','SHIFT TO START · X TO LEAVE · THE BOARD KEEPS YOUR BEST');}
+  else{card('THE END','Now go and do it.','A PRINT RUNNERS PRODUCTION · 1943');}
+  /* the film itself: flicker, grain, scratches, a hair in the gate, the vignette */
+  g.fillStyle='rgba(255,250,230,'+(.03+R()*.05).toFixed(3)+')';g.fillRect(0,0,W,H);for(let i=0;i<120;i++){g.fillStyle=R()<.5?'rgba(0,0,0,.25)':'rgba(255,255,255,.18)';g.fillRect(R()*W,R()*H,1.5,1.5);}
+  if(R()<.5){g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;const x=(t*37%1)*W;g.beginPath();g.moveTo(x,0);g.lineTo(x+R()*6-3,H);g.stroke();}if(R()<.06){g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(R()*W,R()*H);g.quadraticCurveTo(R()*W,R()*H,R()*W,R()*H);g.stroke();}
+  const vg=g.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.85);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=vg;g.fillRect(0,0,W,H);}
+function aceBuild(G){const c=document.createElement('canvas');c.width=640;c.height=360;const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;const L=x=>new THREE.MeshLambertMaterial({color:x});
+  /* on the path up from HQ, facing the way you walk in */const sg=new THREE.Group();sg.position.set(7,0,-12);sg.rotation.y=Math.PI+.35;G.add(sg);
+  for(const s of [-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.3,4.6,.3),L(0x3a3d32));p.position.set(s*3.4,2.3,-.3);sg.add(p);}
+  const fr=new THREE.Mesh(new THREE.BoxGeometry(7.4,4.5,.35),L(0x1e1e1c));fr.position.set(0,4.4,-.3);sg.add(fr);const sc=new THREE.Mesh(new THREE.PlaneGeometry(6.6,3.72),new THREE.MeshBasicMaterial({map:tex,fog:false}));sc.position.set(0,4.4,-.1);sg.add(sc);
+  const hd=new THREE.Mesh(new THREE.PlaneGeometry(7.4,.9),prqSign(['ACE TRAINING · NOW SHOWING'],900,110,'#24452e','#f2eedc',{edge:0}));hd.position.set(0,7.15,-.1);sg.add(hd);const rf=new THREE.Mesh(new THREE.BoxGeometry(7.9,.25,1),L(0x3a3d32));rf.position.set(0,7.7,-.25);sg.add(rf);
+  RNG.ace={c,g:c.getContext('2d'),tex,sg,t:0,acc:0};}
+function aceTick(dt){const A=RNG.ace;if(!A||!RNG.G||!RNG.G.parent||!A.g||!A.g.fillRect)return;const w=new THREE.Vector3();A.sg.getWorldPosition(w);const d=Math.hypot(P.x-w.x,P.z-w.z);if(d>90||RNG.on)return;
+  A.t+=dt;A.acc+=dt;if(A.acc<1/18)return;A.acc=0;aceFilm(A.g,A.t,640,360);A.tex.needsUpdate=true;}
 
 PKT_DEF.rat={off:[0,0],spawn:[RAT.X0+3,0,1,0],tint:['#ffd89a',.04],hello:'Rat Alley. Brick, low, and running the whole length of Bath Row under the street. Every door is somebody\'s cellar.',build:K=>ratBuild(K)};
 /* the shack in the woods: built with Bath Row, 44 m west of the last building */
