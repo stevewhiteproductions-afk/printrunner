@@ -2866,3 +2866,9 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Shared links now carry a title, a description and a picture (`cover.jpg`, in the site repository).
 - Trailer end card held for 7.2 s, larger subtitle; 57.2 s in all.
 - Checked: menu at 1920, 1366, 1024 and 390 px wide, the opening logo at 1920.
+
+### 2026-12-24 — Copyright line, the Soda Falls sign, trailer at 64 s
+- "© 2026 SWP Filmworks. All rights reserved." on the start menu (`#cpr`, on the SHORTCUTS line) and in the README.
+- Soda Falls main sign: its right end was buried in the canyon wall and its masts stood in front of the lettering. Moved to local (209,46), faces set 0.8 m off the masts.
+- Trailer: added Frankfurt by air, the Soda Falls neon, a palace front, pinball, a raccoon and the Bijou by headlamp; the cave shot is out.
+- Checked by stills: the sign from five angles, the menu at four sizes, one frame of every trailer shot. Not checked: walking round the sign's masts, sound by ear.
