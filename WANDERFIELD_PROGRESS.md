@@ -2728,3 +2728,7 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 ## Dec 23 — GET YOUR BEARINGS! over the start arch
 - Above the ENTER HERE arch at the foot of the Bearing Works ramp (the one in view at the start): a board on two short posts reading GET YOUR BEARINGS! (deep red, cream lettering) facing the drive in, THE BEARING WORKS on the back, with its own row of bulbs that chase along with the arch's.
 - Checked in the rig: the start view shows it above ENTER HERE. No errors.
+
+## Dec 23 — The two RUNNER BRIEFING screens moved out for the start view
+- `prqScreens`: left screen from (-20.5, 14) to (-34, 20), clear of the ENTER HERE arch; right screen from (20.5, 14) to (27, 12), out past the ramp and clear of the corner map. Both 2 m lower (screen centre 5.65 m, poles 8.6 m), since out here the Skyway parapets no longer hide them.
+- Checked in the rig: from the start both screens are in full view, nothing in front of either. No errors.
