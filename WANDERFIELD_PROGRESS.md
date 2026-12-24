@@ -2845,3 +2845,12 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 ### 2026-12-24 — Palace snack sign, and the trailer
 - `menuTexMat` (the lobby stand's "POPCORN · CANDY · SODA · HOT DOGS") lost both ends when the fallback font was used; the line is now fitted to the sign.
 - Trailer: `printrunner_trailer.mp4`, 44 s, 1080p. Title cards drawn with the recruiting film's own pens, cut with shots filmed from the game; original music. End card carries the GitHub Pages address.
+
+### 2026-12-24 — The MERIDIAN 35: one detailed projector in every booth
+- `buildProjector(o)` / `pjhMake()`: open head with the film running from the feed reel through the upper sprocket, loop, gate, intermittent, lower loop, hold-back sprocket and sound drum to the take-up; two-blade shutter, lens, lamphouse with porthole, meters, gears, belt and motor. Still parts are two merged meshes shared by every machine. All moving parts follow the feed reel's rotation.
+- Options: `own` (its own lamp, dark until `userData.lamp(1)`), `auto` (turns by itself), `lit` (rooms with no light of their own).
+- Now in: palaces, multiplexes, drive-ins, the Bijou (dark until the generator and Sprocketron's repair), WNDR, the booth under the Frank Farms museum, the picture house's threading scene (mirrored; the film draws on as he threads it), and the one for sale at Second Reel Antiques.
+- The film cases have a printed label: FILM · RUSH, 35 MM.
+- In Frank Farms anything new inside the museum group must go in `keep`, or `bvgMerge` flattens it.
+- Trailer recut to 54.4 s: three projector shots after "Film won.", and "You run the prints" now cuts to the cans on the car, then pulls out over town.
+- Checked by stills in the rig: each of those booths. Not checked: the Bijou machine running after the repair, hand play, frame rate on real hardware, sound by ear.

@@ -2536,7 +2536,7 @@ function antqBuild(K){const put=K.put,box=K.box,cyl=K.cyl,L=ANTQ.L=[];ANTQ.near=
   table(0,3,1.5,2.4);cans(-.4,.92,2.3,7);cans(.35,.92,2.4,4);reel(0,.92,3,.36,0);reel(-.4,.92,3.6,.22,.5);put('b',.34,.03,.24,.36,.94,3.5,DK);for(let k=0;k<5;k++)put('b',.06,.034,.24,.24+k*.06,.955,3.5,k%2?CRM:DK);put('b',.36,.05,.03,.36,1.02,3.38,DK,0,0,.35);
   lab(0,3,'Reels, cans and a clapper off some picture nobody finished. The last take is still chalked on it · $45',1.7);
   /* ---- the big pieces along the back wall and by the door ---- */
-  {const x=-5.5,z=-12.6;box(.7,1,.6,x,0,z,DKW);put('b',.5,.44,.3,x,1.24,z,0x2a2d33);put('b',.3,.36,.34,x-.36,1.26,z,0x3a3d42);put('c',.16,.26,.16,x+.36,1.26,z,CHR,0,0,Math.PI/2);put('c',.2,.06,.2,x+.5,1.26,z,0x9fc4d6,0,0,Math.PI/2);reel(x-.12,1.48,z,.3,1.57);reel(x+.22,1.5,z,.3,1.57);for(const d of [-.2,.2])put('b',.04,.3,.04,x+d,1.02,z,DK);K.solid(x-.4,x+.4,z-.35,z+.35,1.9,-1);tag(x+.2,1.04,z+.31);
+  {const x=-5.5,z=-12.6,pj=buildProjector({own:1});pj.scale.setScalar(.72);pj.rotation.y=-Math.PI/2;pj.position.set(x,0,z);K.G.add(pj);K.solid(x-.55,x+.6,z-.35,z+.3,1.9,-1);tag(x-.19,.3,z+.12);
    lab(x,z+1.2,'A 35 millimetre projector, lamp house and all. No lamp. "It ran the last show at the house up the street" · $1,400',1.9);}
   {const x=-1.5,z=-12.9;for(const d of [-.3,.3]){box(.52,.1,.5,x+d,.42,z,RED);box(.52,.6,.1,x+d,.42,z-.26,RED);box(.05,.44,.5,x+d-.28,0,z,DK);box(.05,.44,.5,x+d+.28,0,z,DK);box(.06,.2,.44,x+d-.28,.5,z+.02,DKW);box(.06,.2,.44,x+d+.28,.5,z+.02,DKW);}K.solid(x-.62,x+.62,z-.34,z+.3,1.05,-1);lab(x,z+1.1,'A pair of theater seats, row G. The springs remember everybody · $90 the pair',1.6);}
   {const x=2.2,z=-12.8;box(1.2,.5,.8,x,0,z,0x8a6a42);for(let k=0;k<26;k++){const lx=x-.5+(k%7)*.16,lz=z-.28+((k/7)|0)*.17;put('b',.13,.3,.02,lx,.62+((k*5)%3)*.02,lz,CRM,((k*7)%5-2)*.08,-.25);put('b',.07,.16,.006,lx,.64,lz+.012,RED,((k*7)%5-2)*.08,-.25);}K.solid(x-.6,x+.6,z-.4,z+.4,.8,-1);tin(['MARQUEE LETTERS','50¢ EACH · NO Qs LEFT'],1.5,.5,x,1.35,z-.44,0,'#f6f2e4','#a8391f');lab(x,z+1.1,'A crate of marquee letters. Plenty of E, no Q · 50 cents each',1.6);}
@@ -2745,7 +2745,7 @@ function bijouBuild(K){const put=K.put,box=K.box,cyl=K.cyl,st=bijSt(),L=BIJ.L=[]
      if(on!==was){was=on;lampOn.material.color.setHex(on?0x30ff40:0x3a0a0a);lampG.material.color.setHex(on?0x30ff40:0x0a2a0a);ks.rotation.z=on?0:-1.1;for(const m of BL)m.material.color.setHex(on?0xfff0c8:0x2a2622);pl.intensity=on?1.3:0;
        if(on&&PKT.on==='bijou'){const [lx,lz]=ffL(PKT.PK,P.x,P.z);if(lz>12&&P.y>PKT.PK.Y+5)rideSay(fixed?'The booth lights come on. The right-hand machine hums, the lamp strikes, and light goes out through the port onto the screen.':'The booth lights come on. The machines have power now; the right-hand one still needs Sprocketron’s repair before it will run.');}}
      else if(!on&&p>0){lampOn.material.color.setHex(Math.sin(t*3)>0?0x8a2a0a:0x3a0a0a);}
-     ph+=run?dt*5:0;const M=PJ[1];for(const r of M.reels)r.rotation.x=-ph;M.glow.material.color.setHex(run?0xff9a3a:0x221810);M.lglass.material.color.setHex(run?0xfff2d8:0x111418);bm.material.opacity=run?.06+Math.random()*.015:0;});}
+     ph+=run?dt*5:0;const M=PJ[1];for(const r of M.reels)r.rotation.x=-ph;M.lamp(run?1:0);bm.material.opacity=run?.06+Math.random()*.015:0;});}
   box(3,.9,.7,-5.6,6.4,17,WOOD);for(const dx of [-.9,.9]){cyl(.03,.5,-5.6+dx,7.3,17,IRON);put('c',.6,.03,.6,-5.6+dx,7.7,17,0x8a8a8a,0,Math.PI/2);}SO(-7.1,-4.1,16.6,17.4,7.4,6.3);for(let k=0;k<7;k++)put('c',.36,.055,.36,-6.6+(k%2)*.5,6.43+((k/2)|0)*.06,18.3,0x8fa4b8,k);
   box(.9,1.9,.1,-6.9,6.4,18.92,0x3a3a3a);box(.5,.7,.1,4.6,7.2,13.26,0x5a2a22);
   /* ================= below ================= */
@@ -2912,15 +2912,7 @@ function genBuild(K,X,Z,Y){const st=genSt(),G=new THREE.Group();G.position.set(X
     if(on&&!GEN.hum){GEN.hum=1;}
   });}
 /* the projectors in the booth, built properly: pedestal, head, upper and lower magazines, lamphouse with its chimney, lens to the port */
-function bijProjector(K,x,y,z){const G=new THREE.Group();G.position.set(x,y,z);K.G.add(G);const MP=c=>new THREE.MeshPhongMaterial({color:c,shininess:40}),add=(geo,m,px,py,pz,p=G)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);p.add(o);return o;};
-  add(new THREE.CylinderGeometry(.22,.38,1.05,14),MP(0x2a2d33),0,.52,.2);add(new THREE.BoxGeometry(.9,.1,1.2),MP(0x1e2024),0,.05,.2);
-  add(new THREE.BoxGeometry(.42,.62,.55),MP(0x3a3e46),0,1.35,-.05);add(new THREE.BoxGeometry(.02,.5,.42),MP(0x4a4e56),.22,1.35,-.05);
-  const reels=[];for(const [py,pz] of [[2.05,.02],[.82+.0,.05]]){const mg=add(new THREE.CylinderGeometry(.48,.48,.24,28).rotateZ(Math.PI/2),MP(0x2a2c30),0,py,pz);add(new THREE.TorusGeometry(.48,.03,6,28),MP(0x8a8e96),.125,py,pz).rotation.y=Math.PI/2;
-    const hub=new THREE.Group();hub.position.set(.13,py,pz);G.add(hub);for(let k=0;k<3;k++){const sp=add(new THREE.BoxGeometry(.01,.7,.05),MP(0xb8bcc4),0,0,0,hub);sp.rotation.x=k/3*Math.PI;}add(new THREE.CylinderGeometry(.06,.06,.03,10).rotateZ(Math.PI/2),MP(0xc9a348),0,0,0,hub);reels.push(hub);}
-  add(new THREE.BoxGeometry(.36,.5,.32),MP(0x34373e),0,1.08,.36);/* sound head */
-  const lh=add(new THREE.BoxGeometry(.5,.62,.8),MP(0x23262c),0,1.4,.72);add(new THREE.CylinderGeometry(.09,.09,.6,10),MP(0x1a1c20),0,1.95,.85);const glow=add(new THREE.PlaneGeometry(.18,.12),new THREE.MeshBasicMaterial({color:0x221810}),.26,1.5,.72);glow.rotation.y=Math.PI/2;
-  const lens=add(new THREE.CylinderGeometry(.07,.08,.42,14).rotateX(Math.PI/2),MP(0x111111),0,1.42,-.52);const lglass=add(new THREE.CircleGeometry(.065,14),new THREE.MeshBasicMaterial({color:0x111418}),0,1.42,-.735);lglass.rotation.y=Math.PI;
-  return {G,reels,glow,lglass};}
+function bijProjector(K,x,y,z){const G=buildProjector({own:1,film:1});G.position.set(x,y,z);K.G.add(G);return {G,reels:G.userData.reels,lamp:G.userData.lamp};}
 
 /* the ways in: the antique store's door on Bath Row, and the gap in the boards behind the theater */
 function bathDoors(){const B=BATH.B;if(!B||PKT.on||!started||mode!=='walk'||performance.now()<PKT.cool)return false;const F=B.F,[lx,lz]=ffL(F,P.x,P.z);
@@ -10607,13 +10599,11 @@ function prjBuild(K){const OX=0,OY=40,OZ=60,B=new THREE.Group();B.position.set(O
   /* the port wall, with the port in it */
   part(ub,WL,6,1.25,.1,0,.625,-2.5);part(ub,WL,6,1.25,.1,0,2.375,-2.5);part(ub,WL,3.65,.5,.1,-1.175,1.5,-2.5);part(ub,WL,1.85,.5,.1,2.075,1.5,-2.5);part(ub,DK,.6,.06,.14,.9,1.78,-2.5);part(ub,DK,.6,.06,.14,.9,1.22,-2.5);part(ub,Bm(0x020203),3,3,.05,.9,1.5,-6.2);
   /* the projector: pedestal, head, lens, lamphouse, and the two reels on the operating side */
-  part(ub,GRN,.5,1.0,.7,.9,.5,-1.1);part(ub,DK,.7,.08,.9,.9,.04,-1.1);part(ub,GRN,.42,.62,1.0,.9,1.42,-1.3);part(ub,GRN,.5,.7,.8,.9,1.5,-.45);part(uc,DK,.22,.3,.22,.9,1.92,-.45);
-  const lens=part(uc,ST,.2,.34,.2,.9,1.5,-1.95);lens.rotation.x=Math.PI/2;part(uc,Bm(0x0a0a0c),.14,.02,.14,.9,1.5,-2.13).rotation.x=Math.PI/2;part(ub,DK,.06,.5,.3,.68,1.45,-1.72);
-  const reel=(x,y,z,full)=>{const R=new THREE.Group();R.position.set(x,y,z);B.add(R);const d=part(uc,ST,.62,.035,.62,0,0,0,R);d.rotation.z=Math.PI/2;const d2=part(uc,ST,.62,.035,.62,-.07,0,0,R);d2.rotation.z=Math.PI/2;const fm=part(uc,L(0x1a1410),full?.54:.2,.06,full?.54:.2,-.035,0,0,R);fm.rotation.z=Math.PI/2;
-    for(let k=0;k<5;k++){const a=k/5*6.283,h=part(uc,Bm(0x0c0c0e),.13,.11,.13,-.035,Math.cos(a)*.17,Math.sin(a)*.17,R);h.rotation.z=Math.PI/2;}part(uc,DK,.07,.14,.07,-.035,0,0,R).rotation.z=Math.PI/2;R.userData.fm=fm;return R;};
-  part(ub,DK,.05,.5,.05,.62,1.95,-1.5);part(ub,DK,.05,.5,.05,.62,.95,-1.0);const up=reel(.56,2.1,-1.5,true),lo=reel(.56,.85,-1.0,false),old=reel(.56,2.1,-1.5,false);
-  /* the film, once it is threaded: reel to gate to reel */
-  const strip=[];for(const [a,b] of [[[.5,1.82,-1.5],[.5,1.5,-1.76]],[[.5,1.5,-1.76],[.5,1.12,-1.0]]]){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),G=new THREE.Group();G.position.copy(va);G.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),vb.clone().sub(va).normalize());B.add(G);const m=part(ub,Bm(0x0c0a08),.035,.004,1,0,0,.5,G);G.userData.len=va.distanceTo(vb);G.scale.z=.001;strip.push(G);}
+  const pj=buildProjector({own:1,film:1}),PU=pj.userData;pj.scale.set(-.9,.9,.9);pj.position.set(.9,0,-1.3);PU.badge.scale.x=-1;B.add(pj);PU.feed.visible=false;/* mirrored: this one is run from the left */
+  const reel=src=>{const R=new THREE.Group();for(const c of src.children)if(c.isMesh){const m=new THREE.Mesh(c.geometry,c.material);m.frustumCulled=false;R.add(m);}R.scale.setScalar(.9);R.position.set(.79,2.25,-1.57);R.userData.fm=new THREE.Object3D();B.add(R);return R;};
+  const up=reel(PU.feed),old=reel(PU.take),lo=PU.take;lo.userData.fm=new THREE.Object3D();
+  /* the film, drawn on from the top reel down as he threads it */
+  const fk=[0,0],fn=PU.film.geometry.index.count,strip=[0,1].map(i=>({userData:{len:1},scale:{set z(v){fk[i]=v;PU.film.geometry.setDrawRange(0,Math.floor((fk[0]*.5+fk[1]*.5)*fn/6)*6);}}}));
   /* the beam: lens to port and on out */
   const cg=new THREE.CylinderGeometry(.06,.15,1,16,1,true);const beam=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({color:0xfff2c8,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));beam.rotation.x=Math.PI/2;beam.scale.set(1,.36,1);beam.position.set(.9,1.5,-2.31);/* lens to port; the house has its own beam on the far side */beam.frustumCulled=false;beam.renderOrder=4;B.add(beam);
   const beam2=new THREE.Mesh(new THREE.CylinderGeometry(.15,.6,1,16,1,true),beam.material);beam2.rotation.x=Math.PI/2;beam2.scale.set(1,3.4,1);beam2.position.set(.9,1.5,-4.25);beam2.frustumCulled=false;beam2.renderOrder=4;B.add(beam2);const haze=part(ub,new THREE.MeshBasicMaterial({color:0xfff2c8,transparent:true,opacity:0,fog:false,depthWrite:false}),.5,.5,.01,.9,1.5,-2.57);
@@ -10630,7 +10620,7 @@ function prjBuild(K){const OX=0,OY=40,OZ=60,B=new THREE.Group();B.position.set(O
   const head=new THREE.Group();head.position.set(0,1.6,0);M.add(head);part(ub,SK,.22,.24,.22,0,.08,0,head);part(ub,L(0x3a3a40),.26,.07,.26,0,.23,0,head);part(ub,L(0x3a3a40),.24,.03,.14,0,.2,-.17,head);part(ub,L(0xc8c8c8),.2,.05,.03,0,.02,-.115,head);
   const arm=sx=>{const A=new THREE.Group();A.position.set(sx*.28,1.48,0);A.rotation.order='YXZ';M.add(A);part(ub,COAT,.11,.36,.11,0,-.18,0,A);const F=new THREE.Group();F.position.set(0,-.36,0);A.add(F);part(ub,COAT,.1,.3,.1,0,-.15,0,F);part(ub,SK,.09,.1,.09,0,-.34,0,F);return {A,F};};const aL=arm(-1),aR=arm(1);
   const lampA=new THREE.PointLight(0xffe2b0,1.1,9);lampA.position.set(-.8,2.7,.6);B.add(lampA);const lampB=new THREE.PointLight(0xfff6d8,0,7);lampB.position.set(.9,1.6,-1.4);B.add(lampB);
-  PRJ.B={B,M,head,aL,aR,up,lo,old,strip,beam,haze,glow,gb,pilot,needle,lampB,spin:0,cc:0};PRJ.on=false;B.visible=false;
+  PRJ.B={B,PU,M,head,aL,aR,up,lo,old,strip,beam,haze,glow,gb,pilot,needle,lampB,spin:0,cc:0};PRJ.on=false;B.visible=false;
   K.anim((t,dt)=>{if(PRJ.B&&PRJ.B.B===B&&PRJ.on)prjTick(Math.min(.05,dt));});}
 function prjStart(f){const S=CINE_FILM.cur,b=PRJ.B;if(!b||!S||!S.play||PKT.on!=='cine'){if(S&&S.play)S.play(f);return;}if(PRJ.on)return;PRJ.on=true;PRJ.t=0;PRJ.f=f;PRJ.played=false;PRJ.said={};b.B.visible=true;b.spin=0;b.up.visible=false;b.old.visible=true;b.old.userData.fm.scale.set(.2,.06,.2);b.lo.userData.fm.scale.set(.2,.06,.2);for(const s of b.strip)s.scale.z=.001;b.beam.material.opacity=0;b.glow.material.opacity=0;b.haze.material.opacity=0;b.lampB.intensity=0;b.gb.material.emissive.setHex(0);b.pilot.material.color.setHex(0x3a0a0a);
   PRJ.wasRide=PKT.ride;PKT.ride=true;try{for(const k in keys)keys[k]=false;}catch(e){}try{rbxTint('#000',1);setTimeout(()=>{try{rbxTint(PKT.def.tint[0],.12);}catch(e){}},140);}catch(e){}rideSay('Up in the booth, '+f[0].split(' · ')[0]+' comes out of its can');}
@@ -10643,12 +10633,12 @@ function prjTick(dt){const b=PRJ.B,T=(PRJ.t+=dt),sm=(a,c,x)=>{const u=Math.max(0
   else if(T<6){const w=Math.sin((T-3.4)*5)*.25;b.aR.A.rotation.x=2.2-thread*1.3+w;b.aR.F.rotation.x=.3+w;b.aL.A.rotation.x=1.5-thread*.6-w;b.aL.F.rotation.x=.6;}
   else{b.aL.A.rotation.x+=(.1-b.aL.A.rotation.x)*Math.min(1,dt*6);b.aL.F.rotation.x*=.9;b.aR.A.rotation.x=.2+press*1.35+turn*.0;b.aR.F.rotation.x=.25*(1-press);}
   /* the new reel rides in his hands until it is on the spindle */
-  if(T<2.3){b.up.visible=true;const h=new THREE.Vector3(0,-.74,0);b.aR.F.localToWorld(h);b.B.worldToLocal(h);const k=sm(1.7,2.3,T);b.up.position.set(h.x+(.56-h.x)*k-.28*(1-k),h.y+(2.1-h.y)*k+.1*(1-k),h.z+(-1.5-h.z)*k);b.up.rotation.z=(1-k)*.0;b.old.visible=T<.2;}else{b.up.position.set(.56,2.1,-1.5);b.old.visible=false;}
+  if(T<2.3){b.up.visible=true;const h=new THREE.Vector3(0,-.74,0);b.aR.F.localToWorld(h);b.B.worldToLocal(h);const k=sm(1.7,2.3,T);b.up.position.set(h.x+(.79-h.x)*k-.28*(1-k),h.y+(2.25-h.y)*k+.1*(1-k),h.z+(-1.57-h.z)*k);b.up.rotation.z=(1-k)*.0;b.old.visible=T<.2;}else{b.up.position.set(.79,2.25,-1.57);b.old.visible=false;}
   once(.25,()=>{ufoNoise(.25,.05,1200,400);});once(2.3,()=>{sfxThunk();ufoBeep(90,.08,'square',.05,60);});
   b.strip[0].scale.z=Math.max(.001,sm(3.5,4.5,T)*b.strip[0].userData.len);b.strip[1].scale.z=Math.max(.001,sm(4.5,5.7,T)*b.strip[1].userData.len);for(const k of [3.6,4.0,4.4,4.8,5.2,5.6])once(k,()=>{ufoBeep(1800,.02,'square',.03,900);ufoNoise(.03,.04,4000,2000);});once(5.8,()=>{ufoBeep(140,.06,'square',.05,90);});
   /* the button */
   once(7.3,()=>{b.gb.material.emissive.setHex(0x2aff5a);b.gb.material.emissiveIntensity=1;b.pilot.material.color.setHex(0x5aff7a);sfxThunk();ufoBeep(60,.5,'sawtooth',.05,120);const S=CINE_FILM.cur;if(S&&S.play&&!PRJ.played){PRJ.played=true;S.play(PRJ.f);}});
-  const run=sm(7.35,8.6,T);b.spin+=dt*run*9;b.up.rotation.x=-b.spin;b.lo.rotation.x=-b.spin*1.3;b.beam.material.opacity=run*(.2+Math.random()*.06);b.glow.material.opacity=run*.9;b.haze.material.opacity=run*.55;b.lampB.intensity=run*(.8+Math.random()*.15);b.needle.forEach((n,i)=>{n.rotation.x=-.9+run*(1.2+i*.2)+Math.sin(T*9+i)*.05*run;});
+  const run=sm(7.35,8.6,T);b.spin+=dt*run*9;b.up.rotation.x=-b.spin;b.lo.rotation.x=-b.spin*1.3;b.PU.feed.rotation.x=-b.spin;b.PU.lamp(run);b.beam.material.opacity=run*(.2+Math.random()*.06);b.glow.material.opacity=run*.9;b.haze.material.opacity=run*.55;b.lampB.intensity=run*(.8+Math.random()*.15);b.needle.forEach((n,i)=>{n.rotation.x=-.9+run*(1.2+i*.2)+Math.sin(T*9+i)*.05*run;});
   if(run>0&&(b.cc-=dt)<0){b.cc=1/(4+run*8);try{ufoNoise(.018,.05+run*.05,3200,1400);ufoBeep(110,.02,'square',.025*run,80);}catch(e){}}
   if(T>10.2)prjEnd();}
 function prjEnd(){if(!PRJ.on)return;const b=PRJ.B;PRJ.on=false;if(b)b.B.visible=false;const S=CINE_FILM.cur;if(S&&S.play&&!PRJ.played){PRJ.played=true;S.play(PRJ.f);}PKT.ride=!!PRJ.wasRide&&false;MAN.visible=true;
@@ -13139,9 +13129,7 @@ function rhqBuild(F,group,X0,Z0,blds,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(B
      for(const z of [-26.6,-25.4]){const vp=mesh(new THREE.PlaneGeometry(.45,.3),new THREE.MeshBasicMaterial({color:0x2a2418}),BX1+.01,RY+1.6,z);vp.rotation.y=Math.PI/2;Ib(.05,.04,.53,BX1+.03,RY+1.43,z,GOLD);Ib(.05,.04,.53,BX1+.03,RY+1.75,z,GOLD);}
      sign(['· BOOTH ·'],1.6,.24,BX1+.02,RY+2.35,-26,Math.PI/2,'#1a1410','#d8b060');}
    /* inside: twin projectors on pedestals, side reels, lamp houses, a rewind bench, film can racks, a NO SMOKING sign, a stool */
-   B.reels=[];for(const z of [-29,-23]){const px=BX1-1.3;Ib(.6,1.0,.6,px,RY,z,0x2a3a3a);Ib(1.2,.55,.5,px,RY+1.0,z,0x3a4a4a);Ib(.6,.7,.55,px-.7,RY+.9,z,0x2a2a2a);Ic(.08,.3,px-.7,RY+1.6,z,0x1a1a1a);{const ln=mesh(new THREE.CylinderGeometry(.07,.09,.62,14),new THREE.MeshLambertMaterial({color:0x1a1a1a}),px+.88,RY+1.33,z);ln.rotation.z=Math.PI/2;}
-     for(const [dy,dx] of [[1.95,.1],[.65,.1]]){const r=mesh(new THREE.CylinderGeometry(.42,.42,.06,20),new THREE.MeshLambertMaterial({color:0x8a8f96}),px+dx,RY+dy+.2,z+.33);r.rotation.x=Math.PI/2;B.reels.push(r);const hb=mesh(new THREE.CylinderGeometry(.1,.1,.08,10),new THREE.MeshLambertMaterial({color:0x2a2a2a}),px+dx,RY+dy+.2,z+.37);hb.rotation.x=Math.PI/2;}}
-   {const vg=new THREE.MeshBasicMaterial({color:0xff9a3a});for(const z of [-29,-23]){for(let k=0;k<3;k++)mesh(new THREE.BoxGeometry(.5,.05,.02),vg,BX1-2.0,RY+1.25+k*.15,z+.285);mesh(new THREE.BoxGeometry(.5,.05,.02),vg,BX1-2.0,RY+1.25,z-.285);}}
+   B.reels=[];for(const z of [-29,-23]){const pj=buildProjector();pj.scale.setScalar(.8);pj.rotation.y=-Math.PI/2;pj.position.set(BX1-.92,RY,z);G.add(pj);B.reels.push(...pj.userData.reels);}
    {const f=new THREE.Group();buildFigure(f,{fixed:1,jack:0x5a5a5a,jean:0x2a2a30,shirt:0xf2efe6,cap:0x2a2a30,skin:FIG_SKIN[3]});f.position.set(BX1-2.3,RY,-26);f.rotation.y=-Math.PI/2;f.userData.arms[0].sh.rotation.x=.7;G.add(f);B.proj=f;}
    {const bl=mesh(new THREE.SphereGeometry(.12,10,8,0,6.3,0,1.6),new THREE.MeshLambertMaterial({color:0xd8b060}),BX0+.2,RY+2.2,-26);bl.rotation.z=-Math.PI/2;sign(['CHANGEOVER'],.6,.12,BX0+.14,RY+1.95,-26,Math.PI/2,'#1a1410','#d8b060');}
    Ib(2.4,.9,.7,BX0+1.6,RY,-18,WOOD);for(let k=0;k<2;k++){const r=mesh(new THREE.CylinderGeometry(.3,.3,.04,18),new THREE.MeshLambertMaterial({color:0x8a8f96}),BX0+.9+k*1.4,RY+1.22,-18);r.rotation.x=Math.PI/2;}sign(['REWIND · HEADS OUT'],1.2,.2,BX0+1.6,RY+.5,-17.64,0,'#1a1410','#f2e2b0');
@@ -13234,7 +13222,7 @@ function rhqTick(dt){const B=RHQ.B;if(!B)return;const ch=chunks.get(B.ck);if(!ch
     for(let k=0;k<T.reels.length;k++)T.reels[k].rotation.z-=dt*(RADIO.on?2.4:.9)*(k?1.35:1);}}
   {const P2=B.phone,callOn=!!(cur&&RHQ.isCall&&/^(g\d|rb)$/.test(cur));if(callOn)onA=true;if(P2){const bl=callOn&&((t*3)|0)%2===0;P2.lamp.material.color.setHex(callOn?(bl?0xff3a1a:0xa82010):0x3a1208);P2.hs.position.y=.135+(callOn?.004*Math.sin(t*40):0);P2.sg.material=callOn?P2.onM:P2.offM;}}
   B.oa[0].material=rhqOnAir(onA&&RADIO.on);B.oa[1].material=rhqOnAir(onB&&RADIO.on);
-  if(B.beams){const on=!!(movie&&movie.video&&!movie.video.paused);for(const b of B.beams)b.visible=on;for(const p of B.ports)p.material.color.setHex(on?0xfff4d8:0x3a3020);if(on)for(const r of B.reels)r.rotation.y+=dt*1.6;}
+  if(B.beams){const on=!!(movie&&movie.video&&!movie.video.paused);for(const b of B.beams)b.visible=on;for(const p of B.ports)p.material.color.setHex(on?0xfff4d8:0x3a3020);if(on)for(const [q,r] of B.reels.entries())r.rotation.x-=dt*(q%2?2.7:2.2);}
   if(B.rec){const U=B.rec.userData;U.head.rotation.y=.25*Math.sin(t*.4);}
   for(const [i,f] of B.figs.entries()){const U=f.userData;U.head.rotation.y=.2*Math.sin(t*.3+i*2);U.head.rotation.x=-.05;}}
 function rhqLive(on){RHQ.live=on;if(on){if(!RADIO.on){RHQ.forced=true;RADIO.on=true;try{radioVoices();radioCtx();}catch(e){}RADIO.q=[];RADIO.gap=.5;}try{rideSay('WNDR · you can hear the broadcast going out live in here');}catch(e){}}
@@ -16997,8 +16985,7 @@ function ffAttractions(F,G,add,M,sol){const A=FF.att={belt:null,towers:[],vis:[]
       mbox(BX1-BX0,.3,BZ1-BZ0,CON,(BX0+BX1)/2,BY-.3,(BZ0+BZ1)/2);sol(BX0,BX1,BZ0,BZ1,BY,BY-.3);for(const z of [68,73.5,79])madd(BVM.cyl,STL,BX0+.2,BF,z,.15,BY-BF,.15);
       tw(BX0,BX0+.25,BZ0,76.9,BY,BC,VEL);tw(BX0,BX0+.25,78.1,BZ1,BY,BC,VEL);tw(BX0,BX0+.25,76.9,78.1,BY,-5.7,VEL);tw(BX0,BX0+.25,76.9,78.1,-4.9,BC,VEL);/* the port */
       tw(BX0,BX1,BZ1-.25,BZ1,BY,BC,VEL);mbox(BX1-BX0,.25,BZ1-BZ0,DK,(BX0+BX1)/2,BC-.25,(BZ0+BZ1)/2);
-      for(const [z,on] of [[77.5,1],[73.5,0]]){mbox(1.2,1,.7,STL,BX0+1.1,BY,z);mbox(.9,.7,.5,M(0x2a2d33),BX0+1,BY+1,z);const rr=madd(new THREE.CylinderGeometry(.45,.45,.1,20),M(0x8a8f96),BX0+1.2,BY+2.15,z);rr.rotation.x=Math.PI/2;
-        const rr2=madd(new THREE.CylinderGeometry(.45,.45,.1,20),M(0x8a8f96),BX0+.6,BY+1.75,z);rr2.rotation.x=Math.PI/2;madd(BVM.cyl,STL,BX0+.45,BY+1.25,z,.08,.12,.08).rotation.z=Math.PI/2;if(on)madd(BVM.sph,GLOW,BX0+.3,BY+1.35,z,.08,.08,.08);}
+      for(const [z,on] of [[77.5,1],[73.5,0]]){const pj=buildProjector(on?{auto:1,lit:1}:{own:1,lit:1});pj.scale.setScalar(.8);pj.rotation.y=Math.PI/2;pj.position.set(BX0+1.1,BY,z);MG.add(pj);keep.add(pj);}
       mbox(2.6,.9,.6,M(0x6a4a2a),-59.8,BY,68.2);mbox(2.6,.05,.65,M(0x3a2a1a),-59.8,BY+.9,68.2);sol(-61.1,-58.5,67.9,68.5,BY+.9,BY-.2);
       for(let k=0;k<6;k++){const c=madd(new THREE.CylinderGeometry(.36,.36,.09,16),M([0x8a8f96,0x5a6070][k%2]),-58.7,BY+.06+k*.1,70.5);}
       {const pl=new THREE.Mesh(new THREE.PlaneGeometry(.9,.6),new THREE.MeshBasicMaterial({map:ffCanvas(180,120,(g)=>{g.fillStyle='#f4ecd0';g.fillRect(0,0,180,120);g.fillStyle='#222';g.font='bold 15px "Courier New"';g.fillText('CHANGEOVER',10,22);g.font='12px "Courier New"';
@@ -28140,34 +28127,107 @@ const FC_G=(()=>{const o=new THREE.CylinderGeometry(.23,.23,.2,8);o.rotateX(Math
   const b=new THREE.CylinderGeometry(.236,.236,.024,8);b.rotateX(Math.PI/2);b.rotateZ(Math.PI/8);b.translate(0,.213,0);return {o,b};})();
 const FC_M={body:new THREE.MeshLambertMaterial({color:0xb4b9bd}),glow:new THREE.MeshLambertMaterial({color:0xc4c8cb,emissive:0x6a4810}),band:new THREE.MeshLambertMaterial({color:0x8a8f94}),
   rust:new THREE.MeshLambertMaterial({color:0x7a4a2e}),label:new THREE.MeshLambertMaterial({color:0xe6cf5a,emissive:0x221a00})};
+{const c=document.createElement('canvas');c.width=128;c.height=72;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,128,72);g.fillStyle='#b02a1e';g.fillRect(0,0,128,22);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='900 17px Arial,sans-serif';g.fillText('FILM · RUSH',64,12,116);g.fillStyle='#23262b';g.font='900 32px "Arial Black",Arial,sans-serif';g.fillText('35 MM',64,49,116);FC_M.label.color.setHex(0xcdbf98);FC_M.label.map=new THREE.CanvasTexture(c);}
 function filmCase(glow){const g=new THREE.Group(),add=(geo,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.frustumCulled=false;g.add(o);return o;};
   add(FC_G.o,glow?FC_M.glow:FC_M.body,0,0,0);add(FC_G.b,FC_M.band,0,0,0);
   for(const x of [-.07,.07])add(unitBox,FC_M.band,x,.42,0,.035,.05,.04);add(unitBox,FC_M.rust,0,.465,0,.19,.03,.035);// handle
   add(unitBox,FC_M.rust,.2,.17,0,.03,.09,.06);add(unitBox,FC_M.rust,.215,.12,0,.02,.05,.03);// hasp and padlock
-  for(const z of [-.101,.101])add(unitBox,FC_M.label,-.06,.27,z,.13,.07,.004);return g;}
-// a 35 mm booth projector: pedestal, mechanism with its side door, lens barrel, lamphouse with a chimney and vents, a motor,
-// and two open reels on arms up top (feed in front, take-up behind) with film running down into the gate. Lens points along local -z.
+  for(const z of [-.101,.101])add(unitBox,FC_M.label,-.05,.265,z,.17,.096,.004);return g;}
 const PJ_MC={};const PJM=c=>PJ_MC[c]||(PJ_MC[c]=new THREE.MeshLambertMaterial({color:c}));
 const PJ_G={flange:new THREE.CylinderGeometry(.46,.46,.025,28).rotateZ(Math.PI/2),pack:new THREE.CylinderGeometry(.34,.34,.075,24).rotateZ(Math.PI/2),hub:new THREE.CylinderGeometry(.07,.07,.12,12).rotateZ(Math.PI/2),
   lens:new THREE.CylinderGeometry(.085,.1,.42,16).rotateX(Math.PI/2),ring:new THREE.CylinderGeometry(.105,.105,.05,16).rotateX(Math.PI/2),chim:new THREE.CylinderGeometry(.08,.1,.45,12),motor:new THREE.CylinderGeometry(.11,.11,.24,14).rotateZ(Math.PI/2)};
-function buildProjector(){const G=new THREE.Group(),bx=(w,h,d,x,y,z,c,par=G)=>{const m=new THREE.Mesh(unitBox,PJM(c));m.scale.set(w,h,d);m.position.set(x,y,z);m.frustumCulled=false;par.add(m);return m;},
-    gm=(geo,c,x,y,z,par=G)=>{const m=new THREE.Mesh(geo,PJM(c));m.position.set(x,y,z);m.frustumCulled=false;par.add(m);return m;};
-  const BODY=0x3c4a46,DK=0x1e2124,LAMP=0x2f3438,STEEL=0xa8adb3,BRASS=0xb8913a;
-  bx(.8,.06,1.1,0,0,.1,DK);bx(.42,1.08,.55,0,.06,.1,0x343a3e);bx(.7,.07,1,0,1.14,.1,DK);// pedestal: foot, column, top plate
-  bx(.44,.66,.62,0,1.21,-.32,BODY);bx(.02,.46,.42,.23,1.3,-.32,0x4a5a55);bx(.03,.04,.12,.25,1.52,-.2,STEEL);// mechanism, side door and its latch
-  bx(.34,.24,.3,0,1.21,-.32,0x2a302e).position.y=.92;// sound head under the deck
-  gm(PJ_G.lens,DK,0,1.66,-.8);gm(PJ_G.ring,BRASS,0,1.66,-1.0);// lens barrel with a brass front ring
-  bx(.5,.7,.66,0,1.21,.36,LAMP);gm(PJ_G.chim,LAMP,0,1.91,.42);bx(.24,.06,.24,0,2.36,.42,DK);// lamphouse, chimney and cap
-  for(let k=0;k<4;k++)bx(.02,.05,.44,.26,1.36+k*.12,.36,0x15171a);// vents
-  gm(PJ_G.motor,0x55605c,-.29,1.36,-.2);bx(.06,.06,.06,-.43,1.36,-.2,STEEL);// motor on the operating side
-  const reels=[];for(const [rz,arm] of [[-.42,1],[.62,1]]){bx(.05,.62,.05,0,1.87,rz*.55-.06,DK).rotation.x=rz<0?.25:-.32;
-    const h=new THREE.Group();h.position.set(0,2.48,rz);G.add(h);gm(PJ_G.flange,STEEL,-.045,0,0,h);gm(PJ_G.flange,STEEL,.045,0,0,h);gm(PJ_G.pack,0x3a2618,0,0,0,h);gm(PJ_G.hub,DK,0,0,0,h);
-    for(let k=0;k<3;k++)for(const sx of [-.06,.06]){const p2=new THREE.Group();p2.rotation.x=k*Math.PI/3;h.add(p2);const sp=bx(.012,.84,.06,sx,-.42,0,0x1a1a1c,p2);}
-    reels.push(h);}
-  // film running from the feed reel down into the gate, and from the gate back up to the take-up
-  const strip=(a,b)=>{const m=bx(.02,1,.012,0,0,0,0x2a1a10);m.geometry=new THREE.BoxGeometry(.02,1,.012);const dy=b[1]-a[1],dz=b[2]-a[2],L=Math.hypot(dy,dz);m.scale.set(1,L,1);m.position.set(0,(a[1]+b[1])/2,(a[2]+b[2])/2);m.rotation.x=-Math.atan2(dz,dy);};
-  strip([0,2.2,-.7],[0,1.86,-.52]);strip([0,1.86,-.12],[0,2.15,.3]);
-  G.userData.reels=reels;return G;}
+// a 35 mm booth projector, built to be looked at (Dec 24): feed reel on top, the film down through the upper sprocket, the loop,
+// the gate, the intermittent, the lower loop, the hold-back sprocket and the sound drum to the take-up reel below; lamphouse with its
+// porthole, louvres and chimney, gears, belt and motor on the drive side. Everything still is two merged meshes; the moving parts follow the feed reel. Lens along local -z.
+const PJH={c:null};
+function pjhMerge(L){let n=0;for(const q of L)n+=q.g.attributes.position.count;const p=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;const c=new THREE.Color();
+  for(const q of L){const a=q.g.attributes;p.set(a.position.array,o*3);N.set(a.normal.array,o*3);c.set(q.c);for(let i=0;i<a.position.count;i++)C.set([c.r,c.g,c.b],(o+i)*3);o+=a.position.count;}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));return g;}
+function pjhKit(){const E=[],M=[],T={};T.E=E;T.M=M;
+  const put=(A,g,c,x,y,z,rx=0,ry=0,rz=0)=>{g=g.index?g.toNonIndexed():g.clone();if(rx||ry||rz)g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx,ry,rz)));g.translate(x,y,z);A.push({g,c});};
+  T.b=(A,w,h,d,x,y,z,c,rx=0)=>put(A,new THREE.BoxGeometry(w,h,d),c,x,y,z,rx);
+  T.cx=(A,r,w,x,y,z,c,r2=r,s=24)=>put(A,new THREE.CylinderGeometry(r,r2,w,s).rotateZ(-Math.PI/2),c,x,y,z);// axle along x
+  T.cz=(A,r,w,x,y,z,c,r2=r,s=28)=>put(A,new THREE.CylinderGeometry(r2,r,w,s).rotateX(-Math.PI/2),c,x,y,z);// r is the front (-z) end... axle along z
+  T.cy=(A,r,h,x,y,z,c,r2=r,s=24)=>put(A,new THREE.CylinderGeometry(r2,r,h,s),c,x,y,z);
+  T.ring=(A,r,t,x,y,z,c,ax='x',s=32)=>put(A,new THREE.TorusGeometry(r,t,8,s),c,x,y,z,0,ax==='x'?Math.PI/2:0);
+  // a box with rounded corners in the y-z plane, thickness along x
+  T.rb=(A,w,h,d,r,x,y,z,c)=>{const s=new THREE.Shape(),a=d/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+    const bv=Math.min(.012,w*.25);const g=new THREE.ExtrudeGeometry(s,{depth:w-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:2,curveSegments:6});g.translate(0,0,-(w-2*bv)/2);g.rotateY(Math.PI/2);put(A,g,c,x,y,z);};
+  T.disc=(A,sh,w,x,y,z,c,seg=20)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false,curveSegments:seg});g.translate(0,0,-w/2);g.rotateY(Math.PI/2);put(A,g,c,x,y,z);};return T;}
+function pjhGear(r,n,holes=0){const s=new THREE.Shape(),h=r*.9;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,q=Math.PI*2/n;for(const [f,R] of [[0,h],[.25,h],[.36,r],[.64,r],[.75,h]]){const x=Math.cos(a+f*q)*R,y=Math.sin(a+f*q)*R;(i||f)?s.lineTo(x,y):s.moveTo(x,y);}}s.closePath();
+  for(let k=0;k<holes;k++){const a=k/holes*Math.PI*2,p=new THREE.Path();p.absarc(Math.cos(a)*r*.52,Math.sin(a)*r*.52,r*.2,0,Math.PI*2,true);s.holes.push(p);}return s;}
+function pjhMake(){const K=pjhKit(),{E,M}=K,EN=0x3f6a5c,EN2=0x2f5246,BK=0x1b1d20,GR=0x3a3f45,ST=0xb9bec4,ST2=0x8b9198,BR=0xc79a3e,CR=0xe8e0c8,RD=0xb02a1e,FX=.12;
+  /* foot, column, the shelf it all stands on */
+  K.rb(E,.62,.09,1.05,.03,-.02,.045,.12,BK);K.rb(E,.3,1.0,.42,.05,-.08,.58,.26,EN2);K.rb(E,.36,.1,.95,.03,-.06,1.12,.12,EN);for(const z of [-.3,.52])for(const x of [-.25,.2])K.cy(M,.028,.03,x,.1,z,ST2,.028,8);
+  K.rb(E,.02,.5,.26,.02,.085,.6,.26,EN);for(const y of [.42,.78])K.cx(M,.012,.02,.1,y,.2,BR);K.b(M,.02,.03,.1,.1,.6,.18,ST);
+  /* the head: back plate, cream inside, a raised rim, so the film path is open to view */
+  K.rb(E,.2,.72,.54,.05,-.05,1.55,-.31,EN);K.rb(E,.012,.64,.46,.03,.058,1.55,-.31,CR);
+  for(const [h,d,y,z] of [[.03,.54,1.9,-.31],[.03,.54,1.2,-.31],[.72,.03,1.55,-.045]])K.b(E,.14,h,d,.12,y,z,EN);K.b(E,.14,.3,.03,.12,1.34,-.575,EN);K.b(E,.14,.12,.03,.12,1.85,-.575,EN);
+  /* the door, swung open on its hinge at the front */
+  /* sound head under it */
+  K.rb(E,.2,.3,.44,.04,-.05,1.05,-.3,EN2);K.rb(E,.012,.24,.38,.03,.058,1.05,-.3,CR);K.b(E,.1,.024,.44,.1,.905,-.3,EN2);K.b(E,.1,.28,.024,.1,1.05,-.075,EN2);
+  /* lens: barrel, knurled rings, the brass front, the mount and its clamp */
+  K.cz(M,.062,.34,FX,1.66,-.5,GR,.055);K.cz(E,.085,.26,FX,1.66,-.76,BK,.072);K.cz(M,.094,.045,FX,1.66,-.9,BR,.094,36);for(let k=0;k<4;k++)K.ring(M,.08+k*.002,.006,FX,1.66,-.66-k*.05,ST2,'z');K.b(E,.1,.14,.1,FX,1.6,-.46,EN2);K.b(M,.018,.2,.06,.19,1.66,-.46,ST);K.cx(M,.028,.05,.215,1.74,-.46,BR,.028,14);
+  /* gate and trap: two plates with the aperture lit between them */
+  for(const z of [-.198,-.242])K.b(M,.09,.17,.014,FX,1.66,z,ST);K.b(M,.03,.2,.012,.18,1.66,-.255,ST2);K.cx(M,.012,.05,.2,1.6,-.255,RD,.012,10);
+  /* cone from the lamphouse */
+  K.cz(E,.05,.08,FX,1.66,-.085,BK,.1);
+  /* rollers and their arms */
+  const rol=[[-.43,1.965,.03],[-.385,1.9,.018],[-.41,1.44,.018],[-.31,1.225,.022],[-.41,.985,.026],[-.285,1.7,.0]];for(const [z,y,r] of rol)if(r){K.cx(M,r,.07,FX,y,z,ST);K.cx(M,r*1.35,.008,FX+.036,y,z,BR);K.cx(M,r*1.35,.008,FX-.036,y,z,BR);K.cx(M,.007,.14,FX-.01,y,z,ST2,.007,8);}
+  K.b(E,.03,.14,.05,.04,1.95,-.42,EN2);K.cx(M,.066,.06,FX,1.1,-.29,ST,.066,30);K.cx(M,.03,.075,FX,1.1,-.29,BR);/* sound drum */
+  K.b(M,.05,.05,.12,FX,1.1,-.17,GR);K.cz(M,.02,.05,FX,1.1,-.215,BR,.03);/* exciter tube */
+  for(const [z,y] of [[-.47,1.82],[-.47,1.52],[-.1,1.3]])K.cx(M,.014,.02,.07,y,z,ST2,.014,6);
+  /* a framing knob, a threading knob, an oil sight glass and its little plate */
+  K.cx(E,.034,.05,.2,1.29,-.14,RD,.03,16);K.cx(M,.012,.12,.14,1.29,-.14,ST);K.cx(M,.026,.02,.075,1.27,-.5,BR);K.cx(E,.019,.022,.077,1.27,-.5,0xd8a02a);
+  /* lamphouse */
+  K.rb(E,.52,.72,.72,.07,0,1.63,.36,EN);K.rb(E,.02,.56,.5,.04,.268,1.63,.36,EN2);for(let k=0;k<7;k++){K.b(E,.02,.012,.17,.284,1.4+k*.028,.36,BK);K.b(M,.012,.006,.17,.292,1.409+k*.028,.36,ST2);}
+  K.ring(M,.085,.014,.283,1.76,.36,BR);for(let k=0;k<6;k++)K.cx(M,.007,.014,.292,1.76+Math.sin(k*1.047)*.105,.36+Math.cos(k*1.047)*.105,ST,.007,6);
+  for(const y of [1.42,1.84])K.cx(M,.016,.08,.285,y,.6,ST2,.016,10);K.b(M,.03,.12,.022,.3,1.6,.14,ST);K.cx(M,.012,.04,.285,1.55,.14,ST2);
+  K.cy(E,.1,.12,-.02,2.05,.4,BK,.13);K.cy(E,.09,.42,-.02,2.3,.4,GR);for(const y of [2.2,2.42])K.cy(M,.096,.022,-.02,y,.4,ST2);K.cy(E,.15,.05,-.02,2.56,.4,BK,.04);for(let k=0;k<4;k++)K.b(M,.008,.06,.008,-.02+Math.cos(k*1.57)*.08,2.52,.4+Math.sin(k*1.57)*.08,ST2);
+  K.b(E,.4,.02,.5,0,2.0,.36,BK);
+  /* two meters on a panel under the lamphouse, a switch, a conduit down to the floor */
+  K.rb(E,.05,.16,.36,.02,.13,1.12,.4,BK);for(const z of [.31,.47]){K.ring(M,.05,.008,.158,1.12,z,BR);K.cx(E,.047,.008,.156,1.12,z,CR);K.b(E,.004,.05,.005,.163,1.13,z,RD,.6);}K.b(M,.03,.045,.012,.165,1.12,.235,ST,.4);
+  K.cy(M,.018,1.0,.1,.6,.58,ST2,.018,10);
+  /* reel arms: up to the feed, down to the take-up */
+  K.b(E,.05,.66,.08,-.03,2.2,-.3,EN2);K.cx(M,.045,.09,-.03,2.5,-.3,ST2);K.cx(M,.016,.26,.1,2.5,-.3,ST,.016,12);K.b(E,.05,.08,.62,-.03,.52,-.24,EN2);K.cx(M,.045,.09,-.03,.52,-.5,ST2);K.cx(M,.016,.26,.1,.52,-.5,ST,.016,12);
+  for(const [y,z] of [[2.5,-.3],[.52,-.5]]){K.cx(M,.03,.03,.225,y,z,BR,.02,12);}
+  /* drive side: gear case plate, motor on its bracket, belts */
+  K.rb(E,.02,.62,.44,.03,-.165,1.52,-.31,EN2);K.rb(E,.2,.05,.34,.02,-.24,1.16,-.02,BK);K.cx(E,.12,.26,-.3,1.3,-.02,GR,.12,26);for(let k=0;k<5;k++)K.ring(E,.121,.007,-.4+k*.05,1.3,-.02,BK);K.cx(M,.05,.05,-.45,1.3,-.02,BR);
+  const strand=(x,a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);K.b(E,.02,L,.008,x,(a[1]+b[1])/2,(a[0]+b[0])/2,0x3a2a1c,Math.atan2(b[0]-a[0],b[1]-a[1]));};
+  strand(-.2,[-.555,1.1],[-.595,.52]);strand(-.2,[-.245,1.1],[-.405,.52]);K.cx(M,.095,.03,-.2,.52,-.5,ST2);K.cx(M,.016,.2,-.12,.52,-.5,ST,.016,12);
+  /* ---- moving parts ---- */
+  const mv=f=>{const Q=pjhKit();f(Q);return [Q.E.length?pjhMerge(Q.E):null,Q.M.length?pjhMerge(Q.M):null];};
+  const R=.46,reel=(pr)=>mv(Q=>{const s=new THREE.Shape();s.absarc(0,0,R,0,Math.PI*2,false);for(let k=0;k<5;k++){const a=k/5*Math.PI*2,h=new THREE.Path(),q=.44;h.moveTo(Math.cos(a-q*.55)*.16,Math.sin(a-q*.55)*.16);h.lineTo(Math.cos(a-q)*.38,Math.sin(a-q)*.38);h.absarc(0,0,.4,a-q*.94,a+q*.94,false);h.lineTo(Math.cos(a+q*.55)*.16,Math.sin(a+q*.55)*.16);h.closePath();s.holes.push(h);}
+    for(const x of [-.045,.045]){Q.disc(Q.M,s,.006,x,0,0,ST,40);Q.ring(Q.M,R,.008,x,0,0,ST,'x',56);Q.ring(Q.M,.13,.005,x*1.12,0,0,ST2);}
+    Q.cx(Q.E,pr,.074,0,0,0,0x1a100a,pr,56);for(const x of [-.0385,.0385])for(let r=.1;r<pr;r+=.013)Q.ring(Q.E,r,.0022,x,0,0,(r*1000|0)%3?0x3a2416:0x54331d,'x',48);
+    Q.cx(Q.M,.07,.12,0,0,0,ST2);Q.cx(Q.M,.045,.135,0,0,0,BR,.045,8);for(let k=0;k<5;k++)Q.cx(Q.M,.008,.128,0,Math.cos(k*1.2566)*.056,Math.sin(k*1.2566)*.056,BK,.008,6);});
+  const sprk=(r,n=16)=>mv(Q=>{Q.cx(Q.M,r*.86,.05,0,0,0,ST2);for(const x of [-.02,.02]){Q.cx(Q.M,r,.008,x,0,0,ST);for(let k=0;k<n;k++){const a=k/n*Math.PI*2;Q.b(Q.M,.005,.008,.006,x,Math.cos(a)*(r+.003),Math.sin(a)*(r+.003),ST);}}Q.cx(Q.M,.018,.075,0,0,0,BR,.018,6);Q.b(Q.M,.004,r*1.2,.007,.028,0,0,BK);});
+  const gear=(r,n,h)=>mv(Q=>{Q.disc(Q.M,pjhGear(r,n,h),.022,0,0,0,BR,8);Q.cx(Q.M,.02,.04,-.004,0,0,ST2,.02,10);});
+  const shut=mv(Q=>{const s=new THREE.Shape();for(const o of [0,Math.PI]){s.moveTo(0,0);s.absarc(0,0,.105,o,o+1.6,false);s.lineTo(0,0);}const g=new THREE.ExtrudeGeometry(s,{depth:.004,bevelEnabled:false,curveSegments:14});Q.E.push({g:g.toNonIndexed?g:g,c:0x24272b});Q.cz(Q.M,.018,.03,0,0,0,BR);});
+  const knob=mv(Q=>{Q.ring(Q.M,.13,.013,0,0,0,ST);for(let k=0;k<3;k++)Q.b(Q.M,.012,.26,.018,0,0,0,ST2,k*1.047);Q.cx(Q.E,.03,.04,0,0,0,RD);Q.cx(Q.E,.013,.07,-.04,.12,0,BK);});
+  /* the film itself: a ribbon along the path, its frames running through */
+  const pts=[[-.66,2.5],[-.6,2.24],[-.468,1.99],[-.41,1.9],[-.385,1.8],[-.36,1.752],[-.318,1.752],[-.29,1.79],[-.262,1.812],[-.232,1.795],[-.22,1.745],[-.22,1.66],[-.22,1.58],[-.217,1.53],[-.212,1.46],[-.236,1.41],[-.285,1.41],[-.335,1.45],[-.385,1.455],[-.42,1.41],[-.425,1.35],[-.39,1.29],[-.335,1.235],[-.26,1.18],[-.222,1.11],[-.24,1.05],[-.29,1.032],[-.36,1.02],[-.43,.965],[-.62,.79],[-.77,.64],[-.8,.52]];
+  const cv=new THREE.CatmullRomCurve3(pts.map(([z,y])=>new THREE.Vector3(0,y,z)),false,'centripetal'),n=260,W=.056,p=[],u=[],ix=[],len=cv.getLength();
+  for(let i=0;i<=n;i++){const q=cv.getPointAt(i/n);for(const s of [0,1]){p.push(FX+(s-.5)*W,q.y,q.z);u.push(s,-i/n*len/.031);}if(i<n){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2);}}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(p,3));rg.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));rg.setIndex(ix);rg.computeVertexNormals();
+  const cn=document.createElement('canvas');cn.width=128;cn.height=64;const g=cn.getContext('2d');g.fillStyle='#2a160c';g.fillRect(0,0,128,64);g.fillStyle='#c98a4c';g.fillRect(25,4,78,56);g.fillStyle='#8a4e26';g.fillRect(25,38,78,22);g.fillStyle='#f0c890';g.beginPath();g.arc(78,22,9,0,7);g.fill();g.fillStyle='#4a2612';g.fillRect(40,24,12,28);for(const x of [6,110])for(let k=0;k<4;k++)g.clearRect(x,3+k*16,11,9);
+  const tx=new THREE.CanvasTexture(cn);tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=8;
+  const bc=document.createElement('canvas');bc.width=512;bc.height=128;const b=bc.getContext('2d');b.fillStyle='#1b1d20';b.fillRect(0,0,512,128);b.strokeStyle='#c79a3e';b.lineWidth=8;b.strokeRect(8,8,496,112);b.fillStyle='#e8c468';b.textAlign='center';b.textBaseline='middle';b.font='900 62px "Arial Black",Arial,sans-serif';b.fillText('MERIDIAN 35',256,68,460);
+  const PM=(sh,sp,lit)=>{const m=new THREE.MeshPhongMaterial({vertexColors:true,shininess:sh,specular:sp,side:THREE.DoubleSide});if(lit)m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=vColor*(.2+.4*abs(normalize(vNormal).z));');};return m;};/* lit: for rooms with no light of their own */
+  return PJH.c={E:pjhMerge(E),M:pjhMerge(M),en:PM(45,0x2a2a2a),me:PM(110,0x8a8a8a),en2:PM(45,0x2a2a2a,1),me2:PM(110,0x8a8a8a,1),film2:new THREE.MeshBasicMaterial({map:tx,alphaTest:.5,side:THREE.DoubleSide}),film:new THREE.MeshPhongMaterial({map:tx,alphaTest:.5,side:THREE.DoubleSide,shininess:80,specular:0x554433}),tx,rg,
+    badge:new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(bc)}),hot:new THREE.MeshBasicMaterial({color:0xffd9a0}),wht:new THREE.MeshBasicMaterial({color:0xfff6dc}),
+    feed:reel(.37),take:reel(.3),s1:sprk(.045),s2:sprk(.036,12),s3:sprk(.05),g1:gear(.13,30,5),g2:gear(.075,17,0),g3:gear(.1,23,4),shut,knob,FX};}
+/* o.own: this machine has its own lamp (userData.lamp(0..1)), dark to begin with; o.auto: it turns by itself */
+function buildProjector(o={}){const C0=PJH.c||pjhMake(),C=o.lit?Object.assign(Object.create(C0),{en:C0.en2,me:C0.me2,film:C0.film2}):C0,G=new THREE.Group(),FX=C.FX,HOT=o.own?C.hot.clone():C.hot,WHT=o.own?C.wht.clone():C.wht,me=(g,m,x=0,y=0,z=0,p=G)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.frustumCulled=false;p.add(o);return o;};
+  const body=me(C.E,C.en);me(C.M,C.me);const film=me(o.own?C.rg.clone():C.rg,C.film);
+  const mv=(q,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);G.add(g);if(q[0])me(q[0],C.en,0,0,0,g);if(q[1])me(q[1],C.me,0,0,0,g);return g;};
+  const feed=mv(C.feed,FX,2.5,-.3),take=mv(C.take,FX,.52,-.5),s1=mv(C.s1,FX,1.8,-.335),s2=mv(C.s2,FX,1.53,-.257),s3=mv(C.s3,FX,1.36,-.373),g1=mv(C.g1,-.2,1.62,-.38),g2=mv(C.g2,-.2,1.45,-.27),g3=mv(C.g3,-.2,1.3,-.38),sh=mv(C.shut,FX,1.76,-.15),kn=mv(C.knob,-.26,1.72,-.17);
+  /* the lamp: porthole, the lit gate, the front of the lens */
+  const ci=(r,m,x,y,z,ry)=>{const o=me(new THREE.CircleGeometry(r,24),m,x,y,z);o.rotation.y=ry;return o;};ci(.075,HOT,.281,1.76,.36,Math.PI/2);ci(.06,WHT,FX,1.66,-.924,Math.PI);me(new THREE.BoxGeometry(.06,.05,.03),WHT,FX,1.66,-.22);me(new THREE.CylinderGeometry(.028,.04,.09,16,1,true).rotateX(-Math.PI/2),WHT,FX,1.66,-.155);
+  const bd=me(new THREE.PlaneGeometry(.3,.075),C.badge,.3,1.93,.36);bd.rotation.y=Math.PI/2;
+  body.onBeforeRender=()=>{if(o.auto){feed.rotation.x=-performance.now()/435%(Math.PI*400);take.rotation.x=feed.rotation.x*1.2;}const a=feed.rotation.x;s1.rotation.x=a*7.3;s3.rotation.x=a*6.6;const k=-a*9.1/(Math.PI/2),f=Math.floor(k),q=k-f;s2.rotation.x=-(f+Math.min(1,q*3))*Math.PI/2;g1.rotation.x=a*3;g2.rotation.x=-a*3*30/17+.09;g3.rotation.x=a*3*30/23+.05;kn.rotation.x=a*3;sh.rotation.z=a*13;if(!o.own||o.film)C.tx.offset.y=-((-a*3.7)%1);};
+  G.userData.lamp=k=>{HOT.color.setRGB(.13+.87*k,.09+.76*k,.06+.57*k);WHT.color.setRGB(.07+.93*k,.08+.88*k,.1+.76*k);};if(o.own)G.userData.lamp(0);G.userData.feed=feed;G.userData.take=take;G.userData.film=film;G.userData.badge=bd;
+  G.userData.reels=[feed,take];return G;}
 // booth furniture: a rewind bench, wall shelves of cases and tins, a parts cabinet with an extinguisher, a stool. Back faces local +z (to the wall).
 const BP_G={tin:new THREE.CylinderGeometry(.19,.19,.05,18),rw:new THREE.CylinderGeometry(.2,.2,.03,18).rotateZ(Math.PI/2),pole:new THREE.CylinderGeometry(.02,.02,1,8),ext:new THREE.CylinderGeometry(.08,.08,.5,12)};
 function boothProp(kind){const G=new THREE.Group(),bx=(w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(unitBox,PJM(c));m.scale.set(w,h,d);m.position.set(x,y,z);m.frustumCulled=false;G.add(m);return m;},
