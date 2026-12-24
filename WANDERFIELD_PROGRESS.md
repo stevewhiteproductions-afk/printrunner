@@ -2803,3 +2803,18 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Seen-flag is now `wf_intro_v2`. New player: cartoon (86 s) > crawl > menu. Anyone who saw the old crawl: new crawl once, no cartoon. Saw the new one: straight to the menu. All three checked in the rig.
 - Search fix: the gunnery range was also listed as a second Dudley's.
 - Not checked: sound by ear, a real browser.
+
+## Dec 24 — Old intro restored; REEL TWO breaks in after two deliveries
+- Steve prefers the old crawl: `INTRO_P1` and `MON_P1` are the original text, pictures and pace, word for word (compared against commit b8695be). The seen-flag is `wf_intro_v1` again. The 45 s version is gone from the game (it is in commit bbf521a). Four new postcards (VOLTZ, Sunspring, Dudley's, Gunnery range) stay in the reel.
+- **Reel Two** (`INTRO_P2`, `MON_P2`, `REEL2`, `reel2Tick`, `reel2Play`): a second transmission on the same terminal, about 48 s, explaining Cine-E, the hidden prints and that the Bijou is for sale. Plays once (`wf_reel2`), after a delivery that brings the total to two or more, once things have been quiet for 5 s: on foot or parked, outdoors, no card, game or menu up.
+- The world, the job clock and the time of day stand still while it plays. Afterwards the route is set to the Bijou, unless you are on a job or already have a route; then a toast says where it is. Menu button "Reel two" appears once you have two deliveries or have seen it.
+- The Bijou still cannot be bought. The transmission says it is for sale and to go and have a look.
+- Rig-checked: not after 1 delivery, not while flying, waits for offer cards, clock frozen, route set, not repeated on the 3rd, "The story" still plays the old crawl.
+
+## Dec 24 — Golf: smooth camera, small key column, "Turn in your putter?"
+- **Jitter, cause:** last night's see-through check re-tested every triangle every third frame (12-32 ms stalls), the camera hopped in and out, and the follow heading flipped in one frame when a ball bounced straight back. The ball itself was smooth.
+- **Fix:** `gfSee` runs ten times a second, boxes first, big meshes in turn (0.1 ms typical, 2.2 ms worst); hidden things stay hidden 1 s; pull-in is eased. One heading (`GOLF.hd`) with a capped turn rate; waits 0.7 s before turning round on a bounce-back. Position and look eased by time, not by frame. Camera velocity jump, 95th percentile: 31-32 before, 0.06-0.12 after.
+- Meshes over 6,000 triangles are no longer tested for blocking the view.
+- **Controls:** `#golfKeys`, small column top left. Score panel is one slim row at the bottom; the hole name and messages show near the top. The panel used to cover the ball.
+- **Esc:** "TURN IN YOUR PUTTER?" YES / NO, clickable (the cursor was being hidden over the game), Y / N still work. NO asks for the mouse back until the browser allows it.
+- Not checked: hand play, frame rate on real hardware.
