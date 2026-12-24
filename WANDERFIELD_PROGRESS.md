@@ -2841,3 +2841,7 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 ### 2026-12-24 — Little red box on the menu while loading
 - It was `#dmgChip`, the car's DAMAGE badge, empty. It was created visible and hidden by a countdown (`SEFF.chT`) in `dmgTick`; if the first frame's timestamp came in earlier than the script's own clock, `dt` was negative, the countdown went positive, and the empty red-bordered box stayed up through the loading hitch. It is now created hidden.
 - Reproduced in the old build by making the first frame early; the new build shows nothing. The badge still appears when driving a damaged car.
+
+### 2026-12-24 — Palace snack sign, and the trailer
+- `menuTexMat` (the lobby stand's "POPCORN · CANDY · SODA · HOT DOGS") lost both ends when the fallback font was used; the line is now fitted to the sign.
+- Trailer: `printrunner_trailer.mp4`, 44 s, 1080p. Title cards drawn with the recruiting film's own pens, cut with shots filmed from the game; original music. End card carries the GitHub Pages address.

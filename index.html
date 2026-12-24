@@ -29441,7 +29441,7 @@ function bladeTex(t){const cv=document.createElement('canvas');cv.width=160;cv.h
   L.forEach((ch,k)=>g.fillText(ch,80,40+h*(k+.5)));const tx=new THREE.CanvasTexture(cv);return new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide,fog:false});}
 const menuTexMat=(()=>{const cv=document.createElement('canvas');cv.width=512;cv.height=128;const g=cv.getContext('2d');if(!g||!g.fillRect)return lampHeadMat;
   g.fillStyle='#14100c';g.fillRect(0,0,512,128);g.fillStyle='#ffe9b0';g.textAlign='center';g.textBaseline='middle';g.font='700 34px "Barlow Condensed",sans-serif';
-  g.fillText('POPCORN  ·  CANDY  ·  SODA  ·  HOT DOGS',256,44);g.fillStyle='#ffb52e';g.font='600 26px "Barlow Condensed",sans-serif';g.fillText('BUTTER ON REQUEST',256,94);
+  g.fillText('POPCORN  ·  CANDY  ·  SODA  ·  HOT DOGS',256,44,480);g.fillStyle='#ffb52e';g.font='600 26px "Barlow Condensed",sans-serif';g.fillText('BUTTER ON REQUEST',256,94);
   return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)});})();
 const staffTexMat=(()=>{const cv=document.createElement('canvas');cv.width=256;cv.height=96;const g=cv.getContext('2d');if(!g||!g.fillRect)return lampHeadMat;
   g.fillStyle='#1b1b1e';g.fillRect(0,0,256,96);g.fillStyle='#eef2ea';g.textAlign='center';g.textBaseline='middle';g.font='700 30px "Barlow Condensed",sans-serif';g.fillText('PROJECTION',128,34);g.fillStyle='#ffb52e';g.font='600 22px "Barlow Condensed",sans-serif';g.fillText('STAFF ONLY · UP',128,70);
