@@ -2719,3 +2719,8 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Rotation (`NEWS_SLOT`):** stories, weather and cartoon all change every 15 minutes (was hourly); each box carries its own mix.
 - **Headlines:** kept whole; a long one is cut only at a comma or clause break, and never left ending on a word like "on", "of" or "been". "Has announced" now reads "says".
 - **Checked in the rig:** all ten cartoons drawn on one sheet; a front page opened in the city with the cartoon in place and full headlines. No errors.
+
+## Dec 23 — Newspaper racks moved to shop fronts; the paper opens full screen
+- **Placement (`newsPlace`):** a rack no longer stands 1.2 m off the vending machine (which could put it past a building corner into the street, or on a door). For each vending machine, the nearest shop front within 35 m gets a rack: midway between two doors when the front has two, otherwise beside the door (0.95 or 1.8 m clear of its edge); 0.36 m out from the wall, facing out; never within reach of another door, machine or rack; skipped if the ground there isn't level with the shop. Placed lazily as machines come within 95 m.
+- **Full screen:** clicking a rack opens the front page filling the screen top to bottom (type sizes follow the screen height); click or Esc folds it up.
+- **Checked in the rig (city):** 19 racks placed so far around 54 machines, none within reach of a door; one checked exactly midway between its shop's two doors (3 m each side); the full-screen page opens and closes. No errors.
