@@ -2860,3 +2860,9 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - The old repository `stevewhiteproductions-afk/printrunner` keeps this progress file and a small forwarding page as its `index.html`. Do not put the game back in it. Its history still holds every earlier version.
 - Saved games belong to an address, so players start fresh at the new one.
 - The trailer's end card carries the new address.
+
+### 2026-12-24 — Subtitle: Printrunner: Deliver the Picture
+- Full name in the browser tab, on the opening logo (`#splash .tag`, larger), on the start menu (`.subt`) and in the README. In-world signs, the logo and the web address are unchanged.
+- Shared links now carry a title, a description and a picture (`cover.jpg`, in the site repository).
+- Trailer end card held for 7.2 s, larger subtitle; 57.2 s in all.
+- Checked: menu at 1920, 1366, 1024 and 390 px wide, the opening logo at 1920.
