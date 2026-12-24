@@ -2790,3 +2790,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **Stuck balls:** a ball pinned against a wall on a slope (Skull Mountain) now counts as stopped after 1.5 s without moving 3 cm (21 of 672 search putts never stopped before).
 - Cartoons (now 48): the robot maternity ward ("It's a TOY!"), the cat funeral ("It was number nine."), franks running ("KETCHUP!"), a robot at the water cooler ("OMG. This is terrible."), "OMG! YARN!", the upright fish who caught a cat, "No, I said PURRboencabulator.", the cat tipping the tip jar.
 - Not checked: hand play feel, frame rate of the see-through rays on real hardware.
+
+## Dec 24 — Golf controls shown as keys while you play
+- The single small line of control text on the golf HUD is replaced by a panel of keycap chips: AIM (MOUSE or A D), FINE AIM (hold SHIFT), POWER (hold CLICK or SPACE), VIEW (W S or MOUSE ↕), LEAVE (ESC). Bigger keys, high-contrast, same green-and-gold as the HUD.
+- It follows the moment: while aiming, POWER glows; while charging, "LET GO TO PUTT · watch the bar" and the aim keys dim; while rolling or riding a tube, "ROLLING…" / "IN THE TUBE…" with only VIEW and LEAVE lit.
+- Rig-checked on all three states (screenshots reviewed). All three courses share this HUD.
