@@ -2753,3 +2753,11 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 ## Dec 23 — Dudley's is closed
 - A hand-painted board is nailed across Dudley's walk-up windows: **CLOSED · DUE TO THE HOT DOG ACT OF 1983**. The cook is gone; clicking the window now just says it's closed (no burger, no charge). Search lists it as "hamburgers (closed)" and finds "hot dog act".
 - Rig-checked: sign readable up close and from the road; window click shows the closed message, hunger unchanged; no errors.
+
+## Dec 23 — Gunnery range east of Print Runners HQ
+- A concrete firing pad on the slope east of HQ, above the lake (site 2098, 2528, facing east). Swivel gunner's chair on a pedestal with twin guns and an orange ring-and-bead sight; sandbags, a range hut with a sign, a red flag that flies while the range is live.
+- Seven giant red-and-white striped poles across the water (330–470 m out), each with a platform, catapult rail, red light and a target drone waiting. Orange target drones are thrown from one pole and arc across the sky to another; the height, the bulge toward you and the speed vary, and they get quicker through the round. Bullets have travel time and drop, so you have to lead them. Three hits bring one down (smoke trail, falls, bursts on the ground); misses fly home.
+- Walk up behind the chair and click (or E) to sit. Mouse aims, Shift fires (click also fires), X or Esc leaves. 12 targets a round; $40 per target down plus $5 per hit; best kept.
+- Old ballpark line-score board out front to the right: a plate per target with its hits, DOWN / HITS / SHOTS totals, ROUND, BEST, PCT, and LIVE FIRE / CEASE FIRE. Split-flap numbers that fold over with a clack.
+- Trees cleared from the field of fire and round the board; map dot, pole marks; search "gunnery", "range", "target".
+- Rig-checked: the site builds; sitting, starting, firing and leaving work; a scripted gunner with perfect lead downs 12 of 12 (36 hits, ~115 shots, pays $780); the board counts correctly; day and night views. Not checked: hand aiming feel, sound by ear, frame rate on real hardware.
