@@ -2818,3 +2818,16 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **Controls:** `#golfKeys`, small column top left. Score panel is one slim row at the bottom; the hole name and messages show near the top. The panel used to cover the ball.
 - **Esc:** "TURN IN YOUR PUTTER?" YES / NO, clickable (the cursor was being hidden over the game), Y / N still work. NO asks for the mouse back until the browser allows it.
 - Not checked: hand play, frame rate on real hardware.
+
+## 2026-12-24 — Mouse Mine tracks, pyramid obstacles, caves, Rat Alley's cellars and landing, tip jars
+**Mouse Mine.** Track re-laid as one closed smoothed loop (`mmPath`, `MM_P1/PC/P2`, `MM_HX`, `MM_CH`): 309 m, 99 s, worst bend 5.3° per 0.25 m (was 18.3°), banked to 24°, unbroken rails, outside chain hills no slower than 3.8 m/s. Solid rock cavern, natural chimney, clear exit, mountain corners closed.
+**Pyramid.**
+- The gate of bones did nothing: its solid was in `BIGSOL`, which is ignored underground. It is now kept in the pyramid's own `M.sol` (`bpzTick` re-adds it if the ground is rebuilt).
+- The bird floor plate moved to z -16.5, so walking sun to eye no longer clips it.
+- The mummy must catch you. He used to take treasure after 7 s from any distance. Now: outrun him (24 m or 16 s) and he gives up for 90 s; he keeps off walls and pits.
+- Walls shared by two rooms are faced on both sides (`w1`), and no niche is cut into the room next door (`hol`). Openings with no space beyond made wall pieces 2 billion m tall (black flicker): fixed with the `ot>-1e8` test.
+- `pyMoonGod`, better item grammar (`pyIs`), entrance no longer overexposed.
+**Caves.** `uwBuild` rebuilt: displaced faceted rock (`uwRock`, `patch`, `DP`), smooth ceilings, crystal bunches that tint the stone (`bunch`, `lum`), stalactites, pit props with lamps, `uwFallTex`. Floor heights and collision unchanged.
+**Rat Alley.** `ratCellar`: every cellar is the full footprint of its building, with stock and a set piece from its shop; `ratLinks`: arches between neighbours at |z| 12 (the Bijou keeps its iron door and is passed behind). `ratTrim`: pipes, barrel rails, chalk, gratings. `ratRiver`: crawl past the 1958 cave-in (`PKT.low` lowers the camera and slows you), the landing, boat, bottles, ducks (`ratDuck`). `ratMouthAt`/`ratMouthBuild`: brick arch on the lake shore, in and out. Search: "landing", "ducks".
+**Tip jars.** `KOFI`: https://ko-fi.com/swpfilmworks. Jars at HQ gate, outside the Bijou, Playland, Archive lobby, the landing; menu button; line on the results card; one toast after the fifth delivery (`wf_kofi`). Opens only from the card's link, in a new tab.
+**Checked in the rig:** bot walked the pyramid route, pits, bridge, serpent, both sealed doors, gate, drop, maze; 370 of 380 cave cells; every cellar, arch and stair; crawl, landing, out and back in by the arch; tip card open/close; outrunning the mummy. Not checked: hand play, sound by ear, real-hardware frame rate, whether the Ko-fi link opens from inside the claude.ai artifact frame.
