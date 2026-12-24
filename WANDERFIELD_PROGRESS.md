@@ -2749,3 +2749,7 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - **Dudley's** (west of the highway, 4242, 2696): 1960s walk-up burger stand — tall A-frame with the script name board, flat canopy with HAMBURGERS fascia, glass front, cook inside, menu board, striped umbrellas over picnic tables, lot lamps, parked cars. Walk up to the window and click/E: burger $4, +45 hunger.
 - Terrain pads, tree clearing, solids, map dots, search entries ("voltz", "volty", "dudleys", "burger").
 - Rig-checked: both build, day and night shots, the window purchase works (food 50 → 95), no errors. Not checked: hand play, real-hardware frame rate.
+
+## Dec 23 — Dudley's is closed
+- A hand-painted board is nailed across Dudley's walk-up windows: **CLOSED · DUE TO THE HOT DOG ACT OF 1983**. The cook is gone; clicking the window now just says it's closed (no burger, no charge). Search lists it as "hamburgers (closed)" and finds "hot dog act".
+- Rig-checked: sign readable up close and from the road; window click shows the closed message, hunger unchanged; no errors.

@@ -23383,7 +23383,11 @@ function rdsDudley(S,G,M,D,WL){const B=(w,h,d,x,y0,z,col,m=M,ry=0)=>m.put('b',w,
   for(const x of [-21,21]){B(.18,7,.18,x,0,16,0x8a8f98);B(1.2,.18,.4,x-Math.sign(x)*.5,7,16,0x8a8f98);B(.9,.08,.3,x-Math.sign(x)*.55,6.92,16,0xfff0c0,WL);}
   estCar((w,h,d,X,y,Z,c,r)=>D.put('b',w,h,d,X,y+h/2,Z,c,r),(X,y,Z,r,c)=>D.put('c',.66,.24,.66,X,y,Z,0x1c1c1e,r,0,Math.PI/2),11.6,.05,-6,0,0x8fd3c9);estCar((w,h,d,X,y,Z,c,r)=>D.put('b',w,h,d,X,y+h/2,Z,c,r),(X,y,Z,r,c)=>D.put('c',.66,.24,.66,X,y,Z,0x1c1c1e,r,0,Math.PI/2),16.8,.05,-6,0,0xf0a8a0);
   const gm=new THREE.Mesh(new THREE.PlaneGeometry(11.4,1.7),new THREE.MeshLambertMaterial({color:0x9fc4d8,transparent:true,opacity:.25,depthWrite:false}));gm.position.set(-4,1.8,-1.94);gm.renderOrder=2;G.add(gm);
-  try{const f=new THREE.Group();f.position.set(-4,0,-4.6);G.add(f);buildFigure(f,{jack:0xf6f3ea,jean:0x2a2c30,shirt:0xf6f3ea,cap:0xc8302a});RDS.cook=f;}catch(e){}
+  /* (Dec 23) closed: a hand-painted board nailed across the windows */
+  {const ct=rdsCanvas(1024,160,(g,W,H)=>{g.fillStyle='#efe6cc';g.fillRect(0,0,W,H);g.fillStyle='rgba(120,90,40,.18)';for(let i=0;i<9;i++)g.fillRect(0,i*18+4,W,2);g.strokeStyle='#16161c';g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle='#c8302a';g.font='900 74px "Barlow Condensed",Impact,sans-serif';g.fillText('CLOSED',W/2,H*.32);g.fillStyle='#16161c';g.font='800 44px "Barlow Condensed",Impact,sans-serif';g.fillText('DUE TO THE HOT DOG ACT OF 1983',W/2,H*.74);
+    g.fillStyle='#55555c';for(const x of [24,W-24])for(const y of [24,H-24]){g.beginPath();g.arc(x,y,7,0,7);g.fill();}});
+   const cs=new THREE.Mesh(new THREE.PlaneGeometry(10.4,1.62),new THREE.MeshLambertMaterial({map:ct,side:THREE.DoubleSide}));cs.position.set(-4,1.85,-1.72);cs.rotation.z=-.05;G.add(cs);B(10.6,1.75,.06,-4,.97,-1.79,0x8a6a3a);}
   const gl=new THREE.Mesh(new THREE.PlaneGeometry(10,6),new THREE.MeshBasicMaterial({map:glowTex,color:0xff5a4a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:0}));gl.position.set(amx,8.1,-.3);gl.renderOrder=2;G.add(gl);RDS.dglow=gl;
   return [[-10.1,2.1,-8.1,-1.9,3.6],[ax0,ax1,-9.2,-.8,12],[-11.3,-11.1,.3,.5,3],[3.1,3.3,.3,.5,3],[10.3,12.9,-8.4,-3.6,1.5],[15.5,18.1,-8.4,-3.6,1.5]];}
 function rdsBuild(S){const G=new THREE.Group();G.position.set(S.x,S.g,S.z);G.rotation.y=S.ry;const mt=estMats(),M=estMerger(),D=estMerger(),WL=estMerger();let sol=[];
@@ -23396,7 +23400,8 @@ function rdsTick(){RDS&&RDS.t++;for(const S of rdsSites()){const d=Math.hypot(P.
   if(RDS.vglow)RDS.vglow.material.opacity=.55*night;if(RDS.dglow)RDS.dglow.material.opacity=.6*night;
   /* Dudley's window */RDS.near=null;const S=rdsSites()[1];if(S&&started&&!PKT.on&&mode==='walk'){const [lx,lz]=rdsL(S,P.x,P.z);if(Math.abs(lx+4)<5.5&&lz>-1.6&&lz<1.2&&Math.abs(P.y-S.g)<2)RDS.near='dudley';}}
 setInterval(()=>{try{rdsTick();}catch(e){if(!RDS||!RDS.err){if(RDS)RDS.err=1;console.warn('roadside',e);}}},120);
-function rdsBurger(){if(GAME.money-4<-1000){toast('No credit left · Dudley has heard that before');return;}if(GAME.food>=100){toast('You are full · Dudley wraps one for later anyway, then eats it');return;}
+function rdsBurger(){toast("Dudley's is CLOSED · due to the Hot Dog Act of 1983");return;
+  if(GAME.money-4<-1000){toast('No credit left · Dudley has heard that before');return;}if(GAME.food>=100){toast('You are full · Dudley wraps one for later anyway, then eats it');return;}
   GAME.money-=4;GAME.food=Math.min(100,GAME.food+45);GAME.foodWarn=0;GAME.starveT=0;try{sfxBell();}catch(e){}try{gameSave();}catch(e){}
   rideSay(['One Dudley Double, all the way. That is the way. · hunger '+Math.round(GAME.food)+'%','A hamburger, in this economy? Respect. · hunger '+Math.round(GAME.food)+'%','Fries are on the house. The house is very small. · hunger '+Math.round(GAME.food)+'%'][(RDS.t|0)%3]);}
 addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat&&started&&!PKT.on&&RDS&&RDS.near==='dudley'){e.preventDefault();e.stopImmediatePropagation();rdsBurger();}},true);
@@ -30864,7 +30869,7 @@ function msBuild(){const E=[],add=o=>{o.t=(o.n+' '+o.k+' '+(o.kw||'')).toLowerCa
       const [rx,rz]=ffW(F,0,0);add({n:'The Archive · roof landing pad',k:'The Archive',kw:'roof landing pad land deliver rare print drop',x:rx,z:rz,ic:'🛬'});
       const [sx,sz]=ffW(F,0,62);add({n:'The Archive · reel sundial',k:'The Archive',kw:'sundial reel clock grounds',x:sx,z:sz,ic:'🕰️'});}}catch(e){}
   /* (Dec 23) VOLTZ and Dudley's on the Miró Springs highway */
-  try{for(const S of rdsSites()){const [x,z]=rdsW(S,S.k==='voltz'?-12:-4,S.k==='voltz'?30:9);add(S.k==='voltz'?{n:'VOLTZ · Miró Springs Power & Light (and VOLTY)',k:'Miró Springs',kw:'voltz power light electric company substation transformers volty mascot neon battery lattice tower',x,z,ic:'⚡'}:{n:"Dudley's · hamburgers, Miró Springs highway",k:'Miró Springs',kw:'dudleys dudley burger burgers hamburgers hamburger stand a-frame fast food drive in walk up umbrellas fries shake',x,z,ic:'🍔'});}}catch(e){}
+  try{for(const S of rdsSites()){const [x,z]=rdsW(S,S.k==='voltz'?-12:-4,S.k==='voltz'?30:9);add(S.k==='voltz'?{n:'VOLTZ · Miró Springs Power & Light (and VOLTY)',k:'Miró Springs',kw:'voltz power light electric company substation transformers volty mascot neon battery lattice tower',x,z,ic:'⚡'}:{n:"Dudley's · hamburgers (closed), Miró Springs highway",k:'Miró Springs',kw:'dudleys dudley burger burgers hamburgers hamburger stand a-frame fast food drive in walk up umbrellas fries shake closed hot dog act 1983',x,z,ic:'🍔'});}}catch(e){}
   /* (Dec 23) Gus Whiskerton's stump and Binsbury, the raccoon town under the 10th Wonder */
   try{const G=gusSite();if(G){const x=G.x+3.2,z=G.z+1.5;add({n:'The raccoon stump · way down to Binsbury',k:'Binsbury',kw:'stump hollow stump raccoon raccoons tunnel tunnels ladder woods behind 10th wonder bun voyage',x,z,ic:'🪵'});
       add({n:'Binsbury · raccoon town under the 10th Wonder',k:'Binsbury',kw:'binsbury raccoon town village city underground caverns hot dog heaps grate tin can market hubcap fountain',x,z,ic:'🦝'});
