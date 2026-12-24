@@ -2732,3 +2732,14 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 ## Dec 23 — The two RUNNER BRIEFING screens moved out for the start view
 - `prqScreens`: left screen from (-20.5, 14) to (-34, 20), clear of the ENTER HERE arch; right screen from (20.5, 14) to (27, 12), out past the ramp and clear of the corner map. Both 2 m lower (screen centre 5.65 m, poles 8.6 m), since out here the Skyway parapets no longer hide them.
 - Checked in the rig: from the start both screens are in full view, nothing in front of either. No errors.
+
+## Dec 23 — Googie drive-in signs, big and elaborate
+- Every drive-in's entrance sign rebuilt (`googieBuild`, `googieFace`, `googieRB`, `googieSil`), about 1.6× the old size; the four styles keep their names but are new structures:
+  - **box → kidney** board, with a starburst topper (16 neon spokes, bulb tips) and a readerboard;
+  - **boomerang →** a boomerang-cut board with great swept wings behind it, an atom topper (three neon orbits, electron bulbs) and a readerboard;
+  - **arrow → shield** board under a five-point star, with a fat enamel arrow of running bulbs swinging over and down into the lot;
+  - **pylon →** a tall blade with stacked neon letters and cross fins, a chrome flying saucer on top (dome, bulb rim, neon ring, beacon) and a bulb arrow.
+- Boards are cut to shape from their canvas (transparent outside the silhouette), painted enamel with a sheen and an inset line; the name in neon script, coloured tube with a white-hot core at night; 3D neon tubes trace the outline on both faces; chaser bulbs run round inside it in three phases; legs stand behind the board.
+- Readerboard: black letters on white, TONIGHT and the picture (or OPEN NIGHTLY · TUNE TO 88.5 FM), redrawn when the film changes.
+- Animation stays as before (only the nearest drive-in's sign, every fifth frame): bulbs chase, tubes brighten after dark, glow behind the board.
+- Checked in the rig: kidney, boomerang and shield signs at three drive-ins, day and night; the pylon built on its own. No errors.

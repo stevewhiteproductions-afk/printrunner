@@ -1542,7 +1542,8 @@ function neonSign(key){const h=hash2(key.length*7+key.charCodeAt(key.length-1),k
   const style=NEON_STYLES[Math.floor(h*NEON_STYLES.length)],name=NEON_NAMES[Math.floor(h2*NEON_NAMES.length)],pal=NEON_PAL[Math.floor(h3*NEON_PAL.length)];
   const vert=style==='pylon',cv=document.createElement('canvas');cv.width=vert?320:1024;cv.height=vert?1024:320;const tex=new THREE.CanvasTexture(cv);
   return {style,name,pal,cv,tex,mat:new THREE.MeshBasicMaterial({map:tex,fog:false}),glow:new THREE.MeshBasicMaterial({map:glowTex,color:pal[0],transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.2})};}
-function drawNeon(sg,t){const g=sg.cv.getContext('2d'),W=sg.cv.width,H=sg.cv.height,lit=night>.2,fl=Math.random()<.015?.35:1,[c1,c2,c3]=sg.pal;
+function drawNeon(sg,t){if(sg.googie){googieFace(sg,t);const ph=Math.floor(t*7)%3,lit=night>.2,k=.5+.5*Math.min(1,night*1.6);if(sg.bulbMats)sg.bulbMats.forEach((m,i)=>m.color.setHex(i===ph?(lit?0xfff2b0:0xe8dcb0):(lit?0x8a6a2a:0x9a8a6a)));if(sg.tubeMat)sg.tubeMat.color.setRGB(k,k,k);sg.glow.opacity=.06+.55*night;if(sg.rbc&&sg.rbKey!==(movie.name||''))googieRB(sg);return;}
+  const g=sg.cv.getContext('2d'),W=sg.cv.width,H=sg.cv.height,lit=night>.2,fl=Math.random()<.015?.35:1,[c1,c2,c3]=sg.pal;
   g.fillStyle='#0d0716';g.fillRect(0,0,W,H);
   const tube=(txt,x,y,size,col,blur)=>{g.font=`800 ${size}px ${DISP}`;g.textAlign='center';g.textBaseline='middle';g.shadowColor=col;g.shadowBlur=lit?blur:blur*.4;g.fillStyle=col;g.fillText(txt,x,y);g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.72)';g.font=`800 ${size*.96}px ${DISP}`;g.fillText(txt,x,y);};
   const ph=Math.floor(t*6)%3,bulb=(x,y,i)=>{const on=(i%3)===ph;g.beginPath();g.arc(x,y,6,0,7);g.fillStyle=on?'#fff2b0':'#5a4a2a';if(on&&lit){g.shadowColor=c3;g.shadowBlur=14;}g.fill();g.shadowBlur=0;};
@@ -1553,6 +1554,82 @@ function drawNeon(sg,t){const g=sg.cv.getContext('2d'),W=sg.cv.width,H=sg.cv.hei
     g.font=`600 28px ${DISP}`;g.fillStyle='#ffe9a8';g.textAlign='center';g.fillText(show.length>60?show.slice(0,58)+'…':show,W/2,266);
     for(let i=0;i<40;i++){bulb(14+i*25.3,12,i);bulb(14+i*25.3,H-12,i+1);}}
   sg.tex.needsUpdate=true;sg.glow.opacity=.12+.7*night;}
+/* ===== (Dec 23) GOOGIE DRIVE-IN SIGNS, BIG: each drive-in's entrance sign rebuilt as a proper roadside spectacular. A shaped enamel board (kidney,
+   boomerang, shield or a tall pylon blade, cut out of its canvas), neon tubes in 3D tracing its outline, the name in neon script with a white-hot core,
+   chaser bulbs that run round the edge, a topper (starburst, atom, star or flying saucer), a sweeping arrow of bulbs into the lot, and a readerboard
+   with tonight's picture. About 1.6 times the old size. Only the nearest drive-in's sign animates, as before. ===== */
+const GOOGIE={sil:{box:'kidney',boomerang:'boomerang',arrow:'shield',pylon:'blade'},top:{box:'starburst',boomerang:'atom',arrow:'star',pylon:'saucer'},
+  enamel:[['#14706a','#0b3f3c'],['#b8382a','#6a1a14'],['#1d3f8a','#0e2150'],['#2a2a36','#121218'],['#6a2a8a','#3a144e']]};
+function googieSil(kind,W,H){const P=[];if(kind==='kidney'){for(let i=0;i<40;i++){const t=i/40*Math.PI*2;P.push([W/2*Math.cos(t)*(1+.07*Math.sin(3*t)),H/2*Math.sin(t)*(1+.16*Math.cos(2*t))]);}}
+  else if(kind==='boomerang')P.push([-W/2,H*.08],[-W*.36,H/2],[W*.5,H*.34],[W*.4,-H/2],[-W*.4,-H*.32]);
+  else if(kind==='blade'){const r=W*.45;for(let i=0;i<=10;i++){const a=Math.PI*i/10;P.push([Math.cos(a)*r,H/2-r+Math.sin(a)*r]);}P.push([-W/2,-H/2+.6],[-W*.3,-H/2],[W*.3,-H/2],[W/2,-H/2+.6]);}
+  else{const r=H*.22,c=[[W/2-r,H/2-r,0],[-W/2+r,H/2-r,1],[-W/2+r,-H/2+r,2],[W/2-r,-H/2+r,3]];for(const [cx,cy,q] of c)for(let i=0;i<=4;i++){const a=(q+i/4)*Math.PI/2;P.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}}
+  return P;}
+/* the board canvas: the silhouette in enamel, an inset painted line, the name in neon script */
+function googieFace(sg,t){const g=sg.cv.getContext('2d');if(!g||!g.fillRect)return;const W=sg.cv.width,H=sg.cv.height,[c1,c2,c3]=sg.pal,lit=night>.2,on=lit?1:.55,P=sg.sil,BW=sg.bw,BH=sg.bh,X=u=>(u/BW+.5)*W,Y=v=>(.5-v/BH)*H,fl=Math.random()<.012?.3:1;
+  g.clearRect(0,0,W,H);const path=()=>{g.beginPath();P.forEach(([u,v],i)=>i?g.lineTo(X(u),Y(v)):g.moveTo(X(u),Y(v)));g.closePath();};
+  const en=sg.enamel,gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,en[0]);gr.addColorStop(1,en[1]);path();g.fillStyle=gr;g.fill();
+  g.save();path();g.clip();g.globalAlpha=.08;g.fillStyle='#fff';for(let k=-H;k<W;k+=26){g.beginPath();g.moveTo(k,0);g.lineTo(k+10,0);g.lineTo(k+10+H*.4,H);g.lineTo(k+H*.4,H);g.fill();}g.globalAlpha=1;
+  g.lineWidth=W*.012;g.strokeStyle='rgba(255,240,200,.55)';g.save();g.translate(W/2,H/2);g.scale(.9,.86);g.translate(-W/2,-H/2);path();g.stroke();g.restore();g.restore();
+  const neon=(txt,x,y,size,col,font,skew=0)=>{g.save();g.translate(x,y);if(skew)g.transform(1,0,skew,1,0,0);g.font=font.replace('S',size);g.textAlign='center';g.textBaseline='middle';
+    g.lineJoin='round';g.shadowColor=col;g.shadowBlur=lit?size*.5:size*.12;g.lineWidth=size*.16;g.strokeStyle=col;g.globalAlpha=on*fl;g.strokeText(txt,0,0);g.shadowBlur=lit?size*.25:0;g.lineWidth=size*.06;g.strokeStyle=lit?'#fffdf2':col;g.strokeText(txt,0,0);g.restore();};
+  const vert=sg.style==='pylon';
+  if(vert){const L=sg.name[0].replace('-','').slice(0,9),n=L.length,top=H*.1,bot=H*.78,step=(bot-top)/n;for(let i=0;i<n;i++)neon(L[i],W/2,top+step*(i+.5),Math.min(W*.62,step*.92),c1,'900 Spx '+DISP);
+    neon(sg.name[1].split(' ')[0],W/2,H*.86,W*.2,c2,'800 Spx '+DISP);}
+  else{const n0=sg.name[0],sz=Math.min(H*.36,W*.82/Math.max(4,n0.length)*1.5);neon(n0,W/2,H*.4,sz,c1,'italic 900 Spx '+DISP,-.18);neon(sg.name[1],W/2,H*.68,H*.15,c2,'800 Spx '+DISP);
+    g.save();g.globalAlpha=on;g.fillStyle=c3;g.shadowColor=c3;g.shadowBlur=lit?18:0;for(let k=0;k<3;k++){const a=t*2+k*2.1,x=W*(.2+.3*k),y=H*.84;g.beginPath();for(let j=0;j<8;j++){const r=j%2?6:16,b=j/8*Math.PI*2+a;g.lineTo(x+Math.cos(b)*r,y+Math.sin(b)*r);}g.fill();}g.restore();}
+  sg.tex.needsUpdate=true;}
+function googieRB(sg){const g=sg.rbc.getContext('2d');if(!g||!g.fillRect)return;const W=sg.rbc.width,H=sg.rbc.height;g.fillStyle='#f4f1e6';g.fillRect(0,0,W,H);g.fillStyle='#d8d2c0';for(let y=12;y<H;y+=H/2-6)g.fillRect(0,y,W,3);
+  const show=(movie.name||'').toUpperCase(),L1=show?'TONIGHT':'OPEN NIGHTLY',L2=show?(show.length>30?show.slice(0,29)+'…':show):'TUNE TO 88.5 FM';g.fillStyle='#14110f';g.textAlign='center';g.textBaseline='middle';
+  for(const [tx,y] of [[L1,H*.3],[L2,H*.72]]){let sz=H*.34;g.font='900 '+sz+'px '+DISP;while(g.measureText(tx).width>W*.94&&sz>12){sz-=2;g.font='900 '+sz+'px '+DISP;}const sp=tx.split('');let w=0;for(const c of sp)w+=g.measureText(c).width+6;let x=W/2-w/2;for(const c of sp){const cw=g.measureText(c).width;g.fillText(c,x+cw/2,y);x+=cw+6;}}
+  sg.rbt.needsUpdate=true;sg.rbKey=movie.name||'';}
+/* build it into the drive-in's chunk: L3(lx,y,lz) is the chunk-local position; ry the drive-in's heading */
+function googieBuild(sign,c){const {L3,ry,g,group,cols,T}=c,[c1,c2,c3]=sign.pal,col=h=>new THREE.Color(h).getHex(),st=sign.style,top=GOOGIE.top[st],silK=GOOGIE.sil[st];
+  const M=estMerger(),TU=estMerger(),BU=[estMerger(),estMerger(),estMerger()],cs=Math.cos(ry),sn=Math.sin(ry),Z=74;
+  const at=(u,y,dz=0)=>L3(u,y,Z+dz),put=(m,t,sx,sy,sz,u,y,dz,cl,rz=0,rx=0,ryo=0)=>{const p=at(u,y,dz);m.put(t,sx,sy,sz,p[0],p[1],p[2],cl,ry+ryo,rx,rz);};
+  const seg=(m,u0,v0,u1,v1,w,dz,cl,th=.2)=>{const L=Math.hypot(u1-u0,v1-v0);put(m,'b',L+w*.6,w,th,(u0+u1)/2,(v0+v1)/2,dz,cl,Math.atan2(v1-v0,u1-u0));};
+  const vert=st==='pylon',BW=vert?5.2:20,BH=vert?17:8.6,BY=vert?g+15.5:g+13.5;sign.bw=BW;sign.bh=BH;sign.sil=googieSil(silK,BW,BH);
+  { let h=0;for(const ch of sign.name[0])h=(h*31+ch.charCodeAt(0))>>>0;sign.enamel=GOOGIE.enamel[h%GOOGIE.enamel.length];}
+  sign.cv.width=vert?384:1024;sign.cv.height=vert?1254:440;sign.tex.dispose&&0;sign.mat=new THREE.MeshBasicMaterial({map:sign.tex,transparent:true,alphaTest:.5,fog:false,side:THREE.DoubleSide});
+  const WHT=0xf2efe6,STEEL=0x2a2c30,CHR=0xd8dce2;
+  /* legs, mast and the structure behind the board */
+  const pole=(u,dz,h,w=.7,cl=STEEL)=>{put(M,'b',w,h,w,u,g+h/2,dz,cl);const p=T(u,Z+dz);cols.t.push(p[0],p[1],w*.8,g,0);};
+  if(vert){pole(-1.6,-.8,BY-BH/2-g+2,.7,WHT);pole(1.6,-.8,BY-BH/2-g+2,.7,WHT);put(M,'b',BW*.7,BH*.98,.5,0,BY,0,col(sign.enamel[1]));for(let i=0;i<5;i++){const y=BY-BH/2+2+i*3.2;put(M,'b',1.6,.28,2.2,-BW/2-.7,y,0,WHT,0,0,0);put(M,'b',1.6,.28,2.2,BW/2+.7,y,0,WHT);}}
+  else{/* the legs stand behind the board, clear of its face */pole(-BW*.33,-.85,BY-g,.7,WHT);pole(BW*.33,-.85,BY-g,.7,WHT);put(M,'b',BW*.72,BH*.5,.45,0,BY,0,col(sign.enamel[1]));for(const u of [-BW*.33,BW*.33])put(M,'b',.5,.5,.9,u,BY,-.45,WHT);}
+  if(st==='boomerang'){/* the great boomerang wings behind the board */for(const s of [-1,1]){seg(M,0,BY-g-3+g,s*BW*.75,BY+BH*.55,2.2,-.7,col(c2),.5);}
+    const tipL=[-BW*.75,BY+BH*.55],tipR=[BW*.75,BY+BH*.55];for(const [u,v] of [tipL,tipR])put(M,'s',.9,.9,.9,u,v,-.7,col(c3));}
+  /* the face, both sides, cut to shape */
+  for(const f of [0,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),sign.mat);const p=at(0,BY,f?-.3:.3);m.position.set(p[0],p[1],p[2]);m.rotation.y=ry+(f?Math.PI:0);m.frustumCulled=false;group.add(m);}
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(BW*1.5,BH*1.6),sign.glow);{const p=at(0,BY,.7);gl.position.set(p[0],p[1],p[2]);}gl.rotation.y=ry;gl.renderOrder=2;gl.frustumCulled=false;group.add(gl);
+  /* neon round the outline, both faces; chaser bulbs just inside it */
+  const P=sign.sil,N=P.length;for(const dz of [.36,-.36])for(let i=0;i<N;i++){const [u0,v0]=P[i],[u1,v1]=P[(i+1)%N];seg(TU,u0,BY+v0,u1,BY+v1,.2,dz,col(c2),.2);}
+  let per=0;for(let i=0;i<N;i++){const [u0,v0]=P[i],[u1,v1]=P[(i+1)%N];per+=Math.hypot(u1-u0,v1-v0);}const nb=Math.floor(per/1.15);let acc=0,k=0,bi=0;
+  for(let i=0;i<N&&bi<nb;i++){const [u0,v0]=P[i],[u1,v1]=P[(i+1)%N],L=Math.hypot(u1-u0,v1-v0);while(acc<=L&&bi<nb){const t=acc/L,u=u0+(u1-u0)*t,v=v0+(v1-v0)*t,s=.88;for(const dz of [.34,-.34])put(BU[bi%3],'s',.32,.32,.32,u*s,BY+v*s,dz,0xffffff);bi++;acc+=1.15;}acc-=L;}
+  /* the readerboard */
+  if(!vert){const rw=BW*.74,rh=2.6,ry0=BY-BH/2-1.9;put(M,'b',rw+.5,rh+.5,.5,0,ry0,0,0x14110f);sign.rbc=document.createElement('canvas');sign.rbc.width=1024;sign.rbc.height=176;sign.rbt=new THREE.CanvasTexture(sign.rbc);const rm=new THREE.MeshBasicMaterial({map:sign.rbt,fog:false});
+    for(const f of [0,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(rw,rh),rm);const p=at(0,ry0,f?-.27:.27);m.position.set(p[0],p[1],p[2]);m.rotation.y=ry+(f?Math.PI:0);group.add(m);}googieRB(sign);
+    for(let i=0;i<14;i++)for(const dz of [.28,-.28])put(BU[i%3],'s',.24,.24,.24,-rw/2+i*rw/13,ry0+rh/2+.42,dz,0xffffff);}
+  /* the topper on its mast */
+  const mx=vert?0:-BW*.42,my=vert?BY+BH/2:BY+BH*.28,ty=my+4.6;if(!vert)put(M,'b',.5,ty-my,.5,mx,my+(ty-my)/2,-.2,WHT);
+  if(top==='starburst'){put(M,'s',1.1,1.1,1.1,mx,ty,0,col(c3));for(let i=0;i<16;i++){const a=i/16*Math.PI*2,L=i%2?2.0:3.4;put(TU,'b',L,.16,.16,mx+Math.cos(a)*L/2,ty+Math.sin(a)*L/2,0,col(i%2?c1:c2),a);put(BU[i%3],'s',.36,.36,.36,mx+Math.cos(a)*L,ty+Math.sin(a)*L,0,0xffffff);}}
+  else if(top==='atom'){put(M,'s',1.3,1.3,1.3,mx,ty,0,col(c3));for(let r=0;r<3;r++){const tilt=r*Math.PI/3;for(let i=0;i<20;i++){const a=i/20*Math.PI*2,b=(i+1)/20*Math.PI*2,pt=q=>{const x=Math.cos(q)*3.2,y=Math.sin(q)*1.1;return [x*Math.cos(tilt)-y*Math.sin(tilt),x*Math.sin(tilt)+y*Math.cos(tilt)];},[u0,v0]=pt(a),[u1,v1]=pt(b);seg(TU,mx+u0,ty+v0,mx+u1,ty+v1,.18,0,col(r===1?c2:c1),.18);}
+      const q=r*2.1,x=Math.cos(q)*3.2,y=Math.sin(q)*1.1;put(BU[r],'s',.5,.5,.5,mx+x*Math.cos(tilt)-y*Math.sin(tilt),ty+x*Math.sin(tilt)+y*Math.cos(tilt),0,0xffffff);}}
+  else if(top==='star'){const SP=[];for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?1.4:3.4;SP.push([mx+Math.cos(a)*r,ty+Math.sin(a)*r]);}for(const dz of [.15,-.15]){for(let i=0;i<10;i++){const p0=at(SP[i][0],SP[i][1],dz),p1=at(SP[(i+1)%10][0],SP[(i+1)%10][1],dz),pc=at(mx,ty,dz);M.tri(pc,p0,p1,col(c3));}}
+    for(let i=0;i<10;i++){const [u0,v0]=SP[i],[u1,v1]=SP[(i+1)%10];for(const dz of [.22,-.22])seg(TU,u0,v0,u1,v1,.18,dz,col(c1),.18);}}
+  else{/* a flying saucer with a dome, bulbs round the rim and a neon ring */const sy=ty+1.2;put(M,'s',6.4,1.1,6.4,0,sy,0,CHR);put(M,'s',2.6,1.8,2.6,0,sy+.6,0,0x9fd8e8);for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const p=L3(0,0,Z);put(BU[i%3],'s',.4,.4,.4,Math.cos(a)*3.15,sy,Math.sin(a)*3.15,0xffffff);
+      const b=(i+1)/18*Math.PI*2;seg(TU,Math.cos(a)*3.3,sy-.25,Math.cos(b)*3.3,sy-.25,.16,Math.sin(a)*3.3,col(c2),.16);}put(TU,'b',.2,2.6,.2,0,sy+2.4,0,col(c3));put(BU[0],'s',.55,.55,.55,0,sy+3.8,0,0xffffff);}
+  /* the arrow into the lot (on the shield and the pylon): a fat enamel shaft swinging over and down, edged with running bulbs, and its head */
+  if(st==='arrow'||st==='pylon'){const A=vert?[[BW/2+.6,BY+BH*.18],[BW/2+6,BY+BH*.18],[BW/2+9.5,BY-BH*.05],[BW/2+10.5,BY-BH*.32]]:[[-BW*.36,BY+BH/2+1.6],[BW*.2,BY+BH/2+2.6],[BW*.52,BY+BH/2+.4],[BW*.62,BY-BH*.15]];
+    for(let i=0;i<A.length-1;i++){seg(M,A[i][0],A[i][1],A[i+1][0],A[i+1][1],1.3,0,col(c3),.5);const L=Math.hypot(A[i+1][0]-A[i][0],A[i+1][1]-A[i][1]),n=Math.floor(L/.9);for(let j=0;j<n;j++){const t=j/n,u=A[i][0]+(A[i+1][0]-A[i][0])*t,v=A[i][1]+(A[i+1][1]-A[i][1])*t;for(const dz of [.3,-.3])put(BU[(j+i*7)%3],'s',.34,.34,.34,u,v,dz,0xffffff);}}
+    const e=A[A.length-1],p=A[A.length-2],a=Math.atan2(e[1]-p[1],e[0]-p[0]),hx=Math.cos(a),hy=Math.sin(a),nx=-hy,ny=hx;for(const dz of [.26,-.26]){const tip=at(e[0]+hx*2.2,e[1]+hy*2.2,dz),l=at(e[0]+nx*1.8,e[1]+ny*1.8,dz),r=at(e[0]-nx*1.8,e[1]-ny*1.8,dz);M.tri(tip,l,r,col(c3));}
+    for(const s of [1,-1])seg(TU,e[0]+hx*2.2,e[1]+hy*2.2,e[0]+s*nx*1.8,e[1]+s*ny*1.8,.18,.34,col(c1),.18);
+    if(!vert){put(M,'b',.6,A[A.length-1][1]-g-2,.6,A[A.length-1][0]+2,g+(A[A.length-1][1]-g-2)/2,0,WHT);const pp=T(A[A.length-1][0]+2,Z);cols.t.push(pp[0],pp[1],.5,g,0);}}
+  /* meshes: the enamel and steel, the neon (brightens at night), three sets of bulbs that chase */
+  const mm=M.mesh(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));if(mm){mm.frustumCulled=false;group.add(mm);}
+  sign.tubeMat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});const tm=TU.mesh(sign.tubeMat);if(tm){tm.frustumCulled=false;group.add(tm);}
+  sign.bulbMats=[0,1,2].map(()=>new THREE.MeshBasicMaterial({vertexColors:true,color:0x6a5a3a,fog:false}));BU.forEach((b,i)=>{const m=b.mesh(sign.bulbMats[i]);if(m){m.frustumCulled=false;group.add(m);}});
+  googieFace(sign,0);sign.googie=1;}
+
 // ---------- gas stations ----------
 // Every so often a country road or highway has a filling station beside it: its own paved lot and apron, a canopy over the pumps,
 // a kiosk and a Googie sign. Out in the wilds a green light shaft stands over it so fliers can find it from far off.
@@ -4035,24 +4112,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
       const glow=(lx,y,lz,w,h)=>{const m=new THREE.Mesh(neonGlowGeo,sign.glow);m.position.set(...P3(lx,y,lz+.6));m.scale.set(w/26,h/12,1);m.rotation.y=ry;m.renderOrder=2;m.frustumCulled=false;group.add(m);};
       const pole=(lx,lz,h)=>{B(lx,g,lz,.7,h,.7,[.12,.12,.14]);const [x,z]=T(lx,lz);cols.t.push(x,z,.6,g,0);};
       const tubeR=(lx,y,lz,w,h,mi,rz=0)=>mesh(tubeGeo,tubeMat(sign.pal[mi]),lx,y,lz,w,h,.16,0,rz);
-      if(sign.style==='box'){for(const sx of [-7.4,7.4])pole(sx,74,11.2);B(0,g+8.6,74,15.2,5,.5,[.08,.05,.1]);face(neonGeo,0,g+8.6,74);glow(0,g+8.6,74,26,12);
-        for(const lz of [73.6,74.4]){tubeR(0,g+11.25,lz,15.6,.16,0);tubeR(0,g+5.95,lz,15.6,.16,0);tubeR(-7.8,g+8.6,lz,.16,5.4,1);tubeR(7.8,g+8.6,lz,.16,5.4,1);}
-        tubeR(0,g+12.2,74,1.6,.2,2);tubeR(0,g+12.2,74,.2,1.6,2);}
-      else if(sign.style==='boomerang'){// tilted board on a leaning V of poles, sputnik starburst on a mast
-        pole(-6.5,74,9);mesh(tubeGeo,poleMat,4.5,g+5,74,.7,11,.7,0,-.32);B(0,g+9.6,74,15.6,5.2,.5,[.08,.05,.1],IB,0,0);
-        face(neonGeo,0,g+9.6,74,0);glow(0,g+9.6,74,26,12);for(const lz of [73.6,74.4]){tubeR(0,g+12.3,lz,16,.18,0);tubeR(0,g+6.9,lz,16,.18,1);}
-        pole(-7.6,74.8,15.5);const cy=g+16.2;mesh(ballGeo,tubeMat(c3),-7.6,cy,74.8,.7,.7,.7);
-        for(let i=0;i<10;i++){const a=i/10*Math.PI*2;mesh(tubeGeo,tubeMat(i%2?c1:c2),-7.6+Math.cos(a)*1.3,cy+Math.sin(a)*1.3,74.8,2.4,.12,.12,0,a);}}
-      else if(sign.style==='arrow'){// board with a big neon arrow pointing into the lot
-        for(const sx of [-7.4,7.4])pole(sx,74,8.5);B(0,g+6.6,74,15.2,5,.5,[.08,.05,.1]);face(neonGeo,0,g+6.6,74);glow(0,g+8,74,28,14);
-        tubeR(0,g+10.4,74,14,.5,2);tubeR(-7.4,g+11.6,74,.5,2.9,2,.0);
-        for(const sd of [-1,1])tubeR(6.3,g+10.4+sd*.95,74,2.6,.45,2,sd*.75);// arrow head
-        for(let i=0;i<8;i++)mesh(ballGeo,tubeMat(i%2?c1:c3),-5.6+i*1.5,g+11.3,74.3,.22,.22,.22);}
-      else{// pylon: tall column with stacked letters, fins and an atom ring
-        pole(0,74.8,4);B(0,g+11,74,4.4,16,.44,[.08,.05,.1]);face(new THREE.PlaneGeometry(4,14.4),0,g+11.4,74);glow(0,g+11,74,12,22);
-        for(let i=0;i<4;i++){const y=g+5+i*3.6;B(-2.9,y,74,1.4,.25,1.6,[.85,.84,.8],IB,0,0);B(2.9,y,74,1.4,.25,1.6,[.85,.84,.8],IB,0,0);}
-        const ry2=g+20.6;mesh(ballGeo,tubeMat(c3),0,ry2,74,.55,.55,.55);for(let i=0;i<3;i++){const m=mesh(ringGeo,tubeMat(i===1?c2:c1),0,ry2,74,2.2,2.2,2.2,i*1.05,i*.6);}
-        tubeR(0,g+19,74,.18,2.6,2);}}
+      try{googieBuild(sign,{L3:P3,ry,g,group,cols,T});}catch(e){console.warn('googie',e);}}
           T=T0;const beams=[];for(const [lx,lz,ph] of [[-22,48,0],[22,48,2.1],[-34,-10,4.2],[34,-10,1.3]]){const [x,z]=T(lx,lz);B(lx,g,lz,1.6,1,1.6,[.2,.2,.22]);
        const piv=new THREE.Object3D();piv.position.set(x-X0,g+1.4,z-Z0);const bm=new THREE.Mesh(beamGeo,beamMat);bm.frustumCulled=false;bm.renderOrder=3;piv.add(bm);
        const hd=new THREE.Mesh(ballGeo,lampHeadMat);hd.scale.setScalar(.7);piv.add(hd);group.add(piv);beams.push({piv,ph,sp:.18+hash2(lx*3,lz)*.12});}
