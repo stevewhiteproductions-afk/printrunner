@@ -2743,3 +2743,9 @@ Audit `rd.js` over an 18 km square (144 km of highway, 463 km of country road, e
 - Readerboard: black letters on white, TONIGHT and the picture (or OPEN NIGHTLY · TUNE TO 88.5 FM), redrawn when the film changes.
 - Animation stays as before (only the nearest drive-in's sign, every fifth frame): bulbs chase, tubes brighten after dark, glow behind the board.
 - Checked in the rig: kidney, boomerang and shield signs at three drive-ins, day and night; the pylon built on its own. No errors.
+
+## Dec 23 — VOLTZ and Dudley's on the Miró Springs highway
+- **VOLTZ · Miró Springs Power & Light** (east of the highway near the Sunspring turn, 4357, 2420): fenced substation (three transformers with fins and porcelain bushings, two steel portals, wire, control hut), a brick office with its fascia sign, a company truck. Out front on a 25 m steel lattice tower: **VOLTY**, an original neon mascot (copper-top battery with a face, coiled-cord arms, one holding a plug, one waving, insulator-stack legs), a neon VOLTZ script on top ringed with chasing bulbs, cyan glow at night.
+- **Dudley's** (west of the highway, 4242, 2696): 1960s walk-up burger stand — tall A-frame with the script name board, flat canopy with HAMBURGERS fascia, glass front, cook inside, menu board, striped umbrellas over picnic tables, lot lamps, parked cars. Walk up to the window and click/E: burger $4, +45 hunger.
+- Terrain pads, tree clearing, solids, map dots, search entries ("voltz", "volty", "dudleys", "burger").
+- Rig-checked: both build, day and night shots, the window purchase works (food 50 → 95), no errors. Not checked: hand play, real-hardware frame rate.

@@ -1117,7 +1117,7 @@ function sample(x,z){
   if(!sample.edge&&aw===0){const F=moonNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(Math.min(Math.hypot(lx,lz)-47,Math.max(Math.abs(lx)-18,lz+40,-74-lz)),0),w2=sm(24,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// the moonbase pad
   if(!sample.edge&&aw===0){const F=gufNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(Math.abs(lx)-27,lz-24,-42-lz,0),w2=sm(16,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// the comedy club's lot
   if(!sample.edge&&aw===0){const F=bathNear(x,z);if(F){const [lx,lz]=ffL(F,x,z),e2=Math.max(lx-134,-lx-86,Math.abs(lz)-58,0)/* Dec 20: runs 48 m further east */,w2=sm(40,0,e2);if(w2>0)o+=(F.g-.06-o)*w2;}}// Bath Row's ground
-  if(!sample.edge&&aw===0){o=fhTerrain(o,x,z);o=fulTerrain(o,x,z);o=aptTerrain(o,x,z);o=bkyTerrain(o,x,z);o=sfTerrain(o,x,z);o=rhqTerrain(o,x,z);o=bwTerrain(o,x,z);o=shqTerrain(o,x,z);o=arxTerrain(o,x,z);o=brdTerrain(o,x,z);o=gusTerrain(o,x,z);o=estTerrain(o,x,z);}// fountainhead, the bearing works
+  if(!sample.edge&&aw===0){o=fhTerrain(o,x,z);o=fulTerrain(o,x,z);o=aptTerrain(o,x,z);o=bkyTerrain(o,x,z);o=sfTerrain(o,x,z);o=rhqTerrain(o,x,z);o=bwTerrain(o,x,z);o=shqTerrain(o,x,z);o=arxTerrain(o,x,z);o=brdTerrain(o,x,z);o=gusTerrain(o,x,z);o=estTerrain(o,x,z);o=rdsTerrain(o,x,z);}// fountainhead, the bearing works
   let hdw=0;{const hs=aw<1&&!sample.edge?hdNear(x,z):null;if(hs){const dx=x-hs.x,dz=z-hs.z,f=dx*hs.rx+dz*hs.rz,a=Math.abs(-dx*hs.rz+dz*hs.rx);// the stand's lot and its apron out to the road
     hdw=sm(3,0,Math.max(a-9,Math.abs(f)-6));if(!hs.sky&&!hs.pyr){const as=-dx*hs.rz+dz*hs.rx;hdw=Math.max(hdw,sm(3,0,Math.max(-13.2-as,as-11.5,-6-f,f-Math.min(7.5,hs.off-4.5))));}if(f>0&&f<hs.off)hdw=Math.max(hdw,sm(7.5,5,a)*sm(hs.off-2.5,hs.off-6,f));/* the apron blends out before the street, never leaving a step in it */if(hdw>0)o+=(hs.g-.04-o)*hdw;}}
   let skw=0;{const ss=mm>.3?skyNear(x,z):null;if(ss){const d=Math.hypot(x-ss.x,z-ss.z);skw=sm(40,35,d);const w=o>ss.g?sm(64,35,d):skw;if(w>0)o+=(ss.g-o)*w;}}// a summit plot: flat inside 35 m; higher ground is cut back, lower ground meets the rim in a short bank
@@ -5040,7 +5040,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
     for(let i=0;i<ASH.T.length;i+=2){const x=ASH.T[i],z=ASH.T[i+1];if(x>=X0&&x<X0+CS&&z>=Z0&&z<Z0+CS&&!ashNearRail(x,z,4))trees.push([x,ashGround(x,z),z,1,.7+hash2(i,7)*.4,hash2(7,i)]);}}
   /* no tree stands on a road, street, railway or junction: one last check over every tree this chunk placed */
   {const sv=[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw,T_he,T_ce,T_tok,T_fr,T_cdk],keep=[],SKS=trees.length?skyStations(X0+CS/2,Z0+CS/2):[],FVN=trees.length?bvfNear(X0+CS/2,Z0+CS/2):null,FFN=trees.length?ffNear(X0+CS/2,Z0+CS/2):null,PQN=trees.length?prqNear(X0+CS/2,Z0+CS/2):null,CTVL=trees.length?ctvNear(X0+CS/2,Z0+CS/2):[];for(const tr of trees){const x=tr[0],z=tr[2];TREE_AUDIT.n++;
-     if(ashW(x,z)>.5){keep.push(tr);continue;}tunnel(x,z);const bad=T_d<6.5||(railNear(x,z)&&R_d<5)||(isRoad(x,z)&&beltOn(x,z))||inJunction(x,z,4)||(SKS.length&&skyNoTree(x,z,SKS))||(FVN&&(()=>{const [lx,lz]=bvfL(FVN,x,z);return Math.abs(lx)<136&&lz>-141&&lz<86;})())||(FFN&&(()=>{const [lx,lz]=ffL(FFN,x,z);return lx>-172&&lx<178&&lz>-124&&lz<104;})())||(PQN&&(()=>{const [lx,lz]=ffL(PQN,x,z);return Math.abs(lx)<80&&Math.abs(lz)<68;})())||(()=>{const Fr=rhqNear(x,z);return Fr&&rhqIn(Fr,x,z,6);})()||(CTVL.length&&CTVL.some(cv=>Math.hypot(x-cv.x,z-cv.z)<46))||arxIn(x,z,6)||brdIn(x,z,4)||gusNearTree(x,z)||estNearTree(x,z);
+     if(ashW(x,z)>.5){keep.push(tr);continue;}tunnel(x,z);const bad=T_d<6.5||(railNear(x,z)&&R_d<5)||(isRoad(x,z)&&beltOn(x,z))||inJunction(x,z,4)||(SKS.length&&skyNoTree(x,z,SKS))||(FVN&&(()=>{const [lx,lz]=bvfL(FVN,x,z);return Math.abs(lx)<136&&lz>-141&&lz<86;})())||(FFN&&(()=>{const [lx,lz]=ffL(FFN,x,z);return lx>-172&&lx<178&&lz>-124&&lz<104;})())||(PQN&&(()=>{const [lx,lz]=ffL(PQN,x,z);return Math.abs(lx)<80&&Math.abs(lz)<68;})())||(()=>{const Fr=rhqNear(x,z);return Fr&&rhqIn(Fr,x,z,6);})()||(CTVL.length&&CTVL.some(cv=>Math.hypot(x-cv.x,z-cv.z)<46))||arxIn(x,z,6)||brdIn(x,z,4)||gusNearTree(x,z)||estNearTree(x,z)||rdsNearTree(x,z);
      if(bad){TREE_AUDIT.drop++;continue;}keep.push(tr);}
    trees.length=0;trees.push(...keep);[T_w,T_f,T_d,T_rt,T_hw,T_bw,F_bw,T_he,T_ce,T_tok,T_fr,T_cdk]=sv;}
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),cl=new THREE.Color(),ax=new THREE.Vector3(0,1,0);
@@ -23298,6 +23298,110 @@ function estMap(g,X,Z,s){const F=estSite();if(!F)return;const R=(x0,x1,z0,z1,c)=
   g.strokeStyle='rgba(232,226,212,.85)';g.lineWidth=Math.max(1.2,7*s);g.beginPath();for(const x of [-30.5,30.5]){g.moveTo(X(F.x+x),Z(F.z-119));g.lineTo(X(F.x+x),Z(F.z+94));}g.moveTo(X(F.x-34),Z(F.z-114.5));g.lineTo(X(F.x+34),Z(F.z-114.5));g.moveTo(X(F.x-64),Z(F.z+89.5));g.lineTo(X(F.x+34),Z(F.z+89.5));g.stroke();
   g.fillStyle='#e0452a';g.beginPath();g.arc(X(F.x),Z(F.z+110),Math.max(3,6*s),0,7);g.fill();}
 
+/* ===== (Dec 23) ON THE MIRÓ SPRINGS HIGHWAY: two roadside places on the north highway by the Sunspring Drive turn.
+   VOLTZ, Miró Springs Power & Light: a fenced substation (transformers, porcelain bushings, steel portals and wire), a brick office, and out front
+   on a steel lattice tower the company's neon mascot VOLTY, a friendly battery with coiled-cord arms who waves at the traffic.
+   DUDLEY'S: a 1960s walk-up burger stand, a tall A-frame with its script sign, a flat canopy over the windows with HAMBURGERS along the fascia,
+   striped umbrellas over picnic tables. Click the window for a burger. Both names are invented. ===== */
+var RDS=null;
+function rdsSites(){if(SEED!==HOME_SEED)return [];if(RDS)return RDS.sites;RDS={sites:[{k:'voltz',x:4357,z:2420,g:6.7,ry:-Math.PI/2,hw:35,hd:28},{k:'dudley',x:4242,z:2696,g:9.4,ry:Math.PI/2,hw:23,hd:18}],G:{},sol:{},near:null,lamps:[],t:0};return RDS.sites;}
+function rdsL(S,x,z){const dx=x-S.x,dz=z-S.z,c=Math.cos(S.ry),s=Math.sin(S.ry);return [dx*c-dz*s,dx*s+dz*c];}
+function rdsW(S,lx,lz){const c=Math.cos(S.ry),s=Math.sin(S.ry);return [S.x+lx*c+lz*s,S.z-lx*s+lz*c];}
+function rdsTerrain(o,x,z){for(const S of rdsSites()){if(Math.abs(x-S.x)>80||Math.abs(z-S.z)>80)continue;const [lx,lz]=rdsL(S,x,z),e=Math.max(Math.abs(lx)-S.hw,lz>0?lz-(S.hd+4.5):-lz-S.hd,0),w=sm(14,0,e);if(w>0)return o+(S.g-.06-o)*w;}return o;}
+function rdsNearTree(x,z){for(const S of rdsSites()){if(Math.abs(x-S.x)>70||Math.abs(z-S.z)>70)continue;const [lx,lz]=rdsL(S,x,z);if(Math.abs(lx)<S.hw+6&&lz>-S.hd-6&&lz<S.hd+10)return true;}return false;}
+function rdsCanvas(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(g&&g.fillRect)f(g,w,h);const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;return t;}
+/* VOLTY, painted: a battery body (copper top with his face, black below), a terminal cap, coiled-cord arms, insulator legs, big shoes. White enamel edge, neon rim. The waving arm is its own piece. */
+function voltyBody(){return rdsCanvas(640,1000,(g,W,H)=>{g.lineJoin='round';g.lineCap='round';
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+  const shapes=()=>{const L=[];L.push(()=>rr(200,262,240,500,46));L.push(()=>rr(282,222,76,48,12));L.push(()=>{g.beginPath();g.ellipse(268,935,62,30,0,0,7);});L.push(()=>{g.beginPath();g.ellipse(372,935,62,30,0,0,7);});
+    for(const x of [248,342])L.push(()=>rr(x,758,50,170,10));L.push(()=>{g.beginPath();g.ellipse(118,636,46,40,0,0,7);});return L;};
+  /* the coiled left arm, holding a plug */const coil=(x0,y0,x1,y1,n,col,lw)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let i=0;i<=n*12;i++){const t=i/(n*12),x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,a=t*n*Math.PI*2,nx=-(y1-y0),ny=(x1-x0),nl=Math.hypot(nx,ny);g.lineTo(x+Math.cos(a)*16*nx/nl,y+Math.cos(a)*16*ny/nl+Math.sin(a)*6);}g.stroke();};
+  g.shadowColor='#5fe6ff';g.shadowBlur=26;g.fillStyle='#fffaf0';for(const f of shapes()){f();g.lineWidth=30;g.strokeStyle='#fffaf0';g.stroke();g.fill();}coil(204,470,128,610,4,'#fffaf0',34);g.shadowBlur=0;
+  /* fills */rr(200,262,240,500,46);g.fillStyle='#16161c';g.fill();g.save();rr(200,262,240,500,46);g.clip();const cu=g.createLinearGradient(200,0,440,0);cu.addColorStop(0,'#b8541c');cu.addColorStop(.45,'#f08a3a');cu.addColorStop(1,'#a8441a');g.fillStyle=cu;g.fillRect(200,262,240,170);
+    g.fillStyle='rgba(255,255,255,.14)';g.fillRect(222,262,22,500);g.restore();rr(282,222,76,48,12);g.fillStyle='#c8ccd2';g.fill();
+  g.fillStyle='#fffaf0';g.font='900 72px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('+',320,486);g.font='900 40px "Barlow Condensed",sans-serif';g.save();g.translate(320,620);g.rotate(-Math.PI/2);g.fillStyle='#5fe6ff';g.fillText('VOLTZ',0,0);g.restore();g.font='900 80px Georgia,serif';g.fillStyle='#fffaf0';g.fillText('–',320,730);
+  /* the face */for(const x of [276,364]){g.beginPath();g.ellipse(x,320,30,36,0,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=5;g.strokeStyle='#16161c';g.stroke();g.beginPath();g.arc(x-6,310,13,0,7);g.fillStyle='#16161c';g.fill();g.beginPath();g.arc(x-10,305,4,0,7);g.fillStyle='#fff';g.fill();
+    g.beginPath();g.arc(x,276,26,Math.PI*1.15,Math.PI*1.85);g.lineWidth=7;g.strokeStyle='#16161c';g.stroke();}
+  g.beginPath();g.moveTo(250,378);g.quadraticCurveTo(320,440,390,378);g.quadraticCurveTo(320,410,250,378);g.fillStyle='#16161c';g.fill();g.beginPath();g.moveTo(268,386);g.quadraticCurveTo(320,404,372,386);g.lineTo(366,394);g.quadraticCurveTo(320,410,274,394);g.closePath();g.fillStyle='#fff';g.fill();
+  for(const x of [240,400]){g.beginPath();g.arc(x,370,15,0,7);g.fillStyle='rgba(255,120,120,.7)';g.fill();}
+  /* the arm, the hand and the plug */coil(204,470,128,610,4,'#16161c',16);coil(204,470,128,610,4,'#5a5a64',8);g.beginPath();g.ellipse(118,636,46,40,0,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=5;g.strokeStyle='#16161c';g.stroke();
+  for(const d of [-1,0,1]){g.beginPath();g.moveTo(98+d*16,610);g.lineTo(98+d*16,630);g.stroke();}rr(150,618,44,36,8);g.fillStyle='#2a2a30';g.fill();for(const y of [626,644]){g.fillStyle='#c8ccd2';g.fillRect(194,y-3,22,6);}
+  /* the insulator legs and the shoes */for(const x of [248,342]){for(let k=0;k<5;k++){rr(x-6+(k%2?4:0),762+k*34,62-(k%2?8:0),28,12);g.fillStyle=k%2?'#a85a2e':'#8a4420';g.fill();g.lineWidth=4;g.strokeStyle='#16161c';g.stroke();}}
+  for(const x of [268,372]){g.beginPath();g.ellipse(x,935,62,30,0,0,7);g.fillStyle='#16161c';g.fill();g.beginPath();g.ellipse(x-14,926,24,8,-.2,0,7);g.fillStyle='rgba(255,255,255,.35)';g.fill();}
+  /* outlines */g.lineWidth=6;g.strokeStyle='#16161c';rr(200,262,240,500,46);g.stroke();rr(282,222,76,48,12);g.stroke();g.beginPath();g.moveTo(200,432);g.lineTo(440,432);g.stroke();});}
+function voltyArm(){return rdsCanvas(320,420,(g,W,H)=>{g.lineCap='round';g.lineJoin='round';/* from the shoulder at the bottom left, up to an open waving hand */
+  const coil=(col,lw,amp)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();const x0=40,y0=380,x1=200,y1=150,n=4;for(let i=0;i<=n*12;i++){const t=i/(n*12),x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,a=t*n*Math.PI*2,nx=-(y1-y0),ny=(x1-x0),nl=Math.hypot(nx,ny);g.lineTo(x+Math.cos(a)*amp*nx/nl,y+Math.cos(a)*amp*ny/nl);}g.stroke();};
+  g.shadowColor='#5fe6ff';g.shadowBlur=24;coil('#fffaf0',38,16);g.beginPath();g.arc(222,112,70,0,7);g.fillStyle='#fffaf0';g.fill();g.shadowBlur=0;coil('#16161c',16,16);coil('#5a5a64',8,16);
+  g.fillStyle='#fff';g.strokeStyle='#16161c';g.lineWidth=5;g.beginPath();g.arc(222,120,40,0,7);g.fill();g.stroke();for(const [a,l] of [[-2.3,46],[-1.85,56],[-1.4,58],[-.95,52],[-.2,40]]){g.save();g.translate(222,120);g.rotate(a);g.beginPath();g.ellipse(l*.6,0,l*.5,13,0,0,7);g.fill();g.stroke();g.restore();}
+  g.beginPath();g.arc(222,120,36,0,7);g.fillStyle='#fff';g.fill();});}
+function rdsVoltz(S,G,M,D,WL){const B=(w,h,d,x,y0,z,col,m=M,ry=0)=>m.put('b',w,h,d,x,y0+h/2,z,col,ry),Cy=(r,h,x,y0,z,col,m=M)=>m.put('c',r*2,h,r*2,x,y0+h/2,z,col);
+  B(70,.1,56,0,-.06,0,0xb8ae98);B(10,.11,9.5,14,-.06,32.5,0x8a8a84);
+  /* the substation: fence, three transformers with fins and bushings, two steel portals, wire */
+  const FX0=-32,FX1=8,FZ0=-24,FZ1=8;for(let x=FX0;x<=FX1;x+=3)for(const z of [FZ0,FZ1])B(.12,2.7,.12,x,0,z,0x8a8f98);for(let z=FZ0;z<=FZ1;z+=3)for(const x of [FX0,FX1])B(.12,2.7,.12,x,0,z,0x8a8f98);
+  for(const z of [FZ0,FZ1])B(FX1-FX0,.08,.08,(FX0+FX1)/2,2.6,z,0x8a8f98);for(const x of [FX0,FX1])B(.08,.08,FZ1-FZ0,x,2.6,(FZ0+FZ1)/2,0x8a8f98);
+  B(FX1-FX0+.4,.1,FZ1-FZ0+.4,(FX0+FX1)/2,-.05,(FZ0+FZ1)/2,0x9a9a92);
+  for(const tx of [-24,-14,-4]){B(4,3.2,3,tx,.3,-12,0x5a6a5a);B(4.4,.3,3.4,tx,0,-12,0x3a3a3a);for(let k=0;k<6;k++)for(const s of [-1,1])B(.08,2.6,.9,tx-1.6+k*.64,.6,-12+s*1.95,0x4e5e4e);Cy(.45,2.4,tx+1.2,3.5,-12.9,0x5a6a5a);
+    for(const bx of [-1.2,0,1.2]){for(let k=0;k<6;k++){Cy(k%2?.18:.28,.22,tx+bx,3.5+k*.24,-11.6,0x8a4420);}Cy(.06,.3,tx+bx,4.95,-11.6,0x8a8f98);}}
+  for(const pz of [-4,-19])for(const px of [-28,0]){for(const dx of [-.5,.5])for(const dz of [-.5,.5])B(.14,10,.14,px+dx,0,pz+dz,0x8a8f98);for(let y=1;y<10;y+=1.4){B(1.1,.08,.08,px,y,pz-.5,0x8a8f98);B(1.1,.08,.08,px,y,pz+.5,0x8a8f98);M.put('b',.06,1.9,.06,px,y+.7,pz-.5,0x8a8f98,0,0,.75);M.put('b',.06,1.9,.06,px,y+.7,pz+.5,0x8a8f98,0,0,-.75);}}
+  for(const pz of [-4,-19]){B(29,.5,1.1,-14,9.6,pz,0x8a8f98);for(const wx of [-22,-14,-6]){for(let k=0;k<5;k++)Cy(.16,.14,wx,8.4+k*.22,pz,0x8a4420);}}
+  for(const wx of [-22,-14,-6]){M.put('b',.05,.05,15,wx,8.3,-11.5,0x202024);M.put('b',.05,.05,8,wx,8.3,0,0x202024);}
+  B(6,3,6,3,0,-21,0xd8d2c4);B(6.4,.3,6.4,3,3,-21,0x8a8f98);
+  /* the office: brick, a glass front, a flat roof; a VOLTZ truck */
+  B(18,4,16,23,0,2,0x8a4a3a);B(18.6,.5,16.6,23,4,2,0xe8e2d4);B(16,2.4,.1,23,.5,10.05,0x2a3640,WL);B(1.4,2.3,.12,23,0,10.1,0x5fe6ff);B(16.6,.9,.3,23,3.2,10.25,0x16161c);
+  estCar((w,h,d,X,y,Z,c,r)=>D.put('b',w,h,d,X,y+h/2,Z,c,r),(X,y,Z,r,c)=>D.put('c',.66,.24,.66,X,y,Z,0x1c1c1e,r,0,Math.PI/2),20,.05,20,0,0xf2c21b);
+  /* the lattice tower out front: four legs, rungs, crossed braces */const TX=-12,TZ=20,TH=25;for(const lx of [-5.6,5.6])for(const lz of [0,-3.2]){M.put('b',.24,TH,.24,TX+lx,TH/2,TZ+lz,0xc8ccd2);}
+  for(let y=1.5;y<TH;y+=2.6){for(const lz of [0,-3.2])B(11.2,.14,.14,TX,y,TZ+lz,0xc8ccd2);for(const lx of [-5.6,5.6])B(.14,.14,3.2,TX+lx,y,TZ-1.6,0xc8ccd2);M.put('b',12.4,.1,.1,TX,y+1.3,TZ-3.2,0xc8ccd2,0,0,(y/2.6|0)%2?.21:-.21);}
+  for(const lx of [-5.6,5.6])for(const lz of [0,-3.2])M.put('b',.16,6,.16,TX+lx*1.15,2.9,TZ+lz+(lz?-1.2:1.2),0xc8ccd2,0,lz?.38:-.38,0);
+  RDS.voltyBulb=[0,1,2].map(()=>new THREE.MeshBasicMaterial({color:0x6a5a3a,fog:false}));const BU=[estMerger(),estMerger(),estMerger()];
+  /* VOLTZ in big letters on the top of the tower, ringed with bulbs */for(let i=0;i<30;i++){const u=-6+i*12/29;for(const y of [TH+.3,TH+4.1])BU[i%3].put('s',.3,.3,.3,TX+u,y,TZ+.35,0xffffff);}for(let j=0;j<6;j++)for(const u of [-6.1,6.1])BU[j%3].put('s',.3,.3,.3,TX+u,TH+.3+j*.76,TZ+.35,0xffffff);
+  RDS.bulbMeshes=BU.map((b,i)=>{const m=b.mesh(RDS.voltyBulb[i]);if(m){m.frustumCulled=false;G.add(m);}return m;});
+  const mk=(tex,w,h,x,y,z,back)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.45,side:THREE.DoubleSide,fog:false}));m.position.set(x,y,z);G.add(m);return m;};
+  mk(voltyBody(),12.8,20,TX,12.4,TZ+.3);const arm=new THREE.Group();arm.position.set(TX+12.8*(440/640-.5),12.4+20*(.5-470/1000),TZ+.36);G.add(arm);const am=mk(voltyArm(),6.4,8.4,0,0,0);arm.remove(am);G.remove(am);am.position.set(6.4*(.5-40/320),8.4*(.5-380/420)*-1,0);arm.add(am);RDS.arm=arm;
+  const lt=rdsCanvas(1024,256,(g,W,H)=>{g.clearRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';g.font='italic 900 200px "Barlow Condensed",Impact,sans-serif';g.lineJoin='round';g.shadowColor='#5fe6ff';g.shadowBlur=30;g.lineWidth=30;g.strokeStyle='#fffaf0';g.strokeText('VOLTZ',W/2,H/2+8);g.shadowBlur=0;g.fillStyle='#e8402a';g.fillText('VOLTZ',W/2,H/2+8);g.lineWidth=6;g.strokeStyle='#16161c';g.strokeText('VOLTZ',W/2,H/2+8);});
+  mk(lt,11.6,2.9,TX,TH+2.2,TZ+.32);
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(16,1.1),prqSign(['VOLTZ · MIRÓ SPRINGS POWER & LIGHT · SINCE 1931'],1024,72,'#16161c','#5fe6ff',{edge:0}));sg.position.set(23,3.65,10.42);G.add(sg);
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(22,30),new THREE.MeshBasicMaterial({map:glowTex,color:0x5fe6ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:0}));gl.position.set(TX,14,TZ+.2);gl.renderOrder=2;G.add(gl);RDS.vglow=gl;
+  return [[FX0-.2,FX1+.2,FZ0-.2,FZ0+.2,2.7],[FX0-.2,FX1+.2,FZ1-.2,FZ1+.2,2.7],[FX0-.2,FX0+.2,FZ0,FZ1,2.7],[FX1-.2,FX1+.2,FZ0,FZ1,2.7],[14,32,-6,10,4.5],[TX-6,TX+6,TZ-3.5,TZ+.3,1.2],[18.8,21.2,17.6,22.4,1.6]];}
+function rdsDudley(S,G,M,D,WL){const B=(w,h,d,x,y0,z,col,m=M,ry=0)=>m.put('b',w,h,d,x,y0+h/2,z,col,ry),WH=0xf4f1e8,RD=0xc8302a,BR=0x5a4636;
+  B(46,.1,36,0,-.06,0,0x45484d);B(14,.11,7,0,-.06,20.5,0x45484d);for(let k=0;k<6;k++)B(.12,.02,5,9+k*2.6,.04,-6,0xf2efe6);
+  B(14,.12,12,-17,-.06,0,0xd8d0c0);
+  /* the stand: white walls, glass along the front, a counter; the flat canopy and its fascia */
+  B(12,3.1,6,-4,.06,-5,WH);B(12.4,.1,.3,-4,.9,-1.85,0xd8d2c4);B(15,.38,9.2,-4,3.2,-4.1,WH);B(15.2,.12,9.4,-4,3.58,-4.1,RD);B(15,1,.25,-4,2.9,.55,WH);
+  for(const x of [-11.2,3.2])B(.14,3.0,.14,x,0,.4,0xd8d2c4);for(let k=0;k<6;k++)B(.08,1.7,.1,-9.6+k*2.24,.95,-1.92,0x8a8f98);
+  /* inside: the counter, the grill, a menu board */B(11,1.0,.6,-4,0,-3.2,0xe8e2d4);B(4,.9,.8,-6,0,-7.2,0x8a8f98);B(4,.06,.8,-6,.9,-7.2,0x15171b);
+  /* the A-frame: two steep roof planes to a ridge, a white boarded gable, the name board up top */
+  const ax0=2,ax1=9.6,ay=12.6,amx=(ax0+ax1)/2;for(const [x0,x1] of [[ax0,amx],[ax1,amx]]){M.quad([x0,.06,-9.2],[x0,.06,-.8],[x1,ay,-.8],[x1,ay,-9.2],BR);}
+  for(const z of [-.78,-9.22])M.tri([ax0+.3,.06,z],[ax1-.3,.06,z],[amx,ay-.5,z],WH);for(let k=1;k<9;k++){const x=ax0+.3+k*(ax1-ax0-.6)/9,h=(1-Math.abs(x-amx)/((ax1-ax0)/2))*(ay-.5);B(.08,h,.08,x,.06,-.72,0x3a3632);}
+  const nm=rdsCanvas(768,384,(g,W,H)=>{g.fillStyle='#f6f3ea';g.fillRect(0,0,W,H);g.strokeStyle='#16161c';g.lineWidth=14;g.strokeRect(7,7,W-14,H-14);g.fillStyle='#c8302a';g.font='italic 700 170px Georgia,"Brush Script MT",cursive';g.textAlign='center';g.textBaseline='middle';g.fillText("Dudley's",W/2,H*.47);
+    g.font='700 34px "Barlow Condensed",sans-serif';g.fillStyle='#16161c';g.fillText('SINCE 1961',W/2,H*.86);});
+  const nb=new THREE.Mesh(new THREE.PlaneGeometry(6.6,3.3),new THREE.MeshBasicMaterial({map:nm,fog:false}));nb.position.set(amx,8.1,-.55);G.add(nb);B(6.9,3.6,.25,amx,6.3,-.75,0x16161c);
+  const fa=new THREE.Mesh(new THREE.PlaneGeometry(14.6,.9),prqSign(['HAMBURGERS'],1024,64,'#f4f1e8','#16161c',{edge:0}));fa.position.set(-4,3.4,.69);G.add(fa);
+  const mb=new THREE.Mesh(new THREE.PlaneGeometry(5,1.8),prqSign(['HAMBURGER 15¢ · CHEESEBURGER 20¢','FRIES 10¢ · SHAKE 20¢ · HOT DOG (FINE.) 15¢'],760,270,'#15171b','#f2e3b0',{sub:.42}));mb.position.set(-4,2.2,-7.9);G.add(mb);
+  /* striped umbrellas over picnic tables */for(const [x,z] of [[-20,-3.5],[-14.5,-3.5],[-17,3.5]]){for(const s of [-1,1])B(1.9,.08,.4,x,.45,z+s*.75,WH);B(2,.08,.9,x,.78,z,WH);for(const s of [-1,1])B(.12,.78,.12,x+s*.8,0,z,0x8a8f98);B(.07,2.6,.07,x,.8,z,0x8a8f98);
+    for(let k=0;k<10;k++){const a=k/10*Math.PI*2,b=(k+1)/10*Math.PI*2;M.tri([x,3.5,z],[x+Math.cos(a)*1.6,2.85,z+Math.sin(a)*1.6],[x+Math.cos(b)*1.6,2.85,z+Math.sin(b)*1.6],k%2?WH:RD);}}
+  B(.7,.95,.7,-10.6,0,1.6,WH);
+  for(const x of [-21,21]){B(.18,7,.18,x,0,16,0x8a8f98);B(1.2,.18,.4,x-Math.sign(x)*.5,7,16,0x8a8f98);B(.9,.08,.3,x-Math.sign(x)*.55,6.92,16,0xfff0c0,WL);}
+  estCar((w,h,d,X,y,Z,c,r)=>D.put('b',w,h,d,X,y+h/2,Z,c,r),(X,y,Z,r,c)=>D.put('c',.66,.24,.66,X,y,Z,0x1c1c1e,r,0,Math.PI/2),11.6,.05,-6,0,0x8fd3c9);estCar((w,h,d,X,y,Z,c,r)=>D.put('b',w,h,d,X,y+h/2,Z,c,r),(X,y,Z,r,c)=>D.put('c',.66,.24,.66,X,y,Z,0x1c1c1e,r,0,Math.PI/2),16.8,.05,-6,0,0xf0a8a0);
+  const gm=new THREE.Mesh(new THREE.PlaneGeometry(11.4,1.7),new THREE.MeshLambertMaterial({color:0x9fc4d8,transparent:true,opacity:.25,depthWrite:false}));gm.position.set(-4,1.8,-1.94);gm.renderOrder=2;G.add(gm);
+  try{const f=new THREE.Group();f.position.set(-4,0,-4.6);G.add(f);buildFigure(f,{jack:0xf6f3ea,jean:0x2a2c30,shirt:0xf6f3ea,cap:0xc8302a});RDS.cook=f;}catch(e){}
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(10,6),new THREE.MeshBasicMaterial({map:glowTex,color:0xff5a4a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:0}));gl.position.set(amx,8.1,-.3);gl.renderOrder=2;G.add(gl);RDS.dglow=gl;
+  return [[-10.1,2.1,-8.1,-1.9,3.6],[ax0,ax1,-9.2,-.8,12],[-11.3,-11.1,.3,.5,3],[3.1,3.3,.3,.5,3],[10.3,12.9,-8.4,-3.6,1.5],[15.5,18.1,-8.4,-3.6,1.5]];}
+function rdsBuild(S){const G=new THREE.Group();G.position.set(S.x,S.g,S.z);G.rotation.y=S.ry;const mt=estMats(),M=estMerger(),D=estMerger(),WL=estMerger();let sol=[];
+  try{sol=S.k==='voltz'?rdsVoltz(S,G,M,D,WL):rdsDudley(S,G,M,D,WL);}catch(e){console.warn('roadside',e);}
+  for(const [mm,mat] of [[M,mt.main],[D,mt.main],[WL,mt.lit]]){const m=mm.mesh(mat);if(m)G.add(m);}
+  if(!RDS.sol[S.k]){RDS.sol[S.k]=1;for(const [x0,x1,z0,z1,top] of sol){const a=rdsW(S,x0,z0),b=rdsW(S,x1,z1);bigSolid({x0:Math.min(a[0],b[0]),x1:Math.max(a[0],b[0]),z0:Math.min(a[1],b[1]),z1:Math.max(a[1],b[1]),top:S.g+top,bot:S.g-.5,src:'rds'});}}
+  return G;}
+function rdsTick(){RDS&&RDS.t++;for(const S of rdsSites()){const d=Math.hypot(P.x-S.x,P.z-S.z);let G=RDS.G[S.k];if(started&&!PKT.on&&d<700){if(!G){G=RDS.G[S.k]=rdsBuild(S);}if(!G.parent)scene.add(G);}else if(G&&G.parent&&(PKT.on||d>850))scene.remove(G);}
+  if(!RDS)return;const t=performance.now()/1000,lit=night>.2,ph=Math.floor(t*6)%3;if(RDS.voltyBulb)RDS.voltyBulb.forEach((m,i)=>m.color.setHex(i===ph?(lit?0xfff2b0:0xe8dcb0):(lit?0x8a6a2a:0x9a8a6a)));if(RDS.arm)RDS.arm.rotation.z=.25*Math.sin(t*2.2);
+  if(RDS.vglow)RDS.vglow.material.opacity=.55*night;if(RDS.dglow)RDS.dglow.material.opacity=.6*night;
+  /* Dudley's window */RDS.near=null;const S=rdsSites()[1];if(S&&started&&!PKT.on&&mode==='walk'){const [lx,lz]=rdsL(S,P.x,P.z);if(Math.abs(lx+4)<5.5&&lz>-1.6&&lz<1.2&&Math.abs(P.y-S.g)<2)RDS.near='dudley';}}
+setInterval(()=>{try{rdsTick();}catch(e){if(!RDS||!RDS.err){if(RDS)RDS.err=1;console.warn('roadside',e);}}},120);
+function rdsBurger(){if(GAME.money-4<-1000){toast('No credit left · Dudley has heard that before');return;}if(GAME.food>=100){toast('You are full · Dudley wraps one for later anyway, then eats it');return;}
+  GAME.money-=4;GAME.food=Math.min(100,GAME.food+45);GAME.foodWarn=0;GAME.starveT=0;try{sfxBell();}catch(e){}try{gameSave();}catch(e){}
+  rideSay(['One Dudley Double, all the way. That is the way. · hunger '+Math.round(GAME.food)+'%','A hamburger, in this economy? Respect. · hunger '+Math.round(GAME.food)+'%','Fries are on the house. The house is very small. · hunger '+Math.round(GAME.food)+'%'][(RDS.t|0)%3]);}
+addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat&&started&&!PKT.on&&RDS&&RDS.near==='dudley'){e.preventDefault();e.stopImmediatePropagation();rdsBurger();}},true);
+function rdsMap(g,X,Z,s){for(const S of rdsSites()){g.fillStyle=S.k==='voltz'?'#5fe6ff':'#c8302a';g.beginPath();g.arc(X(S.x),Z(S.z),Math.max(3,5*s),0,7);g.fill();}}
+
 PKT_DEF.rat={off:[0,0],spawn:[RAT.X0+3,0,1,0],tint:['#ffd89a',.04],hello:'Rat Alley. Brick, low, and running the whole length of Bath Row under the street. Every door is somebody\'s cellar.',build:K=>ratBuild(K)};
 /* the shack in the woods: built with Bath Row, 44 m west of the last building */
 function ratShack(F,G,mesh,Bx,Cy,Mg,sol){const SX=RAT.SX,SZ=RAT.SZ,w0=ffW(F,SX,SZ);let gy=0;try{sample(w0[0],w0[1]);gy=S_h-F.g;}catch(e){}const WD=0x6a5a48,WD2=0x574a3a,TIN=0x7a8088;
@@ -25514,6 +25618,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(PKT.on==='bijou'&&GEN.near)return 'E';}catch(e){}
   try{if(PKT.on==='rat'&&WAT.near&&!WAT.dir)return 'E';}catch(e){}
   try{if(!PKT.on&&NEWS.near&&!NEWS.open)return 'E';}catch(e){}
+  try{if(!PKT.on&&RDS&&RDS.near)return 'E';}catch(e){}
   try{if(!PKT.on&&(EST.near>=0||EST.nearG))return 'E';if(PKT.on==='est'&&EST.inDoor)return 'E';}catch(e){}
     try{if(!PKT.on&&GUS.near)return 'E';if(PKT.on==='gus'&&(GUS.inLadder||(GUS.inDesk&&!GUS.talking)))return 'E';}catch(e){}
   try{if(PKT.on==='cine'&&(CLIB.hov||clibAim()))return 'E';}catch(e){}
@@ -30674,7 +30779,7 @@ function drawBig(){if(!bmG||!mapOpen)return;const r=bmC.getBoundingClientRect(),
   const D=mapData(rv);g.lineJoin='round';g.lineCap='round';
   const line=(e,a,b,col,w,dash)=>{const P2=e.P,n=P2.length/2,k=Math.max(1,Math.floor(4/(s*(e.len/Math.max(1,n-1)))));g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();
     let first=true;for(let i=0;i<n;i+=k){if(e.cum[i]<a||e.cum[i]>b)continue;const x=X(P2[i*2]),y=Z(P2[i*2+1]);first?g.moveTo(x,y):g.lineTo(x,y);first=false;}const L=n-1;if(e.cum[L]>=a&&e.cum[L]<=b)g.lineTo(X(P2[L*2]),Z(P2[L*2+1]));g.stroke();g.setLineDash([]);};
-  if(LY('lyRd')){for(const e of D.cr)line(e,0,1e9,e.type===2?'rgba(190,160,115,.85)':'rgba(232,226,212,.85)',Math.max(1.2,7*s));for(const e of D.hw){line(e,0,1e9,'#3a2a12',Math.max(3,20*s));line(e,0,1e9,'#f2a541',Math.max(2,15*s));}try{brdMap(g,X,Z,s);}catch(e){}try{estMap(g,X,Z,s);}catch(e){}}
+  if(LY('lyRd')){for(const e of D.cr)line(e,0,1e9,e.type===2?'rgba(190,160,115,.85)':'rgba(232,226,212,.85)',Math.max(1.2,7*s));for(const e of D.hw){line(e,0,1e9,'#3a2a12',Math.max(3,20*s));line(e,0,1e9,'#f2a541',Math.max(2,15*s));}try{brdMap(g,X,Z,s);}catch(e){}try{estMap(g,X,Z,s);}catch(e){}try{rdsMap(g,X,Z,s);}catch(e){}}
   if(LY('lyRl'))for(const e of D.rl){line(e,e.sA,e.sB,'#2a211d',Math.max(2,6*s));line(e,e.sA,e.sB,'#e9e2d6',Math.max(1,2.5*s),[4,6]);}
   if(NAV.route){g.strokeStyle='#4fd1ff';g.lineWidth=Math.max(3,6*s);g.beginPath();let first=true;for(let i=NAV.idx;i<NAV.route.length;i++){const E=ASH.E[NAV.route[i].e],P2=E.pts,n=P2.length/2;
     for(let k=0;k<n;k++){const kk=NAV.route[i].dir>0?k:n-1-k;const x=X(P2[kk*2]),y=Z(P2[kk*2+1]);first?g.moveTo(x,y):g.lineTo(x,y);first=false;}}g.stroke();}
@@ -30758,6 +30863,8 @@ function msBuild(){const E=[],add=o=>{o.t=(o.n+' '+o.k+' '+(o.kw||'')).toLowerCa
   try{const F=arxSite();if(F){const [x,z]=ffW(F,0,44),[lx,lz]=ffW(F,0,0);add({n:'The Archive · palace of saved film',k:'The Archive',kw:'archive museum palace castle rare print prints deliver delivery roof landing pad galleries camera mechanism crane dolly sets sundial vault library lodge restoration pavilions gatehouse rotunda honour roll',x,z,yaw:Math.atan2(lx-x,lz-z),ic:'🏰'});
       const [rx,rz]=ffW(F,0,0);add({n:'The Archive · roof landing pad',k:'The Archive',kw:'roof landing pad land deliver rare print drop',x:rx,z:rz,ic:'🛬'});
       const [sx,sz]=ffW(F,0,62);add({n:'The Archive · reel sundial',k:'The Archive',kw:'sundial reel clock grounds',x:sx,z:sz,ic:'🕰️'});}}catch(e){}
+  /* (Dec 23) VOLTZ and Dudley's on the Miró Springs highway */
+  try{for(const S of rdsSites()){const [x,z]=rdsW(S,S.k==='voltz'?-12:-4,S.k==='voltz'?30:9);add(S.k==='voltz'?{n:'VOLTZ · Miró Springs Power & Light (and VOLTY)',k:'Miró Springs',kw:'voltz power light electric company substation transformers volty mascot neon battery lattice tower',x,z,ic:'⚡'}:{n:"Dudley's · hamburgers, Miró Springs highway",k:'Miró Springs',kw:'dudleys dudley burger burgers hamburgers hamburger stand a-frame fast food drive in walk up umbrellas fries shake',x,z,ic:'🍔'});}}catch(e){}
   /* (Dec 23) Gus Whiskerton's stump and Binsbury, the raccoon town under the 10th Wonder */
   try{const G=gusSite();if(G){const x=G.x+3.2,z=G.z+1.5;add({n:'The raccoon stump · way down to Binsbury',k:'Binsbury',kw:'stump hollow stump raccoon raccoons tunnel tunnels ladder woods behind 10th wonder bun voyage',x,z,ic:'🪵'});
       add({n:'Binsbury · raccoon town under the 10th Wonder',k:'Binsbury',kw:'binsbury raccoon town village city underground caverns hot dog heaps grate tin can market hubcap fountain',x,z,ic:'🦝'});
