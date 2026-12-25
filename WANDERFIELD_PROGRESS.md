@@ -2879,3 +2879,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - F2 notes kept (the only line from players to the developer); the build stamp they carry is now 2026-12-25 11:00.
 - Listed on Foundplay: https://foundplay.io/games/printrunner-deliver-the-picture
 - Checked in the rig: C out and in, the tip on screen, arrows alone, with W, with cruise and with the mouse, the F2 box opening. Not checked: sending a note, hand play.
+
+### 2026-12-25 — Visitor count
+- GoatCounter (no cookies), stats at https://printrunner.goatcounter.com. The script is the last block in `index.html` and runs only on playprintrunner.github.io, so the artifact and local copies are never counted.
+- Paths: `/` = opened on the site, `/embedded` = opened inside another site (Foundplay's Instant Play), `start-driving` = pressed Start, once per page load.
+- Checked in the rig with GoatCounter's own script: on the site, in a frame, blocked by an ad blocker (the game still runs), and at another address (nothing sent). Not checked from here: the numbers arriving at GoatCounter.
