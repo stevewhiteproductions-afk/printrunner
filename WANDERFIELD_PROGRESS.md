@@ -2872,3 +2872,10 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Soda Falls main sign: its right end was buried in the canyon wall and its masts stood in front of the lettering. Moved to local (209,46), faces set 0.8 m off the masts.
 - Trailer: added Frankfurt by air, the Soda Falls neon, a palace front, pinball, a raccoon and the Bijou by headlamp; the cave shot is out.
 - Checked by stills: the sign from five angles, the menu at four sizes, one frame of every trailer shot. Not checked: walking round the sign's masts, sound by ear.
+
+### 2026-12-25 — Tip fix, and the arrow keys set the speed
+- The first tip said V gets you out of the rig. It is C (V is the view). Tip id changed from `v` to `c`, so players who saw the wrong one get the right one.
+- UP and DOWN set the top speed like the scroll wheel while the mouse, W or cruise is on the gas. With nothing else on the gas they still drive and brake. X and Z still work. Menu, tip and training step say so.
+- F2 notes kept (the only line from players to the developer); the build stamp they carry is now 2026-12-25 11:00.
+- Listed on Foundplay: https://foundplay.io/games/printrunner-deliver-the-picture
+- Checked in the rig: C out and in, the tip on screen, arrows alone, with W, with cruise and with the mouse, the F2 box opening. Not checked: sending a note, hand play.
