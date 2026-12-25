@@ -2884,3 +2884,9 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - GoatCounter (no cookies), stats at https://printrunner.goatcounter.com. The script is the last block in `index.html` and runs only on playprintrunner.github.io, so the artifact and local copies are never counted.
 - Paths: `/` = opened on the site, `/embedded` = opened inside another site (Foundplay's Instant Play), `start-driving` = pressed Start, once per page load.
 - Checked in the rig with GoatCounter's own script: on the site, in a frame, blocked by an ad blocker (the game still runs), and at another address (nothing sent). Not checked from here: the numbers arriving at GoatCounter.
+
+### 2026-12-25 — First visit goes splash, then menu
+- The recruiting film and the story used to play before the menu on a first visit. Now the splash goes straight to the menu for everyone (`SPL.after` in `splashStart`).
+- The film is on its menu button only. The story still plays once, the first time you press Start (Esc skips it), as `begin()` always had it.
+- Build stamp 2026-12-25 16:20. Checked in the rig as a new and a returning player: splash, menu, Start, story skipped, film button.
+- Promotion clips made today: `printrunner_places_reel.mp4` (45 s, vertical), `printrunner_drivein_clip.mp4` (15 s, 4:5).
