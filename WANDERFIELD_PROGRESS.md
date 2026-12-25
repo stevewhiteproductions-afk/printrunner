@@ -2890,3 +2890,7 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - The film is on its menu button only. The story still plays once, the first time you press Start (Esc skips it), as `begin()` always had it.
 - Build stamp 2026-12-25 16:20. Checked in the rig as a new and a returning player: splash, menu, Start, story skipped, film button.
 - Promotion clips made today: `printrunner_places_reel.mp4` (45 s, vertical), `printrunner_drivein_clip.mp4` (15 s, 4:5).
+
+## Dec 25, 4:50 PM: loading screen
+- Loading used to show a near-black screen with the MEADOW place label in the corner before the splash. A loading screen (spinning reel, "THREADING THE PROJECTOR") now covers it from first paint until the splash is drawn. It clears itself on a script error or 6 s after load, so it can't hide a problem.
+- itch.io page made: https://playprintrunner.itch.io/printrunner (project 5757024, draft). It holds its own copy of the game (zip of index.html), so new versions must be uploaded there too.
