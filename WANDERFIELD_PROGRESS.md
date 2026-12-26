@@ -2893,4 +2893,4 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 
 ## Dec 25, 4:50 PM: loading screen
 - Loading used to show a near-black screen with the MEADOW place label in the corner before the splash. A loading screen (spinning reel, "THREADING THE PROJECTOR") now covers it from first paint until the splash is drawn. It clears itself on a script error or 6 s after load, so it can't hide a problem.
-- itch.io page made: https://playprintrunner.itch.io/printrunner (project 5757024, draft). It holds its own copy of the game (zip of index.html), so new versions must be uploaded there too.
+- itch.io page made: https://playprintrunner.itch.io/printrunner (project 5757024, public since Dec 25). It holds its own copy of the game (zip of index.html), so new versions must be uploaded there too.
