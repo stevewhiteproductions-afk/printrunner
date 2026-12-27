@@ -2894,3 +2894,9 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 ## Dec 25, 4:50 PM: loading screen
 - Loading used to show a near-black screen with the MEADOW place label in the corner before the splash. A loading screen (spinning reel, "THREADING THE PROJECTOR") now covers it from first paint until the splash is drawn. It clears itself on a script error or 6 s after load, so it can't hide a problem.
 - itch.io page made: https://playprintrunner.itch.io/printrunner (project 5757024, public since Dec 25). It holds its own copy of the game (zip of index.html), so new versions must be uploaded there too.
+
+### 2026-12-26 — How-to film, drive-in beam, hunger tips
+- Drive-in jobs: the tall job beam stood on the centre of the building while the rack is inside, behind the snack counter. The beam now rises from over the snack bar door (`diDoor(t)`), for deliveries and for pick-ups at drive-ins. Other stops keep their beam where it was. Hopping out there now says "Print in hand · take it in at the snack bar door".
+- Two tips said H finds a Bun Voyage; H has only given mine hints for a while. They now say red beams mark the nearest stands (they show when hunger is under 50%).
+- Build stamp 2026-12-26 21:30. Checked in the rig: beam over the door at the Twilight, two highway drive-ins and one in another town; full delivery on foot paid $431 on a $345 job; hunger beams show at 40%.
+- How-to film "So You're a Print Runner" (2:29, eight lessons, captions .srt) in `YouTube\`. Filmed before the beam change. Waiting on YouTube's daily upload limit.
