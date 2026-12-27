@@ -2922,3 +2922,7 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **Video wall (`videoWall`, `VWL`)** after Steve's photo: a bank of bulging tubes on one shader. All sets show the same loop, then fours, then the whole wall is one picture, then back, each set snapping over with snow. Five four-second loops drawn in the game (dirt road and buggy, an eye, dancing hot dogs, sunset, countdown leader). In every TELE-VUE store (8x4), Radio Hut (8x3) and Tele-Mart's showroom (8x4, curved).
 - **Kingpin Six (`PAR_M.puck`, `pukModel`)** in Playland, Bath Row: a six-player puck bowler of 1951 from photos of a real one Steve found. Mouse places the puck, A/D aim, hold and let go to slide, keys 2 to 6 add players (10c each). Pins fold up under the hood; strike 30, spare 20, ten frames; back glass keeps score in lamps; 1 ticket per 10 points. Invented name and maker. V gives the flat drawing. In the map search.
 - **Sunspring boards:** three roadside boards (leaving Bath Row east, part way, and at the mouth of Sunspring Drive), in `brdMesh`.
+
+## Dec 27 (afternoon) — Circus cats put together properly (build 2026-12-27 15:20)
+- `ctvCat`: the unit box stands on its base, but the cat's heights were written as centres, so every box sat half its height too high: ears buried in the head, paws floating off the arms. Boxes now go at `y-h/2`. Affects the Catravaganza performers and the cat-tree rescue cats.
+- Short film: "Cats, Hot Dogs, and 35mm Film Prints" (0:37, vertical), shots in `film/chf.js`.

@@ -11078,7 +11078,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-27 11:20',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-27 15:20',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -27828,7 +27828,7 @@ function ctvGround(cv,x,z,o){const r=Math.hypot(x-cv.x,z-cv.z);if(r>58)return [o
 
 // ---- the performers: bigger than the town's cats, with longer arms (for the trapeze), costumes, hats
 function ctvCat(o){const G=new THREE.Group(),s=o.s||1.3,M=c=>new THREE.MeshLambertMaterial({color:c}),fur=M(o.fur||0xe08a3a),cos=M(o.cos||0xc8102e),wh=M(0xf4f0e6);
-  const bx=(w,h,d,x,y,z,m,par)=>{const b=new THREE.Mesh(unitBox,m);b.scale.set(w,h,d);b.position.set(x,y,z);(par||G).add(b);return b;};
+  const bx=(w,h,d,x,y,z,m,par)=>{const b=new THREE.Mesh(unitBox,m);b.scale.set(w,h,d);b.position.set(x,y-h/2,z);(par||G).add(b);return b;};/* (Dec 27) the box stands on its base and these heights are centres: without the half, the ears sank into the head and the paws came off the arms */
   const body=new THREE.Group();G.add(body);body.scale.setScalar(s);
   bx(.32,.44,.24,0,.62,0,cos,body);bx(.34,.08,.26,0,.42,0,M(0x2a2228),body);
   const head=new THREE.Group();head.position.set(0,.98,0);body.add(head);bx(.32,.26,.26,0,0,0,fur,head);bx(.18,.09,.03,0,-.04,-.135,wh,head);
