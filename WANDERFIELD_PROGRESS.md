@@ -2926,3 +2926,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 ## Dec 27 (afternoon) — Circus cats put together properly (build 2026-12-27 15:20)
 - `ctvCat`: the unit box stands on its base, but the cat's heights were written as centres, so every box sat half its height too high: ears buried in the head, paws floating off the arms. Boxes now go at `y-h/2`. Affects the Catravaganza performers and the cat-tree rescue cats.
 - Short film: "Cats, Hot Dogs, and 35mm Film Prints" (0:37, vertical), shots in `film/chf.js`.
+
+## Dec 27 (evening) — A cat steals the buggy (build 2026-12-27 17:30)
+- `CSTL` / `cstlTick` (called from `gameTick`). Buggy parked in a cat town (`catTown`, within 150 m of its centre) or within 85 m of a Catravaganza tent, you on foot and more than 5 m away: at 60 s a cat stops beside it, at 80 s it is in the seat, at 92 s it drives off. Going back within 5 m before that sends it away and restarts the clock.
+- It drives back along your own trail (`CSTL.tr`, a crumb every 2.5 m while you drive on the ground, last 130), up to 230 m, stopping to look at a bird, then parks and washes, then comes home. If the trail is under 60 m (you flew in) it flies two laps overhead instead, clear of the cat tree and the tent.
+- Catch it by reaching it when it has stopped (or pressing C beside it): $15 for gas. Otherwise it brings the buggy back to the same spot. Never lost, no fine. Rest of 4 to 5 minutes before the next one. Film cans ride along. Waits while you are indoors, in a game, broken down, or carrying cans. The T recall still works and ends it.
