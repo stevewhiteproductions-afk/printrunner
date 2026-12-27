@@ -2900,3 +2900,17 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Two tips said H finds a Bun Voyage; H has only given mine hints for a while. They now say red beams mark the nearest stands (they show when hunger is under 50%).
 - Build stamp 2026-12-26 21:30. Checked in the rig: beam over the door at the Twilight, two highway drive-ins and one in another town; full delivery on foot paid $431 on a $345 job; hunger beams show at 40%.
 - How-to film "So You're a Print Runner" (2:29, eight lessons, captions .srt) in `YouTube\`. Filmed before the beam change. Waiting on YouTube's daily upload limit.
+
+### 2026-12-26 (late) — First ten minutes cleaned up; lobbies and booths dressed
+- The huge orange band near a stop was the arrival ring (a torus whose tube scaled with its radius: nearly 7 m thick at a drive-in). Now thin, and hidden on foot.
+- On foot: a trail of small gold arrows (`jgdPath`/`jgdTick`) through the right door to the rack, and back to the buggy once you have the print. Knows film exchanges and drive-in snack bars; other stops get a straight line.
+- Job beam at a film exchange now stands over its front door.
+- Messages (`toast(s,lo)`): instructions queue and stay up long enough to read; place names and "On foot" are low priority and never cover them. Long ones wrap. They clear when you get in or out, and move aside for the job card.
+- `autoBoard`: walking straight at the buggy for about half a second gets you in; brushing past doesn't. Never while setting a print down.
+- Text: bigger job line, key hints and labels. Console > settings: Text size (Normal/Large/Huge) and Frame counter (off by default). Menu no longer shows the place label, map or fps.
+- Film cans shrink as they near the lens; nobody stands with their head in the camera; "K full screen" moved to the bottom.
+- `exchangeAt`: exchanges keep clear of highways, main roads and rail (nearest clear block). One or two in 120 can still end up by a back road, because minor roads settle in a slightly different order.
+- Sprocket newsreel: the drone falls on "He did not miss the drone."
+- DRESSING kit (`drsKit`, before `buildChunk`): bakes boxes/cylinders/pictures into a few meshes per room. `dressDriveIn` (checker floor, jukebox, gumballs, neon, pendants, film swags), `dressPalace` (star ceiling, gilt mural, sunburst, mirrors, damask carpet, drapes, easels), `dressMulti` (confetti carpet, neon film wave, hanging stars, planter bench, standees).
+- Booths: `drsTack` pins up random art, seeded per booth: 40 one-sheets at handbill size and 16 new scraps (child's crayon drawing, reel-change notes, hot dog coupon, LOST CAT, calendar, postcard...), crooked, pinned or taped. Also an armchair, radio, mugs, film drying on a line. Not yet done: cat and robot cinemas.
+- Checked in the rig: full pick-up and delivery ($431 on $345), rooms photographed, no page errors. Build 2026-12-26 23:30.
