@@ -2932,3 +2932,10 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Then it is a film (`CSTL.film`, `cstlCam`, `body.catcam`): 1.7 s of seeing it go, then letterbox and the cat from the front at the wheel, smiling; a wide shot where he waves; close again; then from the ground as he lands, gets out and waves. About 28 s. Controls are locked, the job clock is held, Space or Enter skips. Afterwards you are exactly where you were, with $15 for gas.
 - Two laps, kept clear of the cat tree and the tent. Rest of 5 minutes before the next one. Waits while you are indoors, in a game, broken down, or carrying cans.
 - (An earlier version the same evening let him drive back along your trail for you to chase; replaced at Steve's request.)
+
+## Dec 27 (night) — Cats and robots in crew jackets at HQ (build 2026-12-27 21:00)
+- `HQC` / `hqcBuild` (called at the end of `prqBuild`), `hqcTick` (from `prqTick`), lines in `HQC_SAY`. Nine cats and seven robots, sixteen in all.
+- The jacket: navy, cream sleeves, orange cuffs and hem, PR on the chest, PRINT RUNNERS and the winged can on the back. `hqcCat` fits it to a cat, `hqcBot` to each of the four robot shapes. `hqcBake` melts each limb into one mesh (153 meshes for the lot).
+- Outside: Dolly, Unit 35 and Egbert talking by the gate; Rita and Bolts throwing a film can; a cat riding round on Flicker; Matinee walking; Gasket polishing the blue car; Biscuit and Ace on the flag step; Buttons asleep on a car roof. In the Take-Up Reel: Indigo at the bar, Hollis dancing at the jukebox, Clementine and Doc at cards.
+- Walk up on foot and they turn, most wave, and they say a line in the caption bar (22 s before the same one speaks again).
+- Keep them off x 8 to 15 and x -8 to -15 on the apron, z 34 and below: that is the skyway.

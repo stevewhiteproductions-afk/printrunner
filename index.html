@@ -8497,6 +8497,101 @@ const PRQ_PAL=[{jack:0x5a3a22,jean:0x2d4f7c,cap:0xe8742c,shirt:0xf2efe6},{jack:0
   {jack:0x4a6a7a,jean:0x1d3557,cap:0xe8742c,shirt:0xf2efe6,skin:0xb07a52},{jack:0x8a6a2a,jean:0x3a3a40,cap:0x3a5a2a,shirt:0xf2efe6},{jack:0x5a3a22,jean:0x2d4f7c,hair:0xd9b26f,shirt:0xf2c21b},{jack:0x3a4a2e,jean:0x1d1d22,hair:0x2a1a12,shirt:0xf2efe6,skin:0xc68e64}];
 /* how a runner wears the cap: 0 square, 1 backwards, 2 and 3 sideways */
 function prqCap(f,mode){const h=f.userData.head,b=h&&h.children[2];if(!b||!mode||h.children.length<5)return;if(mode===1)b.position.z=.17;else{b.position.set(mode===2?.17:-.17,.265,0);b.rotation.y=Math.PI/2;}}
+/* ===== THE HQ CREW (Dec 27, Steve's idea): cats and robots who run prints too, in the crew jacket: navy, cream sleeves, orange cuffs, the winged can on the
+   back. They hang about the field and the bar, and say something when you walk up. hqcJacket fits the jacket to a cat or to any of the four robot shapes;
+   hqcBake then melts each limb into one mesh, so a cat costs about ten draws and not forty. ===== */
+const HQC={mats:null,near:null,nt:0,saidT:0};
+function hqcMats(){if(HQC.mats)return HQC.mats;const F='"Barlow Condensed","Arial Narrow",Impact,sans-serif';
+  const back=prqCanvas(256,256,g=>{g.fillStyle='#14213d';g.fillRect(0,0,256,256);g.fillStyle='#f2c21b';g.textAlign='center';g.textBaseline='middle';g.font='800 56px '+F;g.fillText('PRINT',128,36,228);g.fillText('RUNNERS',128,222,228);prqBadge(g,128,130,38,'#f2efe6','#14213d');}),
+    front=prqCanvas(128,128,g=>{g.fillStyle='#14213d';g.fillRect(0,0,128,128);g.fillStyle='#c8ccd2';g.fillRect(61,0,6,128);g.fillStyle='#8a8f98';for(let y=2;y<128;y+=8)g.fillRect(59,y,10,3);g.fillStyle='#e8742c';g.fillRect(78,24,42,30);g.fillStyle='#f2efe6';g.font='800 28px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText('PR',99,40);g.fillStyle='#0c1528';g.fillRect(8,78,38,6);g.fillRect(82,78,38,6);});
+  return HQC.mats={back:new THREE.MeshLambertMaterial({map:back}),front:new THREE.MeshLambertMaterial({map:front}),vc:new THREE.MeshLambertMaterial({vertexColors:true}),vb:new THREE.MeshBasicMaterial({vertexColors:true}),
+    navy:new THREE.MeshLambertMaterial({color:0x14213d,side:THREE.DoubleSide}),cream:new THREE.MeshLambertMaterial({color:0xefe6d0}),org:new THREE.MeshLambertMaterial({color:0xe8742c})};}
+function hqcBake(root,joints,keep){root.updateMatrixWorld(true);const M=hqcMats(),J=new Set(joints),K=new Set(keep.filter(Boolean)),v=new THREE.Vector3(),n3=new THREE.Matrix3();
+  for(const j of [root,...joints]){const inv=new THREE.Matrix4().copy(j.matrixWorld).invert(),L={vc:[],vb:[]},go=o=>{for(const c of o.children){if(J.has(c)||K.has(c))continue;if(c.isMesh){const m=c.material;if(!m.map&&!m.transparent&&m.color&&m.side!==THREE.DoubleSide)L[m.isMeshBasicMaterial?'vb':'vc'].push(c);}go(c);}};go(j);
+    for(const k in L){if(!L[k].length)continue;const P0=[],N=[],C=[];for(const o of L[k]){const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry,a=g.attributes.position,b=g.attributes.normal,mt=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld),c=o.material.color;n3.getNormalMatrix(mt);
+        for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(mt);P0.push(v.x,v.y,v.z);v.fromBufferAttribute(b,i).applyMatrix3(n3).normalize();N.push(v.x,v.y,v.z);C.push(c.r,c.g,c.b);}}
+      for(const o of L[k])o.parent.remove(o);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P0,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));j.add(new THREE.Mesh(g,M[k]));}}
+  root.traverse(o=>{if(o.isMesh)o.frustumCulled=true;});return root;}
+function hqcCat(o){const M=hqcMats(),G=ctvCat({fur:o.fur,cos:0x14213d,sleeve:0xefe6d0,tights:o.jean||0x3a4a66,s:o.s||1.2}),U=G.userData,bx=(w,h,d,x,y,z,m,par)=>{const b=new THREE.Mesh(unitBox,m);b.scale.set(w,h,d);b.position.set(x,y,z);par.add(b);return b;},pl=(w,h,m,x,y,z,ry,par)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);q.position.set(x,y,z);q.rotation.y=ry;par.add(q);return q;};
+  bx(.345,.06,.265,0,.4,0,M.org,U.body);bx(.26,.06,.265,0,.8,0,M.org,U.body);bx(.14,.05,.27,0,.8,-.003,M.cream,U.body);pl(.3,.31,M.back,0,.625,.1235,0,U.body);pl(.3,.32,M.front,0,.625,-.1235,Math.PI,U.body);
+  for(const a of U.arms)bx(.1,.05,.1,0,-.4,0,M.org,a);
+  {const m=new THREE.Mesh(new THREE.TorusGeometry(.055,.008,6,14,Math.PI),new THREE.MeshBasicMaterial({color:0x2a1410}));m.rotation.z=Math.PI;m.scale.y=.6;m.position.set(0,-.035,-.153);U.head.add(m);bx(.04,.026,.02,0,-.017,-.152,new THREE.MeshBasicMaterial({color:0xe88a8a}),U.head);}
+  if(o.dark)for(const sd of [-1,1])bx(.056,.056,.02,sd*.07,.012,-.14,new THREE.MeshBasicMaterial({color:0xd8e04a}),U.head);
+  if(o.cap!==undefined){const b=o.cap;bx(.15,.075,.2,0,.128,0,M.navy2||(M.navy2=new THREE.MeshLambertMaterial({color:0x14213d})),U.head);bx(.17,.02,.12,0,.13,b?.15:-.15,M.org,U.head);}
+  if(o.gog){bx(.33,.035,.27,0,.085,0,new THREE.MeshLambertMaterial({color:0x4a3018}),U.head);for(const sd of [-1,1])bx(.1,.08,.03,sd*.07,.065,-.14,new THREE.MeshLambertMaterial({color:0x9fd6ff}),U.head);}
+  U.tail.position.y=.44;hqcBake(G,[U.body,U.head,U.tail,...U.arms,...U.legs],[]);U.cat=1;return G;}
+function hqcBot(o){const k=o.k,M=hqcMats(),G=robotMesh(k,o.col),U=G.userData,bx=(w,h,d,x,y,z,m,par=G)=>{const b=new THREE.Mesh(unitBox,m);b.scale.set(w,h,d);b.position.set(x,y,z);par.add(b);return b;},cy=(r0,h,y,m,par)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r0,r0,h,10),m);c.position.y=y;par.add(c);},NV=new THREE.MeshLambertMaterial({color:0x14213d}),
+    pl=(w,h,m,y,z)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);q.position.set(0,y,z);G.add(q);};
+  /* a jacket worn open over a box of a body: back, sides, two fronts, hem and collar */
+  const box=(w,h,d,y0,gap)=>{const fw=(w-gap)/2;bx(w,h,.03,0,y0,d/2-.015,NV);for(const sd of [-1,1]){bx(.03,h,d,sd*(w/2-.015),y0,0,NV);bx(fw,h,.03,sd*(w/2-fw/2),y0,-d/2+.015,NV);bx(.02,h,.035,sd*(gap/2+.01),y0,-d/2+.013,new THREE.MeshLambertMaterial({color:0xc8ccd2}));bx(fw+.01,.06,.045,sd*(w/2-fw/2+.003),y0,-d/2+.012,M.org);bx(.04,.06,d,sd*(w/2-.013),y0,0,M.org);bx(fw*.9,.07,.05,sd*(gap/2+fw*.5),y0+h-.03,-d/2+.01,M.org);}
+      bx(w+.01,.06,.04,0,y0,d/2-.01,M.org);bx(w*.8,.07,.05,0,y0+h-.03,d/2-.02,M.org);bx(Math.min(.11,fw*.8),.07,.012,(w/2-fw/2),y0+h*.62,-d/2-.004,M.org);const q=Math.min(w*.86,h-.16);pl(q,q,M.back,y0+.07+q/2,d/2+.004);};
+  if(k===0){box(.68,.68,.5,.78,.42);for(const a of U.arms){cy(.085,.44,-.2,M.cream,a);cy(.09,.06,-.43,M.org,a);}}
+  else if(k===2){box(.48,.58,.31,1.06,.14);for(const a of U.arms){cy(.068,.55,-.25,M.cream,a);cy(.073,.05,-.53,M.org,a);}}
+  else if(k===1){const shell=(r0,h,y,m,gap)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r0,r0,h,24,1,true,Math.PI+gap,6.2832-gap*2),m);c.position.y=y;G.add(c);};const O2=M.org2||(M.org2=new THREE.MeshLambertMaterial({color:0xe8742c,side:THREE.DoubleSide}));shell(.355,.62,.65,M.navy,.42);shell(.362,.07,.37,O2,.42);shell(.362,.07,.95,O2,.42);
+    const q=new THREE.Mesh(new THREE.CylinderGeometry(.359,.359,.48,12,1,true,-.67,1.34),M.back);q.position.y=.66;G.add(q);for(const a of U.arms){cy(.058,.34,-.17,M.cream,a);cy(.063,.05,-.35,M.org,a);}}
+  else{const sh=(rs,t0,t1,m,ph0,ph1,sg)=>{const c=new THREE.Mesh(new THREE.SphereGeometry(1,sg||24,8,ph0,ph1-ph0,t0,t1-t0),m);c.scale.set(rs,rs+.13,rs);c.position.y=.75;G.add(c);};const O2=M.org2||(M.org2=new THREE.MeshLambertMaterial({color:0xe8742c,side:THREE.DoubleSide})),a0=4.712+.42,a1=4.712+6.2832-.42;
+    sh(.338,1.18,2.2,M.navy,a0,a1);sh(.343,1.18,1.29,O2,a0,a1);sh(.343,2.1,2.2,O2,a0,a1);sh(.342,1.31,2.06,M.back,1.5708-.6,1.5708+.6,12);for(const a of U.arms){bx(.11,.18,.11,0,-.15,0,M.cream,a);bx(.12,.045,.12,0,-.18,0,M.org,a);}}
+  if(o.cap){const h=U.head,y=k===0?.36:k===2?.36:k===1?.3:.27,w=k===0?.36:.24;bx(w,.08,w,0,y,k===3?.0:0,NV,h);bx(w*.9,.02,.16,0,y,-(w/2+.06),M.org,h);}
+  hqcBake(G,[U.head,...U.arms,...U.legs].filter(Boolean),[U.tip,U.ball]);U.bot=1;return G;}
+/* who they are, where they are, what they are doing */
+const HQC_SAY={
+ DOLLY:["I have never been late. I have arrived, and then ignored it.","Four hundred prints. I sat on every one of them. Warmest cans in the business."],
+ BISCUIT:["The jacket is mine. The hair on it is also mine.","Somebody left a buggy running in cat town. I'm not saying who drove it."],
+ MATINEE:["I knocked a print off a counter once. Gravity checks out.","I only run matinees. Evenings I have a window to look out of."],
+ RITA:["Nine lives, one print. You do the arithmetic.","They call it a deadline. I call it a suggestion with a clock on it."],
+ ACE:["I don't fly low because I'm brave. I fly low because there are birds."],
+ BUTTONS:["Shh. I'm guarding this car. With my eyes shut. It's called a stakeout."],
+ 'UNIT 35':["I am not digital. I am ELECTRICAL. There was a hearing.","My cousin is a drone. We do not speak at holidays."],
+ FLICKER:["I tell twenty-four jokes a second. You only notice when I miss one.","Persistence of vision. Also, persistence."],
+ BOLTS:["They gave me the jacket after I ate a hard drive.","Your left front tire is four percent sad."],
+ EGBERT:["I roll. I deliver. I do not take questions about the egg.","Uphill is a conspiracy."],
+ GASKET:["Wax on. Wax off. Wax on again. I enjoy this and I cannot be stopped.","Nobody asked me to polish it. That is the beauty of it."],
+ INDIGO:["Bartender knows what I like. I like it knocked off the edge, slowly.","I'm off the clock. I ate the clock."],
+ CLEMENTINE:["I'm not cheating. I'm sitting on the cards.","He can count every card in the deck. He still can't read my tail."],
+ DOC:["She has won eleven hands. I have calculated that this is impossible, and also that I am enjoying it."],
+ HOLLIS:["This jukebox and I came off the same line. She got the looks.","I know one dance. You are looking at it."]};
+function hqcBuild(F,G,IN){const L=[],add=(nm,g,mode,x,y,z,ry,o={})=>{g.position.set(x,y,z);g.rotation.y=ry;(o.in?IN:G).add(g);const c=Object.assign({nm,g,mode,x,y,z,ry,yaw:ry,t0:Math.random()*20,li:(Math.random()*2)|0,cool:0,wave:0},o);L.push(c);return c;};
+  const S=1.2,SIT=.4*S;
+  /* by the gate, first thing you see: a cat, a tall robot and an egg, talking shop */
+  add('DOLLY',hqcCat({fur:0xe08a3a,cap:0,s:1.25}),'stand',18.6,.05,43.2,.9);add('UNIT 35',hqcBot({k:2,col:0xdfe3e8}),'stand',16.5,.05,42.2,-.95);add('EGBERT',hqcBot({k:3,col:0xd8742c}),'stand',17.7,.05,40.9,-2.9);
+  /* throwing a film can about, which is not allowed */
+  {const a=add('RITA',hqcCat({fur:0xc8c4c0,gog:1}),'toss',-17.4,.05,15,Math.PI),b=add('BOLTS',hqcBot({k:0,col:0x4f8a8f,cap:1}),'toss',-17.4,.05,21.5,0);const cn=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.07,20),new THREE.MeshLambertMaterial({color:0xb8bcc4}));G.add(cn);a.other=b;b.other=a;L.toss={a,b,cn,t:0};}
+  /* a cat being driven round on a dome robot */
+  {const b=add('FLICKER',hqcBot({k:1,col:0x3f6fb0}),'path',17.8,.05,37,0,{path:[[17.8,37],[17.8,10]],sp:1.15}),c=hqcCat({fur:0xf4f0e6,s:.95,cap:1});c.position.set(0,1.27-.4*.95,.02);b.g.add(c);b.rider=c;}
+  add('MATINEE',hqcCat({fur:0x3a3634,dark:1}),'path',-25,.05,47,0,{path:[[-25,47],[-6,47]],sp:1});
+  add('GASKET',hqcBot({k:0,col:0xb8954f}),'polish',26.3,.05,7.6,Math.atan2(-2.4,2.0));
+  /* sitting on the flag's step with nothing to do and all day to do it */
+  add('BISCUIT',hqcCat({fur:0xd8b480}),'sit',-.62,.7-SIT,-12.72,Math.PI+.25);add('ACE',hqcCat({fur:0x6a6a72,gog:1}),'sit',.62,.7-SIT,-12.72,Math.PI-.25);
+  add('BUTTONS',hqcCat({fur:0xe08a3a}),'sleep',-30,1.67,26.95,2.64);
+  /* inside the Take-Up Reel */
+  add('INDIGO',hqcCat({fur:0x2a2a2e,dark:1,cap:1}),'sit',-7.05,.83-SIT,-32.95,Math.PI/2,{in:1,drink:1});add('HOLLIS',hqcBot({k:2,col:0xb8954f}),'dance',-3.2,.06,-47.7,0,{in:1});
+  {const a=.6+1.5708,x=-2+Math.cos(a)*1.05,z=-41.5+Math.sin(a)*1.05,b=a+3.1416,x2=-2+Math.cos(b)*1.5,z2=-41.5+Math.sin(b)*1.5;add('CLEMENTINE',hqcCat({fur:0xf4f0e6}),'sit',x,.46-SIT+.05,z,Math.atan2(Math.cos(a),Math.sin(a)),{in:1,drink:1});add('DOC',hqcBot({k:1,col:0xc94a3a}),'stand',x2,.06,z2,Math.atan2(Math.cos(b),Math.sin(b)),{in:1,fix:1});}
+  return L;}
+function hqcTick(dt,lx,lz){const Q=PRQ,L=Q.crew;if(!L)return;const t=performance.now()/1000,wk=started&&mode==='walk'&&!PKT.on&&!POOL.on&&!(CSTL.film)&&Math.abs(P.y-Q.F.g)<3;HQC.saidT-=dt;let best=null,bd=2.7;
+  for(const c of L){const g=c.g,U=g.userData,tt=t+c.t0,d=Math.hypot(lx-g.position.x,lz-g.position.z);g.visible=d<130;if(!g.visible)continue;c.cool-=dt;const near=wk&&d<3.4&&c.mode!=='sleep',A=U.arms,H=U.head,want=Math.atan2(g.position.x-lx,g.position.z-lz);let sw=0,mv=0;
+    if(wk&&d<bd&&c.cool<=0){bd=d;best=c;}
+    if(c.mode==='path'){const [p,q]=c.path,len=Math.hypot(q[0]-p[0],q[1]-p[1]);if(c.s===undefined){c.s=Math.random()*len;c.dir=1;c.wait=0;c.v=0;}
+      if(near){c.v+=(0-c.v)*Math.min(1,dt*5);}else if(c.wait>0){c.wait-=dt;c.v+=(0-c.v)*Math.min(1,dt*4);}else c.v+=(c.sp-c.v)*Math.min(1,dt*2.5);c.s+=c.dir*c.v*dt;if(c.s>len||c.s<0){c.s=clamp(c.s,0,len);c.dir=-c.dir;c.wait=1.5+Math.random()*4;}
+      g.position.x=p[0]+(q[0]-p[0])*c.s/len;g.position.z=p[1]+(q[1]-p[1])*c.s/len;c.ry=Math.atan2(-(q[0]-p[0])*c.dir,-(q[1]-p[1])*c.dir);mv=Math.min(1,c.v);c.ph=(c.ph||0)+dt*c.v*(U.cat?6.5:5);sw=Math.sin(c.ph)*.6*mv;}
+    /* turn to you when you come up, back again when you go */
+    const ty=near&&!c.fix&&(c.mode==='stand'||c.mode==='path'||c.mode==='polish'||c.mode==='dance')&&!(CSTL.film)?want:c.ry;let e=ty-c.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));c.yaw+=clamp(e,-3.2*dt,3.2*dt);g.rotation.y=c.yaw;
+    let hy=Math.sin(tt*.5)*.45;if(near){let k=want-c.yaw;k=Math.atan2(Math.sin(k),Math.cos(k));hy=clamp(k,-1.1,1.1);}H.rotation.y+=(hy-H.rotation.y)*Math.min(1,dt*6);H.rotation.x=0;H.rotation.z=U.cat?Math.sin(tt*.8)*.06:0;
+    if(U.tail)U.tail.rotation.set(.35+Math.sin(tt*1.7)*.15,Math.sin(tt*1.9)*.5,0);U.legs.forEach((l,i)=>l.rotation.x=i?-sw:sw);
+    if(U.tip)U.tip.visible=Math.sin(tt*4)>0;if(U.ball)U.ball.rotation.x-=mv*dt*5;
+    /* talking with the hands: one arm lifts now and then */
+    const ta=Math.max(0,Math.sin(tt*.9+c.t0))*(.5+.3*Math.sin(tt*5.3)),s0=c.mode==='path'?-sw*.8:.05,s1=c.mode==='path'?sw*.8:ta*1.5;A[0].rotation.set(s0,0,-.1);A[1].rotation.set(s1,0,.1);
+    if(c.mode==='stand'&&U.roll)g.position.y=c.y+Math.abs(Math.sin(tt*2.2))*.02;
+    if(c.mode==='sit'||c.mode==='ride'){U.legs.forEach((l,i)=>l.rotation.x=1.45+Math.sin(tt*2.2+i*2)*.12);A[0].rotation.set(.35,0,-.15);A[1].rotation.set(c.drink?.7+Math.max(0,Math.sin(tt*.8))*1.5:.35,0,.15);if(U.tail)U.tail.rotation.set(.12,Math.sin(tt*2)*.6,0);}
+    else if(c.mode==='sleep'){g.rotation.set(0,c.ry,Math.PI/2,'YXZ');H.rotation.set(.3,0,.1);A[0].rotation.set(1.2,0,0);A[1].rotation.set(1,0,0);U.legs.forEach((l,i)=>l.rotation.x=1.1-i*.3);U.body.scale.set(U.s*(1+Math.sin(tt*1.6)*.02),U.s,U.s*(1+Math.sin(tt*1.6)*.03));U.tail.rotation.set(-.2,Math.sin(tt*.9)*.5,0);}
+    else if(c.mode==='polish'&&!near){A[1].rotation.set(1.35+Math.sin(tt*5)*.22,0,Math.cos(tt*5)*.28);A[0].rotation.set(.6,0,-.1);H.rotation.y=Math.sin(tt*2.5)*.12;}
+    else if(c.mode==='dance'&&!near){const b=tt*4.2;g.position.y=c.y+Math.abs(Math.sin(b))*.07;g.rotation.y=c.yaw+Math.sin(b*.5)*.5;A[0].rotation.set(1.1+Math.sin(b)*.7,0,-.3);A[1].rotation.set(1.1-Math.sin(b)*.7,0,.3);U.legs.forEach((l,i)=>l.rotation.x=Math.sin(b+i*3.14)*.3);H.rotation.z=Math.sin(b*.5)*.2;}
+    if(c.wave>0){c.wave-=dt;A[1].rotation.set(0,0,2.5+Math.sin(tt*11)*.35);}
+    if(c.rider){const R=c.rider.userData;R.legs.forEach((l,i)=>l.rotation.x=1.45+Math.sin(tt*3+i*2)*.1);R.arms[0].rotation.set(.5,0,-.2);R.arms[1].rotation.set(near?0:1.5+Math.sin(tt*1.4)*.15,0,near?2.5+Math.sin(tt*11)*.35:0);R.tail.rotation.set(.1,Math.sin(tt*2)*.6,0);R.head.rotation.y=Math.sin(tt*.7)*.5;}}
+  /* the can goes over, spinning; whoever has it holds it a moment and thinks about it */
+  {const T=L.toss;if(T&&T.a.g.visible){T.t+=dt;const P1=2.6,k=Math.floor(T.t/P1),u=(T.t%P1)/P1,fr=k%2?T.b:T.a,to=k%2?T.a:T.b,hold=.52,f=u<hold?0:(u-hold)/(1-hold),h0=q=>(q.g.userData.cat?.95:1.15),gz=q=>q.g.position.z+(q===T.a?.5:-.5);
+      T.cn.position.set(T.a.x,h0(fr)+(h0(to)-h0(fr))*f+Math.sin(f*Math.PI)*1.25,gz(fr)+(gz(to)-gz(fr))*f);T.cn.rotation.set(0,f*14,f>0?.25*Math.sin(f*Math.PI):0);
+      for(const q of [fr,to]){const A=q.g.userData.arms,r2=q===fr?(f>0&&f<.35?1.9:1.25):(f>.45?1.45:.4);A[0].rotation.set(r2,0,.12);A[1].rotation.set(r2,0,-.12);if(q===to)q.g.userData.head.rotation.x=f>0?.25*Math.sin(f*Math.PI):0;}}}
+  if(best&&HQC.saidT<=0){const c=best,W=HQC_SAY[c.nm];c.li=(c.li+1)%W.length;c.cool=22;c.wave=c.mode==='stand'||c.mode==='path'?1.6:0;HQC.saidT=6;rideSay(c.nm+': “'+W[c.li]+'”');try{if(c.g.userData.cat)cstlMew(.9+(c.t0%1)*.5);else clawBeep([[520+c.t0*18,0,.06],[760+c.t0*18,.08,.05],[610+c.t0*18,.16,.09]],'square',.03);}catch(e){}}}
 function prqBuild(F,group,X0,Z0,blds,addStaff,ck){for(let i=BIGSOL.length-1;i>=0;i--)if(BIGSOL[i].src==='prq')BIGSOL.splice(i,1);for(const ch of chunks.values())if(ch&&ch.cols&&ch.cols.b)for(let i=ch.cols.b.length-1;i>=0;i--)if(ch.cols.b[i].src==='prq')ch.cols.b.splice(i,1);
   const G=new THREE.Group();G.position.set(F.x-X0,F.g,F.z-Z0);G.rotation.y=F.ry;group.add(G);const IN=new THREE.Group();G.add(IN);Object.assign(PRQ,{G,grp:group,ck,F,IN,fans:[],hi:0,near:null});
   const Mg=prqMerger(),Mi=prqMerger(),B=Mg.box,C=Mg.cyl,Bi=Mi.box,Ci=Mi.cyl;
@@ -8618,6 +8713,7 @@ function prqBuild(F,group,X0,Z0,blds,addStaff,ck){for(let i=BIGSOL.length-1;i>=0
   who('idle',-10,-38,-Math.PI/2,IN,.06);who('idle',-6.75,-40.83,Math.PI/2,IN,.06);who('idle',-6.75,-35.58,Math.PI/2,IN,.06);
   who('eat',10.4,-45.35,0,IN,.06);who('eat',10.8,-47.25,Math.PI,IN,.06);who('eat',10.6,-34.95,0,IN,.06);
   {const a=.6;who('eat',-1.5+Math.cos(a)*1.05,-33.5+Math.sin(a)*1.05,Math.atan2(Math.cos(a),Math.sin(a)),IN,.06);const b=.6+3.1416;who('eat',3.5+Math.cos(b)*1.05,-37.5+Math.sin(b)*1.05,Math.atan2(Math.cos(b),Math.sin(b)),IN,.06);}
+  try{PRQ.crew=null;PRQ.crew=hqcBuild(F,G,IN);}catch(e){console.warn('hq crew',e);}
   SKB.ready=1;try{if(SKB.ready)skbBuild(F,G,blds);}catch(e){console.warn('skyway',e);}}
 /* the flag, the fans, the gun on watch, the board, and what you can do here: eat at the bar, check in at the depot */
 /* ---- THE POOL TABLE in the Take-Up Reel: click it and shoot. No game, no score: a rack of fifteen and a cue ball on a nine-foot table.
@@ -11079,7 +11175,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-27 18:20',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-27 21:00',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -16554,6 +16650,7 @@ setInterval(()=>{try{const Q=PRQ;let inside=false;if(started&&Q&&Q.G&&Q.F&&!PKT.
 function prqTick(dt){const Q=PRQ;if(!Q.G)return;const ch=chunks.get(Q.ck);if(!ch||ch.group!==Q.grp){Q.G=null;Q.near=null;if(Q.el)Q.el.hidden=true;if(POOL.on)poolExit();POOL.grp=null;POOL.near=false;return;}
   const [lx,lz]=ffL(Q.F,P.x,P.z),d=Math.hypot(lx,lz);if(d>420){if(Q.near){Q.near=null;if(Q.el)Q.el.hidden=true;}return;}const t=performance.now()/1000;
   {const pa=Q.flag.geometry.attributes.position,b=Q.flag0;for(let i=0;i<pa.count;i++){const x=b[i*3],u=x/6;pa.setZ(i,(Math.sin(x*1.5-t*5.2)*.3+Math.sin(x*.7-t*3.1)*.16)*u);pa.setY(i,b[i*3+1]+Math.sin(x*1.1-t*4.3)*.07*u-u*u*.3);}pa.needsUpdate=true;}
+  try{hqcTick(dt,lx,lz);}catch(e){if(!HQC.err){HQC.err=1;console.warn('hq crew',e);}}
   prqScreenTick(dt,d<170);for(const f of Q.fans)f.rotation.y+=dt*2.2;if(Q.gun)Q.gun.rotation.y=Math.sin(t*.13)*2.4;Q.IN.visible=Math.hypot(lx,lz+38)<60;
   if((Q.bt=(Q.bt||0)-dt)<=0){Q.bt=2;prqBoardDraw();}
   if(d<75&&!Q.hi){Q.hi=1;toast('Print Runners HQ · the Take-Up Reel is open');}else if(d>260)Q.hi=0;
