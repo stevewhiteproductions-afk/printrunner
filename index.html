@@ -11418,7 +11418,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 14:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 16:40',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -36575,7 +36575,10 @@ function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(
 
 // ---------- loop ----------
 const frustum=new THREE.Frustum(),pm=new THREE.Matrix4();let last=performance.now(),fpsN=0,fpsT=0;
-function frame(now){requestAnimationFrame(frame);frame.t0=performance.now();flickTick();lensFov();
+/* (Jan 1) at the menu, once the ground is down, the view behind it is drawn 12 times a second instead of as fast as the card will go. Start or Resume: full speed from the next frame */
+const MNU={t:0,q:0};
+function menuRest(now){if(started||SPL.on||menu.hidden||INTRO.on||pending.length){MNU.q=now;return false;}if(now-MNU.q<1500)return false;if(now-MNU.t<80)return true;MNU.t=now;return false;}
+function frame(now){requestAnimationFrame(frame);if(menuRest(now))return;frame.t0=performance.now();flickTick();lensFov();
   const dt=Math.min(.05,(now-last)/1000);last=now;
   try{skyTick(dt);}catch(e){console.warn('sky',e);}// the Sky-Diver moves before you and the camera are placed, so a rider stays fixed in the seat
   {const busy=!started||mapOpen||!menu.hidden||!$('hdMenu').hidden||ARC.open||SG.active||INTRO.on||GOLF.ask||!$('runResult').hidden;canvas.style.cursor=(typeof HOME!=='undefined'&&HOME.slotView)?'pointer':busy?'':'none';const on=started&&mode==='drive'&&steerMode==='easy'&&!Bg.fly,el=$('steerInd');if(el.hidden===on)el.hidden=!on;if(on)el.lastChild.style.transform='translateX('+(mouseSteer*68).toFixed(1)+'px)';}

@@ -2995,3 +2995,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - INTERLOCK lever at the south end: click or E stops and starts all eighteen together. Not saved; running by default.
 - The positive processing machine moved from the east side to beside its twin on the west (u 15.8 to 6.5). The east wall's can shelves came out; the west wall's stay.
 - One rack geometry drawn six times (InstancedMesh); hidden beyond 60 m, redrawn only within 26 m.
+
+## Jan 1, build 2027-01-01 16:40: the menu rests
+- `menuRest` at the top of `frame()`: while the main or pause menu is up and the ground is built (1.5 s after the last piece), the world behind it ticks and draws 12 times a second instead of flat out. Off during the splash, the story and while anything is still being built. Start and Resume run at full speed from the next frame.
+- Rig, drawing stubbed out: 46 a second before, 12 after, at the menu and when paused. Time from Start to the fourteenth drawn frame: 29 s before, 16 to 20 s after (software drawing, no graphics card).
+- TRIED AND DROPPED the same day: a splash of eight dissolving stills behind the title and menu. Lighter to load, but after Start the first frames took much longer and the tab crashed in several tests. Cause not found. Do not retry without testing Start on a real machine.
