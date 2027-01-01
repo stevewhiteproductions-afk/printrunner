@@ -3004,3 +3004,7 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 ## Jan 1, build 2027-01-01 17:15: the menu's background is the splash's last picture
 - `SPL.still`, set when the splash ends (or is skipped) and cleared at Start: `splashCam` stays on its last frame, the crane shot over HQ. The ground finishes building, three more frames are drawn, then nothing until the window changes size. The pause menu still shows your live view at 12 frames a second.
 - Rig: 0 frames in 6 s at the menu; redraws on resize; 16 to 17 s from Start to the fourteenth drawn frame, same as the last build.
+
+## Jan 1, build 2027-01-01 17:50: the splash is one held shot
+- `splashCam`: one position, the wide shot of HQ from the air, through the splash and on behind the menu. No camera moves, no cuts. With nothing moving, the ground keeps building during the splash (12 ms a frame) instead of waiting for the menu.
+- BLACK FLASH fixed: the speed governor changed the pixel ratio just after a frame was drawn, which wipes the canvas; the black stayed up until the next frame (over a second on a slow machine). It now sets `QL.due` and the change is made right before the next draw.
