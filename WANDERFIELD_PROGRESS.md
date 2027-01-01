@@ -2976,3 +2976,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - The stores cage: shelves of insulators, wire, fuses, lamp globes, a radio, a television, Christmas lights; on the floor a cable drum, a fallen street lamp, VOLTY's spare arm in a crate, something under a sheet.
 - Set up for the trolley: its distribution box is pulled and tagged NOT YET, its bell is on the shelf and its pole leans on the wire.
 - **Checked:** walked to the fuses, desk, line board, boxes, stores and back out; all nine walk-up lines; d12 clean.
+
+## PLAN — the trolley, two lines (Jan 1, Steve: "closest two"). Not built.
+- **South line, 626 m from the end of Bath Row:** the Coronet, a timber trestle over the channel (about 70 m), the Film Exchange, Sprocket Falls by Dreamland. No roads or railways to cross. Steepest surveyed ground 7.1% (to be banked down).
+- **East line, 1,233 m:** a causeway along the lake shore (about 100 m in the shallows), the works, a bridge over the highway near (3836, 3141), then down the middle of a Monetville street at z 3200 to a stop a block and a half short of the Nile, before the railway.
+- Centre lines: south (3324,2906) (3372,2934) (3392,3000) (3394,3076) (3392,3150) (3386,3210) (3368,3264) (3348,3340) (3330,3420) (3312,3488); east (3324,2906) (3420,2894) (3520,2872) (3610,2884) (3680,2950) (3750,3030) (3810,3110) (3862,3166) (3930,3196) (4016,3200) (4340,3200) (4352,3272).
