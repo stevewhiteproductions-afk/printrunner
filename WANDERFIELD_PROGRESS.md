@@ -2962,3 +2962,11 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **VOLTZ yard:** the fence, two of the transformers and both wire frames stood in the mini golf's greens. The yard now runs x -9 to 10.5 (was -32 to 8), clear of the golf and its row of trees: three transformers side by side, two frames, the control hut behind. The concrete stops short of the golf too. Transformers and hut are solid now. The office, truck, VOLTY and his switch did not move.
 - **Lines** (`bpwBuild`: `NL`, `SL`): poles along the back lane on both sides of Bath Row, transformer cans, and a drop to the back of every building with a bracket, a pipe and a meter.
 - **Checked:** photographed from above and from the lanes; d12 clean. The lines are not strung all the way out to VOLTZ.
+
+## Jan 1 — The old race: water power for the town (build 2027-01-01 02:30)
+- **Volta Knob** (`KNOB`, `knobH`, added in `rdsTerrain`): no high ground stood near VOLTZ (8 m at most within 400 m), so a 46 m mountain was raised in the empty woods behind it, clear of the golf, the roads and Sunspring Estates.
+- **The race** (`raceBuild`, `raceTick`, `raceSnd`, state `RACE`): a stream out of the rock, a cascade, a stone basin, an 1889 arched stone aqueduct at a one in sixty fall, an iron trough on timber, and an iron overshot wheel 10.7 m across beside the plant. Its gear drives a small gear whose shaft goes in through the east wall. Tail race off to the east. You can walk down the channel from the mountain to the wheel.
+- The wheel always turns; it speeds up when the plant is running, and the gate on the trough lifts. Older than the power company: the stone by the wheel says it ground the town's corn before it lit the town's lamps.
+- **Inside VOLTZ** nothing is steam now: the shaft, a big red gear and a small one, a gear case, and the controls are MORE WATER and LESS WATER. The machine was turned about so its gear end faces the wheel.
+- **Checked:** the channel walked end to end, the breaker closed on water, the wheel speeding up, d12 clean. **Not checked:** the sound of the water, and frame rate on a real graphics card.
+- **PLANNED, later (Steve, Dec 31):** a trolley track from Bath Row to a nearby city. The old line gets improved, and that brings traffic into town.
