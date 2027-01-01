@@ -3011,3 +3011,6 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 
 ## Jan 1, build 2027-01-01 18:45: HQ's paving lies over the dirt trails
 - The trails that join the hatches, windmills and hydrants (`swpTrail`) used to run across HQ's lot. `PRQ_PADS` lists the slabs as laid in `prqBuild`; `swpUnder` finds the exact edge, tucks the trail .8 m beneath the slab and drops what would lie on it. If the paving in `prqBuild` changes, change `PRQ_PADS` too.
+
+## Jan 1, build 2027-01-01 19:05: splash and menu use the driver's view
+- Steve did not like the aerial angle, and it showed ground still being built at the edges. `splashCam` is gone: splash and menu show the normal view from behind the buggy at HQ, held still, and Start carries on from the same picture. This view is built first, so nothing in it is unfinished.
