@@ -1,6 +1,7 @@
 <!doctype html><html style="background:#0c0a08"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* start menu, Dec 19: buttons at the top, shortcuts below in short words and bigger type */
 #menu .row{order:0}#menu .row button{font-size:19px!important;padding:9px 18px!important}#menu .row .go{font-size:24px!important;padding:11px 28px!important}#menu .introBtns{margin-top:0}#menu .introBtns button{font-size:17px!important;padding:7px 14px!important}#kfPanel{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));width:290px;box-sizing:border-box;background:rgba(18,16,12,.88);border:1px solid rgba(217,160,58,.55);border-radius:6px;padding:14px 16px;color:#e9e4d4;font:500 17px/1.35 "Barlow Condensed",sans-serif}#kfPanel b{display:block;font-size:20px;line-height:1.15;color:#ffd98a;margin-bottom:5px}#kfPanel span{display:block;margin-bottom:11px}#kfPanel a{display:inline-block;font-weight:700;padding:7px 15px;border-radius:4px;background:#d9a03a;color:#1b1410;text-decoration:none}#kfPanel a:hover,#kfPanel a:focus-visible{background:#f0bb58}@media (min-width:701px) and (max-width:1080px){#kfPanel{top:236px;bottom:auto;right:14px;width:186px;padding:10px 12px}#kfPanel b{font-size:16px}#kfPanel span{display:none}#kfPanel a{font-size:15px;padding:5px 11px;margin-top:4px}#menu .card{max-width:calc(100vw - 236px)}}@media (min-width:1081px) and (max-width:1365px){#kfPanel{top:286px;bottom:auto;width:236px}}@media (min-width:701px) and (max-height:600px){#menu .row button{font-size:14px!important;padding:5px 10px!important}#menu .introBtns button{font-size:13px!important;padding:5px 9px!important}#menu .row .go{font-size:18px!important;padding:6px 18px!important}#menu .mode.small button{font-size:14px!important;padding:4px 11px!important}#prLogo3d{height:80px!important}#menu .row{gap:6px}#menu .keys{zoom:.62}}@media (max-width:700px){#menu{flex-wrap:wrap}#kfPanel{position:static;order:2;width:min(100%,560px);margin:14px 0 10px}}#runResult a{color:#ffd98a}
+#menu.lite .introBtns,#menu.lite #restartAll,#menu.lite #saveOut,#menu.lite #saveIn,#menu.lite #goalSel,#menu.lite #goalBest,#menu.lite .keysHead,#menu.lite .keys{display:none!important}#kQuick{display:none}#menu.lite #kQuick{display:flex;flex-wrap:wrap;gap:12px 24px;margin:8px 0 2px;font:600 20px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:#eef2ea}#kQuick span{display:inline-flex;align-items:center;gap:9px}#menu.lite .row .go{font-size:30px!important;padding:14px 38px!important}#menu .row #moreBtn{background:transparent}
 #menu .mode.small button{font-size:17px!important;padding:7px 16px!important}
 #menu .keysHead{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.18em;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
 #menu .keys{font-size:17px!important;gap:7px 14px!important;grid-template-columns:repeat(4,auto 1fr)!important;align-items:center}#menu .keys .k{font-size:17px!important}#menu kbd{font-size:15px!important;padding:3px 8px!important;min-width:26px}
@@ -120,7 +121,8 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 #intro pre .big{font-size:clamp(20px,3.2vw,34px)}
 #intro .mon{flex:none;width:36%;background:linear-gradient(#2a2c2a,#141614);border:2px solid #3f9a4a;border-radius:10px;padding:8px 9px 7px;box-shadow:0 0 22px rgba(125,255,138,.18),inset 0 0 0 3px #0b0d0b}
 #intro .mtop,#intro .mcap{display:flex;justify-content:space-between;font-size:clamp(12px,1.5vw,16px);color:#3f9a4a;letter-spacing:.06em;text-shadow:none}
-#intro .mtop b{color:#ffc04a;font-weight:400}#intro .rec{color:#ff4a3a;animation:introBlink 1.2s steps(1) infinite}
+#intro .mtop b{color:#ffc04a;font-weight:400}#introSkip{position:absolute;right:max(26px,env(safe-area-inset-right,0px));bottom:max(22px,env(safe-area-inset-bottom,0px));z-index:3;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#07140a;background:#7dff8a;border:0;border-radius:6px;padding:11px 18px;cursor:pointer}#introSkip:hover{background:#b6ffbe}
+#intro .rec{color:#ff4a3a;animation:introBlink 1.2s steps(1) infinite}
 #intro .mcap{color:#ffc04a;margin-top:5px;min-height:1.2em}
 #intro .scr{position:relative;aspect-ratio:16/10;margin-top:5px;border-radius:14px/18px;overflow:hidden;background:#050605;box-shadow:inset 0 0 18px #000}
 #intro .scr::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,rgba(255,255,255,.05),rgba(0,0,0,.55) 95%)}
@@ -151,9 +153,10 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 #intro .hint b{color:#ffc04a;animation:introBlink 1.1s steps(1) infinite;font-weight:400}
 #intro .big{font-size:clamp(34px,6vw,64px);color:#ffc04a;text-shadow:0 0 10px rgba(255,192,74,.8)}
 @keyframes introBlink{50%{opacity:0}}@keyframes introTick{to{transform:translateX(-100%)}}@keyframes introFlick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.86}94%{opacity:1}}
-#tut{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9;width:min(560px,90vw);background:rgba(2,10,4,.88);border:2px solid #3f9a4a;border-radius:6px;padding:10px 14px 9px;font-family:VT323,"IBM Plex Mono",monospace;color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.6);pointer-events:none}
+#tut{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));top:calc(150px + env(safe-area-inset-top,0px));z-index:9;width:min(330px,80vw);background:rgba(2,10,4,.88);border:2px solid #3f9a4a;border-radius:6px;padding:10px 14px 9px;font-family:VT323,"IBM Plex Mono",monospace;color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.6);pointer-events:none}
 #tut .tt{display:flex;justify-content:space-between;color:#ffc04a;font-size:17px;letter-spacing:.06em}#tut .tx{font-size:23px;line-height:1.15;margin-top:3px}#tut .dots{margin-top:5px;font-size:15px;color:#3f9a4a}
 #tut.done{border-color:#ffc04a}
+body.lesson #toast{max-width:max(300px,min(560px,calc(100vw - 720px)))}
 .introBtns{display:flex;gap:10px;justify-content:center;margin-top:10px}.introBtns button{font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.06em;background:transparent;border:1px solid currentColor;border-radius:6px;padding:5px 12px;cursor:pointer;color:inherit;opacity:.8}
 #intro[hidden],#tut[hidden]{display:none!important}
 #advTxt{position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:8;max-width:min(92vw,760px);white-space:pre-wrap;font:22px/1.25 VT323,"IBM Plex Mono",monospace;color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.6);background:rgba(2,8,2,.72);border:1px solid #3f9a4a;border-radius:6px;padding:8px 14px;pointer-events:none}
@@ -267,8 +270,8 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 <div id="carPrompt" hidden>Press C to drive</div>
 <div id="hdPrompt" hidden><b>Bun Voyage</b>click to order</div>
 <div id="arcPrompt" hidden></div>
-<div id="intro" hidden><div class="term"><div class="bar"><span>PRINTRUNNER PRINT EXCHANGE</span><span id="introClock">DISPATCH TERMINAL 35</span></div><div class="tick"><span>+++ BULLETIN +++ NEW RELEASES SHIP AT DAWN +++ SPEEDEFILM CORP. DRONE SIGHTINGS UP 40% +++ PRINT RUNNERS PROTECTION ACT NOW IN FORCE +++ KEEP YOUR REELS DRY +++ BUN VOYAGE: THE ONLY FOOD YOU WILL EVER NEED +++ MAINTENANCE DRONES STANDING BY +++ NO PRINT, NO SHOW +++</span></div><div class="ibody"><pre id="introTxt"></pre><div class="mon"><div class="mtop"><span>DISPATCH VIDEO · CH <b id="monCh">00</b></span><span class="rec">● LIVE</span></div><div class="scr" id="monScr"><canvas id="monNoise" width="128" height="80"></canvas></div><div class="mcap" id="monCap"></div></div></div></div><div class="hint"><span>CLICK OR SPACE: FASTER · ESC: SKIP</span><b id="introGo"></b></div></div>
-<div id="tut" hidden><div class="tt"><span>RUNNER TRAINING</span><span id="tutN"></span></div><div class="tx" id="tutTx"></div><div class="dots">J: SKIP TRAINING</div></div>
+<div id="intro" hidden><div class="term"><div class="bar"><span>PRINTRUNNER PRINT EXCHANGE</span><span id="introClock">DISPATCH TERMINAL 35</span></div><div class="tick"><span>+++ BULLETIN +++ NEW RELEASES SHIP AT DAWN +++ SPEEDEFILM CORP. DRONE SIGHTINGS UP 40% +++ PRINT RUNNERS PROTECTION ACT NOW IN FORCE +++ KEEP YOUR REELS DRY +++ BUN VOYAGE: THE ONLY FOOD YOU WILL EVER NEED +++ MAINTENANCE DRONES STANDING BY +++ NO PRINT, NO SHOW +++</span></div><div class="ibody"><pre id="introTxt"></pre><div class="mon"><div class="mtop"><span>DISPATCH VIDEO · CH <b id="monCh">00</b></span><span class="rec">● LIVE</span></div><div class="scr" id="monScr"><canvas id="monNoise" width="128" height="80"></canvas></div><div class="mcap" id="monCap"></div></div></div></div><div class="hint"><span>CLICK OR SPACE: FASTER · ESC: SKIP</span><b id="introGo"></b></div><button id="introSkip" type="button">Skip ▸</button></div>
+<div id="tut" hidden><div class="tt"><span>RUNNER TRAINING</span><span id="tutN"></span></div><div class="tx" id="tutTx"></div><div class="dots">ENTER: SKIP TRAINING</div></div>
 <div id="golfHud" hidden><div class="s"></div><div class="p"><i></i></div><div class="m"></div></div><div id="golfKeys" hidden></div><div id="golfPrompt" hidden></div><div id="golfCard" hidden></div><div id="golfExit" hidden><div>TURN IN YOUR PUTTER?</div><div class="b"><button data-a="1">YES</button><button data-a="0">NO</button></div></div><div id="tipAsk" hidden><div class="t"></div><div class="b"><button data-a="1">YES (Y)</button><button data-a="0">NO (N)</button></div></div><div id="galHud" hidden></div><div id="advTxt" hidden></div><div id="loadBar" hidden><span></span><b><i></i></b></div><div id="placeMenu" hidden><div class="pm"><div class="hd">WHERE TO? <span>click a place · O or Esc to close</span></div><div class="grid"></div></div></div><div id="pyHud" hidden></div><div id="pyInv" hidden></div><div id="pyPrompt" hidden></div><div id="pyMenu" hidden><div class="card"><div class="hd"></div><div class="inv"></div><div class="acts"></div><div class="msg"></div><div class="sc"></div><button class="done">CLOSE · ESC</button></div></div>
 <div id="arcade" hidden><div class="arcbox"><div class="arctop"><b id="arcName"></b><span id="arcInfo"></span><button id="arcLeave">LEAVE · X</button></div><canvas id="arcCv" width="640" height="480"></canvas><div id="arcHelp"></div></div></div>
 <div id="hdMenu" hidden><div class="card"><h3>Bun Voyage</h3><div class="tag">FRANKS FOR THE ROAD</div>
@@ -303,10 +306,11 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
     <canvas id="prLogo3d" style="display:block;width:100%;max-width:440px;height:170px;margin:-10px 0 -6px -40px"></canvas>
     <h1>Print<span>runner</span></h1>
     <p class="subt">Deliver the Picture</p>
-    <p class="sub">An endless world built as you walk. Forests, lakes, cities on a road grid, and tunnels carved through the mountains. Nothing to dig, nothing to build. Just keep going.</p>
+    <p class="sub">Film won. Every movie house in the world is waiting on a real print, and somebody has to drive it there. That's you.</p>
     <div id="runResult" hidden></div>
     <div class="row">
       <button class="go" id="start">Start walking</button>
+      <button id="moreBtn" type="button" aria-expanded="false">More ▾</button>
       <button id="quitNow" hidden title="Saves your game and rolls the end card">Quit for now</button>
       <div class="introBtns"><button id="filmAgain">▶ The recruiting film</button><button id="introAgain">▶ The story</button><button id="reel2Again" hidden>▶ Reel two</button><button id="tutAgain">Tutorial on next start</button></div>
       <button id="newworld" hidden>New world</button>
@@ -319,6 +323,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <button id="bmovie" hidden>Random B-movie</button>
       <input type="file" id="movieIn" accept="video/*" hidden>
     </div>
+    <div id="kQuick"><span><kbd>Left mouse</kbd>Go</span><span><kbd>Mouse</kbd>Steer</span><span><kbd>Right mouse</kbd>Brake</span><span><kbd>Space</kbd>Fly</span><span><kbd>C</kbd>Get in / out</span><span><kbd>Tab</kbd>Map</span></div>
     <div class="mode small" id="goalSel" role="radiogroup" aria-label="Game"><button id="gOpen" role="radio" aria-checked="true">Open play</button><button id="gTarget" role="radio" aria-checked="false">Race to $10,000</button><button id="gTimed" role="radio" aria-checked="false">Best in 30 min</button></div>
     <div id="goalBest"></div>
     <div class="mode" role="radiogroup" aria-label="Mode" style="display:none"><button id="mWalk" role="radio" aria-checked="true">Walk</button><button id="mDrive" role="radio" aria-checked="false">Drive</button></div>
@@ -2365,7 +2370,7 @@ function lfTick(){if(SEED!==HOME_SEED||!started)return;const st=lfSt(),t=perform
     if(!G){G=LOSTF.G[i]=lfMake();scene.add(G);LOSTF.y[i]=null;}
     if(LOSTF.y[i]===null||G.userData.soft){const has=chunks.has(key(Math.floor(f[0]/CS),Math.floor(f[1]/CS)));sample(f[0],f[1]);let y=S_h;if(has){try{const q=groundAt(f[0],f[1],S_h+1.5);if(isFinite(q)&&Math.abs(q-S_h)<2)y=q;}catch(e){}}LOSTF.y[i]=y;G.userData.soft=!has;G.position.set(f[0],y,f[1]);}
     G.userData.reel.rotation.y=t*.8;G.userData.col.material.opacity=.12+.06*Math.sin(t*2.4+i);
-    if(d<50&&t-LOSTF.said>45&&mode!=='walk'){LOSTF.said=t;rideSay('Something silver glints '+f[4]+'. A film can on a crate. Get out and walk over (C).');}
+    if(d<50&&t-LOSTF.said>45&&mode!=='walk'&&!TUT.first){LOSTF.said=t;rideSay('Something silver glints '+f[4]+'. A film can on a crate. Get out and walk over (C).');}
     if(mode==='walk'&&d<1.7&&Math.abs(P.y-LOSTF.y[i])<2.5){st.have.push(i);lfSave();scene.remove(G);LOSTF.G[i]=null;try{sfxBell();}catch(e){}
       rideSay(f[2]+' ('+f[3]+') · lost for decades, and here it is. The Wanderfield Pictures vault pays $'+LOSTF.PAY.toLocaleString()+' for it. Take it to the studio’s front office.');}}
   const S=studioSite();if(!S)return;const T2=studioT(S),[ox,oz]=T2(48,113),dO=Math.hypot(P.x-ox,P.z-oz);
@@ -5687,7 +5692,7 @@ const HINTS=[['c','C hops you out of the rig to walk around. Press C again to cl
  ['esc','Esc frees the mouse and opens the menu. Click the game to grab the mouse again.',()=>true],
  ['repair','Damaged? K jets you to the HQ motor pool. Park on the glowing bay and the crew fixes you up.',()=>{const D=sefDmg();return D.glass+D.hood+D.wheels>0;}],
  ['snap','P takes a snapshot. N moves the clock on, from day to night and back.',()=>true],['F2','Found a bug or have an idea? Press F2 any time to send a note to the developer.',()=>true]];
-function hintTick(dt){if(!started)return;if(HINT.t===null){let t=0;try{t=+(localStorage.getItem('wf_tipT')||0);}catch(e){}HINT.t=t;}if(!HINT.seen){let s={};try{s=JSON.parse(localStorage.getItem('wf_tips')||'{}');}catch(e){}HINT.seen=s;}
+function hintTick(dt){if(!started||TUT.step>=0)return;if(HINT.t===null){let t=0;try{t=+(localStorage.getItem('wf_tipT')||0);}catch(e){}HINT.t=t;}if(!HINT.seen){let s={};try{s=JSON.parse(localStorage.getItem('wf_tips')||'{}');}catch(e){}HINT.seen=s;}
   if(HINT.t>300)return;if(!mapOpen&&!document.hidden)HINT.t+=dt;if((HINT.save+=dt)>5){HINT.save=0;try{localStorage.setItem('wf_tipT',String(HINT.t|0));}catch(e){}}
   if(HINT.show>0){HINT.show-=dt;if(HINT.show<=0&&HINT.el)HINT.el.classList.remove('on');return;}if(mapOpen||(PKT&&PKT.on))return;if((HINT.gap-=dt)>0)return;
   const nx=HINTS.find(([k,,c])=>!HINT.seen[k]&&(()=>{try{return c();}catch(e){return false;}})());if(!nx){HINT.gap=5;return;}
@@ -5698,25 +5703,38 @@ function hintTick(dt){if(!started)return;if(HINT.t===null){let t=0;try{t=+(local
    #hintCard b{font:800 13px/1 var(--display,"Barlow Condensed",sans-serif);letter-spacing:.14em;color:#1a1408;background:#ffc65c;border-radius:5px;padding:5px 7px 4px;flex:none}`;document.head.appendChild(st);
    const d=document.createElement('div');d.id='hintCard';d.innerHTML='<b>TIP</b><span></span>';document.body.appendChild(d);HINT.el=d;}
   HINT.el.querySelector('span').textContent=nx[1];HINT.el.classList.add('on');HINT.show=8;HINT.gap=14;}
-const TUT_STEPS=[
- {tx:'Get in your rig: press C.',ok:()=>mode==='drive'},
- {tx:'Hold the LEFT mouse button to go. Move the mouse to steer. RIGHT button brakes.',ok:()=>mode==='drive'&&Math.abs(Bg.v)>14},
- {tx:'Roll the scroll wheel, or tap UP and DOWN while on the gas, to set your top speed (up to 600 km/h).',ok:()=>TUT.wheel},
- {tx:'Press SPACE to take off. E climbs, Q drops, SPACE again to land.',ok:()=>TUT.fly>2.5},
- {tx:'Open the console with TAB and take a print job. Deliver before the deadline for full pay.',ok:()=>!!GAME.job,skip:40},
- {tx:'SpeedEFilm drones hunt your routes. When the guns pop up, hold SHIFT to fire. The mouse aims.',ok:()=>GUN.firing,skip:30},
- {tx:'A downed drone drops its print. Here is a practice one, dead ahead: press G and the rig swoops down and grabs it by itself.',start:()=>{TUT.salv0=GAME.salv||0;if(!SALV.length){const x=P.x-Math.sin(P.yaw)*160,z=P.z-Math.cos(P.yaw)*160;salvDrop(x,Math.max(groundAt(x,z,1e5),FLOAT),z);}},ok:()=>(GAME.salv||0)>TUT.salv0,skip:50},
- {tx:'Low on fuel? Gas stations are on the map. Broken down? F calls the repair drone. Hungry? Red beams mark the nearest Bun Voyage stands. B turns on the news radio. Good luck, runner.',ok:()=>false,skip:10}];
-function tutStart(){let seen=false;try{seen=localStorage.getItem('wf_tut_v1')==='1';}catch(e){}if(seen||TUT.off)return;TUT.step=mode==='drive'?1:0;TUT.t=0;TUT.wheel=false;TUT.fly=0;tutShow();}
-function tutShow(){const S=TUT_STEPS[TUT.step];if(!S){tutEnd();return;}$('tut').hidden=false;$('tut').classList.toggle('done',TUT.step===TUT_STEPS.length-1);$('tutN').textContent='STEP '+(TUT.step+1)+' / '+TUT_STEPS.length;
-  if(S.start){try{S.start();}catch(e){}}const el=$('tutTx');el.textContent='';TUT.type=S.tx;TUT.tch=0;}
-function tutEnd(){TUT.step=-1;$('tut').hidden=true;try{localStorage.setItem('wf_tut_v1','1');}catch(e){}}
+/* (Dec 31, Steve: easier for first-timers) The first lesson IS the first job. A print waits in the glow straight ahead at HQ, and the nearest drive-in, a
+   kilometre down the road, wants it. Go, hop out, pick up, drive, deliver, get paid; then flying, then the map. No drones and no other job card until it's
+   done. Somebody who has already delivered, or is somewhere else, gets the short list instead. */
+const TUT_C={tx:'Press C to get in your rig.',ok:()=>mode==='drive'},
+ TUT_FLY={tx:()=>(mode==='drive'?'':TUT.first?'Paid! Get back in your buggy with C. ':'Get in your rig with C. ')+'Now the fun part: SPACE takes off. E climbs, Q drops, SPACE again to land.',ok:()=>TUT.fly>3,skip:60},
+ TUT_BYE={tx:'That\'s the whole job. TAB opens the map and finds more work. ESC shows every key. Good luck, runner.',ok:()=>false,skip:10};
+const tutStage=()=>GAME.done>TUT.done0?2:GAME.job?GAME.job.stage|0:9,tutFar=()=>{const t=jobTarget();return t?Math.hypot(t.x-P.x,t.z-P.z):1e9;};
+const TUT_FIRST=[
+ {tx:'Hold the LEFT mouse button to go. The mouse steers, the RIGHT button brakes. Your first print is in the glow, straight ahead.',ok:()=>tutStage()>0||(tutFar()<13&&Math.abs(Bg.v)<9)},
+ {tx:'Stop here and press C to hop out. Walk into the glow with W A S D to pick up the print.',ok:()=>tutStage()>0},
+ {tx:'Got it! Walk back to your buggy and press C to get in.',ok:()=>tutStage()>1||mode==='drive'},
+ {tx:()=>'Now turn around and follow the yellow line to the '+(GAME.job?GAME.job.to.name:'drive-in')+', just down the road. Roll the scroll wheel to go faster.',ok:()=>tutStage()>1||tutFar()<85},
+ {tx:()=>diDoor((GAME.job||{}).to)?'This is the place. Park and press C. The snack bar door is in the big beam of light.':'This is the place. Park and press C.',ok:()=>tutStage()>1||(mode==='walk'&&(()=>{const d=diDoor((GAME.job||{}).to);return !d||Math.hypot(P.x-d[0],P.z-d[1])<5;})())},
+ {tx:()=>diDoor((GAME.job||{}).to)?'In you go. Follow the yellow arrows round the counter to the PRINT RETURN rack.':'Carry the print into the glow.',ok:()=>tutStage()>1},
+ TUT_FLY,TUT_BYE];
+const TUT_SHORT=[{tx:'Hold the LEFT mouse button to go. Move the mouse to steer. RIGHT button brakes.',ok:()=>mode==='drive'&&Math.abs(Bg.v)>14},{tx:'Roll the scroll wheel while you\'re on the gas to set your top speed.',ok:()=>TUT.wheel,skip:40},
+ {tx:'Press C to hop out and walk with W A S D. Press C again to get back in.',ok:()=>mode==='walk',skip:60},TUT_FLY,TUT_BYE];
+let TUT_STEPS=TUT_SHORT;
+function tutFirstJob(){if(GAME.done>0||GAME.job)return false;const F=prqSite();if(!F||Math.hypot(P.x-F.x,P.z-F.z)>150)return false;const w=ffW(F,0,8);
+  const d=driveInList(w[0],w[1],4500).filter(q=>!q.bad&&q.key).map(q=>[Math.hypot(q.x-w[0],q.z-w[1]),q]).sort((a,b)=>a[0]-b[0])[0];if(!d)return false;const st=d[1];
+  GAME.job={kind:'reels',from:{x:w[0],z:w[1],name:'Print Runners HQ',key:'hqpad'},to:{x:st.x,z:st.z,name:diName(st.key),key:st.key},film:CLIPS.length?pick(CLIPS)[1]:'The Amazing Transparent Man',dist:d[0],pay:150,stage:0,deadline:null};return true;}
+function tutStart(){let seen=false;try{seen=localStorage.getItem('wf_tut_v1')==='1';}catch(e){}if(seen||TUT.off||TUT.step>=0)return;TUT.done0=GAME.done;TUT.first=false;try{TUT.first=tutFirstJob();}catch(e){console.warn('first job',e);}
+  TUT_STEPS=(mode==='drive'?[]:[TUT_C]).concat(TUT.first?TUT_FIRST:TUT_SHORT);TUT.step=0;TUT.t=0;TUT.wheel=false;TUT.fly=0;tutShow();}
+function tutShow(){const S=TUT_STEPS[TUT.step];if(!S){tutEnd();return;}$('tut').hidden=false;document.body.classList.add('lesson');$('tut').classList.toggle('done',TUT.step===TUT_STEPS.length-1);$('tutN').textContent=(TUT.step+1)+' OF '+TUT_STEPS.length;
+  if(S.start){try{S.start();}catch(e){}}const el=$('tutTx');el.textContent='';TUT.type=typeof S.tx==='function'?S.tx():S.tx;TUT.tch=0;}
+function tutEnd(){document.body.classList.remove('lesson');TUT.grad=TUT.first;TUT.first=false;TUT.step=-1;$('tut').hidden=true;try{localStorage.setItem('wf_tut_v1','1');}catch(e){}}
 function tutTick(dt){if(TUT.step<0||!started)return;/* (Dec 23) inside a place or a game the lesson can't be done (no flying in the raccoon tunnels): the card steps aside and waits */let away=false;try{away=!!PKT.on||!!PIN.open||!!PAR.open||!$('arcade').hidden||!!POOL.on||!!GOLF.on;}catch(e){}if(away){if(!$('tut').hidden){$('tut').hidden=true;TUT.away=1;}return;}if(TUT.away){TUT.away=0;$('tut').hidden=false;}const S=TUT_STEPS[TUT.step];if(!S){tutEnd();return;}
-  if(TUT.tch<TUT.type.length){TUT.tacc=(TUT.tacc||0)+dt;while(TUT.tacc>.022&&TUT.tch<TUT.type.length){TUT.tacc-=.022;TUT.tch++;if(TUT.tch%2&&TUT.type[TUT.tch-1]!==' ')ttyTick(false);}$('tutTx').textContent=TUT.type.slice(0,TUT.tch);return;}
+  if(TUT.first&&!GAME.job&&GAME.done<=TUT.done0){tutEnd();return;}/* the job was dropped: lesson over */if(TUT.first)SEF.t=Math.max(SEF.t,60);if(TUT.tch<TUT.type.length&&!(TUT.tch>24&&S.ok())){TUT.tacc=(TUT.tacc||0)+dt;while(TUT.tacc>.022&&TUT.tch<TUT.type.length){TUT.tacc-=.022;TUT.tch++;if(TUT.tch%2&&TUT.type[TUT.tch-1]!==' ')ttyTick(false);}$('tutTx').textContent=TUT.type.slice(0,TUT.tch);return;}
   TUT.t+=dt;if(Bg.fly)TUT.fly+=dt;
   if(S.ok()||(S.skip&&TUT.t>S.skip)){ttyBell(false);TUT.step++;TUT.t=0;if(TUT.step>=TUT_STEPS.length){tutEnd();return;}tutShow();}}
 addEventListener('wheel',()=>{if(mode==='drive')TUT.wheel=true;},{capture:true,passive:true});
-addEventListener('keydown',e=>{if(e.code==='KeyJ'&&TUT.step>=0&&started){tutEnd();toast('Training skipped · turn it back on from the menu');}});
+addEventListener('keydown',e=>{if(e.code==='Enter'&&TUT.step>=0&&started&&!mapOpen&&!$('tut').hidden&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){tutEnd();toast('Training skipped · turn it back on from the menu');}});
 function begin(){if(!begin.introChecked){begin.introChecked=1;let seen=false;try{seen=localStorage.getItem('wf_intro_v1')==='1';}catch(e){}if(!seen){introShow(()=>begin());return;}}const wasResume=($('start').textContent==='Resume');goalStart();setTimeout(tutStart,1200);setTimeout(misOffer,4500);started=true;menu.hidden=true;try{window.prCount&&prCount('start-driving','Pressed Start Driving');}catch(e){}try{sldShow(wasResume);}catch(e){}canvas.focus();if(window.__softGL&&!begin.warned){begin.warned=1;toast('No graphics acceleration in this browser, so expect a low frame rate');}
   if(!('ontouchstart' in window)){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}}
 document.getElementById('start').onclick=begin;
@@ -5842,7 +5860,7 @@ function tzSet(v){TXZ.v=v;try{localStorage.setItem('wf_tz',v);localStorage.setIt
 try{TXZ.fps=localStorage.getItem('wf_fps')==='1';const v=+localStorage.getItem('wf_tz');tzSet([1,1.25,1.5].includes(v)?v:1);}catch(e){}
 const TQ={at:0,q:[],last:'',lastAt:0,tm:0,lo:false,dur:0};
 /* messages: instructions wait their turn and stay up long enough to read. Place names and the like (lo) only show when nothing else is, and give way at once */
-function toast(s,lo){s=String(s);const now=performance.now();if(s===TQ.last&&now-TQ.lastAt<4000)return;const t=$('toast'),up=t.classList.contains('on')&&now-TQ.at<TQ.dur;
+function toast(s,lo){if(TUT.first&&/back to the buggy|snack bar door|glowing spot|loaded in the back|stowed in the back/i.test(String(s)))return;/* the lesson card is saying it */s=String(s);const now=performance.now();if(s===TQ.last&&now-TQ.lastAt<4000)return;const t=$('toast'),up=t.classList.contains('on')&&now-TQ.at<TQ.dur;
   if(lo&&((up&&!TQ.lo)||TQ.q.length))return;
   if(up&&!TQ.lo&&!lo){const wait=Math.min(TQ.dur,1900)-(now-TQ.at);if(wait>0&&s.split(' ')[0]!==TQ.last.split(' ')[0]){const k=TQ.q.findIndex(q=>q.split(' ')[0]===s.split(' ')[0]);if(k>=0)TQ.q[k]=s;else{TQ.q.push(s);if(TQ.q.length>2)TQ.q.shift();}clearTimeout(TQ.tm);TQ.tm=setTimeout(toastNext,wait);return;}}
   TQ.at=now;TQ.last=s;TQ.lastAt=now;TQ.lo=!!lo;TQ.dur=lo?1700:Math.max(2200,Math.min(4600,1300+s.length*42));t.textContent=s;t.classList.toggle('long',s.length>30);t.classList.toggle('lo',!!lo);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),TQ.dur);}
@@ -8796,7 +8814,7 @@ const PRQ_SLIDES=[
  [['P'],'SNAPSHOT','Proof you were there. Admissible nowhere.','map'],
  [['E'],"AT THE BAR: RUNNER'S PLATE",'Hot dogs are the law. Ours come with fries.','dog'],
  [['CLICK'],'THE POOL TABLE','In the Take-Up Reel. No hustling the new runners.','ball'],
- [['J'],'SKIP TRAINING','You know everything. Of course you do.','car'],
+ [['Enter'],'SKIP TRAINING','You know everything. Of course you do.','car'],
  [[],'R & R','Every few runs the Guild sends you somewhere fun. Go. There is a bonus in it.','map'],
  [['J'],'THE PUNCH CARD','One hole per attraction. Fill the card, win awards. J works once training is over.','map'],
  [[],'DELIVER BEFORE THE DEADLINE','Full pay on time. Late pay late. Lost prints are discussed.','reel']];
@@ -9821,7 +9839,7 @@ function punchTick(dt){if(!started)return;if(!PUNCH.loaded)punchLoad();if(PUNCH.
   /* the look-around attractions: find the nearest of each now and then, punch after a proper visit */
   if((PUNCH.dt-=dt)<=0){PUNCH.dt=4;const D=PUNCH_H.filter(h=>h[3]&&!PUNCH.h[h[0]]);if(D.length){const h=D[PUNCH.dq++%D.length];let b=null,bd=1e9;try{for(const s of leisSites(h[3])){const d=Math.hypot((s.lx??s.x)-P.x,(s.lz??s.z)-P.z);if(d<bd){bd=d;b=s;}}}catch(e){}PUNCH.dw[h[0]]=b?{x:b.lx??b.x,z:b.lz??b.z,t:(PUNCH.dw[h[0]]||{}).t||0}:null;}}
   for(const h of PUNCH_H){const w=h[3]&&PUNCH.dw[h[0]];if(!w||PUNCH.h[h[0]])continue;const [R,T,foot]=h[4];if(Math.hypot(w.x-P.x,w.z-P.z)<R&&(!foot||mode==='walk')){w.t+=dt;if(w.t>=T)punchHole(h[0]);}}}
-addEventListener('keydown',e=>{if(e.code!=='KeyJ'||e.repeat||!started||(typeof TUT!=='undefined'&&TUT.step>=0))return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;punchToggle();});
+addEventListener('keydown',e=>{if(e.code!=='KeyJ'||e.repeat||!started)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;punchToggle();});
 /* the maze's plan: 13 x 13 cells round a 3 x 3 court, cut into eight wedges (the eight stops of a threading path). Each wedge is a little maze of its own,
    joined to the next by one gap, so the only way to the court is through all eight in order. Same plan every time. */
 const PMZ_ST=['SUPPLY REEL','UPPER SPROCKET','UPPER LOOP','THE GATE','LOWER LOOP','LOWER SPROCKET','SOUND DRUM','TAKE-UP REEL'];
@@ -11175,7 +11193,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-27 21:00',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-31 22:40',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -11723,6 +11741,9 @@ function pmFit(){const M=PM.el;if(!M||M.hidden)return;const G=M.querySelector('.
   const W=pm.clientWidth-32,H=innerHeight-32-30-(hd.offsetHeight+10),gap=8;let best=null;for(let c=3;c<=16;c++){const r=Math.ceil(n/c),w=(W-gap*(c-1))/c,hh=w*2/3+10+19,tot=r*hh+gap*(r-1);if(tot<=H&&(!best||w>best.w))best={c,w,r};}
   if(!best){const c=16;best={c,w:(W-gap*(c-1))/c,r:Math.ceil(n/c)};}G.style.gridTemplateColumns='repeat('+best.c+',minmax(0,1fr))';G.style.setProperty('--z',String(Math.max(1.25,Math.min(2.8,340/best.w)).toFixed(2)));
   [...G.children].forEach((b,i)=>{const col=i%best.c,row=Math.floor(i/best.c);b.style.transformOrigin=(best.c>1?col/(best.c-1)*100:50)+'% '+(best.r>1?row/(best.r-1)*100:50)+'%';});}
+for(const ev of ['pointerdown','mousedown','click'])document.getElementById('introSkip').addEventListener(ev,e=>{e.stopPropagation();e.preventDefault();if(ev==='click')window.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape',bubbles:true}));});
+{const m=document.getElementById('menu'),b=document.getElementById('moreBtn');/* the short menu: Start, six keys, and everything else behind More */let lite=true;try{lite=localStorage.getItem('wf_more')!=='1';}catch(e){}const set=()=>{m.classList.toggle('lite',lite);b.textContent=lite?'More ▾':'Less ▴';b.setAttribute('aria-expanded',String(!lite));};set();
+ b.addEventListener('click',()=>{lite=!lite;try{localStorage.setItem('wf_more',lite?'0':'1');}catch(e){}set();try{menuFit();}catch(e){}});}
 function menuFit(){const m=document.getElementById('menu');if(!m||m.hidden||getComputedStyle(m).display==='none')return;m.classList.remove('f1','f2','f3','f4');for(const c of ['f1','f2','f3','f4']){if(m.scrollHeight<=m.clientHeight+1)break;m.classList.add(c);}}
 addEventListener('resize',()=>{try{pmFit();menuFit();}catch(e){}});setInterval(()=>{try{menuFit();}catch(e){}},700);
 /* ---- pyramid extras: two sealed rooms off the Hall of Gods, each opened by an easy puzzle and staying open until you leave the pyramid;
@@ -30143,7 +30164,7 @@ function padBuild(){if(PAD.g)return;const G=new THREE.Group(),am=(c,o)=>new THRE
    const ar=new THREE.Mesh(new THREE.ConeGeometry(.2,.36,4),new THREE.MeshBasicMaterial({color:0xffc04a,fog:false}));ar.rotation.x=Math.PI;const aw=new THREE.Group();aw.add(ar);aw.position.y=2.1;R.add(aw);PAD.arrow=aw;PAD.rack=R;R.scale.setScalar(1.25);G.add(R);}
   G.traverse(o=>o.frustumCulled=false);G.visible=false;scene.add(G);PAD.g=G;}
 // where the glowing spot is for the job's current leg
-function jobPadAt(j){const t=jobTarget();
+function jobPadAt(j){const t=jobTarget();if(t&&t.key==='hqpad')return {x:t.x,z:t.z,y:null};
   if(t.key&&exBuilt.has(t.key)){const xb=exBuilt.get(t.key);return {x:xb.x,z:xb.z,y:xb.y,fix:true};}// the dispatch counter inside the lab
   if(t.key==='studio')return {x:t.x,z:t.z,y:null};
   const di=driveInList(t.x,t.z,60).find(d=>d.key===t.key);if(di){const c=Math.cos(di.ry||0),s=Math.sin(di.ry||0);return {x:di.x+8.6*s,z:di.z+8.6*c,y:null};}// the projection booth's door
@@ -30181,7 +30202,7 @@ function jobLiteral(j,dt){padBuild();if(!j.pad)j.pad=jobPadAt(j);const pd=j.pad,
   if(pd.y===null||(!pd.fix&&dP<40&&(!j.padT||now-j.padT>1.5))){j.padT=now;try{pd.y=groundAt(pd.x,pd.z,P.y+2.5);}catch(e){pd.y=P.y;}}
   // the glowing spot: where to pick up, or where to set the print down
   const show=dP<600;PAD.g.visible=show;if(show){PAD.g.position.set(pd.x,pd.y,pd.z);const k=.85+Math.sin(now*4)*.15;PAD.ring.scale.set(k,k,k);PAD.col.material.opacity=(.07+Math.sin(now*2.2)*.03)*Math.min(1,.35+dP/12);/* fainter up close so it doesn't white out the view */PAD.disc.material.opacity=.2+Math.sin(now*4)*.08;if(PAD.rack){PAD.rack.rotation.y=Math.atan2(P.x-pd.x,P.z-pd.z);PAD.arrow.position.y=2.1+Math.sin(now*3.2)*.14;PAD.arrow.rotation.y=now*2.2;const want=j.stage===0?0:1;if(PAD.signK!==want){PAD.signK=want;PAD.sign.material.map=PAD.signT[want];PAD.sign.material.needsUpdate=true;}}}
-  const busy=XF.some(x=>!x.end),slow=mode==='drive'&&Math.abs(Bg.v)<4&&!Bg.fly,hint=m=>{if(!j.hintT||GAME.clock-j.hintT>14){j.hintT=GAME.clock;toast(m);}};
+  const busy=XF.some(x=>!x.end),slow=mode==='drive'&&Math.abs(Bg.v)<4&&!Bg.fly,hint=m=>{if(TUT.first)return;/* the lesson is already saying it */if(!j.hintT||GAME.clock-j.hintT>14){j.hintT=GAME.clock;toast(m);}};
   if(j.stage===0){if(mode==='drive'&&dP<90&&slow)hint('Park, hop out (C) and walk to the glowing spot to pick up '+j.film);
     if(mode==='walk'&&!busy&&dP<((jobTarget()||{}).key==='studio'?2.1:1.6)&&Math.abs(P.y-pd.y)<2.2){j.stage=1;j.hand='hands';j.xfIn=true;j.pad=null;setDestination(j.to.x,j.to.z,j.to.name);try{sfxBell();}catch(e){}
       xfStart(new THREE.Vector3(pd.x,pd.y+.9,pd.z),handsAt,n,()=>{j.xfIn=false;});toast('Got '+j.film+' · carry '+(n>1?'them':'it')+' back to the buggy and load '+(n>1?'them':'it')+' in the back');}
@@ -30200,7 +30221,7 @@ function jobLiteral(j,dt){padBuild();if(!j.pad)j.pad=jobPadAt(j);const pd=j.pad,
     toast((late?'Late · the crowd waited · ':j.deadline!==null?'Right on time · ':'Delivered · ')+j.film+' · +'+money(pay));}}
 /* ---- the first job, offered as you set off: a card slides in, a print flies out of the destination at you; take it (Y) or let it go (N) ---- */
 const MIS={el:null,o:null,t0:0,img:null,shown:false,tries:0};
-function misOffer(){if(MIS.shown||!started||PIN.open||ARC.open)return;if(GAME.job||GAME.done>0){MIS.shown=true;return;}let L=[];try{L=offersFresh();}catch(e){}
+function misOffer(){if(MIS.shown)return;if(TUT.step>=0||(TUT.grad&&(!started||GAME.job||(typeof PKT!=='undefined'&&PKT.on)))){setTimeout(misOffer,3000);return;}if(!started||PIN.open||ARC.open)return;if(GAME.job||(GAME.done>0&&!TUT.grad)){MIS.shown=true;return;}let L=[];try{L=offersFresh();}catch(e){}
   const o=L.find(q=>q.kind==='reels')||L.find(q=>q.kind==='return');if(!o){if(++MIS.tries<6)setTimeout(misOffer,5000);return;}MIS.shown=true;MIS.o=o;
   const kind=/drive|in$/i.test(o.to.name)||driveInList(o.to.x,o.to.z,60).some(d=>d.key===o.to.key)?'Drive-in':/exchange/i.test(o.to.name)?'Film exchange':'Movie palace';
   MIS.img=new Image();MIS.img.src=PLACE_SHOTS[kind]||'';
@@ -30210,7 +30231,7 @@ function misOffer(){if(MIS.shown||!started||PIN.open||ARC.open)return;if(GAME.jo
    +'<div style="margin-top:6px;color:#c9b88f;font-size:13px">'+fmtD(o.dist)+' · pays '+money(o.pay)+(o.kind==='reels'?' · bonus before dusk':'')+'</div></div>'
    +'<div style="display:flex;gap:10px;padding:12px 16px 16px"><button id="misY" style="flex:1;padding:10px;border:0;border-radius:8px;background:#e8b84a;color:#1d1626;font:800 15px Georgia,serif;cursor:pointer">Accept · Y</button><button id="misN" style="flex:1;padding:10px;border:1px solid #6a5a7a;border-radius:8px;background:transparent;color:#c9b88f;font:700 15px Georgia,serif;cursor:pointer">Ignore · N</button></div><div style="padding:0 16px 12px;color:#8f7fa0;font-size:12px">L hides this card, and brings it back.</div>';
   MIS.job=false;document.body.appendChild(d);MIS.el=d;MIS.t0=performance.now();d.querySelector('#misY').onclick=()=>misClose(true);d.querySelector('#misN').onclick=()=>misClose(false);
-  requestAnimationFrame(()=>{d.style.right='24px';});try{clawBeep([[660,0,.1],[880,.12,.14]],'triangle',.05);}catch(e){}MIS.cv=d.querySelector('canvas');misDraw();MIS.auto=setTimeout(()=>misClose(false,true),40000);}
+  requestAnimationFrame(()=>{d.style.right='24px';});try{clawBeep([[660,0,.1],[880,.12,.14]],'triangle',.05);}catch(e){}MIS.cv=d.querySelector('canvas');misDraw();MIS.auto=setTimeout(()=>misClose(false,true),75000);}
 function misDraw(){if(!MIS.el)return;const c=MIS.cv,g=c.getContext('2d');if(!g||!g.fillRect)return;const W=c.width,H=c.height,t=(performance.now()-MIS.t0)/1000;
   g.fillStyle='#0d0a12';g.fillRect(0,0,W,H);if(MIS.img&&MIS.img.complete&&MIS.img.naturalWidth){const z=1.06+Math.min(t,6)*.01,iw=W*z,ih=iw*MIS.img.naturalHeight/MIS.img.naturalWidth;g.globalAlpha=.9;g.drawImage(MIS.img,(W-iw)/2,(H-ih)/2,iw,ih);g.globalAlpha=1;}
   const vg=g.createRadialGradient(W/2,H*.48,10,W/2,H/2,W*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H);
@@ -32268,11 +32289,11 @@ function khintTick(dt){if((KHINT.t-=dt)>0)return;KHINT.t=.25;if(!KHINT.el){const
       if(dmg)add('K','motor pool repairs',1);
       if(GAME.fuelOn&&GAME.fuel<GAME.cap*.25)add('T','tow to fuel',1);
       if(Bg.fly)add('Space','land');else if(!Bg.air&&Math.abs(Bg.v)<2)add('Space','take off');
-      if(!Bg.fly&&!Bg.air&&Math.abs(Bg.v)<.8&&steerMode==='easy')add('Mouse','look · scroll zooms');
+      if(!Bg.fly&&!Bg.air&&Math.abs(Bg.v)<.8&&steerMode==='easy')add('Left mouse','go');
       add('C','walk');add('V','view');}
     else if(mode==='walk'){add('C','get in');add('V','view');}
     if(GAME.job)add('Tab','assignment');
-    add('F2','send a note');}
+    add('F2','send a note');if(TUT.step>=0)for(let i=L.length;i--;)if(!L[i][2])L.splice(i,1);}
   const key=L.map(x=>x.join()).join('|');if(key!==KHINT.last){KHINT.last=key;KHINT.el.innerHTML=L.slice(0,6).map(([k,t,h])=>'<span'+(h?' class="hot"':'')+'><b>'+k+'</b>'+t+'</span>').join('');}
   KHINT.el.style.display=L.length?'flex':'none';if(L.length){let top=innerHeight-12;for(const id of ['speedo','hunger']){const e=document.getElementById(id);if(e&&!e.hidden&&getComputedStyle(e).display!=='none'){const r=e.getBoundingClientRect();if(r.height>0&&r.top>innerHeight*.4)top=Math.min(top,r.top);}}KHINT.el.style.bottom=(innerHeight-top+6)+'px';}}
 /* ---------- FOOTBRIDGES: here and there, where a river runs past a town, a walking path leads down to a pedestrian bridge over the water

@@ -2939,3 +2939,12 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Outside: Dolly, Unit 35 and Egbert talking by the gate; Rita and Bolts throwing a film can; a cat riding round on Flicker; Matinee walking; Gasket polishing the blue car; Biscuit and Ace on the flag step; Buttons asleep on a car roof. In the Take-Up Reel: Indigo at the bar, Hollis dancing at the jukebox, Clementine and Doc at cards.
 - Walk up on foot and they turn, most wave, and they say a line in the caption bar (22 s before the same one speaks again).
 - Keep them off x 8 to 15 and x -8 to -15 on the apron, z 34 and below: that is the skyway.
+
+## Dec 31 — Easier for first-timers (build 2026-12-31 22:40)
+- **The first lesson is the first job.** `TUT_FIRST` + `tutFirstJob()`: a new player at HQ (nothing delivered, no job, within 150 m) gets a print waiting in the glow 44 m ahead and the nearest drive-in (Twilight, 1.1 km by road) as its home. Eight short steps: go, hop out and pick up, back in, follow the line, park, arrows to the PRINT RETURN rack, fly, goodbye. Pays $150, no deadline. Quitting half way starts it again next time.
+- Anyone who has already delivered, or is elsewhere, gets `TUT_SHORT` from "Tutorial on next start". Guns, drones and salvage are out of the lesson; drones hold off until the first delivery.
+- The job card (`misOffer`) waits for the lesson to end, then stays 75 s (was 40). L brings it back.
+- The lesson card sits at the left, clear of the direction arrow. ENTER skips it (J is only the punch card now). Key hints, tips and repeat messages keep quiet during it. The hint "Mouse look, scroll zooms" is gone: it argued with the lesson.
+- **Menu:** `#menu.lite` shows Start, More and six keys. More opens the films, modes, save files and every shortcut, and remembers (`wf_more`). New line under the title. The intro has a Skip button.
+- **Checked:** a clean browser from menu to payday by a scripted player that follows the in-game arrows; skip; coming back after a delivery; the d12 check. The kilometre of road in between was jumped, not driven. **Not checked:** a real new person, on a real computer.
+- **Still open:** the game is a black screen if a network blocks the three.js download (it isn't built in); no screen for phones.
