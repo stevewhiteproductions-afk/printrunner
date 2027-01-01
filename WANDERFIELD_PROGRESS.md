@@ -3008,3 +3008,6 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 ## Jan 1, build 2027-01-01 17:50: the splash is one held shot
 - `splashCam`: one position, the wide shot of HQ from the air, through the splash and on behind the menu. No camera moves, no cuts. With nothing moving, the ground keeps building during the splash (12 ms a frame) instead of waiting for the menu.
 - BLACK FLASH fixed: the speed governor changed the pixel ratio just after a frame was drawn, which wipes the canvas; the black stayed up until the next frame (over a second on a slow machine). It now sets `QL.due` and the change is made right before the next draw.
+
+## Jan 1, build 2027-01-01 18:45: HQ's paving lies over the dirt trails
+- The trails that join the hatches, windmills and hydrants (`swpTrail`) used to run across HQ's lot. `PRQ_PADS` lists the slabs as laid in `prqBuild`; `swpUnder` finds the exact edge, tucks the trail .8 m beneath the slab and drops what would lie on it. If the paving in `prqBuild` changes, change `PRQ_PADS` too.
