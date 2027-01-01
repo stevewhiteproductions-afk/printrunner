@@ -5526,7 +5526,7 @@ ugItems(X0-8,X0+CS+8,Z0-8,Z0+CS+8,(kind,ax,m,i,t)=>{const r=ugHoleRect(kind,ax,m
   bakeGlow(group);
   chunks.set(key(cx,cz),{late:LATEQ,lateEnd:()=>{tileB(tileN);bakeGlow(group);},group,H,O,cap,BR,deck,Bw,X0,Z0,cols,sphere,tile,faces,ug:ugPieces,diKey,gfWide,thKey,convs,catSpots,catPerch,lasers,robSpots,staff,rotors,chReels,cdiKeys,spins,rides,arcKeys});
 }
-function disposeChunk(k){const ch=chunks.get(k);if(!ch)return;for(const [ck,d] of catThBuilt)if(d.X0>=ch.X0&&d.X0<ch.X0+CS&&d.Z0>=ch.Z0&&d.Z0<ch.Z0+CS)catThBuilt.delete(ck);for(const [ek,d] of exBuilt)if(d.x0>=ch.X0&&d.x0<ch.X0+CS&&d.z0>=ch.Z0&&d.z0<ch.Z0+CS)exBuilt.delete(ek);for(const [hk,st] of hdBuilt)if(st.x>=ch.X0&&st.x<ch.X0+CS&&st.z>=ch.Z0&&st.z<ch.Z0+CS)hdBuilt.delete(hk);if(ch.thKey)thBuilt.delete(ch.thKey);if(ch.cdiKeys)for(const k of ch.cdiKeys)cdiBuilt.delete(k);if(ch.arcKeys)for(const k of ch.arcKeys)arcBuilt.delete(k);if(ch.diKey){const d=diBuilt.get(ch.diKey);if(d&&d.sign){d.sign.tex.dispose();d.sign.mat.dispose();d.sign.glow.dispose();}diBuilt.delete(ch.diKey);dibBuilt.delete(ch.diKey);}scene.remove(ch.group);
+function disposeChunk(k){const ch=chunks.get(k);if(!ch)return;for(const [ck,d] of catThBuilt)if(d.X0>=ch.X0&&d.X0<ch.X0+CS&&d.Z0>=ch.Z0&&d.Z0<ch.Z0+CS)catThBuilt.delete(ck);for(const [ek,d] of exBuilt)if(d.x0>=ch.X0&&d.x0<ch.X0+CS&&d.z0>=ch.Z0&&d.z0<ch.Z0+CS){exBuilt.delete(ek);DUB.sites.delete(ek);}for(const [hk,st] of hdBuilt)if(st.x>=ch.X0&&st.x<ch.X0+CS&&st.z>=ch.Z0&&st.z<ch.Z0+CS)hdBuilt.delete(hk);if(ch.thKey)thBuilt.delete(ch.thKey);if(ch.cdiKeys)for(const k of ch.cdiKeys)cdiBuilt.delete(k);if(ch.arcKeys)for(const k of ch.arcKeys)arcBuilt.delete(k);if(ch.diKey){const d=diBuilt.get(ch.diKey);if(d&&d.sign){d.sign.tex.dispose();d.sign.mat.dispose();d.sign.glow.dispose();}diBuilt.delete(ch.diKey);dibBuilt.delete(ch.diKey);}scene.remove(ch.group);
   ch.group.traverse(o=>{if(o.isInstancedMesh){if(o.dispose)o.dispose();}else if(o.isMesh)o.geometry.dispose();});chunks.delete(k);}
 
 // ---------- ground & collision ----------
@@ -11418,7 +11418,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 10:00',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 14:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -27518,6 +27518,7 @@ function actNear(){if(!started||mode!=='walk')return null;/* a panel is open (th
   try{if(PKT.on==='antq'&&vaneNear()&&invSt().posters.length)return 'E';}catch(e){}
   try{if(VLT.on)return null;if(PKT.on==='voltz'&&(VLT.near||TRL.vn))return 'E';if(!PKT.on&&TRL.near&&TRL.near!=='look')return 'E';if(!PKT.on&&VLT.vn)return 'E';}catch(e){}
   try{if(!PKT.on&&bribeNear()>=0)return 'E';if(!PKT.on&&BPW.near)return 'E';}catch(e){}
+  try{if(!PKT.on&&DUB.near)return 'E';}catch(e){}
   try{if(!PKT.on&&rpNear())return 'E';}catch(e){}
   try{if(!PKT.on&&sttBoardable())return 'E';}catch(e){}
   try{if(!PKT.on&&CRY.near)return 'E';}catch(e){}
@@ -31170,6 +31171,57 @@ function exfMats(){if(EXF.neg)return EXF;
 // a reel turning on its axle, axis along x (the caller turns it to suit); spins with the booth reels
 function exfReel(R,rp,w,neg){const E=exfMats(),G=new THREE.Group();for(const sd of [-1,1]){const m=new THREE.Mesh(E.flG,[E.rim,E.fl,E.fl]);m.scale.set(R,1,R);m.rotation.z=Math.PI/2;m.position.x=sd*w/2;G.add(m);}
   const p=new THREE.Mesh(E.packG,neg?E.packN:E.packP);p.scale.set(rp,w*.94,rp);p.rotation.z=Math.PI/2;G.add(p);G.traverse(o=>{o.frustumCulled=false;});return G;}
+/* ---- the sound wall (Jan 1, from Steve's photo): six racks of magnetic film players down the east wall of every exchange, three decks to a rack, all
+   turning in step with the picture. One geometry for a rack, drawn six times; the reels and the needles are instanced. The master switch stops and starts them. ---- */
+const DUB={sites:new Map(),on:true,v:1,t:0,a:0,near:null,say:0,N:6,RW:2.2,R0:3.75,DY:[1.45,2.17,2.89],TR:['DIALOGUE','MUSIC','EFFECTS','FOOTSTEPS','CROWDS','THUNDER']};
+function dubGeo(){if(DUB.g)return DUB.g;const A=estMerger(),L=estMerger(),PI2=Math.PI/2,CH=0x2b2f35,DK=0x15171a,PL=0xa3adad,PL2=0x949f9f,SV=0xd6dbdd,ST=0x8b9397,CR=0xded3b4,BN=0x4a2a18,
+  b=(w,h,d,x,y,z,c,rz=0)=>A.put('b',w,h,d,x,y,z,c,0,0,rz),c=(r,d,x,y,z,col)=>A.put('c',r*2,d,r*2,x,y,z,col,0,PI2),W=DUB.RW,F=.7,
+  seg=(p,q,z,w,t,col)=>{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);A.put('b',l,t,w,(p[0]+q[0])/2,(p[1]+q[1])/2,z,col,0,0,Math.atan2(dy,dx));};
+  /* the cabinet: dark steel, a lower bay with louvres, silver plates above */
+  b(W-.03,3.62,.66,0,1.81,.33,CH);for(const s of [-1,1])b(.07,3.62,.1,s*(W/2-.05),1.81,F-.02,DK);b(W-.17,.6,.03,0,.38,F-.02,0x353a41);for(let k=0;k<5;k++)b(.62,.022,.02,.5,.24+k*.07,F+.003,DK);b(.06,.16,.03,-.1,.42,F+.01,SV);b(.014,.58,.012,0,.38,F+.002,DK);
+  /* a row of cream modules with switches */b(W-.17,.3,.03,0,.89,F-.01,DK);for(let k=0;k<9;k++){const x=-.88+k*.22;b(.19,.26,.03,x,.89,F+.006,k%4===3?0x6c7478:CR);c(.02,.05,x,.95,F+.03,DK);b(.014,.05,.014,x,.83,F+.05,SV,k%2?.3:-.3);for(const s of [-1,1])c(.008,.01,x+s*.075,.99,F+.024,ST);}
+  /* the top: name, three knobs, a switch panel */b(W-.17,.24,.03,0,3.42,F-.01,PL2);b(.46,.17,.03,.72,3.42,F+.012,DK);for(let k=0;k<3;k++){c(.04,.05,.58+k*.14,3.42,F+.04,0x2c2f33);b(.008,.04,.012,.58+k*.14,3.445,F+.07,SV);}
+  DUB.DY.forEach((y,j)=>{b(W-.17,.7,.03,0,y,F-.01,j%2?PL2:PL);for(const sx of [-1,1])for(const sy of [-1,1])c(.013,.012,sx*(W/2-.13),y+sy*.315,F+.008,0x5c6468);
+    const P=(x,dy)=>[x,y+dy],ro=(x,dy,r,d=.1,col=SV)=>{c(r,d,x,y+dy,F+.01+d/2,col);c(r*1.22,.012,x,y+dy,F+.016+d,ST);c(r*.35,.02,x,y+dy,F+.028+d,DK);};
+    /* axles behind the reels */c(.06,.1,-.72,y,F+.03,ST);c(.07,.1,.66,y,F+.03,ST);
+    /* rollers, two sprockets, the sound drums with their heavy flywheels */ro(-.4,.2,.034);ro(-.35,-.1,.034);ro(-.2,.13,.062,.11);ro(-.06,-.05,.08,.13,0xc3cacc);ro(.09,.1,.062,.11);ro(.2,-.06,.05,.12);ro(.28,.2,.03);ro(-.24,-.2,.03);
+    for(let k=0;k<10;k++){const a=k*.628;for(const q of [[-.2,.13],[.09,.1]])b(.012,.012,.02,q[0]+Math.cos(a)*.066,y+q[1]+Math.sin(a)*.066,F+.11,DK);}
+    /* the head cover, black and round shouldered */b(.27,.15,.15,.03,y-.235,F+.085,DK);c(.075,.15,-.105,y-.235,F+.085,DK);c(.075,.15,.165,y-.235,F+.085,DK);b(.16,.012,.1,.03,y-.155,F+.085,0x3a3e44);
+    /* sprung arms with ball ends */seg(P(-.52,-.27),P(-.35,-.1),F+.1,.014,.014,SV);c(.03,.06,-.52,y-.27,F+.03,ST);seg(P(.28,.2),P(.37,.31),F+.12,.014,.014,SV);seg(P(.37,.31),P(.26,.33),F+.12,.014,.014,SV);A.put('s',.05,.05,.05,.26,y+.33,F+.12,DK);seg(P(.2,-.06),P(.27,-.27),F+.15,.014,.014,SV);
+    /* buttons, a pilot lamp, the meter's case */b(.3,.06,.03,-.18,y+.295,F+.012,DK);for(let k=0;k<4;k++)b(.045,.034,.03,-.285+k*.07,y+.295,F+.026,[0xb5392a,CR,CR,0x3c7a4a][k]);b(.2,.125,.05,.11,y+.27,F+.02,DK);
+    L.put('b',.17,.09,.01,.11,y+.27,F+.047,0xfff0c4);L.put('b',.045,.006,.004,.165,y+.298,F+.054,0xd03a22);L.put('c',.03,.014,.03,-.36,y+.295,F+.014,[0x6fe08a,0xffb040,0x6fe08a][j],0,PI2);
+    /* the film: brown oxide stock, down through the works and up on to the big reel */const T=[P(-.7,.235),P(-.4,.238),P(-.315,-.1),P(-.2,.196),P(-.06,-.134),P(.09,.166),P(.2,-.112),P(.5,-.19)];for(let k=0;k<T.length-1;k++)seg(T[k],T[k+1],F+.075,.07,.006,BN);});
+  const main=A.mesh(estMats().main).geometry,lit=L.mesh(estMats().main).geometry;
+  /* a flange: a disc with four round holes, a rolled edge */const S=new THREE.Shape();S.absarc(0,0,1,0,6.2,false);for(let k=0;k<4;k++){const a=k*Math.PI/2+.5,h=new THREE.Path();h.absarc(Math.cos(a)*.56,Math.sin(a)*.56,.235,6.2,0,true);S.holes.push(h);}{const h=new THREE.Path();h.absarc(0,0,.07,6.2,0,true);S.holes.push(h);}
+  const fl=new THREE.ExtrudeGeometry(S,{depth:.03,bevelEnabled:false,curveSegments:20}),H=estMerger();H.put('c',.3,.16,.3,0,0,.08,0xc8ced0,0,PI2);H.put('c',.16,.3,.16,0,0,.13,0x3a3f44,0,PI2);for(let k=0;k<3;k++)H.put('b',.05,.05,.05,Math.cos(k*2.09)*.11,Math.sin(k*2.09)*.11,.17,0x2a2d31);
+  const pk=new THREE.CylinderGeometry(1,1,1,28);pk.rotateX(PI2);const nd=new THREE.BoxGeometry(.006,.068,.004);nd.translate(0,.034,0);
+  return DUB.g={main,lit,fl,hub:H.mesh(estMats().main).geometry,pk,nd,
+    M:new THREE.MeshPhongMaterial({vertexColors:true,shininess:60,specular:0x3a4044,side:THREE.DoubleSide}),F:new THREE.MeshPhongMaterial({color:0xd9e2dc,shininess:70,specular:0x6a7276}),K:new THREE.MeshPhongMaterial({color:0x3a2115,shininess:50,specular:0x4a3a30}),L:new THREE.MeshBasicMaterial({vertexColors:true}),N:new THREE.MeshBasicMaterial({color:0x1a1410})};}
+function dubBuild({put,IB,group,X0,Z0,blds,g,MX,MZ,ex}){const Q=dubGeo(),n=DUB.N,G=new THREE.Group();G.position.set(MX+19.68-X0,g+.02,MZ+DUB.R0-Z0);G.rotation.y=-Math.PI/2;group.add(G);/* x along the wall to your right as you face it, z out into the room */
+  const im=(geo,mat,k)=>{const m=new THREE.InstancedMesh(geo,mat,k);m.frustumCulled=false;G.add(m);return m;},mt=new THREE.Matrix4(),X=i=>(i+.5)*DUB.RW;
+  const a=im(Q.main,Q.M,n),l=im(Q.lit,Q.L,n);for(let i=0;i<n;i++){mt.makeTranslation(X(i),0,0);a.setMatrixAt(i,mt);l.setMatrixAt(i,mt);}
+  const fl=im(Q.fl,Q.F,n*6),rm=im(DUB.rim||(DUB.rim=new THREE.TorusGeometry(1,.028,6,40)),Q.F,n*6),hb=im(Q.hub,Q.M,n*6),pk=im(Q.pk,Q.K,n*6),nd=im(Q.nd,Q.N,n*3),D=[];for(let i=0;i<n;i++)for(let j=0;j<3;j++){const f=.5+hash2(MX+i*3,MZ+j)*.34;D.push({x:X(i)-.72,y:DUB.DY[j],R:.255,r:.255*(1.28-f)},{x:X(i)+.66,y:DUB.DY[j],R:.34,r:.34*f});}
+  const lab=(t,w,h,x,y,z,bg,fg,px)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),prqSign(t,px||Math.round(w/h*80),80,bg,fg,{edge:0}));m.position.set(x,y,z);m.frustumCulled=false;G.add(m);return m;};
+  for(let i=0;i<n;i++){lab(['MERIDIAN'],.42,.085,X(i)-.05,3.45,.708,'#949f9f','#22262a');lab([DUB.TR[i]],.5,.13,X(i)-.68,3.42,.71,'#15171a','#f2e6c0');lab(['MAGNETIC · 35'],.34,.045,X(i)-.05,3.37,.708,'#949f9f','#4a5054');}
+  lab(['SIX TRACKS, ONE PICTURE'],7.4,.62,n*DUB.RW/2,4.62,.12,'#15171a','#f2e6c0',1100);
+  /* the master switch, on the wall at the near end */const SW=new THREE.Group();SW.position.set(-.62,0,0);G.add(SW);{const A=estMerger();A.put('b',.7,1.05,.2,0,1.45,.1,0x2b2f35);A.put('b',.6,.95,.02,0,1.45,.21,0x8f9894);A.put('b',.1,.44,.03,0,1.42,.22,0x15171a);A.put('b',.05,2.3,.05,-.18,3.1,.05,0x8b9397);A.put('b',.05,2.3,.05,.18,3.1,.05,0x8b9397);const m=new THREE.Mesh(A.mesh(Q.M).geometry,Q.M);m.frustumCulled=false;SW.add(m);}
+  const LV=new THREE.Group();LV.position.set(0,1.42,.23);SW.add(LV);{const A=estMerger();A.put('b',.05,.05,.34,0,0,.17,0xd6dbdd);A.put('s',.13,.13,.13,0,0,.36,0xb5392a);const m=new THREE.Mesh(A.mesh(Q.M).geometry,Q.M);m.frustumCulled=false;LV.add(m);}
+  {const m=lab(['INTERLOCK'],.54,.12,0,1.07,.225,'#15171a','#f2e6c0');G.remove(m);SW.add(m);}const lp=[0x5fe07a,0xff5a3a].map((c,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshBasicMaterial({color:c}));m.position.set(k?.19:-.19,1.64,.23);SW.add(m);return m;});
+  /* the room round it: green wall, red floor, a run of conduit, a stool and a tin of splices */const U=u=>MX+u,Wz=w=>MZ+w;put(IB,U(19.67),g+1.2,Wz(8.55),.04,8.1,16.5,[.45,.58,.5]);put(IB,U(17.45),g+.02,Wz(8.6),4.5,.012,16.4,[.46,.19,.14]);put(IB,U(15.17),g+.02,Wz(8.6),.08,.016,16.4,[.78,.72,.55]);
+  for(const [y,d] of [[4.02,.1],[4.18,.07],[5.3,.12]])put(IB,U(19.58),g+y,Wz(8.6),d,d,16.4,[.35,.38,.38]);for(let k=0;k<6;k++)put(IB,U(19.55),g+3.64,Wz(DUB.R0+(k+.5)*DUB.RW),.08,.42,.08,[.35,.38,.38]);
+  {const sx=U(17.5),sz=Wz(6.9);put(IB,sx,g+.62,sz,.46,.05,.46,[.3,.27,.24]);for(const p of [-1,1])for(const q of [-1,1])put(IB,sx+p*.18,g,sz+q*.18,.05,.62,.05,[.16,.14,.13]);put(IB,sx,g+.2,sz,.36,.04,.36,[.16,.14,.13]);put(IB,sx,g+.67,sz,.2,.05,.2,[.72,.74,.78]);blds.push({x0:sx-.23,x1:sx+.23,z0:sz-.23,z1:sz+.23,top:g+.67});}
+  blds.push({x0:U(18.98),x1:U(19.7),z0:Wz(DUB.R0),z1:Wz(DUB.R0+n*DUB.RW),top:g+3.64},{x0:U(19.45),x1:U(19.7),z0:Wz(2.75),z1:Wz(3.5),top:g+2});
+  const s={key:ex.key,G,D,fl,rm,hb,pk,nd,l,LV,lp,x:U(19.68),z:Wz(DUB.R0),sw:Wz(DUB.R0-.62),cx:U(17),cz:Wz(10),g,init:0};DUB.sites.set(ex.key,s);return s;}
+const DUB_T={m:new THREE.Matrix4(),q:new THREE.Quaternion(),p:new THREE.Vector3(),s:new THREE.Vector3(),z:new THREE.Vector3(0,0,1)};
+function dubDraw(s){const T=DUB_T,D=s.D;D.forEach((d,i)=>{T.q.setFromAxisAngle(T.z,-DUB.a*.5/d.r+i);T.m.compose(T.p.set(d.x,d.y,.835),T.q,T.s.set(d.R,d.R,.35));s.fl.setMatrixAt(i,T.m);s.rm.setMatrixAt(i,T.m);T.m.compose(T.p.set(d.x,d.y,.84),T.q,T.s.set(.3,.3,.3));s.hb.setMatrixAt(i,T.m);T.m.compose(T.p.set(d.x,d.y,.785),T.q,T.s.set(d.r,d.r,.075));s.pk.setMatrixAt(i,T.m);});
+  for(let k=0;k<DUB.N*3;k++){const r=(k/3)|0,t=DUB.t,f=[2.3,5.1,1.1,7.7,.7,.33][r],w=Math.abs(Math.sin(t*f+k*.6)*Math.sin(t*f*.37+r)+.35*Math.sin(t*9.1+k*2.3)),v=clamp(w*.9,0,1)*DUB.v;T.q.setFromAxisAngle(T.z,.95-v*1.75);T.m.compose(T.p.set(((r+.5)*DUB.RW)+.11,DUB.DY[k%3]+.232,.757),T.q,T.s.set(1,1,1));s.nd.setMatrixAt(k,T.m);}
+  for(const m of [s.fl,s.rm,s.hb,s.pk,s.nd])m.instanceMatrix.needsUpdate=true;s.LV.rotation.x=.75-1.5*DUB.v;s.lp[0].material.color.setHex(DUB.on?0x5fe07a:0x1c3a24);s.lp[1].material.color.setHex(DUB.on?0x40160e:0xff5a3a);const g=.34+.66*DUB.v;dubGeo().L.color.setRGB(g,g,g);}
+function dubTick(dt){DUB.near=null;if(!DUB.sites.size)return;let moved=false;for(const s of DUB.sites.values()){const d=Math.hypot(P.x-s.cx,P.z-s.cz),vis=d<60&&!PKT.on;s.G.visible=vis;if(!vis)continue;if(!moved){moved=true;DUB.v+=((DUB.on?1:0)-DUB.v)*Math.min(1,dt*1.5);if(Math.abs((DUB.on?1:0)-DUB.v)<.002)DUB.v=DUB.on?1:0;DUB.t+=dt;DUB.a+=dt*1.15*DUB.v;}
+    if(d<26||!s.init){s.init=1;dubDraw(s);}
+    if(mode!=='walk'||Math.abs(P.y-s.g)>2.5)continue;const sx=s.x-.6,sz=s.sw;if(Math.hypot(P.x-sx,P.z-sz)<1.7){DUB.near=s;const now=performance.now();if(now>DUB.say){DUB.say=now+12000;rideSay('The interlock. Eighteen machines, one switch. Click: '+(DUB.on?'stop them all.':'run them all.'));}}
+    else if(P.x>s.x-4.2&&Math.abs(P.z-s.cz)<6.2&&!DUB.told){DUB.told=1;rideSay('The sound wall. Dialogue, music, effects, footsteps, crowds and thunder, each on its own reel, all turning in step with the picture.');}}}
+function dubGo(){DUB.on=!DUB.on;DUB.say=performance.now()+12000;try{fxNoise(.12,.12,1400,240);ufoBeep(DUB.on?70:150,DUB.on?1.1:.9,'triangle',.03,DUB.on?150:45);}catch(e){}rideSay(DUB.on?'Eighteen machines take up the slack and run up together. Not one of them is early.':'They all coast down and stop on the same frame. The room goes quiet. Somebody, somewhere, is missing some thunder.');}
+addEventListener('keydown',e=>{if(!started||e.repeat||e.code!=='KeyE'||mode!=='walk'||PKT.on||!DUB.near)return;e.preventDefault();e.stopImmediatePropagation();dubGo();},true);
 function exFilmPlant(o){const {put,IB,IC,group,X0,Z0,blds,chReels,g,MX,MZ,ex,addStaff}=o,E=exfMats(),U=(u)=>MX+u,Wz=(w)=>MZ+w;
   const Q={n:{p:[],u:[]},p:{p:[],u:[]}},ROL=[],STL=[.5,.53,.57],DSTL=[.3,.33,.36],FL=.32;
   const quad=(q,a,b,wv,w)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),vm=L/FL,h=[wv[0]*w/2,wv[1]*w/2,wv[2]*w/2],P=(c,s)=>[c[0]+s*h[0]-X0,c[1]+s*h[1],c[2]+s*h[2]-Z0];
@@ -31191,12 +31243,12 @@ function exFilmPlant(o){const {put,IB,IC,group,X0,Z0,blds,chReels,g,MX,MZ,ex,add
     return {a0,a1,c,Z};};
   const LQ={dev:[.24,.16,.1],stop:[.62,.42,.12],fix:[.5,.62,.5],wash:[.3,.5,.66]};
   mach('z',U(4.2),Wz(5),Wz(15.2),true,[['DEVELOPER',LQ.dev],['STOP BATH',LQ.stop],['FIXER',LQ.fix],['WASH',LQ.wash],['DRY CABINET',null]]);
-  mach('z',U(15.8),Wz(5),Wz(15.2),false,[['DEVELOPER',LQ.dev],['FIXER',LQ.fix],['WASH',LQ.wash],['DRY CABINET',null]]);
+  /* (Jan 1) moved over beside its twin, to clear the east wall for the sound racks */mach('z',U(6.5),Wz(5),Wz(15.2),false,[['DEVELOPER',LQ.dev],['FIXER',LQ.fix],['WASH',LQ.wash],['DRY CABINET',null]]);
   mach('x',Wz(17.8),U(3.6),U(16.6),false,[['PRINT DEVELOPER',LQ.dev],['STOP',LQ.stop],['FIXER',LQ.fix],['WASH',LQ.wash],['DRY',null]]);
-  blds.push({x0:U(3.5),x1:U(4.9),z0:Wz(2.7),z1:Wz(15.3),top:g+7},{x0:U(15.1),x1:U(16.5),z0:Wz(2.7),z1:Wz(15.3),top:g+7},{x0:U(1.3),x1:U(16.7),z0:Wz(17.1),z1:Wz(18.5),top:g+7});
+  blds.push({x0:U(3.5),x1:U(4.9),z0:Wz(2.7),z1:Wz(15.3),top:g+7},{x0:U(5.8),x1:U(7.2),z0:Wz(2.7),z1:Wz(15.3),top:g+7},{x0:U(1.3),x1:U(16.7),z0:Wz(17.1),z1:Wz(18.5),top:g+7});
   // tinted safety glass round each machine, so you can see where you can't walk
   const glassBox=(x0,x1,z0,z1,h)=>{for(const [x,z,L,r] of [[(x0+x1)/2,z0,x1-x0,0],[(x0+x1)/2,z1,x1-x0,0],[x0,(z0+z1)/2,z1-z0,Math.PI/2],[x1,(z0+z1)/2,z1-z0,Math.PI/2]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(L,h),ndlGlassMat(Math.max(1,Math.round(L/1.6))));m.position.set(x-X0,g+h/2,z-Z0);m.rotation.y=r;m.frustumCulled=false;m.renderOrder=3;group.add(m);}};
-  glassBox(U(3.5),U(4.9),Wz(2.7),Wz(15.3),1.25);glassBox(U(15.1),U(16.5),Wz(2.7),Wz(15.3),1.25);glassBox(U(1.3),U(16.7),Wz(17.1),Wz(18.5),1.25);
+  glassBox(U(3.5),U(4.9),Wz(2.7),Wz(15.3),1.25);glassBox(U(5.8),U(7.2),Wz(2.7),Wz(15.3),1.25);glassBox(U(1.3),U(16.7),Wz(17.1),Wz(18.5),1.25);
   // the dispatch counter, a rewind bench on it with two reels turning and film between, the cans waiting for whoever has the job
   const grp=new THREE.Group();grp.position.set(MX-X0,g,MZ-Z0);group.add(grp);
   put(IB,U(10),g,Wz(12.4),5,1,.8,[.42,.28,.16]);put(IB,U(10),g+1,Wz(12.4),5.2,.06,.95,[.82,.78,.7]);blds.push({x0:U(7.4),x1:U(12.6),z0:Wz(11.95),z1:Wz(12.85),top:g+1.06});
@@ -31206,8 +31258,9 @@ function exFilmPlant(o){const {put,IB,IC,group,X0,Z0,blds,chReels,g,MX,MZ,ex,add
   {const h=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.6,20,1,true),canHaloMat);h.position.set(10,1.3,12.2);grp.add(h);cans.push(h);}
   addStaff({jack:0x2a3a4a,shirt:0xe8e4da,jean:0x23262b,cap:0x2a3a4a},'counter',10,0,13.3,0,grp);
   sign(U(10),g+2.6,Wz(12.4),Math.PI,3.6,.6,'DISPATCH · PRINTS OUT');
-  // shelves of film cans down both side walls
-  for(const u of [.75,19.25]){for(const y of [.05,.75,1.45,2.15])put(IB,U(u),g+y,Wz(10),.9,.05,10.6,[.36,.32,.28]);for(const w of [4.75,15.25])put(IB,U(u),g,Wz(w),.9,2.3,.08,[.3,.3,.32]);
+  try{dubBuild({put,IB,group,X0,Z0,blds,g,MX,MZ,ex});}catch(e){console.warn('sound wall',e);}
+  // shelves of film cans down the west wall
+  for(const u of [.75]){for(const y of [.05,.75,1.45,2.15])put(IB,U(u),g+y,Wz(10),.9,.05,10.6,[.36,.32,.28]);for(const w of [4.75,15.25])put(IB,U(u),g,Wz(w),.9,2.3,.08,[.3,.3,.32]);
     for(let k=0;k<4;k++)for(let i=0;i<14;i++){const h=hash2(MX+u*3+k,MZ+i);if(h<.15)continue;for(let s=0;s<1+((h*10)|0)%3;s++)put(IC,U(u),g+.1+k*.7+s*.11,Wz(5.3+i*.72),.33,.1,.33,h>.6?[.72,.74,.78]:h>.35?[.62,.64,.68]:[.7,.36,.2]);}
     blds.push({x0:U(u)-.5,x1:U(u)+.5,z0:Wz(4.7),z1:Wz(15.3),top:g+2.3});}
   // lights in the roof, and the lab's name over the north machine
@@ -31219,7 +31272,7 @@ function exFilmPlant(o){const {put,IB,IC,group,X0,Z0,blds,chReels,g,MX,MZ,ex,add
    ROL.forEach(([x,y,z,ax,len],i)=>{mt.compose(pv.set(x-X0,y,z-Z0),ax==='x'?zx:xz,sv.set(1,len,1));IM.setMatrixAt(i,mt);});IM.frustumCulled=false;group.add(IM);}
   exBuilt.set(ex.key,{key:ex.key,x:U(10),z:Wz(11.4),y:g,cans,x0:MX,x1:MX+20,z0:MZ,z1:MZ+20,g});}
 function inExc(){for(const d of exBuilt.values())if(P.x>d.x0&&P.x<d.x1&&P.z>d.z0&&P.z<d.z1&&P.y<d.g+9)return true;return false;}
-function exfTick(dt){if(EXF.neg){EXF.neg.map.offset.y-=dt*1.7;EXF.pos.map.offset.y-=dt*1.7;}
+function exfTick(dt){try{dubTick(dt);}catch(e){if(!DUB.err){DUB.err=String(e&&e.stack||e);console.warn('sound wall',e);}}if(EXF.neg){EXF.neg.map.offset.y-=dt*1.7;EXF.pos.map.offset.y-=dt*1.7;}
   const j=GAME.job,want=j&&j.kind==='reels'&&j.stage===0?j.from.key:null,now=performance.now()/1000;
   for(const d of exBuilt.values()){const on=d.key===want;for(const m of d.cans)m.visible=on;if(on)d.cans[2].scale.set(1+Math.sin(now*3)*.12,1,1+Math.sin(now*3)*.12);}}
 // prints: collected on foot from a theater's projection booth, paid for at any film exchange

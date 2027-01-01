@@ -2989,3 +2989,9 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **Miró Field (`FLD`, Steve's idea):** old airstrip at about 2860, 3000, runway turned 30 degrees, lined up with Bath Row to the east. Hangar with an old mail plane, deco terminal, beacon, windsock, pump, concrete arrow. Small prop planes land, taxi, shut down; cat families of 3 or 4 in suits, hats and sailor collars climb out, have a portrait taken by a robot, go in through the gate. Others board and leave. Two slots, one plane on the strip at a time. With the Bijou lit or the trolley running, two families stroll Bath Row (`fldStroll`).
 - Search: all five trolley stops and Miró Field. No trees or boulders on the strip or the track; no animals spawn on the strip.
 - Ideas left: fly one of the planes; the terminal has no inside; the line is not drawn on the big map.
+
+## Jan 1, build 2027-01-01 14:30: the sound wall in every film exchange
+- From Steve's photo of a wall of magnetic film players. `DUB` / `dubGeo` / `dubBuild` / `dubTick`, called from `exFilmPlant`: six racks down the east wall (DIALOGUE, MUSIC, EFFECTS, FOOTSTEPS, CROWDS, THUNDER), three decks each, 36 turning reels, 18 live meters, brown film threaded through rollers and sprockets. Invented maker: MERIDIAN. Green wall, red floor, conduit, stool.
+- INTERLOCK lever at the south end: click or E stops and starts all eighteen together. Not saved; running by default.
+- The positive processing machine moved from the east side to beside its twin on the west (u 15.8 to 6.5). The east wall's can shelves came out; the west wall's stay.
+- One rack geometry drawn six times (InstancedMesh); hidden beyond 60 m, redrawn only within 26 m.
