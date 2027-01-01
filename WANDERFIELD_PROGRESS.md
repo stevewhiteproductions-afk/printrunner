@@ -2957,3 +2957,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **VOLTY** (`vltyBuild`, `vltyTick`) starts dark, eyes shut, arm hanging. Switch on a post at the foot of his tower; dead until the breaker is closed. On: flickers, lights, opens his eyes, waves, blinks, bobs, hops. The tower bulbs and VOLTZ sign follow him.
 - **Checked:** every step above in the test browser, the turbine and the line board with real mouse clicks; leaving the bench half done and coming back; the finale with the generator on and off; d12 clean. **Not checked:** how it sounds, and frame rate on a real graphics card.
 - **Seen, not touched:** the mini golf's east edge overlaps the VOLTZ substation fence.
+
+## Jan 1 — The substation off the golf, and power lines behind Bath Row (build 2027-01-01 01:15)
+- **VOLTZ yard:** the fence, two of the transformers and both wire frames stood in the mini golf's greens. The yard now runs x -9 to 10.5 (was -32 to 8), clear of the golf and its row of trees: three transformers side by side, two frames, the control hut behind. The concrete stops short of the golf too. Transformers and hut are solid now. The office, truck, VOLTY and his switch did not move.
+- **Lines** (`bpwBuild`: `NL`, `SL`): poles along the back lane on both sides of Bath Row, transformer cans, and a drop to the back of every building with a bracket, a pipe and a meter.
+- **Checked:** photographed from above and from the lanes; d12 clean. The lines are not strung all the way out to VOLTZ.

@@ -3090,8 +3090,14 @@ function bpwShow(){const U=BPW.U;if(!U)return;const on=bijPow();for(const m of U
 function bpwBuild(F,G,mesh,Mg,sol){const Bx=Mg.box,Cy=Mg.cyl,put=Mg.put,R=11.5,IR=0x3a3e44,TAR=0x1d1f23,WD=0x5a4630,GAL=0x8f979c;
   const wire=(a,b,sag,r=.045)=>{const n=8,pt=i=>{const u=i/n;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u-sag*4*u*(1-u),a[2]+(b[2]-a[2])*u];};for(let i=0;i<n;i++){const p=pt(i),q=pt(i+1),dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],l=Math.hypot(dx,dy,dz);put('b',r,r,l+.04,(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2,0x15171b,Math.atan2(dx,dz),-Math.asin(dy/l));}};
   /* the line along the back lane */
-  const PX=[-76,-50,-24,6.6,26.4,52,78],PZ=-54,PH=14.2;PX.forEach((x,i)=>{Cy(.15,PH,x,0,PZ,WD);Bx(.14,.16,2.3,x,PH-1.1,PZ,WD);for(const d of [-.95,.95])Cy(.05,.2,x,PH-.94,PZ+d,0x6fa0a0);sol(x-.2,x+.2,PZ-.2,PZ+.2,PH);if(i)for(const d of [-.95,.95])wire([PX[i-1],PH-.74,PZ+d],[x,PH-.74,PZ+d],1.1);});
-  Cy(.36,1.15,26.4,PH-3.1,PZ+.55,GAL);Cy(.38,.06,26.4,PH-1.95,PZ+.55,IR);for(const d of [-.14,.14])Cy(.03,.22,26.4+d,PH-1.9,PZ+.55,0x6fa0a0);put('b',.03,.9,.03,26.4,PH-1.5,PZ+.8,0x15171b);
+  const PZ=-54,PH=14.2,ARMS=[-.95,.95],pole=([x,z],d)=>{Cy(.15,PH,x,0,z,WD);d?Bx(2.3,.16,.14,x,PH-1.1,z,WD):Bx(.14,.16,2.3,x,PH-1.1,z,WD);for(const q of ARMS)Cy(.05,.2,x+(d?q:0),PH-.94,z+(d?0:q),0x6fa0a0);sol(x-.2,x+.2,z-.2,z+.2,PH);};
+  const run=L=>L.forEach((p,i)=>{pole(p);if(i)for(const q of ARMS)wire([L[i-1][0],PH-.74,L[i-1][1]+q],[p[0],PH-.74,p[1]+q],1.1);}),can=(x,z,s2)=>{Cy(.36,1.15,x,PH-3.1,z+s2*.55,GAL);Cy(.38,.06,x,PH-1.95,z+s2*.55,IR);for(const d of [-.14,.14])Cy(.03,.22,x+d,PH-1.9,z+s2*.55,0x6fa0a0);};
+  /* north lane, behind the theater's side; south lane, behind the flatiron and the cafeteria */
+  const NL=[[-76,PZ],[-50,PZ],[-24,PZ],[6.6,PZ],[26.4,PZ],[52,PZ],[78,PZ],[99,PZ]],SL=[[-79,50.5],[-54,50.5],[-29,50.5],[-7,50.5],[7.2,45],[30,45],[52,45],[78,42],[99,38.5]];run(NL);run(SL);
+  /* a drop to the back of every building, a bracket, a pipe down the wall and a meter */
+  for(const l of BATH_LOTS.concat([{k:'motors',x0:86,x1:112,z0:-34,z1:-6,h:5}])){if(l.k==='theater')continue;const S2=l.s?1:-1,zb=l.s?l.z1:l.z0,cx=(l.x0+l.x1)/2,PL=l.s?SL:NL,q=PL.reduce((m,p)=>Math.hypot(p[0]-cx,p[1]-zb)<Math.hypot(m[0]-cx,m[1]-zb)?p:m),ty=Math.min(l.h-.9,10.6),hx2=clamp(q[0],l.x0+1.2,l.x1-1.2),x=cx+(hx2-cx)*.6;
+    for(const d of [-.1,.1])wire([q[0]+d,PH-1.9,q[1]-S2*.4],[x+d,ty,zb+S2*.34],.7,.04);Bx(.5,.08,.4,x,ty-.1,zb+S2*.2,IR);Cy(.045,ty-1.9,x,1.9,zb+S2*.12,GAL);Bx(.5,.7,.24,x,1.2,zb+S2*.14,0x6f7a72);put('c',.28,.1,.28,x,1.68,zb+S2*.29,0xd8dce0,0,Math.PI/2);if(!q.c){q.c=1;can(q[0],q[1],-S2);}}
+if(!NL[4].c)can(26.4,PZ,1);put('b',.03,.9,.03,26.4,PH-1.5,PZ+.8,0x15171b);
   /* the roof: a low parapet, a stage house you can walk up to but not through, tar seams, the hatch, vents, and somebody's chair */
   sol(8,23,-48,-38,15);for(const x of [8.02,22.98])Bx(.22,.5,31.8,x,R-.02,-22,0x6a655e);Bx(15.2,.5,.22,15.5,R-.02,-6.1,0x6a655e);for(const [a,b] of [[7.9,8.13],[22.87,23.1]])sol(a,b,-38,-6,R+.5);sol(8,23,-6.2,-5.98,R+.5);
   for(let z=-34;z<-8;z+=4.2)Bx(14.7,.012,.16,15.5,R,z,TAR);for(const [x,z,w,d] of [[12,-18,2.4,1.7],[14.2,-31,1.6,1.2]])put('b',w,.014,d,x,R+.01,z,TAR,.2);
@@ -11412,7 +11418,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 00:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 01:15',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -24449,17 +24455,17 @@ function voltyArm(){return rdsCanvas(320,420,(g,W,H)=>{g.lineCap='round';g.lineJ
   g.fillStyle='#fff';g.strokeStyle='#16161c';g.lineWidth=5;g.beginPath();g.arc(222,120,40,0,7);g.fill();g.stroke();for(const [a,l] of [[-2.3,46],[-1.85,56],[-1.4,58],[-.95,52],[-.2,40]]){g.save();g.translate(222,120);g.rotate(a);g.beginPath();g.ellipse(l*.6,0,l*.5,13,0,0,7);g.fill();g.stroke();g.restore();}
   g.beginPath();g.arc(222,120,36,0,7);g.fillStyle='#fff';g.fill();});}
 function rdsVoltz(S,G,M,D,WL){const B=(w,h,d,x,y0,z,col,m=M,ry=0)=>m.put('b',w,h,d,x,y0+h/2,z,col,ry),Cy=(r,h,x,y0,z,col,m=M)=>m.put('c',r*2,h,r*2,x,y0+h/2,z,col);
-  B(70,.1,56,0,-.06,0,0xb8ae98);B(10,.11,9.5,14,-.06,32.5,0x8a8a84);
+  /* (Dec 31) the yard used to run under the mini golf's greens: everything now stands east of its trees */B(45,.1,40,12.5,-.06,-8,0xb8ae98);B(56,.1,16,7,-.06,20,0xb8ae98);B(10,.11,9.5,14,-.06,32.5,0x8a8a84);
   /* the substation: fence, three transformers with fins and bushings, two steel portals, wire */
-  const FX0=-32,FX1=8,FZ0=-24,FZ1=8;for(let x=FX0;x<=FX1;x+=3)for(const z of [FZ0,FZ1])B(.12,2.7,.12,x,0,z,0x8a8f98);for(let z=FZ0;z<=FZ1;z+=3)for(const x of [FX0,FX1])B(.12,2.7,.12,x,0,z,0x8a8f98);
+  const FX0=-9,FX1=10.5,FZ0=-25,FZ1=8;for(let x=FX0;x<=FX1;x+=3.25)for(const z of [FZ0,FZ1])B(.12,2.7,.12,x,0,z,0x8a8f98);for(let z=FZ0;z<=FZ1;z+=3.3)for(const x of [FX0,FX1])B(.12,2.7,.12,x,0,z,0x8a8f98);
   for(const z of [FZ0,FZ1])B(FX1-FX0,.08,.08,(FX0+FX1)/2,2.6,z,0x8a8f98);for(const x of [FX0,FX1])B(.08,.08,FZ1-FZ0,x,2.6,(FZ0+FZ1)/2,0x8a8f98);
   B(FX1-FX0+.4,.1,FZ1-FZ0+.4,(FX0+FX1)/2,-.05,(FZ0+FZ1)/2,0x9a9a92);
-  for(const tx of [-24,-14,-4]){B(4,3.2,3,tx,.3,-12,0x5a6a5a);B(4.4,.3,3.4,tx,0,-12,0x3a3a3a);for(let k=0;k<6;k++)for(const s of [-1,1])B(.08,2.6,.9,tx-1.6+k*.64,.6,-12+s*1.95,0x4e5e4e);Cy(.45,2.4,tx+1.2,3.5,-12.9,0x5a6a5a);
+  for(const tx of [-5,.75,6.5]){B(4,3.2,3,tx,.3,-12,0x5a6a5a);B(4.4,.3,3.4,tx,0,-12,0x3a3a3a);for(let k=0;k<6;k++)for(const s of [-1,1])B(.08,2.6,.9,tx-1.6+k*.64,.6,-12+s*1.95,0x4e5e4e);Cy(.45,2.4,tx+1.2,3.5,-12.9,0x5a6a5a);
     for(const bx of [-1.2,0,1.2]){for(let k=0;k<6;k++){Cy(k%2?.18:.28,.22,tx+bx,3.5+k*.24,-11.6,0x8a4420);}Cy(.06,.3,tx+bx,4.95,-11.6,0x8a8f98);}}
-  for(const pz of [-4,-19])for(const px of [-28,0]){for(const dx of [-.5,.5])for(const dz of [-.5,.5])B(.14,10,.14,px+dx,0,pz+dz,0x8a8f98);for(let y=1;y<10;y+=1.4){B(1.1,.08,.08,px,y,pz-.5,0x8a8f98);B(1.1,.08,.08,px,y,pz+.5,0x8a8f98);M.put('b',.06,1.9,.06,px,y+.7,pz-.5,0x8a8f98,0,0,.75);M.put('b',.06,1.9,.06,px,y+.7,pz+.5,0x8a8f98,0,0,-.75);}}
-  for(const pz of [-4,-19]){B(29,.5,1.1,-14,9.6,pz,0x8a8f98);for(const wx of [-22,-14,-6]){for(let k=0;k<5;k++)Cy(.16,.14,wx,8.4+k*.22,pz,0x8a4420);}}
-  for(const wx of [-22,-14,-6]){M.put('b',.05,.05,15,wx,8.3,-11.5,0x202024);M.put('b',.05,.05,8,wx,8.3,0,0x202024);}
-  B(6,3,6,3,0,-21,0xd8d2c4);B(6.4,.3,6.4,3,3,-21,0x8a8f98);
+  for(const pz of [-4,-17])for(const px of [-7.8,9.3]){for(const dx of [-.5,.5])for(const dz of [-.5,.5])B(.14,10,.14,px+dx,0,pz+dz,0x8a8f98);for(let y=1;y<10;y+=1.4){B(1.1,.08,.08,px,y,pz-.5,0x8a8f98);B(1.1,.08,.08,px,y,pz+.5,0x8a8f98);M.put('b',.06,1.9,.06,px,y+.7,pz-.5,0x8a8f98,0,0,.75);M.put('b',.06,1.9,.06,px,y+.7,pz+.5,0x8a8f98,0,0,-.75);}}
+  for(const pz of [-4,-17]){B(18.1,.5,1.1,.75,9.6,pz,0x8a8f98);for(const wx of [-5,.75,6.5]){for(let k=0;k<5;k++)Cy(.16,.14,wx,8.4+k*.22,pz,0x8a4420);}}
+  for(const wx of [-5,.75,6.5]){M.put('b',.05,.05,13,wx,8.3,-10.5,0x202024);M.put('b',.05,.05,8,wx,8.3,0,0x202024);}
+  B(6,3,5,.75,0,-21.4,0xd8d2c4);B(6.4,.3,5.4,.75,3,-21.4,0x8a8f98);
   /* the office: brick, a glass front, a flat roof; a VOLTZ truck */
   B(18,4,16,23,0,2,0x8a4a3a);B(18.6,.5,16.6,23,4,2,0xe8e2d4);B(16,2.4,.1,23,.5,10.05,0x2a3640,WL);B(1.4,2.3,.12,23,0,10.1,0x5fe6ff);B(16.6,.9,.3,23,3.2,10.25,0x16161c);
   estCar((w,h,d,X,y,Z,c,r)=>D.put('b',w,h,d,X,y+h/2,Z,c,r),(X,y,Z,r,c)=>D.put('c',.66,.24,.66,X,y,Z,0x1c1c1e,r,0,Math.PI/2),20,.05,20,0,0xf2c21b);
@@ -24475,7 +24481,7 @@ function rdsVoltz(S,G,M,D,WL){const B=(w,h,d,x,y0,z,col,m=M,ry=0)=>m.put('b',w,h
   RDS.vsign=mk(lt,11.6,2.9,TX,TH+2.2,TZ+.32).material;
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(16,1.1),prqSign(['VOLTZ · MIRÓ SPRINGS POWER & LIGHT · SINCE 1931'],1024,72,'#16161c','#5fe6ff',{edge:0}));sg.position.set(23,3.65,10.42);G.add(sg);
   const gl=new THREE.Mesh(new THREE.PlaneGeometry(22,30),new THREE.MeshBasicMaterial({map:glowTex,color:0x5fe6ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:0}));gl.position.set(TX,14,TZ+.2);gl.renderOrder=2;G.add(gl);RDS.vglow=gl;
-  return [[FX0-.2,FX1+.2,FZ0-.2,FZ0+.2,2.7],[FX0-.2,FX1+.2,FZ1-.2,FZ1+.2,2.7],[FX0-.2,FX0+.2,FZ0,FZ1,2.7],[FX1-.2,FX1+.2,FZ0,FZ1,2.7],[14,32,-6,10,4.5],[TX-6,TX+6,TZ-3.5,TZ+.3,1.2],[18.8,21.2,17.6,22.4,1.6],[TX+8,TX+8.8,TZ+1.4,TZ+1.8,2]];}
+  return [[FX0-.2,FX1+.2,FZ0-.2,FZ0+.2,2.7],[FX0-.2,FX1+.2,FZ1-.2,FZ1+.2,2.7],[FX0-.2,FX0+.2,FZ0,FZ1,2.7],[FX1-.2,FX1+.2,FZ0,FZ1,2.7],[-2.3,3.8,-23.9,-18.9,3.3],...[-5,.75,6.5].map(x=>[x-2.1,x+2.1,-14,-10,3.6]),[14,32,-6,10,4.5],[TX-6,TX+6,TZ-3.5,TZ+.3,1.2],[18.8,21.2,17.6,22.4,1.6],[TX+8,TX+8.8,TZ+1.4,TZ+1.8,2]];}
 function rdsDudley(S,G,M,D,WL){const B=(w,h,d,x,y0,z,col,m=M,ry=0)=>m.put('b',w,h,d,x,y0+h/2,z,col,ry),WH=0xf4f1e8,RD=0xc8302a,BR=0x5a4636;
   B(46,.1,36,0,-.06,0,0x45484d);B(14,.11,7,0,-.06,20.5,0x45484d);for(let k=0;k<6;k++)B(.12,.02,5,9+k*2.6,.04,-6,0xf2efe6);
   B(14,.12,12,-17,-.06,0,0xd8d0c0);
