@@ -3000,3 +3000,7 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - `menuRest` at the top of `frame()`: while the main or pause menu is up and the ground is built (1.5 s after the last piece), the world behind it ticks and draws 12 times a second instead of flat out. Off during the splash, the story and while anything is still being built. Start and Resume run at full speed from the next frame.
 - Rig, drawing stubbed out: 46 a second before, 12 after, at the menu and when paused. Time from Start to the fourteenth drawn frame: 29 s before, 16 to 20 s after (software drawing, no graphics card).
 - TRIED AND DROPPED the same day: a splash of eight dissolving stills behind the title and menu. Lighter to load, but after Start the first frames took much longer and the tab crashed in several tests. Cause not found. Do not retry without testing Start on a real machine.
+
+## Jan 1, build 2027-01-01 17:15: the menu's background is the splash's last picture
+- `SPL.still`, set when the splash ends (or is skipped) and cleared at Start: `splashCam` stays on its last frame, the crane shot over HQ. The ground finishes building, three more frames are drawn, then nothing until the window changes size. The pause menu still shows your live view at 12 frames a second.
+- Rig: 0 frames in 6 s at the menu; redraws on resize; 16 to 17 s from Start to the fourteenth drawn frame, same as the last build.

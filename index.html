@@ -6041,9 +6041,9 @@ function splashStart(){SPL.after=()=>{if(started)return;menu.hidden=false;};
   requestAnimationFrame(()=>d.classList.add('in'));
   /* the camera: three shots over the world, driven from inside the render call so nothing else has to know */
   if(!renderer.__shk){renderer.__shk=1;const r1=renderer.render.bind(renderer);renderer.render=(sc,cam)=>{const a=typeof SHK!=='undefined'?SHK.a:0;if(a>0&&cam===camera&&sc===scene){const ox=cam.position.x,oy=cam.position.y,oz=cam.position.z;cam.position.x+=(Math.random()-.5)*a;cam.position.y+=(Math.random()-.5)*a;cam.position.z+=(Math.random()-.5)*a;r1(sc,cam);cam.position.set(ox,oy,oz);}else r1(sc,cam);};}
-  if(!renderer.__spl){renderer.__spl=1;const r0=renderer.render.bind(renderer);renderer.render=(sc,cam)=>{if(SPL.on&&cam&&cam.isPerspectiveCamera&&sc===scene)splashCam(cam);r0(sc,cam);};}
+  if(!renderer.__spl){renderer.__spl=1;const r0=renderer.render.bind(renderer);renderer.render=(sc,cam)=>{if((SPL.on||(SPL.still&&!started))&&cam&&cam.isPerspectiveCamera&&sc===scene)splashCam(cam);r0(sc,cam);};}
   requestAnimationFrame(splashTick);}
-function splashCam(cam){const t=(performance.now()-SPL.t0)/1000,cx=P.x,cz=P.z,cy=P.y,yw=P.yaw||0,fx=-Math.sin(yw),fz=-Math.cos(yw),sx=-fz,sz=fx;let g=cy;try{g=groundAt(cx,cz,cy+50);}catch(e){}
+function splashCam(cam){const t=SPL.on?(performance.now()-SPL.t0)/1000:9/* the last frame, held for the menu */,cx=P.x,cz=P.z,cy=P.y,yw=P.yaw||0,fx=-Math.sin(yw),fz=-Math.cos(yw),sx=-fz,sz=fx;let g=cy;try{g=groundAt(cx,cz,cy+50);}catch(e){}
   const e=u=>u*u*(3-2*u);
   /* (Dec 23) two shots, five seconds: the low run along the ground, then the crane up into the sky (the orbit in between is gone) */
   if(t<2.6){const u=e(t/2.6),d=-26+u*34;cam.position.set(cx+fx*d+sx*5,g+2.2+u*1.5,cz+fz*d+sz*5);cam.lookAt(cx+fx*(d+40),g+2+u*2,cz+fz*(d+40));}
@@ -6057,7 +6057,7 @@ function splashTick(){if(!SPL.on)return;requestAnimationFrame(splashTick);if((SP
   if(0){const gc=d.querySelector('canvas.gr').getContext('2d');if(gc&&gc.createImageData){const im=gc.createImageData(192,108),a=im.data;for(let i=0;i<a.length;i+=4){const v=(Math.random()*255)|0;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255;}gc.putImageData(im,0,0);}}
   d.querySelector('.slate').textContent='REEL 1 · SHOT '+(t<2.6?1:2)+' · '+String(Math.floor(t)).padStart(2,'0')+':'+String(Math.floor((t%1)*24)).padStart(2,'0');
   if(t>5.2||started)splashEnd();}
-function splashEnd(){if(!SPL.on)return;bootOff();SPL.on=false;removeEventListener('keydown',SPL.key,true);const d=SPL.el;document.body.classList.remove('spl');d.classList.add('out');d.style.pointerEvents='none';try{canvas.classList.remove('splGrade');}catch(e){}
+function splashEnd(){if(!SPL.on)return;bootOff();SPL.on=false;SPL.still=true;removeEventListener('keydown',SPL.key,true);const d=SPL.el;document.body.classList.remove('spl');d.classList.add('out');d.style.pointerEvents='none';try{canvas.classList.remove('splGrade');}catch(e){}
   try{SPL.after();}catch(e){menu.hidden=false;}setTimeout(()=>{d.remove();try{SPL.R&&SPL.R.dispose();}catch(e){}},1100);}
 
 (function(){try{sessionStorage.removeItem('wf_menu_once');}catch(e){}try{splashStart();}catch(e){console.warn('splash',e);bootOff();menu.hidden=false;}return;menu.hidden=true;setTimeout(()=>{try{if(!started){begin();setTimeout(()=>{try{if(!document.pointerLockElement)toast('Click to look around');}catch(e){}},900);}}catch(e){console.warn('autostart',e);}},250);})();
@@ -11418,7 +11418,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 16:40',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 17:15',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -36575,9 +36575,12 @@ function drawSpeedo(){try{khintTick(1/60);}catch(e){}try{bkyTick();}catch(e){if(
 
 // ---------- loop ----------
 const frustum=new THREE.Frustum(),pm=new THREE.Matrix4();let last=performance.now(),fpsN=0,fpsT=0;
-/* (Jan 1) at the menu, once the ground is down, the view behind it is drawn 12 times a second instead of as fast as the card will go. Start or Resume: full speed from the next frame */
+/* (Jan 1) at the menu, once the ground is down, the view behind it is drawn 12 times a second instead of as fast as the card will go (the pause menu). Start or Resume: full speed from the next frame */
 const MNU={t:0,q:0};
-function menuRest(now){if(started||SPL.on||menu.hidden||INTRO.on||pending.length){MNU.q=now;return false;}if(now-MNU.q<1500)return false;if(now-MNU.t<80)return true;MNU.t=now;return false;}
+function menuRest(now){if(started)SPL.still=false;if(started||SPL.on||menu.hidden||INTRO.on||pending.length){MNU.q=now;return false;}if(now-MNU.q<1500)return false;
+  /* the first menu: the splash's last picture, still. Nothing is drawn again unless the window changes size */
+  if(SPL.still){const k=innerWidth+'x'+innerHeight;if(MNU.k===k&&MNU.n>2)return true;if(MNU.k!==k){MNU.k=k;MNU.n=0;}MNU.n++;return false;}
+  if(now-MNU.t<80)return true;MNU.t=now;return false;}
 function frame(now){requestAnimationFrame(frame);if(menuRest(now))return;frame.t0=performance.now();flickTick();lensFov();
   const dt=Math.min(.05,(now-last)/1000);last=now;
   try{skyTick(dt);}catch(e){console.warn('sky',e);}// the Sky-Diver moves before you and the camera are placed, so a rider stays fixed in the seat
