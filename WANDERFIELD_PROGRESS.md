@@ -2977,7 +2977,15 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Set up for the trolley: its distribution box is pulled and tagged NOT YET, its bell is on the shelf and its pole leans on the wire.
 - **Checked:** walked to the fuses, desk, line board, boxes, stores and back out; all nine walk-up lines; d12 clean.
 
-## PLAN — the trolley, two lines (Jan 1, Steve: "closest two"). Not built.
+## PLAN — the trolley, two lines (Jan 1, Steve: "closest two"). SOUTH LINE BUILT (see below). East line still only a plan.
 - **South line, 626 m from the end of Bath Row:** the Coronet, a timber trestle over the channel (about 70 m), the Film Exchange, Sprocket Falls by Dreamland. No roads or railways to cross. Steepest surveyed ground 7.1% (to be banked down).
 - **East line, 1,233 m:** a causeway along the lake shore (about 100 m in the shallows), the works, a bridge over the highway near (3836, 3141), then down the middle of a Monetville street at z 3200 to a stop a block and a half short of the Nile, before the railway.
 - Centre lines: south (3324,2906) (3372,2934) (3392,3000) (3394,3076) (3392,3150) (3386,3210) (3368,3264) (3348,3340) (3330,3420) (3312,3488); east (3324,2906) (3420,2894) (3520,2872) (3610,2884) (3680,2950) (3750,3030) (3810,3110) (3862,3166) (3930,3196) (4016,3200) (4340,3200) (4352,3272).
+
+## Jan 1, build 2027-01-01 10:00: the South line, the Miró desk, Miró Field
+- **South line (`TRL`, `wf_trolley`):** 845 m of track from Bath Row to Sprocket Falls by way of the Bijou, the Coronet and the Film Exchange: timber trestle over the channel, under the coaster, platforms with shelters. Take the bell and pole from the stores at VOLTZ, fit them to No. 7 on Bath Row, throw the NOT YET box (plant must be running). Ride both ways; click rings the bell; W A S D steps off at a stop. First arrival at Sprocket Falls pays $40. Robots then come up to Bath Row.
+- **Parlor car (Steve: "luxurious"):** mahogany, green velvet tub chairs, curtains, lamps, chandeliers, stained-glass clerestory open to the cabin, bar, gramophone playing a waltz, and Ferrule the steward, who serves a fizz and a hot dog (+45 food). Dust sheets until she is fitted.
+- **Miró desk (`MIRO`, `wf_miro`):** radio and papers follow the real state of Miró Springs: open jobs as stories, what has been done as news, plain stories mixed in. A change breaks into the radio as a bulletin. The Bath Row Bugle leads with the desk and prints a NOTICE BOARD of the five jobs. Bugle boxes on Bath Row and at three platforms. Paper-box prompt: the word CLICK was white on cream, fixed.
+- **Miró Field (`FLD`, Steve's idea):** old airstrip at about 2860, 3000, runway turned 30 degrees, lined up with Bath Row to the east. Hangar with an old mail plane, deco terminal, beacon, windsock, pump, concrete arrow. Small prop planes land, taxi, shut down; cat families of 3 or 4 in suits, hats and sailor collars climb out, have a portrait taken by a robot, go in through the gate. Others board and leave. Two slots, one plane on the strip at a time. With the Bijou lit or the trolley running, two families stroll Bath Row (`fldStroll`).
+- Search: all five trolley stops and Miró Field. No trees or boulders on the strip or the track; no animals spawn on the strip.
+- Ideas left: fly one of the planes; the terminal has no inside; the line is not drawn on the big map.
