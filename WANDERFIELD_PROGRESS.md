@@ -2970,3 +2970,9 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **Inside VOLTZ** nothing is steam now: the shaft, a big red gear and a small one, a gear case, and the controls are MORE WATER and LESS WATER. The machine was turned about so its gear end faces the wheel.
 - **Checked:** the channel walked end to end, the breaker closed on water, the wheel speeding up, d12 clean. **Not checked:** the sound of the water, and frame rate on a real graphics card.
 - **PLANNED, later (Steve, Dec 31):** a trolley track from Bath Row to a nearby city. The old line gets improved, and that brings traffic into town.
+
+## Jan 1 — Gear and storage inside VOLTZ (build 2027-01-01 03:15)
+- `vltGear`: caged house transformers, copper bars along the back wall, five distribution boxes (street lamps, hotel, arcade, Bijou, trolley) with lamps that follow the power, conduit and a cable tray, a meter panel, a repair bench with a half-wound motor, lockers, a ladder.
+- The stores cage: shelves of insulators, wire, fuses, lamp globes, a radio, a television, Christmas lights; on the floor a cable drum, a fallen street lamp, VOLTY's spare arm in a crate, something under a sheet.
+- Set up for the trolley: its distribution box is pulled and tagged NOT YET, its bell is on the shelf and its pole leans on the wire.
+- **Checked:** walked to the fuses, desk, line board, boxes, stores and back out; all nine walk-up lines; d12 clean.
