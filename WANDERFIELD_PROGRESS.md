@@ -3038,3 +3038,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - Game Room pane: "Game Room (Backspace)" button is in the pane now, and the key strips in the pool, booth and ride boxes are hidden while the pane shows the same keys.
 - Checked in the rig: each game started, played by a simple script and photographed; regression passed. Not checked by hand or by ear.
 - **Fix, build 2027-01-01 22:00:** Backspace did nothing inside cabinets, pinball and penny-arcade games: their own key handlers swallowed it. The Game Room's listener is now registered first (`grKey`, before every other keydown handler). Tested with real key presses: Backspace, X and Esc out of one game of each of nine kinds.
+
+## Jan 1, build 2027-01-01 22:30: the freeze after loading
+- Measured on Steve's laptop (Intel Iris Xe): in the first minute after every load, single frames took 9 to 28 s. Not graphics (about 1 s in all), not canvas. Cause: `pqmGen` (the Known World wall map) searched the whole world for every attraction (`PLR=1e9`), one whole kind per step. It ran for everybody, because the game starts at HQ.
+- Fix: `WORLD_BAKE`, the place list worked out once (596 places, 24 KB). Loop cost in the first 75 s in the test profile: 25.4 s before, 4.5 s after. The Game Room's positions (`grWhere`, `grPlace`, golf) use the same baked list.
+- **When a place is added or moved:** run `node film/bake.js`, then `python3 rig/bake.py`.
