@@ -3028,3 +3028,12 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **Keys:** X or Esc leaves every game; click = Space; arrows = WASD. Added: Esc on rides, UFO Wars, OFU SRAW; X in golf; Space on the gunnery range; A/D fine aim in pool; mouse steering and click to go in bumper cars; mouse steering on the sand sled. Key strips wrap instead of running off their box. No hand cursor while a game is on.
 - Checked in the rig: all 48 launch and return (the three puzzles drop you at the door). War: lost, won, flat view. Regression passed. Not checked: by hand, real mouse capture, sound, load times on a real machine.
 - Quality list, weakest first: ring toss, balloon darts and shoot-the-star (blown-out white counters, plain booth), Rock Storm / Brick Blaster (oldest and plainest), pool room (bare walls), putt-putt white paths, Kingpin Six (small in frame), jet hangar start.
+
+## Jan 1, build 2027-01-01 21:50: first quality pass (Steve: "work on all 4 in order")
+- **Midway booths** (`boothDress`, `BD`, `bd*`): painted interiors (MeshBasic, mid tones, cannot burn out): tent stripes, show-card back wall, plank counter, painted fronts, a shelf of bears; booth shells in quieter paint at all five booths. Ring toss: a pale hoop shows where a ring let go now would land (`boothAim`), and the camera leans in after the ring. Darts: smaller dart in hand, glossier balloons. Star: armour-plate backstop full of BB marks with old near-miss cards, faint guide rings on the card.
+- **Rock Storm** (`ARCG.rocks`) rewritten: lit cratered rocks, planets, gold rocks, saucer, shield / triple / rapid / extra ship, chain bonus to x4, storm front every third sector. No longer drawn as a vector game.
+- **Brick Blaster** (`ARCG.bricks`, `BB_W`) rewritten: eight walls, steel (2 hits) and bomb bricks, six power-ups, aim by where the ball meets the paddle, chain bonus.
+- **Pool room** (`poolDress`): cloth with wear and light, ball shadows and shine, panelled body and turned legs, rug, three-shade lamp (hides when the view goes high), wainscot, cue rack, house rules, dartboard, bench, stool.
+- **Kingpin Six**: camera leans over the lane, score glass hung at the left (`PAR_M.puck.over`), arcade wall behind (`pukWall`).
+- Game Room pane: "Game Room (Backspace)" button is in the pane now, and the key strips in the pool, booth and ride boxes are hidden while the pane shows the same keys.
+- Checked in the rig: each game started, played by a simple script and photographed; regression passed. Not checked by hand or by ear.
