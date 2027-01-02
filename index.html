@@ -445,10 +445,11 @@ const CULL={on:true,cam:null,k:0,geo:new WeakMap(),inst:new WeakMap(),st:{out:0,
    if(ii.t>-1e8){const sh=Math.hypot(cx-ii.cx,cy-ii.cy,cz-ii.cz)+Math.abs(r-ii.r0);ii.still=sh<1;if(sh>Math.max(3,.2*ii.r0)&&++ii.roam>1)ii.bad=true;/* a set that travels (weather, swarms): never culled */}
    ii.cx=cx;ii.cy=cy;ii.cz=cz;ii.r0=r;ii.r=r*1.1+3;ii.ri=ri;};
  THREE.Frustum.prototype.intersectsObject=function(o){
+   if(o._fb)return FOLD.test(o,this);const fm=o._fm;if(fm!==undefined&&fm!==null){if(!FOLD.on)o._fm=null;else if(CULL.cam&&FOLD.same(o,fm)){fm.s=FOLD.f;return false;}else if(CULL.cam)FOLD.kick(fm);}else if(FOLD.scan&&CULL.cam&&o.isMesh)FOLD.see(o);
    if(!CULL.on||!o.isMesh)return io.call(this,o);
    const g=o.geometry,mt=o.material;if(!g||!g.attributes||!g.attributes.position||!mt||mt.isShaderMaterial||o.isSkinnedMesh||o.morphTargetInfluences)return o._fc===false?true:io.call(this,o);
    if(!geoOK(g))return true;
-   if(!o.isInstancedMesh){sp.copy(g.boundingSphere).applyMatrix4(o.matrixWorld);if(this.intersectsSphere(sp))return true;CULL.st.out++;return false;}
+   if(!o.isInstancedMesh){sp.copy(g.boundingSphere).applyMatrix4(o.matrixWorld);if(this.intersectsSphere(sp)){/* under a pixel across: nobody can see it. Lights are kept. */if(CULL.cam&&2*sp.radius*CULL.k<sp.center.distanceTo(CULL.cam.position)&&!glows(mt)){CULL.st.tiny++;return false;}return true;}CULL.st.out++;return false;}
    const im=o.instanceMatrix;let ii=CULL.inst.get(o);if(!ii)CULL.inst.set(o,ii={v:NaN,c:-1,t:-1e9,cx:0,cy:0,cz:0,r:0,r0:0,ri:0,still:true,roam:0,bad:false});
    if(ii.bad)return true;
    if(ii.v!==im.version||ii.c!==o.count){const now=performance.now();
@@ -460,6 +461,60 @@ const CULL={on:true,cam:null,k:0,geo:new WeakMap(),inst:new WeakMap(),st:{out:0,
    /* copies too small to see: when even the nearest could not cover one pixel (ball bearings from across the car park), skip the lot. Lights are kept. */
    if(CULL.cam&&ii.ri>0){const d=sp.center.distanceTo(CULL.cam.position)-sp.radius;if(d>4&&2*ii.ri*o.matrixWorld.getMaxScaleOnAxis()*CULL.k<d&&!glows(mt)){CULL.st.tiny++;return false;}}
    return true;};}
+/* ---------- FOLD (Jan 2): one draw for many parts. Parked at HQ the game was asking the graphics card for 1,600 separate things a frame (a person is 30 little boxes, each its own
+   request), and the asking, not the drawing, was what slow machines choked on. Any plain part that has sat still a few seconds is folded with its neighbours into one combined mesh;
+   the boxes of a moving limb fold into one mesh that rides along with the limb. Nothing is taken out of the scene: the original is still there, still moved, still raycast, just not
+   drawn itself while its folded copy is. Every frame, every folded part is compared with how it was when folded: if it has moved, changed colour, been hidden or gone, it is wiped out of
+   the combined mesh there and then and drawn by itself again (and waits longer before it is trusted again). FOLD.on=false turns it all off. */
+const FOLD={on:true,f:0,scan:0,n:0,next:0,root:null,mats:new Map(),bk:null,q:[],all:new Set(),st:{b:0,m:0,k:0},cx:0,cy:0,cz:0,
+  /* has this node kept its own place since the last look, and the looks before? */
+  still(o){let r=o._fs;const e=o.matrix.elements;if(!r){r=o._fs={m:new Float32Array(16),n:this.n,c:0};r.m.set(e);return 0;}if(r.n===this.n)return r.c;r.n=this.n;const m=r.m;let d=false;for(let i=0;i<15;i++)if(Math.fround(e[i])!==m[i]){d=true;break;}if(d){m.set(e);r.c=0;}else r.c++;return r.c;},
+  see(o){if(o.isInstancedMesh||o.isSkinnedMesh||o.renderOrder!==0||o.layers.mask!==1||o.userData.noMerge)return;const g=o.geometry,m=o.material;
+    if(!g||!m||Array.isArray(m)||m.transparent||!m.visible||!(m.isMeshLambertMaterial||m.isMeshBasicMaterial||m.isMeshPhongMaterial))return;
+    const w=o.matrixWorld.elements,dx=w[12]-this.cx,dz=w[14]-this.cz;if(dx*dx+dz*dz>160000)return;
+    let fr=o._fr;if(!fr)fr=o._fr={c:0,r:-1,g:0,b:0,e:0,k:0,g0:null,ok:0};
+    const a=g.attributes,pa=a.position;if(fr.g0!==g){fr.g0=g;fr.ok=pa&&!pa.isInterleavedBufferAttribute&&(a.normal||m.isMeshBasicMaterial)&&pa.count<=2500&&pa.count>=3&&!(g.morphAttributes&&g.morphAttributes.position)&&g.drawRange.count===Infinity&&!g.drawRange.start&&pa.usage!==THREE.DynamicDrawUsage&&o.onBeforeRender===THREE.Object3D.prototype.onBeforeRender&&!Object.prototype.hasOwnProperty.call(m,'onBeforeCompile')?1:0;fr.v=pa?pa.version:0;fr.c=0;}
+    if(!fr.ok)return;const c=m.color,em=m.emissive?(m.emissive.r*1.3+m.emissive.g*1.7+m.emissive.b)*m.emissiveIntensity:0;
+    if(c.r!==fr.r||c.g!==fr.g||c.b!==fr.b||em!==fr.e||pa.version!==fr.v){fr.r=c.r;fr.g=c.g;fr.b=c.b;fr.e=em;fr.v=pa.version;fr.c=0;}else fr.c++;
+    const need=3<<Math.min(fr.k,6);if(this.still(o)<need||fr.c<need)return;
+    let q=o.parent,mid=null;while(q&&q!==scene&&this.still(q)>=3){(mid||(mid=[])).push(q);q=q.parent;}if(!q)return;
+    const A=q===scene?null:q;if(A&&A._fb)return;
+    const mk=this.key(m);if(!mk)return;const k=(A?'a'+A.id:'w'+Math.floor(w[12]/64)+','+Math.floor(w[14]/64)+','+Math.floor(w[13]/400))+'|'+mk;let L=this.bk.get(k);if(!L)this.bk.set(k,L={A,m,mk,o:[],mid:new Set(),n:0});L.o.push(o);L.n+=g.index?g.index.count:pa.count;if(A&&mid)for(const z of mid)L.mid.add(z);},
+  key(m){if(m.alphaTest>0||m.wireframe||!m.depthTest||!m.depthWrite||!m.colorWrite||m.stencilWrite||m.blending!==THREE.NormalBlending||m.clippingPlanes||m.envMap)return null;
+    if(m.map||m.emissiveMap||m.bumpMap||m.normalMap||m.alphaMap||m.lightMap||m.aoMap||m.specularMap)return 'm'+m.id;
+    const e=m.emissive;return m.type[4]+m.side+(m.flatShading?'f':'')+(m.fog?'':'n')+(m.toneMapped?'':'t')+(m.polygonOffset?'p'+m.polygonOffsetFactor+'/'+m.polygonOffsetUnits:'')+(e&&m.emissiveIntensity&&(e.r||e.g||e.b)?'e'+e.getHexString()+'*'+m.emissiveIntensity.toFixed(3):'')+(m.isMeshPhongMaterial?'s'+m.shininess+m.specular.getHexString():'');},
+  mat(L){if(L.mk[0]==='m')return L.m;let m=this.mats.get(L.mk);if(!m){m=L.m.clone();m.userData={};m.color.setRGB(1,1,1);m.vertexColors=true;this.mats.set(L.mk,m);}return m;},
+  mids(b){for(let i=0;i<b.mid.length;i++){const e=b.mid[i].matrix.elements,m=b.mm[i];for(let k=0;k<15;k++)if(e[k]!==m[k])return false;}return true;},/* the joints between a folded part and the limb it rides on must not have bent */
+  same(o,f){const B=f.b;if(B.A){if(B.mf!==this.f){B.mf=this.f;B.mok=this.mids(B);}if(!B.mok)return false;}if(o.geometry!==f.g||f.g.attributes.position.version!==f.v||o.material!==f.mt)return false;const e=f.b.A?o.matrix.elements:o.matrixWorld.elements,m=f.m;
+    if(e[12]!==m[12]||e[13]!==m[13]||e[14]!==m[14]||e[0]!==m[0]||e[5]!==m[5]||e[10]!==m[10]||e[1]!==m[1]||e[2]!==m[2]||e[4]!==m[4]||e[6]!==m[6]||e[8]!==m[8]||e[9]!==m[9])return false;
+    const mt=f.mt;if(f.map)return mt.visible;const c=mt.color;if(c.r!==f.r||c.g!==f.gg||c.b!==f.bb||!mt.visible||mt.transparent)return false;if(mt.emissive){const E=mt.emissive;if((E.r*1.3+E.g*1.7+E.b)*mt.emissiveIntensity!==f.e)return false;}return true;},
+  kick(f){const b=f.b;if(f.o._fm===f)f.o._fm=null;if(!f.live)return;f.live=false;b.live--;this.st.k++;const r=f.o._fr;if(r){r.k++;r.c=0;}if(f.o._fs)f.o._fs.c=0;const p=b.geometry.attributes.position;p.array.fill(0,f.i*3,(f.i+f.c)*3);/* squashed to nothing */const u=p.updateRange;if(u.count<0){u.offset=f.i*3;u.count=f.c*3;}else{const e=Math.max(u.offset+u.count,(f.i+f.c)*3);u.offset=Math.min(u.offset,f.i*3);u.count=e-u.offset;}p.needsUpdate=true;},
+  drop(b){for(const f of b.mem){if(f.o._fm===f)f.o._fm=null;f.live=false;}if(b.parent)b.parent.remove(b);b.geometry.dispose();this.all.delete(b);},
+  /* the combined mesh comes last of all, so by now every part it holds has been looked at this frame, or is no longer being shown */
+  test(b,fr){if(!CULL.cam||!this.on)return false;const M=b.mem,f0=this.f;let miss=0;for(let i=0;i<M.length;i++){const f=M[i];if(f.live&&f.s!==f0){miss++;}}
+    if(miss===b.live){b.idle=(b.idle||0)+1;if(b.idle===120)this.q.push(b);return false;}/* the whole lot is out of sight (a closed room, a far chunk): keep it, draw nothing */
+    b.idle=0;if(miss)for(let i=0;i<M.length;i++){const f=M[i];if(f.live&&f.s!==f0)this.kick(f);}
+    if(b.live<b.n0*.4&&!b.off){b.off=1;this.q.push(b);}
+    if(b.A)b.matrixWorld.copy(b.A.matrixWorld);this.sp.copy(b.geometry.boundingSphere).applyMatrix4(b.matrixWorld);if(!fr.intersectsSphere(this.sp)){CULL.st.out++;return false;}return true;},
+  sp:new THREE.Sphere(),
+  build(L){const t0=performance.now();let n=0;const S=[];for(const o of L.o){if(o._fm||!o.parent)continue;const g=o.geometry;S.push(o);n+=g.index?g.index.count:g.attributes.position.count;}if(S.length<2)return;
+    const map=L.mk[0]==='m',mat=this.mat(L),P3=new Float32Array(n*3),N3=new Float32Array(n*3),UV=map?new Float32Array(n*2):null,CO=(!map||L.m.vertexColors)?new Float32Array(n*3):null,M=new THREE.Matrix4(),inv=new THREE.Matrix4(),ox=new THREE.Vector3();
+    if(L.A)inv.copy(L.A.matrixWorld).invert();else{const e=S[0].matrixWorld.elements;ox.set(Math.round(e[12]),Math.round(e[13]),Math.round(e[14]));inv.makeTranslation(-ox.x,-ox.y,-ox.z);}
+    const b=new THREE.Mesh(new THREE.BufferGeometry(),mat),mem=[],nm=new THREE.Matrix3();let k=0;
+    for(const o of S){const g=o.geometry,a=g.attributes,pa=a.position,na=a.normal,ua=a.uv,ca=L.m.isMaterial&&o.material.vertexColors?a.color:null,ix=g.index?g.index.array:null,c=ix?g.index.count:pa.count;M.multiplyMatrices(inv,o.matrixWorld);nm.getNormalMatrix(M);const e=M.elements,q=nm.elements,flip=M.determinant()<0,pp=pa.array,ps=pa.itemSize,mc=o.material.color,i0=k;
+      for(let i=0;i<c;i++){let j=i;if(flip){const r=i%3;j=r===1?i+1:r===2?i-1:i;if(j>=c)j=i;}const v=ix?ix[j]:j,x=pp[v*ps],y=pp[v*ps+1],z=pp[v*ps+2];P3[k*3]=e[0]*x+e[4]*y+e[8]*z+e[12];P3[k*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];P3[k*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+        if(na){const X=na.getX(v),Y=na.getY(v),Z=na.getZ(v);let nx=q[0]*X+q[3]*Y+q[6]*Z,ny=q[1]*X+q[4]*Y+q[7]*Z,nz=q[2]*X+q[5]*Y+q[8]*Z;const l=Math.hypot(nx,ny,nz)||1;N3[k*3]=nx/l;N3[k*3+1]=ny/l;N3[k*3+2]=nz/l;}
+        if(UV&&ua){UV[k*2]=ua.getX(v);UV[k*2+1]=ua.getY(v);}
+        if(CO){const r=map?1:mc.r,gr=map?1:mc.g,bl=map?1:mc.b;if(ca){CO[k*3]=r*ca.getX(v);CO[k*3+1]=gr*ca.getY(v);CO[k*3+2]=bl*ca.getZ(v);}else{CO[k*3]=r;CO[k*3+1]=gr;CO[k*3+2]=bl;}}k++;}
+      const mt=o.material,E=mt.emissive,f={o,b,s:this.f,live:true,i:i0,c,g,v:pa.version,mt,map,m:Float64Array.from((L.A?o.matrix:o.matrixWorld).elements),r:mc.r,gg:mc.g,bb:mc.b,e:E?(E.r*1.3+E.g*1.7+E.b)*mt.emissiveIntensity:0};mem.push(f);o._fm=f;}
+    const G=b.geometry;G.setAttribute('position',new THREE.BufferAttribute(P3,3));G.setAttribute('normal',new THREE.BufferAttribute(N3,3));if(UV)G.setAttribute('uv',new THREE.BufferAttribute(UV,2));if(CO)G.setAttribute('color',new THREE.BufferAttribute(CO,3));G.computeBoundingSphere();G.boundingSphere.radius*=1.02;
+    b._fb=1;b.A=L.A;b.mem=mem;b.live=b.n0=mem.length;b.mid=L.A?[...L.mid]:[];b.mm=b.mid.map(z=>Float64Array.from(z.matrix.elements));b.matrixAutoUpdate=false;b.updateMatrixWorld=()=>{};b.raycast=()=>{};b.userData.noMerge=1;if(L.A)b.matrixWorld.copy(L.A.matrixWorld);else b.matrixWorld.makeTranslation(ox.x,ox.y,ox.z);this.root.add(b);this.all.add(b);this.st.b++;this.st.m+=mem.length;},
+  /* once a frame, just before the drawing */
+  tick(now){if(!this.on)return;this.f++;if(!this.root){this.root=new THREE.Group();this.root.name='fold';this.root.userData.noMerge=1;this.root.matrixAutoUpdate=false;}const C=scene.children;if(C[C.length-1]!==this.root){const i=C.indexOf(this.root);if(i>=0)C.splice(i,1);else this.root.parent=scene;C.push(this.root);}
+    while(this.q.length)this.drop(this.q.pop());
+    if(this.scan){this.scan=0;/* the look that was taken during the last frame: pick out what is worth folding */this.todo=[...this.bk.values()].filter(L=>L.o.length>=(L.A?2:L.mk[0]==='m'?3:5)).sort((a,b)=>b.o.length-a.o.length);this.bk=null;}
+    if(this.todo&&this.todo.length){const t0=performance.now();while(this.todo.length&&performance.now()-t0<2.5)this.build(this.todo.shift());}
+    else if(now>this.next&&camera){this.next=now+600;this.n++;this.scan=1;this.bk=new Map();const e=camera.matrixWorld.elements;this.cx=e[12];this.cy=e[13];this.cz=e[14];}}};
 // ---------- noise ----------
 /* one world: the game always opens on this one, so what gets put right stays right. (The New world button is hidden; resetWorld(true) still makes a random one for tests.) */
 const HOME_SEED=1955;let SEED=HOME_SEED;
@@ -1253,6 +1308,8 @@ const QL={max:Math.min(window.devicePixelRatio||1,1.25),pr:Math.min(window.devic
    waits twice as long before trying again. Setting the view yourself ([ ] or the menu) makes that the new starting point. */
 function governor(f){if(!started)return;const now=performance.now();
   const cutView=()=>{setView(VIEW-1);QL.cut++;plan();if(now-QL.back<30000)QL.need=Math.min(120,QL.need*2);};
+  /* (Jan 2) is it the processor that is slow, not the picture? Then fewer pixels buy nothing but a blur: give them back */
+  if(f<58&&QL.cpu>620/f){QL.high=0;QL.low++;if(QL.pr<QL.max){if(QL.low>=2){QL.low=0;QL.pr=Math.min(QL.max,QL.pr+.15);QL.due=1;}}else if(QL.low>=3){QL.low=0;if(f<30&&QL.calls>900&&VIEW>3)cutView();}return;}
   if(f<40){QL.high=0;if(++QL.low>=2){QL.low=0;if(QL.calls>1200&&VIEW>3)cutView();else if(QL.pr>.55){QL.pr=Math.max(.5,QL.pr-.15);QL.due=1;}else if(f<28&&VIEW>3)cutView();}}
   else if(f>57){QL.low=0;QL.high++;if(QL.pr<QL.max){if(QL.high>=6){QL.high=0;QL.pr=Math.min(QL.max,QL.pr+.1);QL.due=1;}}else if(QL.cut>0&&QL.high>=QL.need){QL.high=0;QL.cut--;QL.back=now;setView(VIEW+1);plan();}}
   else{QL.low=0;QL.high=0;}}
@@ -11454,7 +11511,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-02 11:00',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-02 12:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -36972,12 +37029,12 @@ function frame(now){requestAnimationFrame(frame);if(menuRest(now))return;frame.t
    if(movie.video){const vol=near&&near.t?(TZ==='aud'?1:TZ==='lobby'||TZ==='hall'?.35:TZ==='booth'?.6:0):clamp(1-dn/170,0,1);movie.video.volume=vol*vol;if(vol>0&&movie.video.muted&&started)movie.video.muted=false;try{cbmPianoTick(vol*vol);}catch(e){}}else{try{cbmPianoTick(0);}catch(e){}}}
   vidT+=dt;if(vidT>1/20){vidT=0;drawVids(now/1000);}
   if(fpsN%15===0){const ts=now/1000;for(const ch of chunks.values())if(ch.faces.length)rotateAds(ch.faces,ts);}
-  if(!PIN.open){CULL.cam=camera;CULL.k=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360))*(camera.zoom||1);/* pixels per metre at one metre */if(QL.due){QL.due=0;renderer.setPixelRatio(QL.pr);/* here, not after the draw: changing it wipes the picture, and the wipe used to show as a black flash */}renderer.render(scene,camera);CULL.cam=null;}QL.calls=renderer.info.render.calls;
+  if(!PIN.open){try{FOLD.tick(now);}catch(e){FOLD.on=false;FOLD.scan=0;console.warn('fold',e);}CULL.cam=camera;CULL.k=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360))*(camera.zoom||1);/* pixels per metre at one metre */if(QL.due){QL.due=0;renderer.setPixelRatio(QL.pr);/* here, not after the draw: changing it wipes the picture, and the wipe used to show as a black flash */}renderer.render(scene,camera);CULL.cam=null;}QL.calls=renderer.info.render.calls;
   if(farScene.children.some(m=>m.visible)&&!MINE_NOW&&GA_ceil===Infinity&&!indoors()){farCam.position.copy(camera.position);farCam.quaternion.copy(camera.quaternion);if(farCam.aspect!==camera.aspect||farCam.fov!==camera.fov){farCam.aspect=camera.aspect;farCam.fov=camera.fov;farCam.updateProjectionMatrix();}
     renderer.autoClear=false;renderer.clearDepth();renderer.render(farScene,farCam);renderer.autoClear=true;}
   if(SNAP.want){SNAP.want=false;snapNow();}if(SWP.grab){try{swpReelGrab();}catch(e){SWP.grab=false;}}/* the frame is still in the buffer here */
   drawMap();
-  fpsN++;fpsT+=Math.min(1,(now-(frame.prev||now))/1000);frame.prev=now;hudT+=dt;
+  QL.cpu=(QL.cpu||0)*.9+(performance.now()-frame.t0)*.1;fpsN++;fpsT+=Math.min(1,(now-(frame.prev||now))/1000);frame.prev=now;hudT+=dt;
   if(hudT>.25){hudT=0;document.body.classList.toggle('premenu',!started);{const c=MIS.el;document.body.classList.toggle('cardon',!!c&&!c.hidden&&c.getBoundingClientRect().left<innerWidth-40&&c.offsetWidth>60);}
     groundAt(P.x,P.z,P.y);const b=biomeAt();$('biome').textContent=b;$('area').textContent=b==='Asheville'?ashPlace(P.x,P.z)+' · © OpenStreetMap':b==='Tunnel'?'Under '+areaName(P.x,P.z):placeName(P.x,P.z)+(MINE_NOW&&MINE_NOW[2]?' · H for a hint':' · seed '+(SEED>>>0));
     if(b!==lastBiome){if(b!==HB.cand){HB.cand=b;HB.n=0;}if(++HB.n>=2){if(lastBiome&&started&&b!==HB.shown)toast(b==='Asheville'?'Welcome to Asheville':b==='Tunnel'?'Into the tunnel':b==='City'?'Entering '+placeName(P.x,P.z):b==='Town'&&lastBiome!=='Downtown'?'Welcome to '+areaName(P.x,P.z):b,1);HB.shown=lastBiome;lastBiome=b;}}else HB.cand=null;
