@@ -3037,3 +3037,4 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 - **Kingpin Six**: camera leans over the lane, score glass hung at the left (`PAR_M.puck.over`), arcade wall behind (`pukWall`).
 - Game Room pane: "Game Room (Backspace)" button is in the pane now, and the key strips in the pool, booth and ride boxes are hidden while the pane shows the same keys.
 - Checked in the rig: each game started, played by a simple script and photographed; regression passed. Not checked by hand or by ear.
+- **Fix, build 2027-01-01 22:00:** Backspace did nothing inside cabinets, pinball and penny-arcade games: their own key handlers swallowed it. The Game Room's listener is now registered first (`grKey`, before every other keydown handler). Tested with real key presses: Backspace, X and Esc out of one game of each of nine kinds.

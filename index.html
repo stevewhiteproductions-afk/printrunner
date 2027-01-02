@@ -421,6 +421,7 @@ try{if(typeof SpeechSynthesisUtterance!=='undefined'&&!window.__encab){window.__
 /* (Dec 22) NO E ON FOOT: everything you can use is used with a click now, so the E key itself does nothing while you walk. A click is still turned into an
    E inside the game (that is how the older handlers hear it), and those events are not from the keyboard, so they go through. E keeps its other jobs:
    climbing when you fly, the hook in bowling, the nudge on the pinball machines, and anything in a ride or game that reads it as a key. */
+/* the Game Room hears keys before any machine does: every cabinet swallows what it is given */const grKey={fn:null};addEventListener('keydown',e=>{if(grKey.fn)grKey.fn(e);},true);
 addEventListener('keydown',e=>{if(e.code!=='KeyE'||!e.isTrusted)return;try{if(!started||mode!=='walk')return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
   if((typeof THR!=='undefined'&&THR.on)||(typeof PAR!=='undefined'&&PAR.open)||(typeof PB3!=='undefined'&&PB3.S))return;}catch(err){return;}e.preventDefault();e.stopImmediatePropagation();},true);
 /* ---------- culling (Dec 14): nearly every mesh in the game is made with culling switched off, so things behind you and things past the
@@ -11431,7 +11432,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 21:50',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-01 22:00',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -37793,7 +37794,7 @@ function grPlay(id){const q=GR_LIST.find(g=>g[0]===id);if(!q)return false;if(!GR
     let n=0;const go=()=>{if(run!==GR.run)return;let r=false;try{r=q[5]();}catch(e){if(!n||n%40===0)console.warn('game room',id,e);}n++;if(r){GR.ready=true;GR.was=true;GR.live=performance.now();try{LB.el&&(LB.el.hidden=true);}catch(e){}return;}if(performance.now()-GR.t0>40000){toast('Nearly there · walk up and click to play');GR.ready=true;return;}setTimeout(go,120);};if(q[4])setTimeout(go,350);else go();},q[4]?60:0);return true;}
 /* the game is over and you have walked away from it: back to the tiles */
 setInterval(()=>{if(!GR.on||GR.open||!GR.ready)return;if(started&&GAME.money<10)GAME.money=50;if(!GR.was)return;if(grPlaying())GR.idle=0;else if(started&&++GR.idle>6)grShow();},150);
-addEventListener('keydown',e=>{if(!GR.on)return;if(GR.open){if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();grLeave();}else if(!/^(Tab|Enter|Space|Arrow|Page|Home|End|Shift)/.test(e.code))e.stopImmediatePropagation();else e.stopPropagation();return;}if(e.code==='Backspace'&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){e.preventDefault();e.stopImmediatePropagation();grShow();}},true);
+grKey.fn=e=>{if(!GR.on)return;if(GR.open){if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();grLeave();}else if(!/^(Tab|Enter|Space|Arrow|Page|Home|End|Shift)/.test(e.code))e.stopImmediatePropagation();else e.stopPropagation();return;}if(e.code==='Backspace'&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){e.preventDefault();e.stopImmediatePropagation();grShow();}};
 setTimeout(()=>{const b=document.getElementById('grBtn');if(b){b.innerHTML='Game Room <small>'+GR_LIST.length+' minigames</small>';b.onclick=()=>grShow();}
   const q=new URLSearchParams(location.search),h=location.hash,want=q.get('play')||(/^#play=(\w+)/.exec(h)||[])[1],room=q.has('games')||h==='#games';if(!want&&!room)return;try{if(SPL.on)splashEnd();}catch(e){}const iv=setInterval(()=>{if(SPL.on||menu.hidden)return;clearInterval(iv);if(want&&GR_LIST.some(g=>g[0]===want)){grShow();grPlay(want);}else grShow();},200);},0);
 /* ONE SET OF KEYS (Jan 1, Steve: as consistent as possible): X or Esc leaves every game, click and Space are the same button, arrows are W A S D. Most
