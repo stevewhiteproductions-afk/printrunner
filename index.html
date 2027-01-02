@@ -444,7 +444,7 @@ const CULL={on:true,cam:null,k:0,geo:new WeakMap(),inst:new WeakMap(),st:{out:0,
    if(!isFinite(r)||!isFinite(cx+cy+cz)){ii.bad=true;return;}
    if(ii.t>-1e8){const sh=Math.hypot(cx-ii.cx,cy-ii.cy,cz-ii.cz)+Math.abs(r-ii.r0);ii.still=sh<1;if(sh>Math.max(3,.2*ii.r0)&&++ii.roam>1)ii.bad=true;/* a set that travels (weather, swarms): never culled */}
    ii.cx=cx;ii.cy=cy;ii.cz=cz;ii.r0=r;ii.r=r*1.1+3;ii.ri=ri;};
- THREE.Frustum.prototype.intersectsObject=function(o){
+ CULL.geoOK=geoOK;CULL.glows=glows;THREE.Frustum.prototype.intersectsObject=function(o){if(CULL.cam&&o._pf===WALK.f&&WALK.using)return true;
    if(o._fb)return FOLD.test(o,this);const fm=o._fm;if(fm!==undefined&&fm!==null){if(!FOLD.on)o._fm=null;else if(CULL.cam&&FOLD.same(o,fm)){fm.s=FOLD.f;return false;}else if(CULL.cam)FOLD.kick(fm);}else if(FOLD.scan&&CULL.cam&&o.isMesh)FOLD.see(o);
    if(!CULL.on||!o.isMesh)return io.call(this,o);
    const g=o.geometry,mt=o.material;if(!g||!g.attributes||!g.attributes.position||!mt||mt.isShaderMaterial||o.isSkinnedMesh||o.morphTargetInfluences)return o._fc===false?true:io.call(this,o);
@@ -491,9 +491,9 @@ const FOLD={on:true,f:0,scan:0,n:0,next:0,root:null,mats:new Map(),bk:null,q:[],
   kick(f){const b=f.b;if(f.o._fm===f)f.o._fm=null;if(!f.live)return;f.live=false;b.live--;this.st.k++;const r=f.o._fr;if(r){r.k++;r.c=0;}if(f.o._fs)f.o._fs.c=0;const p=b.geometry.attributes.position;p.array.fill(0,f.i*3,(f.i+f.c)*3);/* squashed to nothing */const u=p.updateRange;if(u.count<0){u.offset=f.i*3;u.count=f.c*3;}else{const e=Math.max(u.offset+u.count,(f.i+f.c)*3);u.offset=Math.min(u.offset,f.i*3);u.count=e-u.offset;}p.needsUpdate=true;},
   drop(b){for(const f of b.mem){if(f.o._fm===f)f.o._fm=null;f.live=false;}if(b.parent)b.parent.remove(b);b.geometry.dispose();this.all.delete(b);},
   /* the combined mesh comes last of all, so by now every part it holds has been looked at this frame, or is no longer being shown */
-  test(b,fr){if(!CULL.cam||!this.on)return false;const M=b.mem,f0=this.f;let miss=0;for(let i=0;i<M.length;i++){const f=M[i];if(f.live&&f.s!==f0){miss++;}}
+  test(b,fr){if(!CULL.cam||!this.on)return false;const M=b.mem,f0=this.f;let miss=0;for(let i=0;i<M.length;i++){const f=M[i];if(f.live&&f.s<f0){miss++;}}
     if(miss===b.live){b.idle=(b.idle||0)+1;if(b.idle===120)this.q.push(b);return false;}/* the whole lot is out of sight (a closed room, a far chunk): keep it, draw nothing */
-    b.idle=0;if(miss)for(let i=0;i<M.length;i++){const f=M[i];if(f.live&&f.s!==f0)this.kick(f);}
+    b.idle=0;if(miss)for(let i=0;i<M.length;i++){const f=M[i];if(f.live&&f.s<f0)this.kick(f);}
     if(b.live<b.n0*.4&&!b.off){b.off=1;this.q.push(b);}
     if(b.A)b.matrixWorld.copy(b.A.matrixWorld);this.sp.copy(b.geometry.boundingSphere).applyMatrix4(b.matrixWorld);if(!fr.intersectsSphere(this.sp)){CULL.st.out++;return false;}return true;},
   sp:new THREE.Sphere(),
@@ -512,9 +512,53 @@ const FOLD={on:true,f:0,scan:0,n:0,next:0,root:null,mats:new Map(),bk:null,q:[],
   /* once a frame, just before the drawing */
   tick(now){if(!this.on)return;this.f++;if(!this.root){this.root=new THREE.Group();this.root.name='fold';this.root.userData.noMerge=1;this.root.matrixAutoUpdate=false;}const C=scene.children;if(C[C.length-1]!==this.root){const i=C.indexOf(this.root);if(i>=0)C.splice(i,1);else this.root.parent=scene;C.push(this.root);}
     while(this.q.length)this.drop(this.q.pop());
-    if(this.scan){this.scan=0;/* the look that was taken during the last frame: pick out what is worth folding */this.todo=[...this.bk.values()].filter(L=>L.o.length>=(L.A?2:L.mk[0]==='m'?3:5)).sort((a,b)=>b.o.length-a.o.length);this.bk=null;}
+    if(this.scan){this.scan=0;/* the look that was taken during the last frame: pick out what is worth folding */this.todo=[...this.bk.values()].filter(L=>L.o.length>=(L.A?2:L.mk[0]==='m'?3:5)).sort((a,b)=>b.o.length-a.o.length);this.bk=null;const q=Math.hypot(this.cx-(this.lx||0),this.cz-(this.lz||0));this.gap=this.todo.length>2||q>12?600:Math.min(3000,(this.gap||600)*1.5);this.lx=this.cx;this.lz=this.cz;}
     if(this.todo&&this.todo.length){const t0=performance.now();while(this.todo.length&&performance.now()-t0<2.5)this.build(this.todo.shift());}
-    else if(now>this.next&&camera){this.next=now+600;this.n++;this.scan=1;this.bk=new Map();const e=camera.matrixWorld.elements;this.cx=e[12];this.cy=e[13];this.cz=e[14];}}};
+    else if(now>this.next&&camera){this.next=now+(this.gap||600);this.n++;this.scan=1;this.bk=new Map();const e=camera.matrixWorld.elements;this.cx=e[12];this.cy=e[13];this.cz=e[14];}}};
+/* ---------- WALK (Jan 2): still things sleep. Before every frame three.js worked out afresh where all 7,700 objects near HQ were and whether each was in view, though hardly any
+   of them ever move: 12 ms a frame on a laptop. This does both jobs in one pass, over units (a person, a car, a cluster of small parts). A unit that has not stirred for a while is
+   looked at every fifth frame, and only its list of spheres is tested against the view in between; anything within 14 m of the camera, anything moving, and everything after a jump
+   is looked at every frame. The renderer is handed a flat list (RS) of just what is in view. Only the main picture uses it: every other render walks the scene the ordinary way.
+   WALK.on=false puts it all back. */
+const WALK={on:true,f:0,RS:null,out:[],cx:0,cy:0,cz:0,pl:new Float64Array(24),live:[],live2:[],all:false,mask:1,fr:null,m4:null,
+  /* bring one object's place up to date; says whether it moved */
+  sync(o,force){let r=o._r;if(!r){r=o._r={t:new Float64Array(10),p:null,w:null,n:0,mv:0,u:null};r.t[0]=NaN;}const t=r.t;let ch=force||r.p!==o.parent;
+    if(o.matrixAutoUpdate){const p=o.position,q=o.quaternion,c=o.scale;if(t[0]!==p.x||t[1]!==p.y||t[2]!==p.z||t[3]!==q._x||t[4]!==q._y||t[5]!==q._z||t[6]!==q._w||t[7]!==c.x||t[8]!==c.y||t[9]!==c.z){t[0]=p.x;t[1]=p.y;t[2]=p.z;t[3]=q._x;t[4]=q._y;t[5]=q._z;t[6]=q._w;t[7]=c.x;t[8]=c.y;t[9]=c.z;o.updateMatrix();ch=true;}}else if(o.matrixWorldNeedsUpdate)ch=true;
+    if(ch){if(o.isCamera){o.updateMatrixWorld(true);}else if(o.parent)o.matrixWorld.multiplyMatrices(o.parent.matrixWorld,o.matrix);else o.matrixWorld.copy(o.matrix);r.p=o.parent;}o.matrixWorldNeedsUpdate=false;return ch;},
+  count(o,cap){let n=1;const c=o.children;for(let i=0;i<c.length&&n<cap;i++)n+=this.count(c[i],cap-n);return n;},
+  unit(kids){return {kids,o:[],s:new Float64Array(16),fl:[],fo:[],n:0,no:0,x:0,y:0,z:0,r:-1,still:0,next:0,mv:false,sf:0,hid:true};},
+  /* a container: its big children are units or containers of their own, its small ones are gathered forty nodes at a time, known movers apart from the rest */
+  make(C,top){const W=C._r.w||(C._r.w={o:C,sub:[],solo:[],mix:[],kids:null,at:0});const ch=C.children;W.kids=ch.slice();W.sub.length=0;W.solo.length=0;const A=[],B=[];
+    for(let i=0;i<ch.length;i++){const c=ch[i];if(c===FOLD.root)continue;let r=c._r;if(!r){this.sync(c,true);r=c._r;}if(!r.n)r.n=this.count(c,200);if(r.w){W.sub.push(c);continue;}if(r.n>60&&!(r.n<200&&c.userData&&c.userData.hips)&&!c.isMesh&&!c.isLight&&!(c.isGroup&&c.renderOrder)){W.sub.push(c);this.make(c);continue;}
+      if(r.n>=12||c.isMesh&&r.n>1){if(!r.u)r.u=this.unit([c]);W.solo.push(r.u);}else (r.mv>12?B:A).push(c);}
+    for(const u of W.mix)this.expire(u);W.mix.length=0;for(const L of [A,B]){const cell=new Map();for(const c of L){const e=c.matrixWorld.elements,k=Math.floor(e[12]/12)*4096+Math.floor(e[14]/12);let g=cell.get(k);if(!g)cell.set(k,g=[]);g.push(c);}/* neighbours together, so only the cluster you are beside stays awake */for(const Q of cell.values()){let g=[],n=0;for(const c of Q){g.push(c);n+=c._r.n;if(n>=40){W.mix.push(this.unit(g));g=[];n=0;}}if(g.length)W.mix.push(this.unit(g));}}W.at=this.f+500+(this.f*7+ch.length*13)%200;return W;},
+  expire(u){const F=u.fo;for(let i=0;i<F.length;i++)F[i].s=0;u.fo.length=0;u.hid=true;},
+  add(u,o,g,fl){const i=u.n++;if(u.s.length<u.n*4){const a=new Float64Array(u.s.length*2);a.set(u.s);u.s=a;}u.o[i]=o;u.fl[i]=fl;if(fl!==1){const b=g.boundingSphere,c=b.center,e=o.matrixWorld.elements,S=u.s,k=i*4,a=e[0]*e[0]+e[1]*e[1]+e[2]*e[2],d=e[4]*e[4]+e[5]*e[5]+e[6]*e[6],h=e[8]*e[8]+e[9]*e[9]+e[10]*e[10];
+      S[k]=e[0]*c.x+e[4]*c.y+e[8]*c.z+e[12];S[k+1]=e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13];S[k+2]=e[2]*c.x+e[6]*c.y+e[10]*c.z+e[14];S[k+3]=b.radius*Math.sqrt(Math.max(a,d,h));}else u.no++;},
+  visit(u,o,force,vis,lag,deleg){const ch=this.sync(o,force);if(ch)u.mv=true;vis=vis&&o.visible;
+    if(vis&&!deleg&&(o.layers.mask&this.mask)){if(o.isMesh){if(o.children.length){this.add(u,o,null,1);deleg=true;}else{let drawn=true;const fm=o._fm;if(fm){if(!FOLD.on)o._fm=null;else if(FOLD.same(o,fm)){fm.s=FOLD.f+lag;u.fo.push(fm);drawn=false;}else FOLD.kick(fm);}else if(FOLD.scan)FOLD.see(o);
+          if(drawn){const g=o.geometry,m=o.material;if(o.isInstancedMesh||o.isSkinnedMesh||!CULL.on||o.morphTargetInfluences||!g||!m||m.isShaderMaterial||!g.attributes||!g.attributes.position||!CULL.geoOK(g))this.add(u,o,null,1);else{if(!g.boundingSphere)g.computeBoundingSphere();this.add(u,o,g,CULL.glows(m)?2:0);}}}}
+      else if(o.isLight||o.isSprite||o.isLine||o.isPoints||o.isLOD||o.isImmediateRenderObject||(o.isGroup&&o.renderOrder!==0)){this.add(u,o,null,1);if(o.children.length)deleg=true;}}
+    const e=o.matrixWorld.elements;if(e[12]<this.x0)this.x0=e[12];if(e[12]>this.x1)this.x1=e[12];if(e[13]<this.y0)this.y0=e[13];if(e[13]>this.y1)this.y1=e[13];if(e[14]<this.z0)this.z0=e[14];if(e[14]>this.z1)this.z1=e[14];
+    const c=o.children;for(let i=0;i<c.length;i++)this.visit(u,c[i],ch,vis,lag,deleg);return ch;},
+  walk(u,force,vis,period){u.mv=false;u.n=u.no=0;u.fo.length=0;this.x0=this.y0=this.z0=1e9;this.x1=this.y1=this.z1=-1e9;const K=u.kids;for(let i=0;i<K.length;i++){const ch=this.visit(u,K[i],force,vis,period-1,false);if(ch&&!force)K[i]._r.mv++;}
+    u.o.length=u.n;let x0=this.x0,x1=this.x1,y0=this.y0,y1=this.y1,z0=this.z0,z1=this.z1;const S=u.s;for(let i=0;i<u.n;i++)if(u.fl[i]!==1){const k=i*4,r=S[k+3];if(S[k]-r<x0)x0=S[k]-r;if(S[k]+r>x1)x1=S[k]+r;if(S[k+1]-r<y0)y0=S[k+1]-r;if(S[k+1]+r>y1)y1=S[k+1]+r;if(S[k+2]-r<z0)z0=S[k+2]-r;if(S[k+2]+r>z1)z1=S[k+2]+r;}
+    u.x=(x0+x1)/2;u.y=(y0+y1)/2;u.z=(z0+z1)/2;u.r=Math.hypot(x1-x0,y1-y0,z1-z0)/2;if(u.mv&&!force)u.still=0;else if(!u.mv)u.still+=period;u.next=this.f+period;u.hid=!vis;},
+  seen(x,y,z,r){const p=this.pl;for(let i=0;i<24;i+=4)if(p[i]*x+p[i+1]*y+p[i+2]*z+p[i+3]<-r)return false;return true;},
+  proc(u,force,vis){const f=this.f;let d=u.r<0?0:Math.hypot(u.x-this.cx,u.y-this.cy,u.z-this.cz)-u.r;if(vis){this.live.push(u);if(u.hid)force=force||u.r<0;u.sf=f;}
+    /* how often to look: every frame if it moves close by; every second or third if it moves further off; every fifth if it sleeps, or is out of view (and at once when it comes into view) */
+    const see=vis&&(u.r<0||u.no>0||this.seen(u.x,u.y,u.z,u.r+2)),per=!see?(u.still>=40?8:5):u.still>=40?(d<12?2:d<40?5:8):d<25||u.r>6?1:d<60?2:3;
+    if(force||this.all||u.next<=f||(vis&&u.hid)||(see&&u.off)||(see&&u.next-f>=per)){if(u.r>=0&&per>1&&!force&&!this.all&&u.next<=f&&!u.ph){u.ph=1;/* staggered, so they don't all fall on the same frame */this.walk(u,force,vis,per);u.next-=(u.kids[0].id+f)%per;}else this.walk(u,force,vis,per);u.off=!see;}
+    if(!vis||!u.n)return;if(!u.no&&!this.seen(u.x,u.y,u.z,u.r))return;const S=u.s,O=u.o,F=u.fl,k2=CULL.k,out=this.out;
+    for(let i=0;i<u.n;i++){const o=O[i];if(F[i]===1){out.push(o);continue;}const k=i*4,x=S[k],y=S[k+1],z=S[k+2],r=S[k+3];if(!this.seen(x,y,z,r)){CULL.st.out++;continue;}if(!F[i]){const dx=x-this.cx,dy=y-this.cy,dz=z-this.cz;if(4*r*r*k2*k2<dx*dx+dy*dy+dz*dz){CULL.st.tiny++;continue;}}o._pf=f;out.push(o);}},
+  cont(C,force,vis){const ch=this.sync(C,force);vis=vis&&C.visible;let W=C._r.w;const K=C.children;let redo=!W||!W.kids||W.kids.length!==K.length||this.f>W.at;if(!redo&&(this.f+C.id)%5===0)for(let i=0;i<K.length;i++)if(K[i]!==W.kids[i]){redo=true;break;}if(redo)W=this.make(C);
+    for(let i=0;i<W.sub.length;i++)this.cont(W.sub[i],ch,vis);for(let i=0;i<W.solo.length;i++)this.proc(W.solo[i],ch,vis);for(let i=0;i<W.mix.length;i++)this.proc(W.mix[i],ch,vis);},
+  /* make the list for this frame; returns what to hand the renderer */
+  run(){const f=++this.f;if(!this.RS){this.RS=Object.create(scene);this.RS.children=this.out;this.RS.autoUpdate=false;this.fr=new THREE.Frustum();this.m4=new THREE.Matrix4();}
+    if(camera.parent===null)camera.updateMatrixWorld();this.m4.copy(camera.matrixWorld).invert();this.m4.premultiply(camera.projectionMatrix);this.fr.setFromProjectionMatrix(this.m4);for(let i=0;i<6;i++){const p=this.fr.planes[i];this.pl[i*4]=p.normal.x;this.pl[i*4+1]=p.normal.y;this.pl[i*4+2]=p.normal.z;this.pl[i*4+3]=p.constant;}
+    const e=camera.matrixWorld.elements,j=Math.hypot(e[12]-this.cx,e[13]-this.cy,e[14]-this.cz);this.cx=e[12];this.cy=e[13];this.cz=e[14];this.all=j>25||this.wake===true||FOLD.scan===1;this.wake=false;this.mask=camera.layers.mask;this.out.length=0;const L=this.live;this.live=this.live2;this.live2=L;this.live.length=0;
+    this.cont(scene,false,true);for(let i=0;i<L.length;i++){const u=L[i];if(u.sf!==f&&!u.hid)this.expire(u);}/* gone, or in a room that has just been closed: its folded copies go too */
+    if(FOLD.on)for(const b of FOLD.all)if(FOLD.test(b,this.fr)){b._pf=f;this.out.push(b);}return this.RS;}};
 // ---------- noise ----------
 /* one world: the game always opens on this one, so what gets put right stays right. (The New world button is hidden; resetWorld(true) still makes a random one for tests.) */
 const HOME_SEED=1955;let SEED=HOME_SEED;
@@ -11511,7 +11555,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-02 12:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2027-01-02 13:00',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -37029,7 +37073,7 @@ function frame(now){requestAnimationFrame(frame);if(menuRest(now))return;frame.t
    if(movie.video){const vol=near&&near.t?(TZ==='aud'?1:TZ==='lobby'||TZ==='hall'?.35:TZ==='booth'?.6:0):clamp(1-dn/170,0,1);movie.video.volume=vol*vol;if(vol>0&&movie.video.muted&&started)movie.video.muted=false;try{cbmPianoTick(vol*vol);}catch(e){}}else{try{cbmPianoTick(0);}catch(e){}}}
   vidT+=dt;if(vidT>1/20){vidT=0;drawVids(now/1000);}
   if(fpsN%15===0){const ts=now/1000;for(const ch of chunks.values())if(ch.faces.length)rotateAds(ch.faces,ts);}
-  if(!PIN.open){try{FOLD.tick(now);}catch(e){FOLD.on=false;FOLD.scan=0;console.warn('fold',e);}CULL.cam=camera;CULL.k=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360))*(camera.zoom||1);/* pixels per metre at one metre */if(QL.due){QL.due=0;renderer.setPixelRatio(QL.pr);/* here, not after the draw: changing it wipes the picture, and the wipe used to show as a black flash */}renderer.render(scene,camera);CULL.cam=null;}QL.calls=renderer.info.render.calls;
+  if(!PIN.open){try{FOLD.tick(now);}catch(e){FOLD.on=false;FOLD.scan=0;console.warn('fold',e);}CULL.cam=camera;CULL.k=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360))*(camera.zoom||1);/* pixels per metre at one metre */if(QL.due){QL.due=0;renderer.setPixelRatio(QL.pr);/* here, not after the draw: changing it wipes the picture, and the wipe used to show as a black flash */}let RS=scene;WALK.using=false;if(WALK.on)try{RS=WALK.run();WALK.using=true;}catch(e){WALK.on=false;RS=scene;console.warn('walk',e);}renderer.render(RS,camera);CULL.cam=null;WALK.using=false;}QL.calls=renderer.info.render.calls;
   if(farScene.children.some(m=>m.visible)&&!MINE_NOW&&GA_ceil===Infinity&&!indoors()){farCam.position.copy(camera.position);farCam.quaternion.copy(camera.quaternion);if(farCam.aspect!==camera.aspect||farCam.fov!==camera.fov){farCam.aspect=camera.aspect;farCam.fov=camera.fov;farCam.updateProjectionMatrix();}
     renderer.autoClear=false;renderer.clearDepth();renderer.render(farScene,farCam);renderer.autoClear=true;}
   if(SNAP.want){SNAP.want=false;snapNow();}if(SWP.grab){try{swpReelGrab();}catch(e){SWP.grab=false;}}/* the frame is still in the buffer here */
@@ -37844,7 +37888,7 @@ function grVisit(id){const w=grWhere(id),a=GR_AT[id];if(!w||!a)return;grLeave();
 const GR_W=292;(()=>{const real=()=>document.documentElement.clientWidth||1280;try{Object.defineProperty(window,'innerWidth',{configurable:true,get:()=>real()-(GR.w||0)});GR.can=true;}catch(e){}})();
 function grNarrow(on){const w=on&&GR.can&&document.documentElement.clientWidth>1000?GR_W:0;if(w===(GR.w||0))return;GR.w=w;document.body.classList.toggle('grNar',!!w);try{dispatchEvent(new Event('resize'));}catch(e){}}
 function grPlaying(){return !!(ARC.open||PIN.open||PAR.open||BOOTH.on||SG.active||THR.on||POOL.on||RNG.on||GOLF.on||GOLF.ask||MM.ride||UFO.ride||OFU.play||FLF.ride||MMC.ride||WGN.ride||SKB.on);}
-function grStop(){/* out of whatever is running, without ceremony */const T=(c,f)=>{if(c)try{f();}catch(e){console.warn('game room stop',e);}};T(ARC.open,arcClose);T(PIN.open,pinClose);T(PAR.open,parClose);T(BOOTH.on,()=>boothExit());T(SG.active,galExit);T(THR.on,()=>thrExit(true));T(POOL.on,poolExit);T(RNG.on,rngExit);T(GOLF.on||GOLF.ask,()=>{GOLF.ask=null;gfQuit();});T(MM.ride,()=>mmEnd(true));T(UFO.ride,()=>ufoEnd(true));T(SKB.on,()=>{SKB.on=false;});
+function grStop(){{const k=document.getElementById('golfKeys');if(k)k.hidden=true;}/* out of whatever is running, without ceremony */const T=(c,f)=>{if(c)try{f();}catch(e){console.warn('game room stop',e);}};T(ARC.open,arcClose);T(PIN.open,pinClose);T(PAR.open,parClose);T(BOOTH.on,()=>boothExit());T(SG.active,galExit);T(THR.on,()=>thrExit(true));T(POOL.on,poolExit);T(RNG.on,rngExit);T(GOLF.on||GOLF.ask,()=>{GOLF.ask=null;gfQuit();});T(MM.ride,()=>mmEnd(true));T(UFO.ride,()=>ufoEnd(true));T(SKB.on,()=>{SKB.on=false;});
   T(FLF.ride,()=>flfStop(true));T(MMC.ride,()=>mmcStop(true));T(WGN.ride,()=>wgnStop(true));T(OFU.play,ofuStop);}
 function grEl(){if(GR.el)return GR.el;const st=document.createElement('style');st.textContent=`
 #gr{position:fixed;inset:0;z-index:92;background:radial-gradient(120% 70% at 50% 0,#5a1a1c 0,#2a0e12 46%,#120709 100%);color:#f6ead0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;display:flex;flex-direction:column}#gr[hidden],#grBack[hidden]{display:none}
