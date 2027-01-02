@@ -3014,3 +3014,8 @@ Audited in the rig: every hole of GOLFLAND (18), PIRATE COVE WACKY GOLF (10) and
 
 ## Jan 1, build 2027-01-01 19:05: splash and menu use the driver's view
 - Steve did not like the aerial angle, and it showed ground still being built at the edges. `splashCam` is gone: splash and menu show the normal view from behind the buggy at HQ, held still, and Start carries on from the same picture. This view is built first, so nothing in it is unfinished.
+
+## Jan 1, build 2027-01-01 19:40: BIG TOP and PENNANT, new cabinets in Playland
+- Steve: "weird, fix cabinets." They sloped up toward the player, the boards were blank, the backboxes floated, and Pennant's top was lifting off its base.
+- `parCabinet(K,kind,x,z)` builds both at real size, sloping down to the player. `parCabTex` has each game draw itself once and crops its own board and backglass from that, so the cabinets always match the games. Nails, bumpers, tin fielders, pitcher, bat and steel ball are modelled on top, under glass.
+- BIG TOP: red cabinet, striped sides, turned legs, plunger, coin chute, a striped canopy with bulbs and a flag. PENNANT: navy cabinet to the floor, name on both sides, red bat button, coin slot, a felt PLAY BALL pennant on top.
